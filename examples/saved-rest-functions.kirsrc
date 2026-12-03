@@ -1,0 +1,22 @@
+function sum(head: int64 = 30, ...values: Array<int64>): int64 {
+  let total = head
+  for (const value of values) { total += value }
+  return total
+}
+
+class Math {
+  static sum(head: int64, ...values: Array<int64>): int64 {
+    let total = head
+    for (const value of values) { total += value }
+    return total
+  }
+}
+
+function result(): int64 {
+  const saved = sum
+  const alias = saved
+  alias?.()
+  const member = Math.sum
+  assert(member(30, ...[5, 7]) == 42)
+  return (alias)(30, 5, ...[7])
+}

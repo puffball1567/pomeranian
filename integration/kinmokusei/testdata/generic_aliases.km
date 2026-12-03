@@ -1,0 +1,92 @@
+alias Identity<T> = T;
+alias Props<T> = { value: T };
+alias Pair<T> = [2]T;
+alias Rows<T> = Pair<Props<T>>;
+alias Transform<T, U> = (value: T) => U;
+alias Optional<T> = Transform<T, T> | null;
+alias Again<T> = Identity<Identity<T>>;
+alias Flipped<A, B> = { left: B, right: A };
+alias Numbers = Pair<int64>;
+alias Callbacks<T> = Pair<Transform<T, T>>;
+alias Key<T extends comparable> = { value: T };
+
+function Wrap<T>(value: T): Props<T> { return { value: value }; }
+function Read<U>(props: Props<U>): U { return props.value; }
+function First<U>(values: Pair<U>): U { return values[0]; }
+function Map<T, U>(values: Pair<T>, transform: Transform<T, U>): Pair<U> {
+  return [transform(values[0]), transform(values[1])];
+}
+function Replace<U>(props: Props<U>, value: U): Props<U> {
+  props.value = value;
+  return props;
+}
+function Rearrange<T, U>(value: Flipped<U, T>): Flipped<T, U> {
+  return { left: value.right, right: value.left };
+}
+function MakeOptional<T>(f: Transform<T,T>, enabled: boolean): Optional<T> {
+  if (enabled) { return f; }
+  return null;
+}
+function Apply<U>(f: Optional<U>, value: U): U {
+  if (f === null) { return value; }
+  return f(value);
+}
+function KeyRead<U extends comparable>(value: Key<U>): U { return value.value; }
+function Double(x: int64): int64 { return x * 2; }
+function Positive(x: int64): boolean { return x > 0; }
+function Sum(values: Numbers): int64 { return values[0] + values[1]; }
+function Nested<U>(value: U): Again<U> { return value; }
+function Local<U>(value: U): U {
+  const copy = (v: Props<U>): U => v.value;
+  return copy(Wrap(value));
+}
+function Evaluate(x: int64, mode: uint32): int64 {
+  switch (mode) {
+    case 0 { const p: Props<int64> = { value: x }; return Read(p); }
+    case 1 { return Read(Wrap(x)); }
+    case 2 { const a: Pair<int64> = [x, x+1]; return First(a); }
+    case 3 { const a: Rows<int64> = [Wrap(x), Wrap(x+1)]; return First(a).value; }
+    case 4 { const a: Numbers = [x,x+1]; const b=Map(a,Double); return Sum(b); }
+    case 5 {
+      const a: Numbers = [x,x+1]; const b=Map<int64,boolean>(a,Positive);
+      if (b[0] && b[1]) { return x; } return 7;
+    }
+    case 6 { const p=Wrap(x); const q=Replace(p,x+2); return p.value ^ q.value; }
+    case 7 { const p: Flipped<int64,boolean>={left:true,right:x}; return Rearrange(p).left; }
+    case 8 { return Apply(MakeOptional(Double,(x&1)!=0),x); }
+    case 9 { let f: Optional<int64>=Double; const saved=f; f=null; return Apply(saved,x)^Apply(f,x); }
+    case 10 { const a: Callbacks<int64>=[Double,Double]; return a[0](x)^a[1](x+1); }
+    case 11 { const a: Pair<Optional<int64>>=[null,Double]; return Apply(a[0],x)^Apply(a[1],x); }
+    case 12 { return Nested(x); }
+    case 13 { const a: Again<Again<int64>>=x; return a; }
+    case 14 { const a: Key<int64>={value:x}; return KeyRead(a); }
+    case 15 { return Local(x)^int64(Local(uint32(x))); }
+    case 16 { const a: Pair<int64>=[x,x+1]; return Sum(Pair<int64>(a)); }
+    case 17 { return Read(Props<int64>({value:x})); }
+    case 18 { return Transform<int64,int64>(Double)(x); }
+    case 19 { const a: Pair<Props<int64>>=[Wrap(x),Wrap(x+1)]; let b=a; b[0].value+=3; return a[0].value^b[0].value; }
+    case 20 { const a: Pair<int64>=[x,x+1]; let sum:int64=0; for(const v of a){sum+=v;} return sum; }
+    case 21 { const a: Pair<Pair<int64>>=[[x,x+1],[x+2,x+3]]; return First(First(a)); }
+    case 22 { const a: Identity<int8>=int8(x); return int64(a); }
+    case 23 { const a: Identity<int16>=int16(x); return int64(a); }
+    case 24 { const a: Identity<int32>=int32(x); return int64(a); }
+    case 25 { const a: Identity<int64>=x; return a; }
+    case 26 { const a: Identity<uint8>=uint8(x); return int64(a); }
+    case 27 { const a: Identity<uint16>=uint16(x); return int64(a); }
+    case 28 { const a: Identity<uint32>=uint32(x); return int64(a); }
+    case 29 { const a: Identity<uint64>=uint64(x); return int64(a); }
+    case 30 { const a: Identity<boolean>=x>0; if(a){return x;} return 7; }
+    default { const a: Props<Pair<int64>>={value:[x,x+1]}; return Sum(Read(a)); }
+  }
+}
+function result(): int64 { const a: Rows<int64>=[Wrap<int64>(10),Wrap<int64>(11)]; return Read(a[0])*2+Read(a[1])*2; }
+function Negative(): int64 { return -1; }
+function Zero(): int64 { return 0; }
+function Fail(mode: uint32): int64 {
+  const a: Pair<int64>=[1,2];
+  if(mode==0){return a[Negative()];}
+  if(mode==1){return Read(Wrap<int64>(1/Zero()));}
+  if(mode==2){return Transform<int64,int64>(Double)(1<<Negative());}
+  let rows: Rows<int64>=[Wrap<int64>(1),Wrap<int64>(2)];
+  rows[Negative()].value=3; return 0;
+}

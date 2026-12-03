@@ -1,0 +1,163 @@
+{
+  "schemaVersion": 1,
+  "sourceFiles": {
+    "scripts/verify-kenbi-goto-finally.py": "636d1e806cea2208527196c8143bd4389bdc86b5648ef302866207a41a0e36c0",
+    "examples/kenbi-checks/goto-finally.kirsrc": "a4b0d894945b939384289e87bdf3715eb2ae0fd91a0a88c70055c1c7c2e39cd9",
+    "examples/kenbi-checks/goto-finally-reference.cpp": "4a8b3941c702f67197648644223d786ff0a572304299d5e63717375c403f96e1",
+    "scripts/verify-kenbi-contracts.py": "37e5f2119d5528fbdff829a33b9785b24455785a2008417c29009f75a283fb58",
+    "scripts/verify-bootstrap.py": "392ecfd35bbd97e59e71c4b2372bf12a9e3bc3251067fc082ad08ea0191cd9f6"
+  },
+  "toolSHA256": {
+    "pomec": "3db545c84affd5551f2504847554859ecd9b4b3af88adaea1290cefb4060d2fd",
+    "frontend": "d3a997b937bd8f80061a62810b9845b432fee01e3c92028fa3149d4fb4d95225",
+    "kenbi": "529efbf9b3122a77f3822954cd231859af10c1e2f08fc12cd0c7e70c60214359",
+    "cxx": "31925065812631303cf9af9a30b2f56427d2102667a87a9fb4ba03a306104589"
+  },
+  "kenbiRevision": "bb924492a246047a574002e8fbdded2153b686ca",
+  "kenbiVersion": "kenbi 0.1.3 (Ubuntu clang version 14.0.0-1ubuntu1.1)",
+  "scope": {
+    "functions": 49,
+    "modeled": 12,
+    "verified": 11,
+    "axes": [
+      "ownership",
+      "bounds",
+      "initialisation"
+    ]
+  },
+  "referenceScope": {
+    "functions": 2,
+    "modeled": 0,
+    "verified": 0,
+    "axes": [
+      "ownership",
+      "bounds",
+      "initialisation"
+    ]
+  },
+  "cleanupFlows": [
+    {
+      "entry": "kir_insert_box_with_cleanup_693634",
+      "verified": true,
+      "blockers": []
+    },
+    {
+      "entry": "kir_insert_box_with_cleanup_737472696e67",
+      "verified": true,
+      "blockers": []
+    }
+  ],
+  "staticControls": [
+    {
+      "line": 319,
+      "diagnostic": "FINALLY_BYPASSED",
+      "resource": "kir_box_insert_693634"
+    },
+    {
+      "line": 340,
+      "diagnostic": "FINALLY_BYPASSED",
+      "resource": "kir_box_insert_737472696e67"
+    }
+  ],
+  "stdout": "42\n",
+  "memory": [
+    {
+      "mode": "asan-O0",
+      "stdout": "42\n",
+      "exit": 0
+    },
+    {
+      "mode": "asan-O2",
+      "stdout": "42\n",
+      "exit": 0
+    },
+    {
+      "mode": "valgrind-O0",
+      "stdout": "42\n",
+      "exit": 0,
+      "memory": [
+        "in use at exit: 0 bytes in 0 blocks",
+        "total heap usage: 19 allocs, 19 frees, 77,200 bytes allocated",
+        "ERROR SUMMARY: 0 errors from 0 contexts (suppressed: 0 from 0)"
+      ]
+    },
+    {
+      "mode": "valgrind-O2",
+      "stdout": "42\n",
+      "exit": 0,
+      "memory": [
+        "in use at exit: 0 bytes in 0 blocks",
+        "total heap usage: 17 allocs, 17 frees, 77,184 bytes allocated",
+        "ERROR SUMMARY: 0 errors from 0 contexts (suppressed: 0 from 0)"
+      ]
+    },
+    {
+      "mode": "lsan-O2",
+      "status": "skipped",
+      "reason": "LeakSanitizer blocked by ptrace"
+    }
+  ],
+  "frontendMemory": {
+    "exit": 0,
+    "memory": [
+      "in use at exit: 0 bytes in 0 blocks",
+      "ERROR SUMMARY: 0 errors from 0 contexts (suppressed: 0 from 0)"
+    ]
+  },
+  "ordinaryInsertionMemory": {
+    "mode": "valgrind-O2",
+    "stdout": "42\n",
+    "exit": 0,
+    "memory": [
+      "in use at exit: 0 bytes in 0 blocks",
+      "total heap usage: 17 allocs, 17 frees, 77,184 bytes allocated",
+      "ERROR SUMMARY: 0 errors from 0 contexts (suppressed: 0 from 0)"
+    ]
+  },
+  "rejections": [
+    {
+      "case": "function",
+      "diagnostic": "@goto_finally requires an indexed insertion of a freshly constructed Box"
+    },
+    {
+      "case": "push",
+      "diagnostic": "@goto_finally requires an indexed insertion of a freshly constructed Box"
+    },
+    {
+      "case": "existing-owner",
+      "diagnostic": "@goto_finally requires an indexed insertion of a freshly constructed Box"
+    },
+    {
+      "case": "duplicate",
+      "diagnostic": "duplicate @goto_finally"
+    },
+    {
+      "case": "wrong-control-line",
+      "diagnostic": "Kenbi omitted a bypassed Box cleanup finding"
+    },
+    {
+      "case": "unverified-flow",
+      "diagnostic": "Kenbi reports an unverified @goto_finally flow"
+    }
+  ],
+  "frontendPreBuild": {
+    "sourceFiles": 219,
+    "functionNameEntries": 710,
+    "red": 0
+  },
+  "standaloneLeakSanitizer": {
+    "mode": "lsan-O2",
+    "stdout": "42\n",
+    "stderr": "",
+    "exit": 0,
+    "generatedSHA256": "c7a58b1c6afe46aead0ebd17ae3883b84944ecf36221e7876f2a74c8ea5564f8",
+    "binarySHA256": "eb381ec8be8ccedcc7301f72828ce4d2810d51c79b1cfeb3158d7219ba8b288a"
+  },
+  "regressions": {
+    "scriptsPassed": [
+      "adopts",
+      "goto-backward"
+    ],
+    "combinedAdoptsAndFinallyStdout": "42\n"
+  }
+}

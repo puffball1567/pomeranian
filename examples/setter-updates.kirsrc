@@ -1,0 +1,14 @@
+class Counter {
+  state: int64 = 20
+
+  get value(): int64 { return this.state; }
+  set value(next: int64) { this.state = next; }
+}
+
+function result(): int64 {
+  let counter = new Counter();
+  const original = counter;
+  counter.value += 21;
+  counter.value++;
+  return original.value == 20 ? counter.value : 0;
+}

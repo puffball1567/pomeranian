@@ -1,0 +1,15 @@
+// @moves(right)
+// @moves(left)
+function consume(left: Box<int64>, bias: int64, right: Box<int64>): int64 {
+  return boxRead(left) + bias + boxRead(right)
+}
+
+function forward(first: Box<int64>, second: Box<int64>): int64 {
+  return consume(first, 1, second)
+}
+
+function result(): int64 {
+  const first = box(19)
+  const second = box(22)
+  return forward(first, second)
+}

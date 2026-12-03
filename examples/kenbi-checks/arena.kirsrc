@@ -1,0 +1,26 @@
+function next(counter: Box<int64>): int64 {
+  const value = boxRead(counter) + 1
+  boxWrite(counter, value)
+  return value
+}
+
+function result(): int64 {
+  let counter = box(19)
+  // @arena
+  const first: Array<int64> = [19, next(counter)]
+  // @arena_alloc
+  const second: Array<int64> = [next(counter), 2]
+  // @arena
+  // @arena_alloc
+  const samples: Array<float64> = [-0.0, 4.5]
+  // @arena
+  const empty: Array<uint16> = []
+  const a = first.read(0)
+  const b = second.read(0)
+  const c = second.read(1)
+  const zero = samples.read(0)
+  return a.ok && b.ok && c.ok && boxRead(counter) == 21
+    && first.read(1).value == 20 && samples.read(1).value == 4.5
+    && zero.ok && bitCast<uint64>(zero.value) == uint64(9223372036854775808)
+    && len(empty) == 0 ? a.value + b.value + c.value : 0
+}

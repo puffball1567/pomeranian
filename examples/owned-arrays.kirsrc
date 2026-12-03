@@ -1,0 +1,14 @@
+type Owners = Array<Box<int64>>;
+function increment(items: Owners): boolean {
+  const before = arrayBoxRead(items, 0);
+  if (!before.ok) { return false; }
+  return arrayBoxWrite(items, 0, before.value + 2);
+}
+function result(): int64 {
+  let items: Owners = [box(40)];
+  const changed = increment(items);
+  const incoming = box(7);
+  const extended = append(items, incoming);
+  const answer = arrayBoxRead(extended, 0);
+  return changed && answer.ok ? answer.value : 0;
+}

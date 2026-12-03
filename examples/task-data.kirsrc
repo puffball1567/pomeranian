@@ -1,0 +1,16 @@
+type Request = { values: [2]int64, step: int64 }
+type Response = { total: int64, values: [2]int64 }
+
+function Work(request: Request): Response {
+  let values = request.values
+  values[0] += request.step
+  return { total: values[0] + values[1], values: values }
+}
+
+function result(): int64 {
+  let request: Request = { values: [20, 21], step: 1 }
+  const job = startTask(Work, request)
+  request.values[0] = 0
+  const received = taskJoin(job)
+  return received.ok ? received.value.total : 0
+}

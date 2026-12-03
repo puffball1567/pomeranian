@@ -1,0 +1,10 @@
+function identity<T>(value: T): T { return value; }
+function sum<T extends integer>(total: T, value: T): T { return total + value; }
+function duplicate<T>(value: T): [2]T { return [value, value]; }
+
+function result(): int64 {
+  const values: Array<int64> = [7, 14];
+  const copies = map(values, identity);
+  const doubled = flatMap(copies, duplicate);
+  return reduce(doubled, sum, 0);
+}

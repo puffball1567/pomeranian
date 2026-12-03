@@ -1,0 +1,10 @@
+function takeLast(items: Array<Box<int64>>): {ok: boolean; value: int64} {
+  return arrayBoxPop(items);
+}
+
+function result(): int64 {
+  let pending: Array<Box<int64>> = [box(20), box(22)];
+  const first = arrayBoxShift(pending);
+  const last = takeLast(pending);
+  return first.ok && last.ok ? first.value + last.value : 0;
+}

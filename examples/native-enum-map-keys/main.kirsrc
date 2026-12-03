@@ -1,0 +1,17 @@
+import type { Mode, Labels } from "./types.kirsrc"
+
+function result(): int64 {
+  const idle = enumFromValue<Mode>(uint16(0))
+  const ready = enumFromValue<Mode>(uint16(42))
+  let labels: Labels = mapSet(new Map<Mode, string>(), idle, "idle")
+  labels = mapSet(labels, ready, "ready")
+  const saved = labels
+  const keys = toSorted(mapKeys(saved))
+
+  for (const entry of labels) {
+    labels = mapDelete(labels, entry.key)
+  }
+  if (len(labels) != 0 || len(saved) != 2) { return -1 }
+  if (mapGet(saved, ready).value != "ready") { return -2 }
+  return int64(enumValue(arrayRead(keys, 1).value))
+}

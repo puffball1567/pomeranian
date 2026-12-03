@@ -1,0 +1,17 @@
+type Access = CppEnum<"native-enum-flags.hpp", "flags_example::Access", uint8>;
+
+function result(): int64 {
+  let shared = sharedBox(enumFromValue<Access>(uint8(20)));
+  const observer = weakBox(shared);
+  const snapshot = weakRead(observer);
+  shared = null;
+
+  let limited = tryBox(enumFromValue<Access>(uint8(7)));
+  const blocked = tryBox(enumFromValue<Access>(uint8(9)));
+  const changed = boxWriteChecked(limited, enumFromValue<Access>(uint8(22)));
+  const stored = boxReadChecked(limited);
+
+  return snapshot.ok && !weakRead(observer).ok && !boxHas(blocked)
+    && changed && stored.ok
+    ? int64(enumValue(snapshot.value)) + int64(enumValue(stored.value)) : 0;
+}

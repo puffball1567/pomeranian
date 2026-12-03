@@ -1,0 +1,21 @@
+const Twice = (value:int64) => value * 2;
+const Card = (props:[2]int64):[2]int64 => [Twice(props[0]),props[1]+1];
+const Toggle = (value:boolean):boolean => !value;
+const Ignore = (value:int64):void => {const local = (x:int64):int64 => x+1;local(value);return;};
+const Forward = (value:int64):int64 => Later(value);
+const Later = (value:int64):int64 => value^85;
+function Evaluate(x:int64,mode:uint32):int64 {
+ if(mode==0){return Twice(x);}
+ if(mode==1){let view=Card([x,x^85]);return view[0]^view[1];}
+ if(mode==2){const local=(v:int64):int64=>{if(v<0){return -v;}return v;};return local(x);}
+ if(mode==3){const local=(v:int64):int64=>v+3;return local(x);}
+ if(mode==4){const local=(v:int64):int64=>{const inner=(n:int64):int64=>n*3;return inner(v)+1;};return local(x);}
+ if(mode==5){Ignore(x);return Forward(x);}
+ if(mode==6){if(Toggle(x==0)){return x;}return 7;}
+ if(mode==7){const transform=(a:[2][2]int64):[2][2]int64=>{a[1][0]++;return a;};let a:[2][2]int64=[[x,1],[x,2]];let b=transform(a);return a[1][0]^b[1][0];}
+ if(mode==8){let total:int64=0;for(let i:int64=0;i<3;i++){const local=(v:int64):int64=>v+1;total+=local(x+i);}return total;}
+ if(mode==9){const Twice=(v:int64):int64=>v+9;return Twice(x);}
+ if(mode==10){const narrow=(v:int8):int8=>v*3;return int64(narrow(int8(x)));}
+ const high=(v:uint64):uint64=>v>>63;return int64(high(uint64(x)));
+}
+const result = ():int64 => Evaluate(7,1);

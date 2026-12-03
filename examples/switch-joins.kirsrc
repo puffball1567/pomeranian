@@ -1,0 +1,15 @@
+function result(): int64 {
+  let counter = box(10)
+  switch (boxRead(counter)) {
+    case 10: {
+      const previous = counter
+      counter = box(boxRead(previous) + 32)
+    }
+    break
+    default: {
+      counter = box(42)
+    }
+    break
+  }
+  return boxRead(counter)
+}

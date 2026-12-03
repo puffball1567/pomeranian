@@ -1,0 +1,6 @@
+import { Props } from "./types";
+import { Id, Clamp } from "./shared";
+alias Local = { value: int64 };
+function helper(value: int64): int64 { const p: Local = { value: value }; return p.value + 1; }
+function Left(value: int64): int64 { return helper(Id(value)); }
+const Card = (props: Props<int64>): int64 => Clamp(props.value, props.limit);

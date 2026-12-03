@@ -1,0 +1,11 @@
+const gather=<T=string>(...values:Array<T>):Array<T>=>values;
+const prefix=<T>(head:T,copy:T=head,...tail:Array<T>):Array<T>=>[head,copy,...tail];
+function result():int64{
+  const input:Array<int64>=[20,22];
+  const collect=gather<int64>;
+  let changed=collect(...input);
+  changed=arrayWrite(changed,0,99).value;
+  const withHead=prefix(int64(7),int64(8),...input);
+  if(arrayRead(input,0).value!=20||len(withHead)!=4||len(gather())!=0){return -1;}
+  return arrayRead(input,0).value+arrayRead(input,1).value;
+}

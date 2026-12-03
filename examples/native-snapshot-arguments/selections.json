@@ -1,0 +1,937 @@
+{
+  "version": 1,
+  "library": "snapshots",
+  "header": "api.hpp",
+  "functions": [
+    {
+      "name": "CreateMove",
+      "symbol": "snapshot_arguments::Carrier::Carrier",
+      "trustReason": "Reviewed independent inline snapshots: native rvalue calls may modify only local argument copies, references never escape, and owners release automatically.",
+      "noEscape": true,
+      "signature": {
+        "parameters": [
+          "array:3:u64"
+        ],
+        "result": "void",
+        "parameterPassing": [
+          "rvalue-ref"
+        ]
+      }
+    },
+    {
+      "name": "FactoryMove",
+      "symbol": "snapshot_arguments::Carrier::create",
+      "trustReason": "Reviewed independent inline snapshots: native rvalue calls may modify only local argument copies, references never escape, and owners release automatically.",
+      "noEscape": true,
+      "signature": {
+        "parameters": [
+          "array:3:u64"
+        ],
+        "result": "cpp-owned:{\"header\":\"api.hpp\",\"symbol\":\"snapshot_arguments::Carrier\"}",
+        "parameterPassing": [
+          "rvalue-ref"
+        ]
+      }
+    },
+    {
+      "name": "FreeMove",
+      "symbol": "snapshot_arguments::replace",
+      "trustReason": "Reviewed independent inline snapshots: native rvalue calls may modify only local argument copies, references never escape, and owners release automatically.",
+      "noEscape": true,
+      "signature": {
+        "parameters": [
+          "cpp-owned:{\"header\":\"api.hpp\",\"symbol\":\"snapshot_arguments::Carrier\"}",
+          "array:3:u64"
+        ],
+        "result": "array:3:u64",
+        "parameterPassing": [
+          "ref",
+          "rvalue-ref"
+        ]
+      }
+    },
+    {
+      "name": "ScalarBoolMove",
+      "symbol": "snapshot_arguments::Carrier::scalar",
+      "trustReason": "Reviewed independent inline snapshots: native rvalue calls may modify only local argument copies, references never escape, and owners release automatically.",
+      "noEscape": true,
+      "signature": {
+        "parameters": [
+          "bool"
+        ],
+        "result": "u64",
+        "parameterPassing": [
+          "rvalue-ref"
+        ]
+      }
+    },
+    {
+      "name": "ArrayBoolMove",
+      "symbol": "snapshot_arguments::Carrier::array",
+      "trustReason": "Reviewed independent inline snapshots: native rvalue calls may modify only local argument copies, references never escape, and owners release automatically.",
+      "noEscape": true,
+      "signature": {
+        "parameters": [
+          "array:3:bool"
+        ],
+        "result": "array:3:bool",
+        "parameterPassing": [
+          "rvalue-ref"
+        ]
+      }
+    },
+    {
+      "name": "ScalarI8Move",
+      "symbol": "snapshot_arguments::Carrier::scalar",
+      "trustReason": "Reviewed independent inline snapshots: native rvalue calls may modify only local argument copies, references never escape, and owners release automatically.",
+      "noEscape": true,
+      "signature": {
+        "parameters": [
+          "i8"
+        ],
+        "result": "u64",
+        "parameterPassing": [
+          "rvalue-ref"
+        ]
+      }
+    },
+    {
+      "name": "ArrayI8Move",
+      "symbol": "snapshot_arguments::Carrier::array",
+      "trustReason": "Reviewed independent inline snapshots: native rvalue calls may modify only local argument copies, references never escape, and owners release automatically.",
+      "noEscape": true,
+      "signature": {
+        "parameters": [
+          "array:3:i8"
+        ],
+        "result": "array:3:i8",
+        "parameterPassing": [
+          "rvalue-ref"
+        ]
+      }
+    },
+    {
+      "name": "ScalarU8Move",
+      "symbol": "snapshot_arguments::Carrier::scalar",
+      "trustReason": "Reviewed independent inline snapshots: native rvalue calls may modify only local argument copies, references never escape, and owners release automatically.",
+      "noEscape": true,
+      "signature": {
+        "parameters": [
+          "u8"
+        ],
+        "result": "u64",
+        "parameterPassing": [
+          "rvalue-ref"
+        ]
+      }
+    },
+    {
+      "name": "ArrayU8Move",
+      "symbol": "snapshot_arguments::Carrier::array",
+      "trustReason": "Reviewed independent inline snapshots: native rvalue calls may modify only local argument copies, references never escape, and owners release automatically.",
+      "noEscape": true,
+      "signature": {
+        "parameters": [
+          "array:3:u8"
+        ],
+        "result": "array:3:u8",
+        "parameterPassing": [
+          "rvalue-ref"
+        ]
+      }
+    },
+    {
+      "name": "ScalarI16Move",
+      "symbol": "snapshot_arguments::Carrier::scalar",
+      "trustReason": "Reviewed independent inline snapshots: native rvalue calls may modify only local argument copies, references never escape, and owners release automatically.",
+      "noEscape": true,
+      "signature": {
+        "parameters": [
+          "i16"
+        ],
+        "result": "u64",
+        "parameterPassing": [
+          "rvalue-ref"
+        ]
+      }
+    },
+    {
+      "name": "ArrayI16Move",
+      "symbol": "snapshot_arguments::Carrier::array",
+      "trustReason": "Reviewed independent inline snapshots: native rvalue calls may modify only local argument copies, references never escape, and owners release automatically.",
+      "noEscape": true,
+      "signature": {
+        "parameters": [
+          "array:3:i16"
+        ],
+        "result": "array:3:i16",
+        "parameterPassing": [
+          "rvalue-ref"
+        ]
+      }
+    },
+    {
+      "name": "ScalarU16Move",
+      "symbol": "snapshot_arguments::Carrier::scalar",
+      "trustReason": "Reviewed independent inline snapshots: native rvalue calls may modify only local argument copies, references never escape, and owners release automatically.",
+      "noEscape": true,
+      "signature": {
+        "parameters": [
+          "u16"
+        ],
+        "result": "u64",
+        "parameterPassing": [
+          "rvalue-ref"
+        ]
+      }
+    },
+    {
+      "name": "ArrayU16Move",
+      "symbol": "snapshot_arguments::Carrier::array",
+      "trustReason": "Reviewed independent inline snapshots: native rvalue calls may modify only local argument copies, references never escape, and owners release automatically.",
+      "noEscape": true,
+      "signature": {
+        "parameters": [
+          "array:3:u16"
+        ],
+        "result": "array:3:u16",
+        "parameterPassing": [
+          "rvalue-ref"
+        ]
+      }
+    },
+    {
+      "name": "ScalarI32Move",
+      "symbol": "snapshot_arguments::Carrier::scalar",
+      "trustReason": "Reviewed independent inline snapshots: native rvalue calls may modify only local argument copies, references never escape, and owners release automatically.",
+      "noEscape": true,
+      "signature": {
+        "parameters": [
+          "i32"
+        ],
+        "result": "u64",
+        "parameterPassing": [
+          "rvalue-ref"
+        ]
+      }
+    },
+    {
+      "name": "ArrayI32Move",
+      "symbol": "snapshot_arguments::Carrier::array",
+      "trustReason": "Reviewed independent inline snapshots: native rvalue calls may modify only local argument copies, references never escape, and owners release automatically.",
+      "noEscape": true,
+      "signature": {
+        "parameters": [
+          "array:3:i32"
+        ],
+        "result": "array:3:i32",
+        "parameterPassing": [
+          "rvalue-ref"
+        ]
+      }
+    },
+    {
+      "name": "ScalarU32Move",
+      "symbol": "snapshot_arguments::Carrier::scalar",
+      "trustReason": "Reviewed independent inline snapshots: native rvalue calls may modify only local argument copies, references never escape, and owners release automatically.",
+      "noEscape": true,
+      "signature": {
+        "parameters": [
+          "u32"
+        ],
+        "result": "u64",
+        "parameterPassing": [
+          "rvalue-ref"
+        ]
+      }
+    },
+    {
+      "name": "ArrayU32Move",
+      "symbol": "snapshot_arguments::Carrier::array",
+      "trustReason": "Reviewed independent inline snapshots: native rvalue calls may modify only local argument copies, references never escape, and owners release automatically.",
+      "noEscape": true,
+      "signature": {
+        "parameters": [
+          "array:3:u32"
+        ],
+        "result": "array:3:u32",
+        "parameterPassing": [
+          "rvalue-ref"
+        ]
+      }
+    },
+    {
+      "name": "ScalarI64Move",
+      "symbol": "snapshot_arguments::Carrier::scalar",
+      "trustReason": "Reviewed independent inline snapshots: native rvalue calls may modify only local argument copies, references never escape, and owners release automatically.",
+      "noEscape": true,
+      "signature": {
+        "parameters": [
+          "i64"
+        ],
+        "result": "u64",
+        "parameterPassing": [
+          "rvalue-ref"
+        ]
+      }
+    },
+    {
+      "name": "ArrayI64Move",
+      "symbol": "snapshot_arguments::Carrier::array",
+      "trustReason": "Reviewed independent inline snapshots: native rvalue calls may modify only local argument copies, references never escape, and owners release automatically.",
+      "noEscape": true,
+      "signature": {
+        "parameters": [
+          "array:3:i64"
+        ],
+        "result": "array:3:i64",
+        "parameterPassing": [
+          "rvalue-ref"
+        ]
+      }
+    },
+    {
+      "name": "ScalarU64Move",
+      "symbol": "snapshot_arguments::Carrier::scalar",
+      "trustReason": "Reviewed independent inline snapshots: native rvalue calls may modify only local argument copies, references never escape, and owners release automatically.",
+      "noEscape": true,
+      "signature": {
+        "parameters": [
+          "u64"
+        ],
+        "result": "u64",
+        "parameterPassing": [
+          "rvalue-ref"
+        ]
+      }
+    },
+    {
+      "name": "ArrayU64Move",
+      "symbol": "snapshot_arguments::Carrier::array",
+      "trustReason": "Reviewed independent inline snapshots: native rvalue calls may modify only local argument copies, references never escape, and owners release automatically.",
+      "noEscape": true,
+      "signature": {
+        "parameters": [
+          "array:3:u64"
+        ],
+        "result": "array:3:u64",
+        "parameterPassing": [
+          "rvalue-ref"
+        ]
+      }
+    },
+    {
+      "name": "ScalarF32Move",
+      "symbol": "snapshot_arguments::Carrier::scalar",
+      "trustReason": "Reviewed independent inline snapshots: native rvalue calls may modify only local argument copies, references never escape, and owners release automatically.",
+      "noEscape": true,
+      "signature": {
+        "parameters": [
+          "f32"
+        ],
+        "result": "u64",
+        "parameterPassing": [
+          "rvalue-ref"
+        ]
+      }
+    },
+    {
+      "name": "ArrayF32Move",
+      "symbol": "snapshot_arguments::Carrier::array",
+      "trustReason": "Reviewed independent inline snapshots: native rvalue calls may modify only local argument copies, references never escape, and owners release automatically.",
+      "noEscape": true,
+      "signature": {
+        "parameters": [
+          "array:3:f32"
+        ],
+        "result": "array:3:f32",
+        "parameterPassing": [
+          "rvalue-ref"
+        ]
+      }
+    },
+    {
+      "name": "ScalarF64Move",
+      "symbol": "snapshot_arguments::Carrier::scalar",
+      "trustReason": "Reviewed independent inline snapshots: native rvalue calls may modify only local argument copies, references never escape, and owners release automatically.",
+      "noEscape": true,
+      "signature": {
+        "parameters": [
+          "f64"
+        ],
+        "result": "u64",
+        "parameterPassing": [
+          "rvalue-ref"
+        ]
+      }
+    },
+    {
+      "name": "ArrayF64Move",
+      "symbol": "snapshot_arguments::Carrier::array",
+      "trustReason": "Reviewed independent inline snapshots: native rvalue calls may modify only local argument copies, references never escape, and owners release automatically.",
+      "noEscape": true,
+      "signature": {
+        "parameters": [
+          "array:3:f64"
+        ],
+        "result": "array:3:f64",
+        "parameterPassing": [
+          "rvalue-ref"
+        ]
+      }
+    },
+    {
+      "name": "ScalarModeMove",
+      "symbol": "snapshot_arguments::Carrier::scalar",
+      "trustReason": "Reviewed independent inline snapshots: native rvalue calls may modify only local argument copies, references never escape, and owners release automatically.",
+      "noEscape": true,
+      "signature": {
+        "parameters": [
+          "cpp-enum:{\"header\":\"api.hpp\",\"symbol\":\"snapshot_arguments::Mode\",\"underlying\":\"u8\"}"
+        ],
+        "result": "u64",
+        "parameterPassing": [
+          "rvalue-ref"
+        ]
+      }
+    },
+    {
+      "name": "ArrayModeMove",
+      "symbol": "snapshot_arguments::Carrier::array",
+      "trustReason": "Reviewed independent inline snapshots: native rvalue calls may modify only local argument copies, references never escape, and owners release automatically.",
+      "noEscape": true,
+      "signature": {
+        "parameters": [
+          "array:3:cpp-enum:{\"header\":\"api.hpp\",\"symbol\":\"snapshot_arguments::Mode\",\"underlying\":\"u8\"}"
+        ],
+        "result": "array:3:cpp-enum:{\"header\":\"api.hpp\",\"symbol\":\"snapshot_arguments::Mode\",\"underlying\":\"u8\"}",
+        "parameterPassing": [
+          "rvalue-ref"
+        ]
+      }
+    },
+    {
+      "name": "NestedMove",
+      "symbol": "snapshot_arguments::Carrier::nested",
+      "trustReason": "Reviewed independent inline snapshots: native rvalue calls may modify only local argument copies, references never escape, and owners release automatically.",
+      "noEscape": true,
+      "signature": {
+        "parameters": [
+          "array:2:array:2:u64"
+        ],
+        "result": "array:2:array:2:u64",
+        "parameterPassing": [
+          "rvalue-ref"
+        ]
+      }
+    },
+    {
+      "name": "EmptyMove",
+      "symbol": "snapshot_arguments::Carrier::empty",
+      "trustReason": "Reviewed independent inline snapshots: native rvalue calls may modify only local argument copies, references never escape, and owners release automatically.",
+      "noEscape": true,
+      "signature": {
+        "parameters": [
+          "array:0:u8"
+        ],
+        "result": "array:0:u8",
+        "parameterPassing": [
+          "rvalue-ref"
+        ]
+      }
+    },
+    {
+      "name": "CreateConst",
+      "symbol": "snapshot_arguments::Carrier::Carrier",
+      "trustReason": "Reviewed independent inline snapshots: native rvalue calls may modify only local argument copies, references never escape, and owners release automatically.",
+      "noEscape": true,
+      "signature": {
+        "parameters": [
+          "array:3:u64"
+        ],
+        "result": "void",
+        "parameterPassing": [
+          "const-rvalue-ref"
+        ]
+      }
+    },
+    {
+      "name": "FactoryConst",
+      "symbol": "snapshot_arguments::Carrier::create",
+      "trustReason": "Reviewed independent inline snapshots: native rvalue calls may modify only local argument copies, references never escape, and owners release automatically.",
+      "noEscape": true,
+      "signature": {
+        "parameters": [
+          "array:3:u64"
+        ],
+        "result": "cpp-owned:{\"header\":\"api.hpp\",\"symbol\":\"snapshot_arguments::Carrier\"}",
+        "parameterPassing": [
+          "const-rvalue-ref"
+        ]
+      }
+    },
+    {
+      "name": "FreeConst",
+      "symbol": "snapshot_arguments::replace",
+      "trustReason": "Reviewed independent inline snapshots: native rvalue calls may modify only local argument copies, references never escape, and owners release automatically.",
+      "noEscape": true,
+      "signature": {
+        "parameters": [
+          "cpp-owned:{\"header\":\"api.hpp\",\"symbol\":\"snapshot_arguments::Carrier\"}",
+          "array:3:u64"
+        ],
+        "result": "array:3:u64",
+        "parameterPassing": [
+          "ref",
+          "const-rvalue-ref"
+        ]
+      }
+    },
+    {
+      "name": "ScalarBoolConst",
+      "symbol": "snapshot_arguments::Carrier::scalar",
+      "trustReason": "Reviewed independent inline snapshots: native rvalue calls may modify only local argument copies, references never escape, and owners release automatically.",
+      "noEscape": true,
+      "signature": {
+        "parameters": [
+          "bool"
+        ],
+        "result": "u64",
+        "parameterPassing": [
+          "const-rvalue-ref"
+        ]
+      }
+    },
+    {
+      "name": "ArrayBoolConst",
+      "symbol": "snapshot_arguments::Carrier::array",
+      "trustReason": "Reviewed independent inline snapshots: native rvalue calls may modify only local argument copies, references never escape, and owners release automatically.",
+      "noEscape": true,
+      "signature": {
+        "parameters": [
+          "array:3:bool"
+        ],
+        "result": "array:3:bool",
+        "parameterPassing": [
+          "const-rvalue-ref"
+        ]
+      }
+    },
+    {
+      "name": "ScalarI8Const",
+      "symbol": "snapshot_arguments::Carrier::scalar",
+      "trustReason": "Reviewed independent inline snapshots: native rvalue calls may modify only local argument copies, references never escape, and owners release automatically.",
+      "noEscape": true,
+      "signature": {
+        "parameters": [
+          "i8"
+        ],
+        "result": "u64",
+        "parameterPassing": [
+          "const-rvalue-ref"
+        ]
+      }
+    },
+    {
+      "name": "ArrayI8Const",
+      "symbol": "snapshot_arguments::Carrier::array",
+      "trustReason": "Reviewed independent inline snapshots: native rvalue calls may modify only local argument copies, references never escape, and owners release automatically.",
+      "noEscape": true,
+      "signature": {
+        "parameters": [
+          "array:3:i8"
+        ],
+        "result": "array:3:i8",
+        "parameterPassing": [
+          "const-rvalue-ref"
+        ]
+      }
+    },
+    {
+      "name": "ScalarU8Const",
+      "symbol": "snapshot_arguments::Carrier::scalar",
+      "trustReason": "Reviewed independent inline snapshots: native rvalue calls may modify only local argument copies, references never escape, and owners release automatically.",
+      "noEscape": true,
+      "signature": {
+        "parameters": [
+          "u8"
+        ],
+        "result": "u64",
+        "parameterPassing": [
+          "const-rvalue-ref"
+        ]
+      }
+    },
+    {
+      "name": "ArrayU8Const",
+      "symbol": "snapshot_arguments::Carrier::array",
+      "trustReason": "Reviewed independent inline snapshots: native rvalue calls may modify only local argument copies, references never escape, and owners release automatically.",
+      "noEscape": true,
+      "signature": {
+        "parameters": [
+          "array:3:u8"
+        ],
+        "result": "array:3:u8",
+        "parameterPassing": [
+          "const-rvalue-ref"
+        ]
+      }
+    },
+    {
+      "name": "ScalarI16Const",
+      "symbol": "snapshot_arguments::Carrier::scalar",
+      "trustReason": "Reviewed independent inline snapshots: native rvalue calls may modify only local argument copies, references never escape, and owners release automatically.",
+      "noEscape": true,
+      "signature": {
+        "parameters": [
+          "i16"
+        ],
+        "result": "u64",
+        "parameterPassing": [
+          "const-rvalue-ref"
+        ]
+      }
+    },
+    {
+      "name": "ArrayI16Const",
+      "symbol": "snapshot_arguments::Carrier::array",
+      "trustReason": "Reviewed independent inline snapshots: native rvalue calls may modify only local argument copies, references never escape, and owners release automatically.",
+      "noEscape": true,
+      "signature": {
+        "parameters": [
+          "array:3:i16"
+        ],
+        "result": "array:3:i16",
+        "parameterPassing": [
+          "const-rvalue-ref"
+        ]
+      }
+    },
+    {
+      "name": "ScalarU16Const",
+      "symbol": "snapshot_arguments::Carrier::scalar",
+      "trustReason": "Reviewed independent inline snapshots: native rvalue calls may modify only local argument copies, references never escape, and owners release automatically.",
+      "noEscape": true,
+      "signature": {
+        "parameters": [
+          "u16"
+        ],
+        "result": "u64",
+        "parameterPassing": [
+          "const-rvalue-ref"
+        ]
+      }
+    },
+    {
+      "name": "ArrayU16Const",
+      "symbol": "snapshot_arguments::Carrier::array",
+      "trustReason": "Reviewed independent inline snapshots: native rvalue calls may modify only local argument copies, references never escape, and owners release automatically.",
+      "noEscape": true,
+      "signature": {
+        "parameters": [
+          "array:3:u16"
+        ],
+        "result": "array:3:u16",
+        "parameterPassing": [
+          "const-rvalue-ref"
+        ]
+      }
+    },
+    {
+      "name": "ScalarI32Const",
+      "symbol": "snapshot_arguments::Carrier::scalar",
+      "trustReason": "Reviewed independent inline snapshots: native rvalue calls may modify only local argument copies, references never escape, and owners release automatically.",
+      "noEscape": true,
+      "signature": {
+        "parameters": [
+          "i32"
+        ],
+        "result": "u64",
+        "parameterPassing": [
+          "const-rvalue-ref"
+        ]
+      }
+    },
+    {
+      "name": "ArrayI32Const",
+      "symbol": "snapshot_arguments::Carrier::array",
+      "trustReason": "Reviewed independent inline snapshots: native rvalue calls may modify only local argument copies, references never escape, and owners release automatically.",
+      "noEscape": true,
+      "signature": {
+        "parameters": [
+          "array:3:i32"
+        ],
+        "result": "array:3:i32",
+        "parameterPassing": [
+          "const-rvalue-ref"
+        ]
+      }
+    },
+    {
+      "name": "ScalarU32Const",
+      "symbol": "snapshot_arguments::Carrier::scalar",
+      "trustReason": "Reviewed independent inline snapshots: native rvalue calls may modify only local argument copies, references never escape, and owners release automatically.",
+      "noEscape": true,
+      "signature": {
+        "parameters": [
+          "u32"
+        ],
+        "result": "u64",
+        "parameterPassing": [
+          "const-rvalue-ref"
+        ]
+      }
+    },
+    {
+      "name": "ArrayU32Const",
+      "symbol": "snapshot_arguments::Carrier::array",
+      "trustReason": "Reviewed independent inline snapshots: native rvalue calls may modify only local argument copies, references never escape, and owners release automatically.",
+      "noEscape": true,
+      "signature": {
+        "parameters": [
+          "array:3:u32"
+        ],
+        "result": "array:3:u32",
+        "parameterPassing": [
+          "const-rvalue-ref"
+        ]
+      }
+    },
+    {
+      "name": "ScalarI64Const",
+      "symbol": "snapshot_arguments::Carrier::scalar",
+      "trustReason": "Reviewed independent inline snapshots: native rvalue calls may modify only local argument copies, references never escape, and owners release automatically.",
+      "noEscape": true,
+      "signature": {
+        "parameters": [
+          "i64"
+        ],
+        "result": "u64",
+        "parameterPassing": [
+          "const-rvalue-ref"
+        ]
+      }
+    },
+    {
+      "name": "ArrayI64Const",
+      "symbol": "snapshot_arguments::Carrier::array",
+      "trustReason": "Reviewed independent inline snapshots: native rvalue calls may modify only local argument copies, references never escape, and owners release automatically.",
+      "noEscape": true,
+      "signature": {
+        "parameters": [
+          "array:3:i64"
+        ],
+        "result": "array:3:i64",
+        "parameterPassing": [
+          "const-rvalue-ref"
+        ]
+      }
+    },
+    {
+      "name": "ScalarU64Const",
+      "symbol": "snapshot_arguments::Carrier::scalar",
+      "trustReason": "Reviewed independent inline snapshots: native rvalue calls may modify only local argument copies, references never escape, and owners release automatically.",
+      "noEscape": true,
+      "signature": {
+        "parameters": [
+          "u64"
+        ],
+        "result": "u64",
+        "parameterPassing": [
+          "const-rvalue-ref"
+        ]
+      }
+    },
+    {
+      "name": "ArrayU64Const",
+      "symbol": "snapshot_arguments::Carrier::array",
+      "trustReason": "Reviewed independent inline snapshots: native rvalue calls may modify only local argument copies, references never escape, and owners release automatically.",
+      "noEscape": true,
+      "signature": {
+        "parameters": [
+          "array:3:u64"
+        ],
+        "result": "array:3:u64",
+        "parameterPassing": [
+          "const-rvalue-ref"
+        ]
+      }
+    },
+    {
+      "name": "ScalarF32Const",
+      "symbol": "snapshot_arguments::Carrier::scalar",
+      "trustReason": "Reviewed independent inline snapshots: native rvalue calls may modify only local argument copies, references never escape, and owners release automatically.",
+      "noEscape": true,
+      "signature": {
+        "parameters": [
+          "f32"
+        ],
+        "result": "u64",
+        "parameterPassing": [
+          "const-rvalue-ref"
+        ]
+      }
+    },
+    {
+      "name": "ArrayF32Const",
+      "symbol": "snapshot_arguments::Carrier::array",
+      "trustReason": "Reviewed independent inline snapshots: native rvalue calls may modify only local argument copies, references never escape, and owners release automatically.",
+      "noEscape": true,
+      "signature": {
+        "parameters": [
+          "array:3:f32"
+        ],
+        "result": "array:3:f32",
+        "parameterPassing": [
+          "const-rvalue-ref"
+        ]
+      }
+    },
+    {
+      "name": "ScalarF64Const",
+      "symbol": "snapshot_arguments::Carrier::scalar",
+      "trustReason": "Reviewed independent inline snapshots: native rvalue calls may modify only local argument copies, references never escape, and owners release automatically.",
+      "noEscape": true,
+      "signature": {
+        "parameters": [
+          "f64"
+        ],
+        "result": "u64",
+        "parameterPassing": [
+          "const-rvalue-ref"
+        ]
+      }
+    },
+    {
+      "name": "ArrayF64Const",
+      "symbol": "snapshot_arguments::Carrier::array",
+      "trustReason": "Reviewed independent inline snapshots: native rvalue calls may modify only local argument copies, references never escape, and owners release automatically.",
+      "noEscape": true,
+      "signature": {
+        "parameters": [
+          "array:3:f64"
+        ],
+        "result": "array:3:f64",
+        "parameterPassing": [
+          "const-rvalue-ref"
+        ]
+      }
+    },
+    {
+      "name": "ScalarModeConst",
+      "symbol": "snapshot_arguments::Carrier::scalar",
+      "trustReason": "Reviewed independent inline snapshots: native rvalue calls may modify only local argument copies, references never escape, and owners release automatically.",
+      "noEscape": true,
+      "signature": {
+        "parameters": [
+          "cpp-enum:{\"header\":\"api.hpp\",\"symbol\":\"snapshot_arguments::Mode\",\"underlying\":\"u8\"}"
+        ],
+        "result": "u64",
+        "parameterPassing": [
+          "const-rvalue-ref"
+        ]
+      }
+    },
+    {
+      "name": "ArrayModeConst",
+      "symbol": "snapshot_arguments::Carrier::array",
+      "trustReason": "Reviewed independent inline snapshots: native rvalue calls may modify only local argument copies, references never escape, and owners release automatically.",
+      "noEscape": true,
+      "signature": {
+        "parameters": [
+          "array:3:cpp-enum:{\"header\":\"api.hpp\",\"symbol\":\"snapshot_arguments::Mode\",\"underlying\":\"u8\"}"
+        ],
+        "result": "array:3:cpp-enum:{\"header\":\"api.hpp\",\"symbol\":\"snapshot_arguments::Mode\",\"underlying\":\"u8\"}",
+        "parameterPassing": [
+          "const-rvalue-ref"
+        ]
+      }
+    },
+    {
+      "name": "NestedConst",
+      "symbol": "snapshot_arguments::Carrier::nested",
+      "trustReason": "Reviewed independent inline snapshots: native rvalue calls may modify only local argument copies, references never escape, and owners release automatically.",
+      "noEscape": true,
+      "signature": {
+        "parameters": [
+          "array:2:array:2:u64"
+        ],
+        "result": "array:2:array:2:u64",
+        "parameterPassing": [
+          "const-rvalue-ref"
+        ]
+      }
+    },
+    {
+      "name": "EmptyConst",
+      "symbol": "snapshot_arguments::Carrier::empty",
+      "trustReason": "Reviewed independent inline snapshots: native rvalue calls may modify only local argument copies, references never escape, and owners release automatically.",
+      "noEscape": true,
+      "signature": {
+        "parameters": [
+          "array:0:u8"
+        ],
+        "result": "array:0:u8",
+        "parameterPassing": [
+          "const-rvalue-ref"
+        ]
+      }
+    },
+    {
+      "name": "Read",
+      "symbol": "snapshot_arguments::Carrier::read",
+      "trustReason": "Reviewed independent inline snapshots: native rvalue calls may modify only local argument copies, references never escape, and owners release automatically.",
+      "noEscape": true
+    },
+    {
+      "name": "Reset",
+      "symbol": "snapshot_arguments::reset",
+      "trustReason": "Reviewed independent inline snapshots: native rvalue calls may modify only local argument copies, references never escape, and owners release automatically."
+    },
+    {
+      "name": "Live",
+      "symbol": "snapshot_arguments::live_count",
+      "trustReason": "Reviewed independent inline snapshots: native rvalue calls may modify only local argument copies, references never escape, and owners release automatically."
+    },
+    {
+      "name": "Created",
+      "symbol": "snapshot_arguments::created_count",
+      "trustReason": "Reviewed independent inline snapshots: native rvalue calls may modify only local argument copies, references never escape, and owners release automatically."
+    },
+    {
+      "name": "Released",
+      "symbol": "snapshot_arguments::released_count",
+      "trustReason": "Reviewed independent inline snapshots: native rvalue calls may modify only local argument copies, references never escape, and owners release automatically."
+    },
+    {
+      "name": "Moves",
+      "symbol": "snapshot_arguments::move_count",
+      "trustReason": "Reviewed independent inline snapshots: native rvalue calls may modify only local argument copies, references never escape, and owners release automatically."
+    },
+    {
+      "name": "ConstMoves",
+      "symbol": "snapshot_arguments::const_move_count",
+      "trustReason": "Reviewed independent inline snapshots: native rvalue calls may modify only local argument copies, references never escape, and owners release automatically."
+    },
+    {
+      "name": "FromF32",
+      "symbol": "snapshot_arguments::from_f32",
+      "trustReason": "Reviewed independent inline snapshots: native rvalue calls may modify only local argument copies, references never escape, and owners release automatically."
+    },
+    {
+      "name": "FromF64",
+      "symbol": "snapshot_arguments::from_f64",
+      "trustReason": "Reviewed independent inline snapshots: native rvalue calls may modify only local argument copies, references never escape, and owners release automatically."
+    },
+    {
+      "name": "BitsF32",
+      "symbol": "snapshot_arguments::bits_f32",
+      "trustReason": "Reviewed independent inline snapshots: native rvalue calls may modify only local argument copies, references never escape, and owners release automatically."
+    },
+    {
+      "name": "BitsF64",
+      "symbol": "snapshot_arguments::bits_f64",
+      "trustReason": "Reviewed independent inline snapshots: native rvalue calls may modify only local argument copies, references never escape, and owners release automatically."
+    }
+  ]
+}

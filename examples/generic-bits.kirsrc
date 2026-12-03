@@ -1,0 +1,12 @@
+function rotate<T extends unsignedInteger, C extends integer>(value: T, count: C): T {
+  return rotateLeft(value, count)
+}
+
+function ceiling<T extends unsignedInteger = uint64>(value: T): T {
+  return bitCeil(value)
+}
+
+function result(): int64 {
+  const roundByte: (value: uint8) => uint8 = ceiling
+  return rotate(roundByte(uint8(21)), int8(-1)) == uint8(16) ? 42 : 0
+}

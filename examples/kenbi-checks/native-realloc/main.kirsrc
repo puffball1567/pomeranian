@@ -1,0 +1,7 @@
+// @counted_by(input: count)
+// @realloc(storage: grown)
+import cpp { Sum } from "checked"
+
+function result(): uint64 {
+  return Sum([3, 7, 9, 13])
+}

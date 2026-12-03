@@ -1,0 +1,39 @@
+import * as console from "std/console"
+
+function byteValue(value: int64): uint8 {
+  console.log("byte", value)
+  return uint8(value + 10)
+}
+
+function main(): void {
+  const input: Array<int64> = [0, 1]
+  const mixed = input.flatMap(value => [41, byteValue(value), 42])
+  console.log(len(mixed), mixed.at(0).value, mixed.at(1).value, mixed.at(2).value,
+    mixed.at(3).value, mixed.at(4).value, mixed.at(5).value)
+
+  const typed: [1]uint8 = [9]
+  const joined = input.flatMap(value => value === 0 ? [7, typed[0]] : [8])
+  console.log(len(joined), joined.at(0).value, joined.at(1).value, joined.at(2).value)
+
+  const fixed = flatMap([0, 1], value => [31, uint8(value + 3)])
+  console.log(len(fixed), fixed[0], fixed[1], fixed[2], fixed[3])
+
+  const owners: Array<Box<int64>> = [box(0), box(1)]
+  const fallback: int8 = -9
+  const boxed = owners.flatMap(value => {
+    if (value === 0) { return [] }
+    const local: int8 = fallback
+    return [-128, local]
+  })
+  const total = arrayBoxReduce(owners, (sum: int64, value: int64) => sum + value, 0)
+  console.log(len(boxed), boxed.at(0).value, boxed.at(1).value, total)
+
+  const ten: uint64 = 10
+  const wide = input.flatMap(value => value === 0 ? [18446744073709551615, ten] : [])
+  console.log(len(wide), wide.at(0).value, wide.at(1).value)
+
+  const small: float32 = 1.25
+  const floats = input.flatMap(value => value === 0 ? [2.5, small] : [3])
+  console.log(len(floats), floats.at(0).value === float32(2.5),
+    floats.at(1).value === float32(1.25), floats.at(2).value === float32(3))
+}

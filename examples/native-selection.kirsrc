@@ -1,0 +1,11 @@
+import cpp { Create, Read } from "counter";
+type Counter = CppObject<"native_counter.hpp", "native_fixture::Counter">;
+function Choose(flag: boolean, left: Counter, right: Counter): Counter {
+  return flag ? left : right;
+}
+function result(): int64 {
+  let left = Create(20);
+  let right = Create(42);
+  const selected = Choose(false, left, right);
+  return Read(selected);
+}

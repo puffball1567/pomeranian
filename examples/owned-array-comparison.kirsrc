@@ -1,0 +1,11 @@
+function result(): int64 {
+  const items: Array<Box<string>> = [box("first"), box("last")];
+  const copy: Array<Box<string>> = [box("first"), box("last")];
+  const prefix: Array<Box<string>> = [box("first")];
+  const suffix: Array<Box<string>> = [box("last")];
+  const empty: Array<Box<string>> = [];
+  return items.sameValues(copy) && startsWith(items, prefix) &&
+    items.endsWith(suffix) && items.startsWith(empty) && items.endsWith(empty) &&
+    !empty.sameValues(items) && items.indexOf("last") == 1 &&
+    items.read(0).value == "first" && copy.read(1).value == "last" ? 42 : 0;
+}

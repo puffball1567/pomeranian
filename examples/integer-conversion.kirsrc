@@ -1,0 +1,11 @@
+function result(): int64 {
+  const value = tryInteger<int8>(int64(42))
+  assert(value.ok && value.value == int8(42))
+  const overflow = tryInteger<uint8>(int64(256))
+  assert(!overflow.ok && overflow.value == uint8(0))
+  assert(!tryInteger<uint64>(int64(-1)).ok)
+  assert(saturatingInteger<uint8>(int64(-1)) == uint8(0))
+  assert(saturatingInteger<int8>(int64(200)) == int8(127))
+  assert(tryInteger<int8>(42.75).value == int8(42))
+  return int64(value.value)
+}

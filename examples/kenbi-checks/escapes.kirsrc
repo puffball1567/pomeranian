@@ -1,0 +1,24 @@
+// @owns
+function makeScore(value: int64): Box<int64> {
+  // @escapes
+  const owner = box(value)
+  return owner
+}
+
+function result(): int64 {
+  const first = makeScore(19)
+  let extra = 0
+  {
+    // @escapes
+    const label = box("a label with an independently allocated string payload")
+    if (boxRead(label) != "a label with an independently allocated string payload") {
+      return 0
+    }
+    // @escapes
+    const nested = box(2)
+    extra = boxRead(nested)
+  }
+  // @escapes
+  const last = box(21)
+  return boxRead(first) + boxRead(last) + extra
+}

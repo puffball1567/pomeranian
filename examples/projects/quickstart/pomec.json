@@ -1,0 +1,14 @@
+{
+  "version": 1,
+  "target": "linux-x86_64",
+  "entry": "../../quickstart/main.kirsrc",
+  "output": "../../../build/project-quickstart",
+  "moduleRoot": "../../quickstart",
+  "optimization": 2,
+  "boxSlots": 64,
+  "buildTimeout": "2m",
+  "runTimeout": "10s",
+  "tools": {
+    "cxx": "clang++"
+  }
+}

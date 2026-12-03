@@ -1,0 +1,15 @@
+alias Transform = (value: int64) => int64;
+alias Props = { value: int64, transform: Transform };
+
+const Double = (value: int64): int64 => value * 2;
+const Increment = (value: int64): int64 => value + 1;
+const Card = (props: Props): int64 => props.transform(props.value);
+
+const App = (): int64 => {
+  let props: Props = { value: 21, transform: Double };
+  const original = props;
+  props.transform = Increment;
+  const components: [2](props: Props) => int64 = [Card, Card];
+  if (Card(props) == 22) { return components[0](original); }
+  return 0;
+};

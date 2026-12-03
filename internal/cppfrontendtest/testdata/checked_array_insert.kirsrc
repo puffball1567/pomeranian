@@ -1,0 +1,79 @@
+import cpp { Traceuint64 as Trace, Tracestring as TraceBytes } from "output";
+type Numbers = Array<int64>;
+type Edit = {ok: boolean, value: Numbers};
+
+function Flag(value: boolean): void { Trace(value ? uint64(1) : uint64(0)); }
+
+function Insert<T extends comparable, I extends integer>(input: Array<T>, index: I, first: T, second: T)
+    : {ok: boolean, value: Array<T>} {
+  return arrayInsertAt(input, index, first, second);
+}
+
+function Evaluate(index: int64): void {
+  const old: Numbers = [10, 0, 20];
+  const edited = Insert(old, index, int64(42), int64(43));
+  Flag(edited.ok);
+  Trace(uint64(edited.value.length));
+  for (let i: int64 = 0; i < 5; i += 1) { Trace(uint64(edited.value.atOr(i, 99))); }
+  Trace(uint64(old.length));
+  Trace(uint64(old.atOr(1, 99)));
+}
+
+function Widths(): void {
+  const input: Numbers = [1, 2];
+  Flag(input["insertAt"](int8(0), 7).ok);
+  Flag(input.insertAt(int16(-32768), 7).ok);
+  Flag(input.insertAt(int32(1), 7).ok);
+  Flag(input.insertAt(int64(2), 7).ok);
+  Flag(input.insertAt(uint8(2), 7).ok);
+  Flag(input.insertAt(uint16(3), 7).ok);
+  Flag(input.insertAt(uint32(1), 7).ok);
+  Flag(input.insertAt(uint64(18446744073709551615), 7).ok);
+}
+
+function Empty(): Edit { return arrayInsertAt([], 0, 42); }
+
+function Values(): void {
+  const bits: Array<boolean> = [true, false];
+  const flags = bits.insertAt(1, false, true);
+  Flag(flags.ok);
+  Trace(uint64(flags.value.length));
+  for (const flag of flags.value) { Flag(flag); }
+  const words: Array<Array<string>> = [["old-01234567890123456789"]];
+  const changed = words.insertAt(0, ["new\0\xff-01234567890123456789"], []);
+  Flag(changed.ok);
+  Trace(uint64(changed.value.length));
+  TraceBytes(changed.value.read(0).value.atOr(0, ""));
+  TraceBytes(words.read(0).value.atOr(0, ""));
+  const empty = Empty();
+  Flag(empty.ok);
+  Trace(uint64(empty.value.atOr(0, 0)));
+  let self: Numbers = [40, 2];
+  self = self.insertAt(1, 0).value;
+  Trace(uint64(self.length));
+  Trace(uint64(self.atOr(0, 0) + self.atOr(-1, 0)));
+}
+
+function Source(): Numbers { Trace(70); return [42]; }
+function Index(i: int64): int64 { Trace(80); return i; }
+function Item(mark: uint64, v: int64): int64 { Trace(mark); return v; }
+
+function Effects(): void {
+  const hit = Source().insertAt(Index(1), Item(91, 7), Item(92, 8));
+  Flag(hit.ok);
+  Trace(uint64(hit.value.atOr(-1, 0)));
+  const miss = Source().insertAt(Index(-1), Item(91, 7), Item(92, 8));
+  Flag(miss.ok);
+  Trace(uint64(miss.value.length));
+  Source().insertAt(Index(2), Item(91, 7), Item(92, 8));
+}
+
+function result(): int64 {
+  for (let index: int64 = -64; index <= 64; index += 1) { Evaluate(index); }
+  Evaluate(-9223372036854775808);
+  Evaluate(9223372036854775807);
+  Widths();
+  Values();
+  Effects();
+  return 42;
+}

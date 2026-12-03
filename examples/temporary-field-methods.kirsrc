@@ -1,0 +1,16 @@
+type Resource = { owner: Box<int64>, spare: Box<int64> };
+function resource(value: int64): Resource {
+  return { owner: box(value), spare: box(99) };
+}
+class Counter {
+  owner: Box<int64>;
+  Read(): int64 { return boxRead(this.owner); }
+  Adopt(next: Box<int64>, add: int64): int64 {
+    this.owner = next;
+    return this.Read() + add;
+  }
+}
+function result(): int64 {
+  let counter = new Counter(box(20));
+  return counter.Adopt(resource(22).owner, counter.Read());
+}

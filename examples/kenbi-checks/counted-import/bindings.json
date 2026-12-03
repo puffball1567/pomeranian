@@ -1,0 +1,50 @@
+{
+  "version": 1,
+  "libraries": [
+    {
+      "name": "checked",
+      "functions": [
+        {
+          "name": "Sum",
+          "parameters": [
+            {"name": "values", "type": "array:4:u64"},
+            {"name": "bias", "type": "u64"}
+          ],
+          "result": "u64",
+          "contract": {
+            "header": "adapter.hpp",
+            "symbol": "accumulate_buffer",
+            "effects": "stateful",
+            "noThrow": true,
+            "safety": "trusted",
+            "trustReason": "The adapter is expected to sum its inputs with the bias.",
+            "parameterPassing": ["const-buffer", "value"],
+            "nativeArgumentOrder": [2, 0, 1],
+            "noEscape": true,
+            "borrowParameter": "input"
+          }
+        },
+        {
+          "name": "Empty",
+          "parameters": [
+            {"name": "values", "type": "array:0:u64"},
+            {"name": "bias", "type": "u64"}
+          ],
+          "result": "u64",
+          "contract": {
+            "header": "adapter.hpp",
+            "symbol": "accumulate_buffer",
+            "effects": "stateful",
+            "noThrow": true,
+            "safety": "trusted",
+            "trustReason": "The adapter is expected to sum its inputs with the bias.",
+            "parameterPassing": ["const-buffer", "value"],
+            "nativeArgumentOrder": [2, 0, 1],
+            "noEscape": true,
+            "borrowParameter": "input"
+          }
+        }
+      ]
+    }
+  ]
+}

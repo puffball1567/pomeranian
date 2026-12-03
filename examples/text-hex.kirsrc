@@ -1,0 +1,12 @@
+import {encodeHex, decodeHex} from "std/text"
+
+function result(): int64 {
+  const encoded = encodeHex("40\0+2")
+  assert(encoded.ok && encoded.value == "3430002b32")
+  const decoded = decodeHex(encoded.value.toUpperAscii())
+  assert(decoded.ok && decoded.value == "40\0+2")
+  assert(!"00g0".decodeHex().ok)
+  const answer = "3432".decodeHex()
+  assert(answer.ok && answer.value == "42")
+  return parseInteger<int64>(answer.value).value
+}

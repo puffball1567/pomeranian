@@ -1,0 +1,11 @@
+const collect=<T=string>(...values:Array<T>):Array<T>=>values;
+function result():int64{
+  const fixed:[2]int64=[20,22];
+  const empty:[0]int64=[];
+  const copied=collect(...fixed);
+  const typedEmpty:Array<int64>=collect(...empty);
+  let changed=collect(...fixed);
+  changed=arrayWrite(changed,0,99).value;
+  if(len(typedEmpty)!=0||fixed[0]!=20){return -1;}
+  return arrayRead(copied,0).value+arrayRead(copied,1).value;
+}

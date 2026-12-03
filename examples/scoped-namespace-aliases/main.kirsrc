@@ -1,0 +1,19 @@
+namespace Geometry {
+  type Coordinate = int64;
+  type Point = { x: Coordinate; y: Coordinate };
+  const Origin: Point = { x: 20, y: 22 };
+  function total(point: Point = Origin): Coordinate {
+    return point.x + point.y;
+  }
+}
+
+namespace Drawing {
+  namespace Shapes = Geometry;
+  function total(point: Shapes.Point = Shapes.Origin): Shapes.Coordinate {
+    return Shapes.total(point);
+  }
+}
+
+function result(): int64 {
+  return Drawing.total();
+}

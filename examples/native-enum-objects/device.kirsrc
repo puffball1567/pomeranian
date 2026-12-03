@@ -1,0 +1,17 @@
+import type { Mode, Device } from "./types.kirsrc"
+import cpp { Create, Read, Set, Ready } from "devices"
+
+export function create(): Device {
+  return Create(enumFromValue<Mode>(uint8(0)))
+}
+
+export function ready(device: Device): void {
+  Set(device, Ready())
+}
+
+export function status(device: Device): int64 {
+  switch (Read(device)) {
+    case Ready(): return 42
+    default: return 0
+  }
+}

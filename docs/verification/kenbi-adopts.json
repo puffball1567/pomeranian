@@ -1,0 +1,163 @@
+{
+  "schemaVersion": 1,
+  "sourceFiles": {
+    "scripts/verify-kenbi-adopts.py": "f00bf6d4fc9efaf2d706c561d7cbc3e82298bbf1474a3619e281f0f1cc5a11f5",
+    "examples/kenbi-checks/adopts.kirsrc": "5069fecadcb08a1a1eb5e2495c595bf4857ad4e72ae2e78c97b3dde3e0bb4919",
+    "examples/kenbi-checks/adopts-reference.cpp": "6c90ad76d8110ccac4868f985832b6eda48668acdf8d504011ab5b6bd90a2451",
+    "scripts/verify-kenbi-contracts.py": "37e5f2119d5528fbdff829a33b9785b24455785a2008417c29009f75a283fb58",
+    "scripts/verify-bootstrap.py": "9a075aa4e77e335b93d84e23d57d25c29b6e9b11cf99ee7abde7024997c399e2"
+  },
+  "toolSHA256": {
+    "pomec": "969f8bcdb4eef86a92d4dbc4266e38ebc685d5c42a35429bc2483eb8ff6f370e",
+    "frontend": "9f37323d31c7d9fe357983fb49bef3cf7ac06bfa01e6b3cd431ec45cce99f359",
+    "kenbi": "864a8f5e5aef18abc4831d2a6bdc0d9269e9d45ddc3a1b94f4b0fc0e985e8ad5",
+    "cxx": "31925065812631303cf9af9a30b2f56427d2102667a87a9fb4ba03a306104589"
+  },
+  "kenbiRevision": "ff5e2d792ab2b99029ccba9829d556287c14ee56",
+  "kenbiVersion": "kenbi 0.1.3 (Ubuntu clang version 14.0.0-1ubuntu1.1)",
+  "scope": {
+    "functions": 49,
+    "modeled": 12,
+    "verified": 11,
+    "axes": [
+      "ownership",
+      "bounds",
+      "initialisation"
+    ]
+  },
+  "referenceScope": {
+    "functions": 1,
+    "modeled": 1,
+    "verified": 1,
+    "axes": [
+      "ownership",
+      "bounds",
+      "initialisation"
+    ]
+  },
+  "contracts": [
+    {
+      "function": "kir_adopt_box_693634",
+      "effect": "@adopts",
+      "param": "payload",
+      "line": 312,
+      "implementationSeen": true,
+      "declaredBy": "inline",
+      "status": "green"
+    },
+    {
+      "function": "kir_adopt_box_737472696e67",
+      "effect": "@adopts",
+      "param": "payload",
+      "line": 329,
+      "implementationSeen": true,
+      "declaredBy": "inline",
+      "status": "green"
+    }
+  ],
+  "handoffFlows": [
+    {
+      "entry": "kir_push_adopted_box_693634",
+      "verified": true,
+      "blockers": []
+    },
+    {
+      "entry": "kir_push_adopted_box_737472696e67",
+      "verified": true,
+      "blockers": []
+    }
+  ],
+  "stdout": "42\n",
+  "memory": [
+    {
+      "mode": "asan-O0",
+      "stdout": "42\n",
+      "exit": 0
+    },
+    {
+      "mode": "asan-O2",
+      "stdout": "42\n",
+      "exit": 0
+    },
+    {
+      "mode": "valgrind-O0",
+      "stdout": "42\n",
+      "exit": 0,
+      "memory": [
+        "in use at exit: 0 bytes in 0 blocks",
+        "total heap usage: 14 allocs, 14 frees, 77,090 bytes allocated",
+        "ERROR SUMMARY: 0 errors from 0 contexts (suppressed: 0 from 0)"
+      ]
+    },
+    {
+      "mode": "valgrind-O2",
+      "stdout": "42\n",
+      "exit": 0,
+      "memory": [
+        "in use at exit: 0 bytes in 0 blocks",
+        "total heap usage: 13 allocs, 13 frees, 77,082 bytes allocated",
+        "ERROR SUMMARY: 0 errors from 0 contexts (suppressed: 0 from 0)"
+      ]
+    },
+    {
+      "mode": "lsan-O2",
+      "status": "skipped",
+      "reason": "LeakSanitizer blocked by ptrace"
+    }
+  ],
+  "frontendMemory": {
+    "exit": 0,
+    "memory": [
+      "in use at exit: 0 bytes in 0 blocks",
+      "ERROR SUMMARY: 0 errors from 0 contexts (suppressed: 0 from 0)"
+    ]
+  },
+  "ordinaryPushMemory": {
+    "mode": "valgrind-O2",
+    "stdout": "42\n",
+    "exit": 0,
+    "memory": [
+      "in use at exit: 0 bytes in 0 blocks",
+      "total heap usage: 13 allocs, 13 frees, 77,082 bytes allocated",
+      "ERROR SUMMARY: 0 errors from 0 contexts (suppressed: 0 from 0)"
+    ]
+  },
+  "rejections": [
+    {
+      "case": "function",
+      "diagnostic": "@adopts requires a push of a freshly constructed Box"
+    },
+    {
+      "case": "insert",
+      "diagnostic": "@adopts requires a push of a freshly constructed Box"
+    },
+    {
+      "case": "existing-owner",
+      "diagnostic": "@adopts requires a push of a freshly constructed Box"
+    },
+    {
+      "case": "duplicate",
+      "diagnostic": "duplicate @adopts"
+    },
+    {
+      "case": "missing-contract",
+      "diagnostic": "Kenbi omitted the generated Box @adopts contract"
+    },
+    {
+      "case": "unchecked-contract",
+      "diagnostic": "Kenbi reported an unchecked or unexpected Box @adopts contract"
+    },
+    {
+      "case": "wrong-finding-line",
+      "diagnostic": "Kenbi missed 1 inserted releases after Box adoption"
+    }
+  ],
+  "standaloneLeakSanitizer": {
+    "mode": "lsan-O2",
+    "stdout": "42\n",
+    "stderr": "",
+    "exit": 0,
+    "generatedSHA256": "d087f19fb68b0e3fd85e9272b2140b16bb396549b7f452fc1bbb6ccddb7d3519",
+    "binarySHA256": "50725e5cafe2b38663dddb3da5c4941a7e176c0eea62836f51ca41684e9cbdc3"
+  }
+}

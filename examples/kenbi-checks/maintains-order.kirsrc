@@ -1,0 +1,46 @@
+// @invariant(start <= end)
+function close(start: int64, end: int64): int64 {
+  // @maintains
+  start = end;
+  return end - start;
+}
+
+// @invariant(start < end)
+function width(start: int64, end: int64): int64 {
+  return end - start;
+}
+
+// @invariant(start < end)
+// @invariant(start >= -2)
+function narrow(start: int64, end: int64, candidate: int64): int64 {
+  if (candidate >= -2 && candidate < end) {
+    // @maintains
+    start = candidate;
+  }
+  const current = start;
+  if (current < end) {
+    return width(current, end);
+  }
+  return 0;
+}
+
+// @invariant(value >= 8)
+function minimum(value: int64): int64 {
+  return value;
+}
+
+// @invariant(value >= 0)
+function reset(value: int64): int64 {
+  // @maintains
+  value = 8;
+  const current = value;
+  if (current >= 8) {
+    return minimum(current);
+  }
+  return 0;
+}
+
+function result(): int64 {
+  return close(0, 11) + narrow(0, 30, 10) + narrow(10, 18, 18) +
+    narrow(1, 20, 15) + narrow(2, 3, -3) + reset(0);
+}

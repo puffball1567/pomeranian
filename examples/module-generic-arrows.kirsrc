@@ -1,0 +1,11 @@
+const identity = <T>(value:T):T => value;
+const pair = <T extends comparable>(first:T,second:T=first):[2]T => [first,second];
+const update = <K extends integer,V extends comparable>(table:Map<K,V>,key:K,value:V):Map<K,V> => mapSet(table,key,value);
+function result():int64 {
+  const table=update(new Map<int16,string>(),int16(2),"original");
+  const changed=update(table,int16(-1),"second");
+  const keys=toSorted(mapKeys(changed));
+  const apply:(value:int64)=>int64=identity;
+  if(len(table)!=1||arrayRead(keys,0).value!=int16(-1)){return -1;}
+  return apply(pair(int64(42))[1]);
+}

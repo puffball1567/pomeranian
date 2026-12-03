@@ -1,0 +1,13 @@
+class Counter {
+  owner: Box<int64>
+
+  get value(): int64 { return boxRead(this.owner); }
+  set value(next: int64) { boxWrite(this.owner, next); }
+}
+
+function result(): int64 {
+  let counter = new Counter(box(20));
+  const before = counter.value;
+  counter.value += 22;
+  return before == 20 ? counter.value : 0;
+}

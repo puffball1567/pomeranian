@@ -1,0 +1,19 @@
+type Pair = [string, Count,];
+type Count = int64;
+type Rows = Array<Pair>;
+type Reader = (pair: Pair) => Count;
+
+function result(): int64 {
+  const rows: Rows = [["visits", 20], ["errors", 1]];
+  const saved = rows;
+  const table = mapFromPairs(rows);
+  const read: Reader = (pair: Pair): Count => pair[1];
+  let total = 0;
+  for (const pair of table.pairs()) {
+    total += read(pair);
+  }
+  for (const [, value] of saved) {
+    total += value;
+  }
+  return total;
+}

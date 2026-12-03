@@ -1,0 +1,8 @@
+function result(): int64 {
+  const values: Array<Box<int64>> = [box(42), box(7), box(42)];
+  const first = arrayBoxFindIndex(values, (value: int64): boolean => value == 42);
+  const last = arrayBoxFindLastIndex(values, (value: int64): boolean => value == 42);
+  const some = arrayBoxSome(values, (value: int64, index: int64): boolean => index > 0 && value == 42);
+  const every = arrayBoxEvery(values, (value: int64): boolean => value > 0);
+  return first == 0 && last == 2 && some && every ? 42 : 0;
+}

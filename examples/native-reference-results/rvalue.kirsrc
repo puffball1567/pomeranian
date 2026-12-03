@@ -1,0 +1,8 @@
+import cpp { Create, BumpR, PeekR, TakeU64 } from "references";
+
+function result(): int64 {
+  let value = Create(uint64(35));
+  const saved = BumpR(value);
+  assert(saved == PeekR(value));
+  return int64(TakeU64(value));
+}

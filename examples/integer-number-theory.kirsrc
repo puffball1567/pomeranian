@@ -1,0 +1,14 @@
+function result(): int64 {
+  const minimum: int64 = -9223372036854775808
+  assert(midpoint(minimum, 9223372036854775807) == -1)
+  assert(midpoint(9223372036854775807, minimum) == 0)
+  assert(tryGcd(minimum, 1).ok && tryGcd(minimum, 1).value == 1)
+  assert(!tryGcd(minimum, 0).ok)
+  assert(tryLcm(minimum, 0).ok && tryLcm(minimum, 0).value == 0)
+  assert(!tryLcm(minimum, 1).ok)
+  const maximum: uint64 = 18446744073709551615
+  assert(tryLcm(maximum, maximum).value == maximum)
+  const period = tryLcm(6, 7)
+  assert(period.ok && period.value == 42)
+  return midpoint(40, 44)
+}

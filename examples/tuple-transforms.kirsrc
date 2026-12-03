@@ -1,0 +1,8 @@
+function result(): int64 {
+  const packet: [string, int64, boolean] = ["answer", 40, true];
+  const changed = packet.slice(1).withElement(0, 42);
+  const reversed = changed.toReversed();
+  const empty: [] = [];
+  const joined = empty.concat(reversed);
+  return joined[0] ? joined[1] : 0;
+}

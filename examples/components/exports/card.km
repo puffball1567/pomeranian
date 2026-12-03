@@ -1,0 +1,6 @@
+import { Props } from "./types";
+export { Card, Limit };
+const Limit: int64 = 21;
+const Scale: int64 = 2;
+function clamp(value: int64, limit: int64): int64 { return min(max(value, int64(0)), limit); }
+const Card = (props: Props<int64>): int64 => clamp(props.value, props.limit) * Scale;

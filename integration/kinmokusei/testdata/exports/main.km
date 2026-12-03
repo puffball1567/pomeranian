@@ -1,0 +1,54 @@
+import { Count, State, Props, Pair, Step, I8, I16, I32, I64, U8, U16, U32, U64 } from "./types";
+import { Limit, Enabled, Mask, Card, MakeProps, Id, Add, Map, Factory, Select, Zero, Negative, Beyond, Copy, Bad } from "./api";
+import { Left } from "./left";
+import { Right } from "./right";
+import { Legacy, LegacySeed } from "./legacy";
+export {};
+export { Evaluate };
+function Advance(value: Count): Count { return value.next(); }
+function Evaluate(x: int64, mode: uint32): int64 {
+    switch (mode) {
+        case 0 { return int64(Id(int8(x)) + I8); }
+        case 1 { return int64(Id(int16(x)) + I16); }
+        case 2 { return int64(Id(int32(x)) + I32); }
+        case 3 { return Id(x) + I64; }
+        case 4 { return int64(Id(uint8(x)) + U8); }
+        case 5 { return int64(Id(uint16(x)) + U16); }
+        case 6 { return int64(Id(uint32(x)) + U32); }
+        case 7 { return int64(Id(uint64(x)) + U64); }
+        case 8 { return Card(MakeProps(x)); }
+        case 9 { let props = MakeProps(x); const original = props; props.value++; return original.value + props.value; }
+        case 10 { const values: Pair<Count> = [Count(x), Count(x + 1)]; const mapped = Map(values, Advance); return int64(mapped[0]) + int64(mapped[1]); }
+        case 11 { const pass = Factory<int64>(); return pass(x); }
+        case 12 { if (Enabled) { return int64(uint8(x) & Mask); } return 0; }
+        case 13 { return State(x).score(); }
+        case 14 { return Left(x) + Right(x); }
+        case 15 { return Legacy(x) + LegacySeed; }
+        case 16 { return int64(Id(Count(x)).next()); }
+        case 17 { const step: Step | null = Select(x != 0); if (step != null) { return int64(step(Count(x))); } return 0; }
+        case 18 { return min(max(x, -Limit), Limit); }
+        case 19 { switch (State(x)) { case State.Ready { return 1; } case State.Complete { return 2; } default { return 0; } } }
+        case 20 { let total: int64 = 0; for (const i of Count(x & 15)) { total += int64(i); } return total; }
+        case 21 { const values: Pair<int64> = [x, Limit]; let total: int64 = 0; for (const value of values) { total += value; } return total; }
+        case 22 { const Limit: int64 = 99; return Card(MakeProps(x)) + Limit; }
+        case 23 { const card: (props: Props<int64>) => int64 = Card; return card({ value: x, limit: Limit }); }
+        case 24 { return int64(Add(uint8(x), U8)); }
+        case 25 { return int64(Add<Count>(Count(x), Count(Limit))); }
+        case 26 { const pass = Factory<State>(); return pass(State(x)).score(); }
+        case 27 { const props: { callbacks: [2]Step } = { callbacks: [Advance, Advance] }; return int64(props.callbacks[uint32(x) & 1](Count(x))); }
+        case 28 { return int64(uint8(1) << (uint32(x) & uint32(15))); }
+        case 29 { const values: Pair<int64> = [Left(x), Right(x)]; return values[uint32(x) & 1]; }
+        case 30 { const values: Pair<Count> = [Count(x), Count(1)]; return int64(Map<Count>(values, Advance)[0]); }
+        default { return int64(Add(int8(x), int8(1))) + Copy(x); }
+    }
+}
+function result(): int64 { return Card({ value: 50, limit: Limit }); }
+function Fail(mode: uint32): int64 {
+    if (mode == 0) { return 1 / Zero(); }
+    if (mode == 1) { return int64(1) << Negative(); }
+    const values: Pair<int64> = [Limit, 42];
+    if (mode == 2) { return values[Negative()]; }
+    if (mode == 3) { return values[Beyond()]; }
+    if (mode == 4) { return Add(1 / Zero(), Bad()); }
+    return Card({ value: 1 / Zero(), limit: Copy(Limit) });
+}

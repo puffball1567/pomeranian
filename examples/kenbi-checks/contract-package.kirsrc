@@ -1,0 +1,10 @@
+// @contracts_for box_api { version: "1.2.0", requires: POME_BOX_ABI=7 POME_BOX_READY }
+// @contract forward { moves: owner, owns }
+function forward(owner: Box<string>): Box<string> {
+  return owner
+}
+
+function result(): int64 {
+  const owner = forward(box("The selected Box contract carries this owned payload."))
+  return boxRead(owner) == "The selected Box contract carries this owned payload." ? 42 : 0
+}

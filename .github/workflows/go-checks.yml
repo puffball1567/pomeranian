@@ -1,0 +1,51 @@
+name: Go checks
+
+on:
+  push:
+  pull_request:
+  workflow_dispatch:
+
+permissions:
+  contents: read
+
+jobs:
+  go-checks:
+    runs-on: ubuntu-22.04
+    timeout-minutes: 15
+    env:
+      GOTOOLCHAIN: local
+    steps:
+      - uses: actions/checkout@9c091bb21b7c1c1d1991bb908d89e4e9dddfe3e0 # v7.0.0
+        with:
+          persist-credentials: false
+      - uses: actions/setup-go@b7ad1dad31e06c5925ef5d2fc7ad053ef454303e # v7.0.0
+        with:
+          go-version: '1.26.10'
+          cache-dependency-path: go.mod
+      - name: Install declaration parser
+        run: sudo apt-get update && sudo apt-get install -y clang
+      - name: Check Go packages and fail-closed bootstrap
+        run: >-
+          go test -buildvcs=false -count=1
+          ./internal/bootstrap ./internal/bundle ./internal/distribution ./internal/kenbigate
+          ./internal/buildcli ./internal/nativebuild
+          ./internal/runcli ./internal/nativerun
+          ./internal/projectconfig
+          ./internal/checkcli ./internal/emitcli ./internal/sourceartifact
+          ./internal/doctorcli ./internal/initcli ./internal/testcli ./internal/depscli
+          ./internal/fmtcli ./internal/sourcefmt
+          ./internal/sourcecompiler ./internal/sourcecli ./internal/bindingcli
+          ./internal/cppbindings ./tools/pomec ./tools/pomeranian ./tools/pomeranian-bindings
+          ./tools/pomeranian-bootstrap ./tools/pomeranian-dist ./tools/coverage-report
+      - name: Vet release support packages
+        run: >-
+          go vet ./internal/bootstrap ./internal/bundle ./internal/distribution ./internal/kenbigate
+          ./internal/buildcli ./internal/nativebuild
+          ./internal/runcli ./internal/nativerun
+          ./internal/projectconfig
+          ./internal/checkcli ./internal/emitcli ./internal/sourceartifact
+          ./internal/doctorcli ./internal/initcli ./internal/testcli ./internal/depscli
+          ./internal/fmtcli ./internal/sourcefmt
+          ./internal/sourcecompiler ./internal/sourcecli ./internal/bindingcli
+          ./internal/cppbindings ./tools/pomec ./tools/pomeranian ./tools/pomeranian-bindings
+          ./tools/pomeranian-bootstrap ./tools/pomeranian-dist ./tools/coverage-report

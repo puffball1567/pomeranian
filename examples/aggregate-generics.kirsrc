@@ -1,0 +1,22 @@
+function copy<V extends comparable>(value: V): V {
+  return value
+}
+
+function wrap<T extends comparable>(value: T): { value: T } {
+  return copy({ value: value })
+}
+
+function empty<T extends comparable,
+               U extends comparable = { value: T }>(seed: T): Array<U> {
+  return []
+}
+
+function relay<T extends comparable>(value: T): T {
+  const values = append(empty(value), wrap(value))
+  return arrayRead(values, 0).value.value
+}
+
+function result(): int64 {
+  const label = "owned\0🐱-long-string-012345678901234567890123456789"
+  return relay(label) == label ? relay(42) : 0
+}

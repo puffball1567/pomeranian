@@ -1,0 +1,15 @@
+// @moves(owner)
+function score(owner: Box<string>): int64 {
+  return boxRead(owner) == "The Box owns this allocation until the end of score." ? 20 : 0
+}
+
+function result(): int64 {
+  // @allocator
+  const text: Box<string> = box("The Box owns this allocation until the end of score.")
+  // @allocator
+  let count = box(0)
+  // @mem
+  const step = box(1)
+  count = box(21)
+  return score(text) + boxRead(count) + boxRead(step)
+}

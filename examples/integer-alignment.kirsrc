@@ -1,0 +1,15 @@
+function result(): int64 {
+  const value: uint64 = 37
+  const up = tryAlignUp(value, 16)
+  const down = tryAlignDown(value, 16)
+  assert(up.ok && up.value == uint64(48))
+  assert(down.ok && down.value == uint64(32))
+  assert(!isAligned(value, uint64(16)) && isAligned(up.value, uint64(16)))
+  assert(tryBitCeil(value).value == uint64(64))
+  assert(!tryAlignUp(value, uint64(0)).ok)
+  assert(!tryAlignDown(value, uint64(3)).ok)
+  const maximum: uint64 = 18446744073709551615
+  assert(!tryBitCeil(maximum).ok)
+  assert(!tryAlignUp(maximum, uint64(2)).ok)
+  return int64(tryAlignUp(uint64(41), uint64(2)).value)
+}

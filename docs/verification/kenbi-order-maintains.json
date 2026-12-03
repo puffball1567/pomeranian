@@ -1,0 +1,176 @@
+{
+  "schemaVersion": 1,
+  "sourceFiles": {
+    "examples/kenbi-checks/maintains-order.kirsrc": "ec5b32e601bdfc7c2f04ba1b5a4a2127dc24ab8a20b9f9f02862f414d6e195fb",
+    "examples/kenbi-checks/maintains-order-reference.cpp": "e62635a3918749643e1a70e56fa19edb8e7bf72b9b04a6dbb982307ddf3fdd0b",
+    "scripts/verify-kenbi-order-maintains.py": "092a8b3a0ac4ac20d61ebc90f6d6f57f55d339ea114b7f182d3fab9ca6b78359",
+    "scripts/verify-kenbi-maintains.py": "b7cddf36fd07a0e5877d52781b8bb08565247d4e416c2c812ccc46bffbf93cfb",
+    "scripts/verify-kenbi-contracts.py": "946e1748ca996fd584285a751a00646dac7f686b5918f78bb32183611c1a5bfe",
+    "scripts/verify-bootstrap.py": "9a075aa4e77e335b93d84e23d57d25c29b6e9b11cf99ee7abde7024997c399e2"
+  },
+  "toolSHA256": {
+    "pomec": "e983365dcee301c7543a2184849fde7281fbcdd3658857275b66c1ad3f274b77",
+    "frontend": "b909d5707c73bea9422fa670992d176473a613b367690f4edd37d6624e46287b",
+    "kenbi": "0629ec4473933c4cc9071fdf0de4832332b483e2136127adb69b9ac81c9cdb99",
+    "cxx": "31925065812631303cf9af9a30b2f56427d2102667a87a9fb4ba03a306104589"
+  },
+  "kenbiVersion": "kenbi 0.1.3 (Ubuntu clang version 14.0.0-1ubuntu1.1)",
+  "transported": [
+    {
+      "order": {
+        "upper": "parameter_1"
+      },
+      "lowerBound": null
+    },
+    {
+      "order": {
+        "upper": "parameter_1",
+        "strict": true
+      },
+      "lowerBound": "-2"
+    },
+    {
+      "order": null,
+      "lowerBound": "0"
+    }
+  ],
+  "scope": {
+    "functions": 25,
+    "modeled": 0,
+    "verified": 0,
+    "axes": [
+      "ownership",
+      "bounds",
+      "initialisation"
+    ]
+  },
+  "referenceScope": {
+    "functions": 2,
+    "modeled": 0,
+    "verified": 0,
+    "axes": [
+      "ownership",
+      "bounds",
+      "initialisation"
+    ]
+  },
+  "stdout": "42\n",
+  "memory": [
+    {
+      "mode": "asan-O0",
+      "stdout": "42\n",
+      "exit": 0
+    },
+    {
+      "mode": "asan-O2",
+      "stdout": "42\n",
+      "exit": 0
+    },
+    {
+      "mode": "valgrind-O0",
+      "stdout": "42\n",
+      "exit": 0,
+      "memory": [
+        "in use at exit: 0 bytes in 0 blocks",
+        "total heap usage: 2 allocs, 2 frees, 76,800 bytes allocated",
+        "ERROR SUMMARY: 0 errors from 0 contexts (suppressed: 0 from 0)"
+      ]
+    },
+    {
+      "mode": "valgrind-O2",
+      "stdout": "42\n",
+      "exit": 0,
+      "memory": [
+        "in use at exit: 0 bytes in 0 blocks",
+        "total heap usage: 2 allocs, 2 frees, 76,800 bytes allocated",
+        "ERROR SUMMARY: 0 errors from 0 contexts (suppressed: 0 from 0)"
+      ]
+    },
+    {
+      "mode": "lsan-O2",
+      "status": "skipped",
+      "reason": "LeakSanitizer blocked by ptrace"
+    }
+  ],
+  "frontendMemcheck": {
+    "exit": 0,
+    "memory": [
+      "in use at exit: 0 bytes in 0 blocks",
+      "ERROR SUMMARY: 0 errors from 0 contexts (suppressed: 0 from 0)"
+    ]
+  },
+  "rejections": [
+    {
+      "case": "strict-equality",
+      "diagnostic": "INVARIANT_NOT_MAINTAINED",
+      "commands": [
+        "emit",
+        "run"
+      ]
+    },
+    {
+      "case": "unguarded-assignment",
+      "diagnostic": "INVARIANT_NOT_MAINTAINED",
+      "commands": [
+        "emit",
+        "run"
+      ]
+    },
+    {
+      "case": "weak-guard",
+      "diagnostic": "INVARIANT_NOT_MAINTAINED",
+      "commands": [
+        "emit",
+        "run"
+      ]
+    },
+    {
+      "case": "combined-lower-bound",
+      "diagnostic": "INVARIANT_NOT_MAINTAINED",
+      "commands": [
+        "emit",
+        "run"
+      ]
+    },
+    {
+      "case": "untagged-assignment",
+      "diagnostic": "requires @maintains on its assignment",
+      "commands": [
+        "emit",
+        "run"
+      ]
+    },
+    {
+      "case": "mutable-upper-operand",
+      "diagnostic": "it bounds another parameter",
+      "commands": [
+        "emit",
+        "run"
+      ]
+    },
+    {
+      "case": "mutated-guard-source",
+      "diagnostic": "@maintains source",
+      "commands": [
+        "emit",
+        "run"
+      ]
+    },
+    {
+      "case": "stale-strict-relation",
+      "diagnostic": "INVARIANT_NOT_MAINTAINED",
+      "commands": [
+        "emit",
+        "run"
+      ]
+    },
+    {
+      "case": "stale-constant-lower-bound",
+      "diagnostic": "INVARIANT_NOT_MAINTAINED",
+      "commands": [
+        "emit",
+        "run"
+      ]
+    }
+  ]
+}

@@ -1,0 +1,10 @@
+import { Maximum, Scale, Enabled } from "./settings";
+
+const Card = (value: int64): int64 => {
+    if (Enabled) {
+        return min(max(value, int64(0)), Maximum) * Scale;
+    }
+    return 0;
+};
+
+const App = (): int64 => Card(50);

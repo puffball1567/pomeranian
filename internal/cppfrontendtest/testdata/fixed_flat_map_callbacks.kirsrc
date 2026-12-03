@@ -1,0 +1,83 @@
+import * as console from "std/console"
+
+function pair(value: int64): [2]int64 {
+  return [value, value + 1]
+}
+
+function pair(value: uint8): [2]uint8 {
+  return [value, 255]
+}
+
+function copies<T>(value: T): [2]T {
+  return [value, value]
+}
+
+function input(): [2]int64 {
+  console.log("input")
+  return [3, 4]
+}
+
+function choose(): boolean {
+  console.log("choose")
+  return true
+}
+
+function withIndex(value: int64, index: int64): [1]int64 {
+  console.log("item", value, index)
+  return [value + index]
+}
+
+function other(value: int64, index: int64): [1]int64 {
+  return [value - index]
+}
+
+function words(value: int64): Array<string> {
+  if (value === 0) { return [] }
+  return ["long string with independent storage", "tail"]
+}
+
+function retrieve(): (value: int64) => Array<string> {
+  return words
+}
+
+function discard(value: int64): [0]int64 {
+  console.log("discard", value)
+  return []
+}
+
+class Counter {
+  state: Box<int64>;
+  update(value: int64): [2]int64 {
+    const previous = boxRead(this.state)
+    boxWrite(this.state, value)
+    return [previous, value]
+  }
+}
+
+function main(): void {
+  const numbered: Array<int64> = input().flatMap(choose() ? withIndex : other)
+  console.log(numbered.at(0).value, numbered.at(1).value)
+
+  const bytes: [2]uint8 = [2, 3]
+  const repeated: Array<uint8> = flatMap(bytes, copies)
+  const overloaded: Array<uint8> = flatMap(bytes, pair)
+  const saved = other
+  const throughVariable: Array<int64> = flatMap([5], saved)
+  console.log(len(repeated), repeated.at(3).value, overloaded.at(3).value, throughVariable.at(0).value)
+
+  const text = flatMap([0, 1], words)
+  const indirect = flatMap([1], retrieve())
+  console.log(len(text), text.at(0).value, indirect.at(1).value)
+
+  const before = (new Counter(box(40))).update
+  const counters: Array<int64> = [1, 2].flatMap(before)
+  const final = before(0)
+  console.log(counters.at(0).value, counters.at(2).value, final[0])
+
+  const empty: [0]int64 = []
+  const none: Array<int64> = flatMap(empty, discard)
+  const skipped: Array<int64> = flatMap([7], discard)
+  const fixed = flatMap([1, 2], pair)
+  const big: Array<int64> = flatMap(repeat(7, 2049), pair)
+  console.log(len(none), len(skipped), len(fixed), fixed[3], len(big), big.at(4097).value)
+}

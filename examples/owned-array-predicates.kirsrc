@@ -1,0 +1,7 @@
+function result(): int64 {
+  let values: Array<Box<int64>> = [box(20), box(7), box(22), box(9)];
+  const selected = values.extractIf((value: int64, index: int64): boolean => index % 2 == 0);
+  const removed = values.removeIf((value: int64): boolean => value < 8);
+  return removed == 1 && values.length == 1 && values.read(0).value == 9
+    ? selected.read(0).value + selected.read(1).value : 0;
+}

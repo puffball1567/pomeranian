@@ -1,0 +1,11 @@
+{
+  "version": 1,
+  "profile": "P1",
+  "types": {},
+  "functions": {
+    "nextView": {
+      "params": {"values": "borrow"},
+      "results": ["owned"]
+    }
+  }
+}

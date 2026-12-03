@@ -1,0 +1,26 @@
+// @frees(left)
+// @frees(right)
+function finish(left: Box<string>, mode: int64, right: Box<int64>): int64 {
+  if (mode == 0) {
+    return boxRead(right)
+  }
+  return boxRead(left) == "This owner is released even when the function exits early." ? boxRead(right) + 1 : 0
+}
+
+// @frees(owner)
+function fail(owner: Box<int64>): void {
+  throw boxRead(owner)
+}
+
+function result(): int64 {
+  const text = "This owner is released even when the function exits early."
+  const early = finish(box(text), 0, box(13))
+  let failed = 0
+  try {
+    fail(box(14))
+  } catch (code: int64) {
+    failed = code
+  }
+  const normal = finish(box(text), 2, box(14))
+  return early + failed + normal
+}

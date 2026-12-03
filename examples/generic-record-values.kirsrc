@@ -1,0 +1,20 @@
+function pair<T extends comparable, U extends comparable>(a: T, b: U): {
+  first: T, second: U
+} {
+  return { first: a, second: b }
+}
+
+function snapshot<T extends comparable>(p: { value: T }): { value: T } {
+  return p
+}
+
+function result(): int64 {
+  const label = "owned\0🐱-long-string-012345678901234567890123456789"
+  const original = pair([20, 22], { label: label })
+  let copy = snapshot({ value: original }).value
+  copy.first[0] += copy.first[1]
+  copy.second.label = "changed"
+  const independent = original.first[0] == 20
+    && original.second.label == label && copy.second.label == "changed"
+  return copy.first[0] + (independent ? 0 : 100)
+}

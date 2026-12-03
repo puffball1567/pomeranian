@@ -1,0 +1,15 @@
+function result(): int64 {
+  const values: Array<int64> = [40, 2]
+  const keys = values.keys()
+  const entries = values.entries()
+  const copy = values.values()
+  assert(keys.at(-1).value == 1 && copy.length == values.length)
+  let total: int64 = 0
+  for (const {index, value} of entries) {
+    assert(index >= 0)
+    total += value
+  }
+  const bytes = "A\0\xff".values()
+  assert(bytes.at(-1).value == uint8(255))
+  return total
+}

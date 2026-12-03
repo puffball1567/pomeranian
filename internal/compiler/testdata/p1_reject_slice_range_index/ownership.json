@@ -1,0 +1,13 @@
+{
+  "version": 1,
+  "profile": "P1",
+  "types": {},
+  "functions": {
+    "Bad": {
+      "params": {"values": "borrow"}
+    },
+    "BadTarget": {
+      "params": {"values": "borrow", "output": "borrow"}
+    }
+  }
+}

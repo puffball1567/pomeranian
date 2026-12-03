@@ -1,0 +1,5 @@
+package targetsliceliteral
+
+func LiteralLength() uint32 {
+	return uint32(len([]byte{byte(1), byte(2), byte(3), byte(4)}))
+}

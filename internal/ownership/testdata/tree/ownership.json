@@ -1,0 +1,42 @@
+{
+  "version": 1,
+  "profile": "P1",
+  "types": {
+    "Document": {
+      "fields": {
+        "Root": "owned"
+      }
+    },
+    "Section": {
+      "fields": {
+        "Owner": "weak",
+        "First": "owned"
+      }
+    },
+    "Paragraph": {
+      "fields": {
+        "Section": "weak"
+      }
+    }
+  },
+  "functions": {
+    "NewDocument": {
+      "results": ["owned"]
+    },
+    "Attach": {
+      "params": {
+        "document": "borrow",
+        "section": "transfer"
+      }
+    },
+    "OwnerOf": {
+      "params": {
+        "section": "borrow"
+      },
+      "results": ["borrow"]
+    },
+    "Document.Count": {
+      "receiver": "borrow"
+    }
+  }
+}

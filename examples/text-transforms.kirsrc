@@ -1,0 +1,10 @@
+function result(): int64 {
+  const line = "PREFIX:40+2:TAIL".stripPrefix("PREFIX:").stripSuffix(":TAIL")
+  const first = line.cut("+")
+  const last = line.cutLast("+")
+  assert(first.found && last.found)
+  assert("aZ".toUpperAscii() == "AZ" && "Az".toLowerAscii() == "az")
+  const left = parseInteger<int64>(first.before)
+  const right = parseInteger<int64>(last.after)
+  return left.ok && right.ok ? left.value + right.value : 0
+}

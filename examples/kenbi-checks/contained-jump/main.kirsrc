@@ -1,0 +1,13 @@
+// @counted_by(input: count)
+// @longjmps(recover)
+// @longjmps_to(recover: target)
+import cpp { Sum } from "checked"
+
+// @counted_by(input: count)
+// @longjmps(recover)
+// @longjmps_to(recover: target)
+import cpp { Empty } from "checked"
+
+function result(): uint64 {
+  return Sum([9, 11, 13, 9], false) + Sum([9, 11, 13, 9], true) + Empty([], true)
+}

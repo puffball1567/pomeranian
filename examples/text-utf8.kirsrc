@@ -1,0 +1,10 @@
+import {decodeUtf8, encodeUtf8, countUtf8CodePoints} from "std/text";
+function result(): int64 {
+  const text = "Hello, 🐱";
+  const decoded = decodeUtf8(text);
+  const encoded = encodeUtf8(decoded.value);
+  if (!decoded.ok || !encoded.ok || encoded.value != text) { return -1; }
+  if (countUtf8CodePoints(text).value != 8) { return -2; }
+  if ("\xc0\x80".isValidUtf8()) { return -3; }
+  return 42;
+}

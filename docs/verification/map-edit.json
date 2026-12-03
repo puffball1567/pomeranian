@@ -1,0 +1,161 @@
+{
+  "schemaVersion": 1,
+  "platform": "linux/amd64",
+  "tools": {
+    "clang": "14.0.0",
+    "gcc": "11.4.0",
+    "go": "1.26.10",
+    "valgrind": "3.18.1"
+  },
+  "kenbi": {
+    "revision": "1686e14292e96c52175e969286cd3b7f88b5fc6e",
+    "version": "kenbi 0.2.0 (Ubuntu clang version 14.0.0-1ubuntu1.1)",
+    "buildSource": "committed archive",
+    "sha256": "848c296443e0e9b58fa87f6adc0603fd45bcd1db10a0096416897ed399b205c6",
+    "generated": {
+      "checkedAxes": {
+        "ownership": {
+          "mode": "file",
+          "checked": 55,
+          "unchecked": []
+        },
+        "bounds": {
+          "mode": "file",
+          "checked": 55,
+          "unchecked": []
+        },
+        "initialisation": {
+          "mode": "file",
+          "checked": 55,
+          "unchecked": []
+        }
+      },
+      "functionNameEntries": 55,
+      "modeledMemoryFunctions": 6,
+      "verifiedMemoryFunctions": 6,
+      "red": 0,
+      "unsafeVouches": 0
+    },
+    "handwritten": {
+      "checkedAxes": {
+        "ownership": {
+          "mode": "file",
+          "checked": 9,
+          "unchecked": []
+        },
+        "bounds": {
+          "mode": "file",
+          "checked": 9,
+          "unchecked": []
+        },
+        "initialisation": {
+          "mode": "file",
+          "checked": 9,
+          "unchecked": []
+        }
+      },
+      "functionNameEntries": 9,
+      "modeledMemoryFunctions": 0,
+      "verifiedMemoryFunctions": 0,
+      "red": 0,
+      "unsafeVouches": 0
+    },
+    "frontend": {
+      "translationUnits": 223,
+      "reportedFunctionNameEntries": 724,
+      "red": 0,
+      "checkedAxes": [
+        "ownership",
+        "bounds",
+        "initialisation"
+      ]
+    }
+  },
+  "artifacts": {
+    "generated.cpp": "752e5dade5b3772830138a6ffad838d1382765af4cfc96522785808edda78243",
+    "pomec": "2f9b984cb7a033a39cd83b5066acc1fd71a85864e92a3e499cfd8f9ebe619c2e",
+    "snapshot/frontend": "b25dfcc644236629749a22c271f0caa85bac2c4902940991eeb709d9d99a43d5",
+    "snapshot/manifest.json": "d203452f2e1990a0d2a62bc5b53eb3a41829c64a42be6dbabe57e5e4b6dcd0c5"
+  },
+  "fixtures": {
+    "map_edit.kirsrc": "ba93506ad76598650bb68d51ae4d5100f76b7cba157e61dec5246d9895e8ae08",
+    "map_edit_reference.cpp": "e5204ca1d466fed8e93cea2cb20498da1d38e772118b9a8eb00cd0293117b87e",
+    "optional_calls.hpp": "f4659fa51bf2cec87deb854563142c77b6b7ac90437b307701b6b42d97a8ffb0"
+  },
+  "differential": {
+    "signedKeyCases": 515,
+    "outputFields": 4663,
+    "referenceOutputSHA256": "f53c7a2e12c2f842d326244039662a1eb68edc6b2202f0564d7afd33bebf79e4",
+    "runs": {
+      "asan-O0": {
+        "outputSHA256": "f53c7a2e12c2f842d326244039662a1eb68edc6b2202f0564d7afd33bebf79e4"
+      },
+      "asan-O2": {
+        "outputSHA256": "f53c7a2e12c2f842d326244039662a1eb68edc6b2202f0564d7afd33bebf79e4"
+      },
+      "memcheck-O0": {
+        "outputSHA256": "f53c7a2e12c2f842d326244039662a1eb68edc6b2202f0564d7afd33bebf79e4",
+        "allocations": 8288,
+        "frees": 8288,
+        "allocatedBytes": 442222,
+        "liveBytes": 0,
+        "errors": 0
+      },
+      "memcheck-O2": {
+        "outputSHA256": "f53c7a2e12c2f842d326244039662a1eb68edc6b2202f0564d7afd33bebf79e4",
+        "allocations": 8288,
+        "frees": 8288,
+        "allocatedBytes": 442222,
+        "liveBytes": 0,
+        "errors": 0
+      },
+      "lsan-verified": {
+        "outputSHA256": "f53c7a2e12c2f842d326244039662a1eb68edc6b2202f0564d7afd33bebf79e4"
+      }
+    }
+  },
+  "frontendMemcheck": {
+    "allocations": 2682,
+    "frees": 2682,
+    "allocatedBytes": 497060,
+    "liveBytes": 0,
+    "errors": 0
+  },
+  "clearAllocationProbe": {
+    "mapEntries": 128,
+    "iterations": 64,
+    "optimization": "O0",
+    "output": 128,
+    "runs": {
+      "alloc": {
+        "allocations": 135,
+        "frees": 135,
+        "allocatedBytes": 83752,
+        "liveBytes": 0,
+        "errors": 0
+      },
+      "alloc-control": {
+        "allocations": 135,
+        "frees": 135,
+        "allocatedBytes": 83752,
+        "liveBytes": 0,
+        "errors": 0
+      }
+    }
+  },
+  "commands": {
+    "check": "passed",
+    "build": "passed",
+    "run": "passed"
+  },
+  "regressions": {
+    "frontend-current.log": "80a9fff75fdb832cc569e582777a8b97d8acd6df4225c643d0c16ddb9850b63a",
+    "commands.log": "b63520cdcbf3dd0ed9b53e277010ad3b1a5cd9c00f5efab8dc81733f827e7bc9",
+    "kir-focused.log": "0e6dd8981688b439b214d38b89bc6b4ab10619ee846bd52eb004acd6d543cd01",
+    "coverage.log": "e0959b82c8265ad84efd7c168808ee044819a6be5ef2bcd6aec6fcee7683f971"
+  },
+  "fullKIR": {
+    "outcome": "failed and timed out",
+    "timeoutSeconds": 600
+  }
+}

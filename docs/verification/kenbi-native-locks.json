@@ -1,0 +1,226 @@
+{
+  "schemaVersion": 1,
+  "kenbiRevision": "79b54d397f414e98f63806784702781e6f31882b",
+  "sourceFiles": {
+    "examples/kenbi-checks/native-locks/adapter.hpp": "ea23fca48308486543b9b05fe75614c5a6bd39c449bb939e028f447df10d86cb",
+    "examples/kenbi-checks/native-locks/bindings.json": "004bf39e1cbcbee0a3e51b62796c4fc2a06fe248bc602205ca0ba47cfcfba947",
+    "examples/kenbi-checks/native-locks/main.kirsrc": "5020a6a8e200af3c36cb98437bf64976c9dd6f1de8a1c7177c73ae41b8858ed2",
+    "examples/kenbi-checks/native-locks/reference.cpp": "3f0395f2cf8cb86a3c65c1b8d4d3ccd28d0b48a9a42627d08e42d77a9385d20c",
+    "scripts/verify-kenbi-native-locks.py": "fd1c3b4c52568a949a3ddf1ee0857ad5646665f364f885a889728b89cea0810a",
+    "scripts/verify-kenbi-contracts.py": "37e5f2119d5528fbdff829a33b9785b24455785a2008417c29009f75a283fb58",
+    "scripts/verify-bootstrap.py": "392ecfd35bbd97e59e71c4b2372bf12a9e3bc3251067fc082ad08ea0191cd9f6"
+  },
+  "toolSHA256": {
+    "pomec": "a45f22e8c7fee62d7649da5bd41dc122d2f4897af5c1cd519d40d05f04892d9f",
+    "frontend": "fe031232ed2f325dd70c89a25fde12fb551d6080835d12e1a00ef9398eaebdd2",
+    "kenbi": "a814020e89cd95acbcdb128cd9ebc5de74744fad42fa954a09a8dc19e291b95e",
+    "cxx": "31925065812631303cf9af9a30b2f56427d2102667a87a9fb4ba03a306104589"
+  },
+  "kenbiVersion": "kenbi 0.2.0 (Ubuntu clang version 14.0.0-1ubuntu1.1)",
+  "checkedContracts": {
+    "classes": [
+      {
+        "mutex": "before",
+        "name": "read_guard"
+      },
+      {
+        "mutex": "after",
+        "name": "write_guard"
+      }
+    ],
+    "order": {
+      "first": "read_guard",
+      "second": "write_guard"
+    },
+    "guarded": {
+      "record": "Counter",
+      "field": "value",
+      "mutex": "mutex"
+    }
+  },
+  "frontendMemcheck": {
+    "exit": 0,
+    "memory": [
+      "in use at exit: 0 bytes in 0 blocks",
+      "ERROR SUMMARY: 0 errors"
+    ]
+  },
+  "scope": {
+    "axes": [
+      "ownership",
+      "bounds",
+      "initialisation",
+      "locks"
+    ],
+    "functions": 34,
+    "modeled": 7,
+    "verified": 7,
+    "orderAdvisoryLine": 228
+  },
+  "generatedSHA256": "510fa4b20b6375dbfcf59f71fe8b696bd9643850404729b1c1b1f86986d911b0",
+  "rejections": [
+    {
+      "case": "missing-order",
+      "diagnostic": "@lock_class requires @lock_order",
+      "commands": [
+        "emit",
+        "run"
+      ]
+    },
+    {
+      "case": "wrong-class",
+      "diagnostic": "@lock_order must name both",
+      "commands": [
+        "emit",
+        "run"
+      ]
+    },
+    {
+      "case": "wrong-mutex",
+      "diagnostic": "requires one initialized pthread_mutex_t variable missing",
+      "commands": [
+        "emit",
+        "run"
+      ]
+    },
+    {
+      "case": "wrong-field",
+      "diagnostic": "requires scalar field missing",
+      "commands": [
+        "emit",
+        "run"
+      ]
+    },
+    {
+      "case": "uninitialized-record-lock",
+      "diagnostic": "requires the first field mutex to use PTHREAD_MUTEX_INITIALIZER",
+      "commands": [
+        "emit",
+        "run"
+      ]
+    },
+    {
+      "case": "reverse-order",
+      "diagnostic": "LOCK_ORDER_VIOLATION",
+      "commands": [
+        "emit",
+        "run"
+      ]
+    },
+    {
+      "case": "read-after-unlock",
+      "diagnostic": "UNGUARDED_ACCESS",
+      "commands": [
+        "emit",
+        "run"
+      ]
+    },
+    {
+      "case": "missing-release",
+      "diagnostic": "LOCK_LEAKED",
+      "commands": [
+        "emit",
+        "run"
+      ]
+    },
+    {
+      "case": "missing-advisory",
+      "diagnostic": "Kenbi omitted 1 LOCK_ORDER advisories",
+      "commands": [
+        "emit",
+        "run"
+      ]
+    },
+    {
+      "case": "missing-reversal-finding",
+      "diagnostic": "lacks LOCK_ORDER_VIOLATION at the expected",
+      "commands": [
+        "emit",
+        "run"
+      ]
+    },
+    {
+      "case": "missing-guard-finding",
+      "diagnostic": "lacks UNGUARDED_ACCESS at the expected",
+      "commands": [
+        "emit",
+        "run"
+      ]
+    }
+  ],
+  "independentProfiles": [
+    "guard-only",
+    "order-only"
+  ],
+  "commands": [
+    "emit",
+    "check",
+    "run"
+  ],
+  "stdout": "42\n",
+  "memory": [
+    {
+      "mode": "asan-O0",
+      "stdout": "42\n",
+      "exit": 0
+    },
+    {
+      "mode": "asan-O2",
+      "stdout": "42\n",
+      "exit": 0
+    },
+    {
+      "mode": "valgrind-O0",
+      "stdout": "42\n",
+      "exit": 0,
+      "memory": [
+        "in use at exit: 0 bytes in 0 blocks",
+        "total heap usage: 2 allocs, 2 frees, 76,800 bytes allocated",
+        "ERROR SUMMARY: 0 errors from 0 contexts (suppressed: 0 from 0)"
+      ]
+    },
+    {
+      "mode": "valgrind-O2",
+      "stdout": "42\n",
+      "exit": 0,
+      "memory": [
+        "in use at exit: 0 bytes in 0 blocks",
+        "total heap usage: 2 allocs, 2 frees, 76,800 bytes allocated",
+        "ERROR SUMMARY: 0 errors from 0 contexts (suppressed: 0 from 0)"
+      ]
+    },
+    {
+      "mode": "lsan-O2",
+      "status": "skipped",
+      "reason": "LeakSanitizer blocked by ptrace"
+    }
+  ],
+  "standaloneLSan": {
+    "mode": "lsan-O2",
+    "environment": "outside the ptrace-restricted sandbox",
+    "generatedSHA256": "510fa4b20b6375dbfcf59f71fe8b696bd9643850404729b1c1b1f86986d911b0",
+    "binarySHA256": "993f9c28027cdcf6b89a2dbfb2d725ceeaf1ce5cd666fed75a1f459542d614c8",
+    "exit": 0,
+    "stdout": "42\n",
+    "stderr": ""
+  },
+  "frontendGate": {
+    "shards": 6,
+    "translationUnits": 219,
+    "functions": 711,
+    "modeled": 0,
+    "verified": 0,
+    "red": 0,
+    "axes": [
+      "ownership",
+      "bounds",
+      "initialisation"
+    ],
+    "sourceManifestSHA256": "c6185e55a28464b19b41f9a4c15c130fd1df2bc31b1018b3a421a6eea3c36ae1"
+  },
+  "relatedRegressions": [
+    "intrusive-list",
+    "compiler-commands",
+    "workflow-commands"
+  ]
+}

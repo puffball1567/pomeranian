@@ -1,0 +1,80 @@
+import cpp { Traceuint64 as Trace, Tracestring as TraceBytes } from "output";
+type Numbers = Array<int64>;
+type Edit = {ok: boolean, value: Numbers};
+
+function Flag(value: boolean): void { Trace(value ? uint64(1) : uint64(0)); }
+
+function Evaluate(index: int64): void {
+  const old: Numbers = [10, 0, 20];
+  const added: [2]int64 = [42, 43];
+  const edited = arrayInsertAllAt(old, index, added);
+  Flag(edited.ok);
+  Trace(uint64(edited.value.length));
+  for (let i: int64 = 0; i < 5; i += 1) { Trace(uint64(edited.value.atOr(i, 99))); }
+  Trace(uint64(old.length));
+  Trace(uint64(old.atOr(1, 99)));
+}
+
+function Insert<T extends comparable, I extends integer>(input: Array<T>, index: I, items: Array<T>)
+    : {ok: boolean, value: Array<T>} {
+  return input.insertAllAt(index, items);
+}
+
+function Bits(): Array<boolean> { return [false, true]; }
+
+function Values(): void {
+  const flags: Array<boolean> = [true, false];
+  const edited = flags.insertAllAt(1, Bits());
+  Flag(edited.ok);
+  Trace(uint64(edited.value.length));
+  for (const flag of edited.value) { Flag(flag); }
+
+  const words: Array<Array<string>> = [["old-01234567890123456789"]];
+  const joined = words.insertAllAt(0, [["new\0\xff-01234567890123456789"], []]);
+  Flag(joined.ok);
+  Trace(uint64(joined.value.length));
+  TraceBytes(joined.value.read(0).value.atOr(0, ""));
+  TraceBytes(words.read(0).value.atOr(0, ""));
+
+  const empty: Numbers = [];
+  const noChange = empty.insertAllAt(0, []);
+  Flag(noChange.ok);
+  Flag(empty.insertAllAt(1, []).ok);
+  Trace(uint64(noChange.value.length));
+  Flag(empty.insertAllAt(uint64(18446744073709551615), []).ok);
+
+  let same: Numbers = [40, 2];
+  same = same["insertAllAt"](1, same).value;
+  Trace(uint64(same.length));
+  for (const n of same) { Trace(uint64(n)); }
+
+  let segment: Numbers = [];
+  for (let i: int64 = 0; i < 70; i += 1) { segment = segment.append(i); }
+  const result = Insert(same, uint8(4), segment);
+  Flag(result.ok);
+  Trace(uint64(result.value.length));
+  Trace(uint64(result.value.atOr(-1, 0)));
+}
+
+function Source(): Numbers { Trace(70); return [42]; }
+function Index(i: int64): int64 { Trace(80); return i; }
+function Segment(): Numbers { Trace(90); return [7, 8]; }
+
+function Effects(): void {
+  const hit = Source().insertAllAt(Index(1), Segment());
+  Flag(hit.ok);
+  Trace(uint64(hit.value.atOr(-1, 0)));
+  const miss = Source().insertAllAt(Index(-1), Segment());
+  Flag(miss.ok);
+  Trace(uint64(miss.value.length));
+  Source().insertAllAt(Index(3), Segment());
+}
+
+function result(): int64 {
+  for (let index: int64 = -64; index <= 64; index += 1) { Evaluate(index); }
+  Evaluate(-9223372036854775808);
+  Evaluate(9223372036854775807);
+  Values();
+  Effects();
+  return 42;
+}

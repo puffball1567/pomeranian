@@ -1,0 +1,11 @@
+const INPUT: [int64, boolean, int64] = [20, true, 22];
+const REVERSED: [int64, boolean, int64] = INPUT.toReversed();
+const COUNT: int64 = INPUT.length;
+type Buffer = [len(INPUT.slice(0, 2))]int64;
+function result(): int64 {
+  let pair: [int64, int64] = [40, 2];
+  pair[(COUNT - 1) / 2 - 1] = 40;
+  const selected = pair.slice(1 - 1, COUNT - 1);
+  const values: Buffer = selected.toArray();
+  return values[0] + values[1];
+}

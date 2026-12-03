@@ -1,0 +1,62 @@
+// @invariant(left == right)
+function combined(left: uint16, right: uint16): int64 {
+  return int64(left) + int64(right);
+}
+
+// @invariant(left === right)
+function swapped(left: uint16, right: uint16): int64 {
+  return combined(right, left);
+}
+
+function match(left: uint16, right: uint16, enabled: boolean): int64 {
+  if (enabled && left === right) {
+    return combined(left, right);
+  }
+  return 0;
+}
+
+function matchSeven(value: uint16): int64 {
+  if (value == 7) {
+    return combined(value, 7);
+  }
+  return 0;
+}
+
+function matchWhile(left: uint16, right: uint16): int64 {
+  while (left == right) {
+    return combined(left, right);
+  }
+  return 0;
+}
+
+function matchOrReturn(left: uint16, right: uint16): int64 {
+  if (left !== right) {
+    return 0;
+  }
+  return combined(left, right);
+}
+
+// @invariant(value > 4294967294)
+function largest(value: uint32): uint32 {
+  return value;
+}
+
+// @invariant(value > -129)
+function smallest(value: int8): int8 {
+  return value;
+}
+
+function result(): int64 {
+  if (swapped(65535, 65535) == 131070 &&
+      match(21, 21, true) == 42 &&
+      match(21, 20, true) == 0 &&
+      match(21, 21, false) == 0 &&
+      matchSeven(7) == 14 && matchSeven(6) == 0 &&
+      matchWhile(3, 3) == 6 && matchWhile(3, 2) == 0 &&
+      matchOrReturn(4, 4) == 8 && matchOrReturn(4, 5) == 0 &&
+      largest(4294967295) == 4294967295 &&
+      smallest(-128) == -128) {
+    return 42;
+  }
+  return 0;
+}

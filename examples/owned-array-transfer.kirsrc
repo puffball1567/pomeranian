@@ -1,0 +1,10 @@
+function result(): int64 {
+  let pending: Array<Box<int64>> = [box(7), box(42)];
+  let ready: Array<Box<int64>> = [box(1)];
+  const prepared = arrayBoxReserve(ready, 4);
+  const exchanged = arrayBoxExchange(ready, pending, 0, 1);
+  const moved = arrayBoxTransfer(ready, pending, 0);
+  const completed = arrayBoxTransferAll(ready, pending);
+  return prepared && exchanged && moved && completed && len(pending) == 0
+    ? arrayBoxRead(ready, 0).value : 0;
+}

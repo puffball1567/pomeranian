@@ -1,0 +1,46 @@
+import * as console from "std/console"
+
+type Step = (value: uint8) => uint8
+type Reading = { code: uint16, active: boolean }
+
+function trace(label: string, value: boolean): boolean {
+  console.log(label)
+  return value
+}
+
+function assemble(flag: boolean): Array<string> {
+  const label = "captured string with independent storage"
+  return (include => {
+    if (include) { return [label] }
+    return []
+  })(flag)
+}
+
+function read(): Reading { return (() => ({code: 500, active: true}))() }
+function count(values: Array<string>): int64 { return len(values) }
+function identity<T extends integer>(value: T): T { return ((item: T) => item)(value) }
+
+function main(): void {
+  const narrow: uint8 = (flag => {
+    if (flag) { return 42 }
+    return 7
+  })(trace("argument", true))
+  let updated: uint8 = 0
+  updated = (() => 44)()
+  const declared: uint8 = ((): uint8 => 45)()
+  const fallback = (() => 43)()
+  console.log(narrow, updated, declared, fallback, identity(46 as uint8))
+
+  const words = assemble(true)
+  console.log(words.at(0).value, len(assemble(false)), count((() => [])()))
+  const bytes: Array<uint8> = ((head, ...tail: Array<int64>) => {
+    if (head && len(tail) > 0) { return [41, 42] }
+    return []
+  })(true, ...[5])
+  const reading = read()
+  console.log(bytes.at(1).value, reading.code, reading.active)
+
+  const step: Step = (() => (value => value + 1))()
+  console.log(step(255 as uint8));
+  (value => trace("optional", value))?.(true)
+}

@@ -1,0 +1,10 @@
+// Stateless composition using the currently supported fixed-array value props.
+const Card = (props: [2]int64): [2]int64 => [
+  props[0] * 2,
+  props[1] + 1
+];
+
+const App = (): int64 => {
+  const measure = (row: [2]int64): int64 => row[0] + row[1];
+  return measure(Card([20, 1]));
+};

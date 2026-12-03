@@ -1,0 +1,14 @@
+enum I8: int8 { Minimum = -128, Maximum = 127 }
+enum I16: int16 { Minimum = -32768, Maximum = 32767 }
+enum I32: int32 { Minimum = -2147483648, Maximum = 2147483647 }
+enum I64: int64 { Minimum = -9223372036854775808, Maximum = 9223372036854775807 }
+enum U8: uint8 { Zero, One, Maximum = 255 }
+enum U16: uint16 { Maximum = 65535 }
+enum U32: uint32 { Maximum = 4294967295 }
+enum U64: uint64 { Maximum = 18446744073709551615 }
+alias Wire = uint16;
+enum State: Wire { Empty, Ready = 4 * 2, Next, Complete = 42, Alias = 42 }
+alias Status = State;
+const Initial: Status = State.Ready;
+const Mask: U8 = U8.Maximum ^ U8(15);
+const Folded: State = State.Next + 1;

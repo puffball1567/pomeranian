@@ -1,0 +1,27 @@
+package kir
+
+import (
+	"encoding/json"
+	"fmt"
+	"go-to-nim/internal/kenbigate"
+	"path/filepath"
+	"strings"
+)
+
+func cppNativeControlRejection(kind, code string, line int, detail string) func([]byte, string) error {
+	return func(data []byte, path string) error {
+		var report kenbigate.Report
+		if err := json.Unmarshal(data, &report); err != nil {
+			return fmt.Errorf("invalid Kenbi %s control report: %w", kind, err)
+		}
+		if report.Version == 1 && report.Tool == "kenbi" {
+			for _, finding := range report.Findings {
+				if finding.Code == code && finding.Severity == "error" && filepath.Clean(finding.File) == path &&
+					finding.Line == line && strings.Contains(finding.Message, detail) {
+					return nil
+				}
+			}
+		}
+		return fmt.Errorf("Kenbi %s control %s lacks %s on line %d", kind, filepath.Base(path), code, line)
+	}
+}

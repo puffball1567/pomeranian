@@ -1,0 +1,17 @@
+{
+  "version": 1,
+  "library": "run_io",
+  "header": "api.hpp",
+  "functions": [
+    {
+      "name": "ReadCharacter",
+      "symbol": "run_io::character",
+      "trustReason": "Reviewed synchronous standard-I/O operation returning one byte or EOF as an integer."
+    },
+    {
+      "name": "ExitSeven",
+      "symbol": "run_io::exit_seven",
+      "trustReason": "Reviewed normal process termination with status seven, without live user-owned resources."
+    }
+  ]
+}

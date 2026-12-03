@@ -1,0 +1,2 @@
+function Legacy(value: int64): int64 { return value * 3; }
+const LegacySeed: int64 = 7;

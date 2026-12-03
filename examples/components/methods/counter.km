@@ -1,0 +1,5 @@
+type Count = distinct int64;
+enum State: uint16 { Empty, Ready = 41, Complete }
+alias Props = { count: Count, state: State };
+public function clamp(this: Count): Count { return min(max(this, Count(0)), Count(42)); }
+public function score(this: State): int64 { return int64(this); }

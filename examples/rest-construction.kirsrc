@@ -1,0 +1,21 @@
+class Total {
+  value: int64
+  constructor(head: int64 = 30, ...values: Array<int64>) {
+    this.value = head
+    for (const value of values) { this.value += value }
+  }
+}
+
+function plus(this: int64, ...values: Array<int64>): int64 {
+  let sum = this
+  for (const value of values) { sum += value }
+  return sum
+}
+
+function result(): int64 {
+  const defaultTotal = new Total()
+  assert(defaultTotal.value == 30)
+  const values: Array<int64> = [5, 7]
+  const total = new Total(30, ...values)
+  return total.value.plus()
+}

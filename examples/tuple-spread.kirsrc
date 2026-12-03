@@ -1,0 +1,11 @@
+type Pair = [string, int64];
+function extend(pair: Pair): [string, int64, boolean] {
+  return [...pair, true];
+}
+function result(): int64 {
+  const full = extend(["answer", 42]);
+  const [label, ...tail] = full;
+  const [answer, valid, ...empty] = tail;
+  const rebuilt: [int64,] = [...empty, answer];
+  return valid ? rebuilt[0] : 0;
+}

@@ -1,0 +1,1 @@
+alias Props<T> = { value: T, limit: T };

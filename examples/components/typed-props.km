@@ -1,0 +1,15 @@
+alias Props<T> = { value: T, low: T, high: T };
+alias Transform<T> = (value: T) => T;
+
+function Clamp(props: Props<int64>): int64 {
+    return min(max(props.value, props.low), props.high);
+}
+
+const Card = (props: Props<int64>, render: Transform<int64>): int64 => {
+    return render(Clamp(props));
+};
+
+const App = (): int64 => {
+    const double = (value: int64): int64 => value * 2;
+    return Card({ value: 50, low: 0, high: 21 }, double);
+};

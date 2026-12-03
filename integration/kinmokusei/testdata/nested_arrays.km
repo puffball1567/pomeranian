@@ -1,0 +1,134 @@
+// Nested updates are exercised at every concrete integer width.
+function Index(i:uint64):uint64 {return i;}
+function Width0(x:int64,op:uint32):int64 {
+ let a:[2][2]int8=[[int8(x),int8(x^85)],[int8(x^170),int8(x^255)]];
+ let row:uint64=uint64(x)&1;let col:uint64=(uint64(x)>>1)&1;let rhs:int8=int8(x>>8);
+ if(op==0){a[Index(row)][Index(col)]+=rhs;}else if(op==1){a[Index(row)][Index(col)]-=rhs;}
+ else if(op==2){a[Index(row)][Index(col)]*=rhs;}else if(op==3){a[Index(row)][Index(col)]/=-1;}
+ else if(op==4){a[Index(row)][Index(col)]%=-1;}else if(op==5){a[Index(row)][Index(col)]&=rhs;}
+ else if(op==6){a[Index(row)][Index(col)]|=rhs;}else if(op==7){a[Index(row)][Index(col)]^=rhs;}
+ else if(op==8){a[Index(row)][Index(col)]&^=rhs;}else if(op==9){a[Index(row)][Index(col)]<<=uint32(x)&127;}
+ else if(op==10){a[Index(row)][Index(col)]>>=uint32(x)&127;}else if(op==11){a[Index(row)][Index(col)]++;}
+ else{a[Index(row)][Index(col)]--;}
+ return int64(a[0][0])^(int64(a[0][1])<<1)^(int64(a[1][0])<<2)^(int64(a[1][1])<<3);
+}
+function Width1(x:int64,op:uint32):int64 {
+ let a:[2][2]int16=[[int16(x),int16(x^85)],[int16(x^170),int16(x^255)]];
+ let row:uint64=uint64(x)&1;let col:uint64=(uint64(x)>>1)&1;let rhs:int16=int16(x>>8);
+ if(op==0){a[Index(row)][Index(col)]+=rhs;}else if(op==1){a[Index(row)][Index(col)]-=rhs;}
+ else if(op==2){a[Index(row)][Index(col)]*=rhs;}else if(op==3){a[Index(row)][Index(col)]/=-1;}
+ else if(op==4){a[Index(row)][Index(col)]%=-1;}else if(op==5){a[Index(row)][Index(col)]&=rhs;}
+ else if(op==6){a[Index(row)][Index(col)]|=rhs;}else if(op==7){a[Index(row)][Index(col)]^=rhs;}
+ else if(op==8){a[Index(row)][Index(col)]&^=rhs;}else if(op==9){a[Index(row)][Index(col)]<<=uint32(x)&127;}
+ else if(op==10){a[Index(row)][Index(col)]>>=uint32(x)&127;}else if(op==11){a[Index(row)][Index(col)]++;}
+ else{a[Index(row)][Index(col)]--;}
+ return int64(a[0][0])^(int64(a[0][1])<<1)^(int64(a[1][0])<<2)^(int64(a[1][1])<<3);
+}
+function Width2(x:int64,op:uint32):int64 {
+ let a:[2][2]int32=[[int32(x),int32(x^85)],[int32(x^170),int32(x^255)]];
+ let row:uint64=uint64(x)&1;let col:uint64=(uint64(x)>>1)&1;let rhs:int32=int32(x>>8);
+ if(op==0){a[Index(row)][Index(col)]+=rhs;}else if(op==1){a[Index(row)][Index(col)]-=rhs;}
+ else if(op==2){a[Index(row)][Index(col)]*=rhs;}else if(op==3){a[Index(row)][Index(col)]/=-1;}
+ else if(op==4){a[Index(row)][Index(col)]%=-1;}else if(op==5){a[Index(row)][Index(col)]&=rhs;}
+ else if(op==6){a[Index(row)][Index(col)]|=rhs;}else if(op==7){a[Index(row)][Index(col)]^=rhs;}
+ else if(op==8){a[Index(row)][Index(col)]&^=rhs;}else if(op==9){a[Index(row)][Index(col)]<<=uint32(x)&127;}
+ else if(op==10){a[Index(row)][Index(col)]>>=uint32(x)&127;}else if(op==11){a[Index(row)][Index(col)]++;}
+ else{a[Index(row)][Index(col)]--;}
+ return int64(a[0][0])^(int64(a[0][1])<<1)^(int64(a[1][0])<<2)^(int64(a[1][1])<<3);
+}
+function Width3(x:int64,op:uint32):int64 {
+ let a:[2][2]int64=[[int64(x),int64(x^85)],[int64(x^170),int64(x^255)]];
+ let row:uint64=uint64(x)&1;let col:uint64=(uint64(x)>>1)&1;let rhs:int64=int64(x>>8);
+ if(op==0){a[Index(row)][Index(col)]+=rhs;}else if(op==1){a[Index(row)][Index(col)]-=rhs;}
+ else if(op==2){a[Index(row)][Index(col)]*=rhs;}else if(op==3){a[Index(row)][Index(col)]/=-1;}
+ else if(op==4){a[Index(row)][Index(col)]%=-1;}else if(op==5){a[Index(row)][Index(col)]&=rhs;}
+ else if(op==6){a[Index(row)][Index(col)]|=rhs;}else if(op==7){a[Index(row)][Index(col)]^=rhs;}
+ else if(op==8){a[Index(row)][Index(col)]&^=rhs;}else if(op==9){a[Index(row)][Index(col)]<<=uint32(x)&127;}
+ else if(op==10){a[Index(row)][Index(col)]>>=uint32(x)&127;}else if(op==11){a[Index(row)][Index(col)]++;}
+ else{a[Index(row)][Index(col)]--;}
+ return int64(a[0][0])^(int64(a[0][1])<<1)^(int64(a[1][0])<<2)^(int64(a[1][1])<<3);
+}
+function Width4(x:int64,op:uint32):int64 {
+ let a:[2][2]uint8=[[uint8(x),uint8(x^85)],[uint8(x^170),uint8(x^255)]];
+ let row:uint64=uint64(x)&1;let col:uint64=(uint64(x)>>1)&1;let rhs:uint8=uint8(x>>8);
+ if(op==0){a[Index(row)][Index(col)]+=rhs;}else if(op==1){a[Index(row)][Index(col)]-=rhs;}
+ else if(op==2){a[Index(row)][Index(col)]*=rhs;}else if(op==3){a[Index(row)][Index(col)]/=rhs|1;}
+ else if(op==4){a[Index(row)][Index(col)]%=rhs|1;}else if(op==5){a[Index(row)][Index(col)]&=rhs;}
+ else if(op==6){a[Index(row)][Index(col)]|=rhs;}else if(op==7){a[Index(row)][Index(col)]^=rhs;}
+ else if(op==8){a[Index(row)][Index(col)]&^=rhs;}else if(op==9){a[Index(row)][Index(col)]<<=uint32(x)&127;}
+ else if(op==10){a[Index(row)][Index(col)]>>=uint32(x)&127;}else if(op==11){a[Index(row)][Index(col)]++;}
+ else{a[Index(row)][Index(col)]--;}
+ return int64(a[0][0])^(int64(a[0][1])<<1)^(int64(a[1][0])<<2)^(int64(a[1][1])<<3);
+}
+function Width5(x:int64,op:uint32):int64 {
+ let a:[2][2]uint16=[[uint16(x),uint16(x^85)],[uint16(x^170),uint16(x^255)]];
+ let row:uint64=uint64(x)&1;let col:uint64=(uint64(x)>>1)&1;let rhs:uint16=uint16(x>>8);
+ if(op==0){a[Index(row)][Index(col)]+=rhs;}else if(op==1){a[Index(row)][Index(col)]-=rhs;}
+ else if(op==2){a[Index(row)][Index(col)]*=rhs;}else if(op==3){a[Index(row)][Index(col)]/=rhs|1;}
+ else if(op==4){a[Index(row)][Index(col)]%=rhs|1;}else if(op==5){a[Index(row)][Index(col)]&=rhs;}
+ else if(op==6){a[Index(row)][Index(col)]|=rhs;}else if(op==7){a[Index(row)][Index(col)]^=rhs;}
+ else if(op==8){a[Index(row)][Index(col)]&^=rhs;}else if(op==9){a[Index(row)][Index(col)]<<=uint32(x)&127;}
+ else if(op==10){a[Index(row)][Index(col)]>>=uint32(x)&127;}else if(op==11){a[Index(row)][Index(col)]++;}
+ else{a[Index(row)][Index(col)]--;}
+ return int64(a[0][0])^(int64(a[0][1])<<1)^(int64(a[1][0])<<2)^(int64(a[1][1])<<3);
+}
+function Width6(x:int64,op:uint32):int64 {
+ let a:[2][2]uint32=[[uint32(x),uint32(x^85)],[uint32(x^170),uint32(x^255)]];
+ let row:uint64=uint64(x)&1;let col:uint64=(uint64(x)>>1)&1;let rhs:uint32=uint32(x>>8);
+ if(op==0){a[Index(row)][Index(col)]+=rhs;}else if(op==1){a[Index(row)][Index(col)]-=rhs;}
+ else if(op==2){a[Index(row)][Index(col)]*=rhs;}else if(op==3){a[Index(row)][Index(col)]/=rhs|1;}
+ else if(op==4){a[Index(row)][Index(col)]%=rhs|1;}else if(op==5){a[Index(row)][Index(col)]&=rhs;}
+ else if(op==6){a[Index(row)][Index(col)]|=rhs;}else if(op==7){a[Index(row)][Index(col)]^=rhs;}
+ else if(op==8){a[Index(row)][Index(col)]&^=rhs;}else if(op==9){a[Index(row)][Index(col)]<<=uint32(x)&127;}
+ else if(op==10){a[Index(row)][Index(col)]>>=uint32(x)&127;}else if(op==11){a[Index(row)][Index(col)]++;}
+ else{a[Index(row)][Index(col)]--;}
+ return int64(a[0][0])^(int64(a[0][1])<<1)^(int64(a[1][0])<<2)^(int64(a[1][1])<<3);
+}
+function Width7(x:int64,op:uint32):int64 {
+ let a:[2][2]uint64=[[uint64(x),uint64(x^85)],[uint64(x^170),uint64(x^255)]];
+ let row:uint64=uint64(x)&1;let col:uint64=(uint64(x)>>1)&1;let rhs:uint64=uint64(x>>8);
+ if(op==0){a[Index(row)][Index(col)]+=rhs;}else if(op==1){a[Index(row)][Index(col)]-=rhs;}
+ else if(op==2){a[Index(row)][Index(col)]*=rhs;}else if(op==3){a[Index(row)][Index(col)]/=rhs|1;}
+ else if(op==4){a[Index(row)][Index(col)]%=rhs|1;}else if(op==5){a[Index(row)][Index(col)]&=rhs;}
+ else if(op==6){a[Index(row)][Index(col)]|=rhs;}else if(op==7){a[Index(row)][Index(col)]^=rhs;}
+ else if(op==8){a[Index(row)][Index(col)]&^=rhs;}else if(op==9){a[Index(row)][Index(col)]<<=uint32(x)&127;}
+ else if(op==10){a[Index(row)][Index(col)]>>=uint32(x)&127;}else if(op==11){a[Index(row)][Index(col)]++;}
+ else{a[Index(row)][Index(col)]--;}
+ return int64(a[0][0])^(int64(a[0][1])<<1)^(int64(a[1][0])<<2)^(int64(a[1][1])<<3);
+}
+function Make(x:int64):[2][2]int64 {return [[x,x+1],[x+2,x+3]];}
+function Change(a:[2][2]int64):[2][2]int64 {a[0][1]++;a[1]=[a[1][0]*3,a[0][0]];return a;}
+function Evaluate(x:int64,mode:uint32):int64 {
+ if(mode<13){return Width0(x,mode%13);}
+ if(mode<26){return Width1(x,mode%13);}
+ if(mode<39){return Width2(x,mode%13);}
+ if(mode<52){return Width3(x,mode%13);}
+ if(mode<65){return Width4(x,mode%13);}
+ if(mode<78){return Width5(x,mode%13);}
+ if(mode<91){return Width6(x,mode%13);}
+ if(mode<104){return Width7(x,mode%13);}
+ let a=Make(x);let b=a;
+ if(mode==104){a[0][1]+=7;return a[0][1]^b[0][1];}
+ if(mode==105){let changed=Change(a);return a[0][1]^changed[0][1]^changed[1][0];}
+ if(mode==106){a[1]=a[0];a[0][0]++;return a[1][0]^a[0][0]^b[1][0];}
+ if(mode==107){let cube:[2][2][2]int64=[a,b];cube[1][0][1]*=3;cube[0][1]=cube[1][0];return cube[0][1][1]^cube[1][0][1]^a[0][1];}
+ if(mode==108){let total:int64=0;for(const row of a){a[1][0]=7;total+=row[0]+row[1];}return total;}
+ if(mode==109){let flags:[2][2]boolean=[[true,false],[false,true]];let saved=flags;flags[0][1]=true;if(flags!=saved){return x;}return 7;}
+ if(mode==110){let empty:[2][0]int64=[[],[]];return int64(len(empty))+int64(cap(empty[1]));}
+ if(mode==111){let i:uint32=0;for(a[0][0]++;i<4;a[1][1]++){i++;if(i==2){continue;}if(i==4){break;}}return a[0][0]^a[1][1];}
+ if(mode==112){let zero:[2][3]int64=[[0,0,0],[0,0,0]];zero[1][2]=x;return zero[0][2]+zero[1][2];}
+ if(mode==113){return Change(Make(x))[1][0];}
+ if(mode==114){let row=a[0];a[0][0]=7;row[1]++;return row[0]^a[0][0]^row[1];}
+ a[1][0]++;if(a==b){return 7;}return x;
+}
+function Fail(mode:uint32):int64 {
+ let a=Make(7);let upper:uint64=2;let negative:int64=-1;let zero:int64=0;
+ if(mode==0){a[upper][0]++;}
+ else if(mode==1){a[0][upper]=7;}
+ else if(mode==2){a[1][negative]--;}
+ else if(mode==3){a[1][0]/=zero;}
+ else if(mode==4){a[1][0]<<=negative;}
+ else{return a[upper][0];}
+ return a[0][0];
+}
+function result():int64 {return Evaluate(7,104);}

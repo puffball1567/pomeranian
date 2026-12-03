@@ -1,0 +1,29 @@
+package sourcecli
+
+import (
+	"flag"
+	"go-to-nim/internal/sourcecompiler"
+)
+
+// FormatFlags shares emission profiles with the explicit emit command.
+func FormatFlags(f *flag.FlagSet, o *sourcecompiler.Options, formats string) {
+	f.StringVar(&o.Emit, "emit", "cpp", "output format: "+formats)
+	f.StringVar(&o.Library, "library", "", "public C++ namespace; enables library mode")
+	f.BoolVar(&o.Header, "header", false, "emit the library public header")
+	f.BoolVar(&o.CABIHeader, "cabi-header", false, "emit only the explicitly selected C ABI header")
+	f.BoolVar(&o.Executable, "executable", false, "emit C++ with an executable main")
+	f.IntVar(&o.PointerBits, "pointer-bits", 0, "explicit target pointer width: 32 or 64")
+	f.StringVar(&o.DataModel, "data-model", "", "explicit C++ data model: ilp32, lp64 or llp64")
+	f.StringVar(&o.KenbiTarget, "target", "", "Clang target triple for source artifact verification")
+	f.StringVar(&o.KenbiSysroot, "sysroot", "", "Clang sysroot for source artifact verification")
+	FreestandingFlags(f, o)
+}
+
+// FreestandingFlags selects the restricted, nonallocating core profile.
+func FreestandingFlags(f *flag.FlagSet, o *sourcecompiler.Options) {
+	f.BoolVar(&o.Freestanding, "freestanding", false, "restrict source output to the nonallocating C++ core")
+	f.Uint64Var(&o.FreestandingMaxArrayElements, "freestanding-max-array-elements", 0, "maximum flattened scalar elements per fixed array; requires -freestanding")
+	f.Uint64Var(&o.FreestandingMaxRecordFields, "freestanding-max-record-fields", 0, "maximum flattened scalar fields per record; requires -freestanding")
+	f.Uint64Var(&o.FreestandingMaxCallDepth, "freestanding-max-call-depth", 0, "maximum direct source-function call depth; rejects recursion and requires -freestanding")
+	f.Uint64Var(&o.FreestandingMaxLoopIterations, "freestanding-max-loop-iterations", 0, "maximum source loop-body entries per activation; traps on excess and requires -freestanding")
+}

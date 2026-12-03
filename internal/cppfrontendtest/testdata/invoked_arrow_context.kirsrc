@@ -1,0 +1,42 @@
+import * as console from "std/console"
+
+type Step = (value: int64) => int64
+
+function identity<T extends integer>(value: T): T { return (x => x)(value) }
+
+function trace(label: string, value: int64): int64 {
+  console.log(label)
+  return value
+}
+
+function note(value: int64): void { console.log("optional", value) }
+
+function main(): void {
+  console.log((x => x + 1)(41))
+  const base = 40
+  const sum = (increment => base + increment)(2)
+  const wrapped = ((left: uint8, right) => left + right)(255, 2 as uint8)
+  const point = (({left, right}) => left + right)({left: 19, right: 23})
+  console.log(sum, wrapped, point)
+
+  const callback = ((step: Step, value) => step(value))(x => x + 1, 41)
+  const nested = (value => {
+    const saved = value
+    return (increment => saved + increment)(2)
+  })(40)
+  console.log(callback, nested, identity(42 as uint8))
+
+  const spread = ((head, ...tail: Array<int64>) => head + len(tail))(40, ...[10, 20])
+  const empty = ((head, ...tail: Array<int64>) => head + len(tail))(42)
+  const contextual = ((values: Array<int64>, base) => len(values) + base)([], 42)
+  console.log(spread, empty, contextual)
+
+  const label = "captured text with independent storage"
+  console.log((suffix => label + suffix)("!"))
+  const effect = ((left, right) => {
+    console.log("body", left + right)
+    return left + right
+  })(trace("left", 20), trace("right", 22))
+  console.log(effect);
+  (count => note(count))?.(trace("optional-arg", 42))
+}

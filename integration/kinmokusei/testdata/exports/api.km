@@ -1,0 +1,19 @@
+import { Count, Props, Pair, Step, Number } from "./types";
+export const Limit: int64 = 21;
+export const Enabled: boolean = true;
+export const Mask: uint8 = ^uint8(15);
+const Scale: int64 = 2;
+function hidden(value: int64, limit: int64): int64 { return min(max(value, int64(0)), limit); }
+function next(value: Count): Count { return value.next(); }
+export function Id<T>(value: T): T { return value; }
+export function Add<T extends Number>(value: T, other: T): T { return value + other; }
+export const Card = (props: Props<int64>): int64 => hidden(props.value, props.limit) * Scale;
+export function MakeProps(value: int64): Props<int64> { return { value: value, limit: Limit }; }
+export function Map<T>(values: Pair<T>, fn: (value: T) => T): Pair<T> { return [fn(values[0]), fn(values[1])]; }
+export function Factory<T>(): (value: T) => T { return (value: T): T => value; }
+export function Select(enabled: boolean): Step | null { if (enabled) { return next; } return null; }
+export function Zero(): int64 { return 0; }
+export function Negative(): int64 { return -1; }
+export function Beyond(): int64 { return 2; }
+export function Copy(value: int64): int64 { return value; }
+export function Bad(): int64 { return int64(1) << Negative(); }

@@ -1,0 +1,196 @@
+{
+  "version": "0.1.0-dev",
+  "profile": "linux/amd64-clang-libstdc++",
+  "bundleArtifacts": {
+    "pomeranian": "43a55b34a5a12d92ae126d781baf68f8e3314be1b999524ac7b5a2d2e24973f4",
+    "pomeranian-bindings": "1d315dcbb0eb8ee85f9d6821e1e78bda15ef25fd8130f7cd4f8d18111d1c0e27",
+    "pomeranian-frontend": "48d2804c37d127318dbbe122718befb5185a5a50154bee47109b65b34a008d78"
+  },
+  "examples": [
+    {
+      "name": "quickstart",
+      "source": "examples/quickstart/main.kirsrc",
+      "cppSHA256": "f1953c9e9992460a719e3b7ac6be0dd9a9529df90c4d1f9d4e0bd42da1888e74",
+      "kenbi": {
+        "functions": 23,
+        "modeled": 0,
+        "verified": 0,
+        "axes": [
+          "ownership",
+          "bounds",
+          "initialisation"
+        ]
+      },
+      "executions": [
+        {
+          "mode": "O0",
+          "stdout": "42\n",
+          "exit": 0
+        },
+        {
+          "mode": "O2",
+          "stdout": "42\n",
+          "exit": 0
+        },
+        {
+          "mode": "asan-O0",
+          "stdout": "42\n",
+          "exit": 0
+        },
+        {
+          "mode": "asan-O2",
+          "stdout": "42\n",
+          "exit": 0
+        },
+        {
+          "mode": "valgrind-O0",
+          "stdout": "42\n",
+          "exit": 0,
+          "memory": [
+            "in use at exit: 0 bytes in 0 blocks",
+            "total heap usage: 2 allocs, 2 frees, 76,800 bytes allocated",
+            "ERROR SUMMARY: 0 errors from 0 contexts (suppressed: 0 from 0)"
+          ]
+        },
+        {
+          "mode": "valgrind-O2",
+          "stdout": "42\n",
+          "exit": 0,
+          "memory": [
+            "in use at exit: 0 bytes in 0 blocks",
+            "total heap usage: 2 allocs, 2 frees, 76,800 bytes allocated",
+            "ERROR SUMMARY: 0 errors from 0 contexts (suppressed: 0 from 0)"
+          ]
+        }
+      ]
+    },
+    {
+      "name": "modules",
+      "source": "examples/quickstart/modules.kirsrc",
+      "cppSHA256": "95891e1ef750f4ead9c68ae93b1636b6f30dd0cff05ff0d877351520d5c458bb",
+      "kenbi": {
+        "functions": 23,
+        "modeled": 0,
+        "verified": 0,
+        "axes": [
+          "ownership",
+          "bounds",
+          "initialisation"
+        ]
+      },
+      "executions": [
+        {
+          "mode": "O0",
+          "stdout": "42\n",
+          "exit": 0
+        },
+        {
+          "mode": "O2",
+          "stdout": "42\n",
+          "exit": 0
+        },
+        {
+          "mode": "asan-O0",
+          "stdout": "42\n",
+          "exit": 0
+        },
+        {
+          "mode": "asan-O2",
+          "stdout": "42\n",
+          "exit": 0
+        },
+        {
+          "mode": "valgrind-O0",
+          "stdout": "42\n",
+          "exit": 0,
+          "memory": [
+            "in use at exit: 0 bytes in 0 blocks",
+            "total heap usage: 2 allocs, 2 frees, 76,800 bytes allocated",
+            "ERROR SUMMARY: 0 errors from 0 contexts (suppressed: 0 from 0)"
+          ]
+        },
+        {
+          "mode": "valgrind-O2",
+          "stdout": "42\n",
+          "exit": 0,
+          "memory": [
+            "in use at exit: 0 bytes in 0 blocks",
+            "total heap usage: 2 allocs, 2 frees, 76,800 bytes allocated",
+            "ERROR SUMMARY: 0 errors from 0 contexts (suppressed: 0 from 0)"
+          ]
+        }
+      ]
+    },
+    {
+      "name": "native-strings",
+      "source": "examples/native-string-arrays/main.kirsrc",
+      "cppSHA256": "3dafae4578e382be3004bb0df5b72212e3d455d3b8a18d8de7c8ea8c663ad133",
+      "kenbi": {
+        "functions": 46,
+        "modeled": 6,
+        "verified": 6,
+        "axes": [
+          "ownership",
+          "bounds",
+          "initialisation"
+        ]
+      },
+      "executions": [
+        {
+          "mode": "O0",
+          "stdout": "42\n",
+          "exit": 0
+        },
+        {
+          "mode": "O2",
+          "stdout": "42\n",
+          "exit": 0
+        },
+        {
+          "mode": "asan-O0",
+          "stdout": "42\n",
+          "exit": 0
+        },
+        {
+          "mode": "asan-O2",
+          "stdout": "42\n",
+          "exit": 0
+        },
+        {
+          "mode": "valgrind-O0",
+          "stdout": "42\n",
+          "exit": 0,
+          "memory": [
+            "in use at exit: 0 bytes in 0 blocks",
+            "total heap usage: 3 allocs, 3 frees, 76,864 bytes allocated",
+            "ERROR SUMMARY: 0 errors from 0 contexts (suppressed: 0 from 0)"
+          ]
+        },
+        {
+          "mode": "valgrind-O2",
+          "stdout": "42\n",
+          "exit": 0,
+          "memory": [
+            "in use at exit: 0 bytes in 0 blocks",
+            "total heap usage: 3 allocs, 3 frees, 76,864 bytes allocated",
+            "ERROR SUMMARY: 0 errors from 0 contexts (suppressed: 0 from 0)"
+          ]
+        }
+      ]
+    }
+  ],
+  "nativeHeader": {
+    "functions": 37,
+    "modeled": 23,
+    "verified": 23,
+    "axes": [
+      "ownership",
+      "bounds",
+      "initialisation"
+    ]
+  },
+  "diagnostics": {
+    "invalidSource": "rejected-no-artifact",
+    "missingFrontend": "rejected-no-artifact"
+  }
+}

@@ -1,0 +1,14 @@
+// @counted_by(input: count)
+// @list PomeListNode { link: next }
+// @drains(head)
+import cpp { Sum } from "checked"
+
+// @counted_by(input: count)
+// @list PomeListNode { link: next }
+// @drains(head)
+import cpp { Empty } from "checked"
+
+function result(): uint64 {
+  const zero: uint64 = 0
+  return Empty([]) == zero ? Sum([9, 11, 13, 9]) : zero
+}

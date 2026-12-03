@@ -1,0 +1,10 @@
+import cpp {CreateMove, Read, ReplaceMove} from "strings";
+function result(): int64 {
+  const input: [2]string = ["hello", "world"];
+  let owner = CreateMove(input);
+  const saved = Read(owner);
+  ReplaceMove(owner, ["changed", ""]);
+  assert(input == saved);
+  assert(Read(owner)[0] == "changed");
+  return 42;
+}

@@ -1,0 +1,17 @@
+import cpp { CreateMove, CreateConstMove, CreateView, ReplaceMove, ReplaceConstMove, ReplaceView, ReadText } from "arguments";
+
+function result(): int64 {
+  const original = "answer";
+  let first = CreateMove(original);
+  const saved = ReplaceMove(first, "changed");
+  ReplaceConstMove(first, original);
+  ReplaceView(first, "final");
+  const second = CreateConstMove(original);
+  const third = CreateView(original);
+  assert(original == "answer");
+  assert(saved == "changed");
+  assert(ReadText(first) == "final");
+  assert(ReadText(second) == original);
+  assert(ReadText(third) == original);
+  return 42;
+}

@@ -1,0 +1,189 @@
+{
+  "version": 1,
+  "library": "operators",
+  "header": "number.hpp",
+  "functions": [
+    {
+      "name": "Create",
+      "symbol": "native_operators::Number::Number",
+      "noEscape": true,
+      "trustReason": "Reviewed synchronous nonthrowing value operations retain no borrowed arguments; owners destroy automatically.",
+      "signature": {
+        "parameters": [
+          "u64"
+        ],
+        "result": "void"
+      }
+    },
+    {
+      "name": "Read",
+      "symbol": "native_operators::Number::read",
+      "noEscape": true,
+      "trustReason": "Reviewed synchronous nonthrowing value operations retain no borrowed arguments; owners destroy automatically.",
+      "signature": {
+        "parameters": [],
+        "result": "u64",
+        "receiver": "const",
+        "receiverQualifier": "&"
+      }
+    },
+    {
+      "name": "Add",
+      "symbol": "native_operators::Number::operator+",
+      "noEscape": true,
+      "trustReason": "Reviewed synchronous nonthrowing value operations retain no borrowed arguments; owners destroy automatically.",
+      "signature": {
+        "parameters": [
+          "cpp-owned:{\"header\":\"number.hpp\",\"symbol\":\"native_operators::Number\"}"
+        ],
+        "result": "cpp-owned:{\"header\":\"number.hpp\",\"symbol\":\"native_operators::Number\"}",
+        "receiver": "const",
+        "receiverQualifier": "&",
+        "parameterPassing": [
+          "const-ref"
+        ]
+      }
+    },
+    {
+      "name": "AddScalar",
+      "symbol": "native_operators::Number::operator+",
+      "noEscape": true,
+      "trustReason": "Reviewed synchronous nonthrowing value operations retain no borrowed arguments; owners destroy automatically.",
+      "signature": {
+        "parameters": [
+          "u64"
+        ],
+        "result": "u64",
+        "receiver": "const",
+        "receiverQualifier": "&",
+        "parameterPassing": [
+          "value"
+        ]
+      }
+    },
+    {
+      "name": "Negate",
+      "symbol": "native_operators::Number::operator-",
+      "noEscape": true,
+      "trustReason": "Reviewed synchronous nonthrowing value operations retain no borrowed arguments; owners destroy automatically.",
+      "signature": {
+        "parameters": [],
+        "result": "cpp-owned:{\"header\":\"number.hpp\",\"symbol\":\"native_operators::Number\"}",
+        "receiver": "const",
+        "receiverQualifier": "&"
+      }
+    },
+    {
+      "name": "Equal",
+      "symbol": "native_operators::Number::operator==",
+      "noEscape": true,
+      "trustReason": "Reviewed synchronous nonthrowing value operations retain no borrowed arguments; owners destroy automatically.",
+      "signature": {
+        "parameters": [
+          "cpp-owned:{\"header\":\"number.hpp\",\"symbol\":\"native_operators::Number\"}"
+        ],
+        "result": "bool",
+        "receiver": "const",
+        "receiverQualifier": "&",
+        "parameterPassing": [
+          "const-ref"
+        ]
+      }
+    },
+    {
+      "name": "Valid",
+      "symbol": "native_operators::Number::operator bool",
+      "noEscape": true,
+      "trustReason": "Reviewed synchronous nonthrowing value operations retain no borrowed arguments; owners destroy automatically.",
+      "signature": {
+        "parameters": [],
+        "result": "bool",
+        "receiver": "const",
+        "receiverQualifier": "&"
+      }
+    },
+    {
+      "name": "Call",
+      "symbol": "native_operators::Number::operator()",
+      "noEscape": true,
+      "trustReason": "Reviewed synchronous nonthrowing value operations retain no borrowed arguments; owners destroy automatically.",
+      "signature": {
+        "parameters": [
+          "u64"
+        ],
+        "result": "u64",
+        "receiver": "const",
+        "receiverQualifier": "&",
+        "parameterPassing": [
+          "value"
+        ]
+      }
+    },
+    {
+      "name": "Index",
+      "symbol": "native_operators::Number::operator[]",
+      "noEscape": true,
+      "trustReason": "Reviewed synchronous nonthrowing value operations retain no borrowed arguments; owners destroy automatically.",
+      "signature": {
+        "parameters": [
+          "u64"
+        ],
+        "result": "u64",
+        "receiver": "const",
+        "receiverQualifier": "&"
+      }
+    },
+    {
+      "name": "AddAssign",
+      "symbol": "native_operators::Number::operator+=",
+      "noEscape": true,
+      "trustReason": "Reviewed synchronous nonthrowing value operations retain no borrowed arguments; owners destroy automatically.",
+      "signature": {
+        "parameters": [
+          "u64"
+        ],
+        "result": "void",
+        "receiver": "mutable",
+        "receiverQualifier": "&"
+      }
+    },
+    {
+      "name": "PreIncrement",
+      "symbol": "native_operators::Number::operator++",
+      "noEscape": true,
+      "trustReason": "Reviewed synchronous nonthrowing value operations retain no borrowed arguments; owners destroy automatically.",
+      "signature": {
+        "parameters": [],
+        "result": "void",
+        "receiver": "mutable",
+        "receiverQualifier": "&"
+      }
+    },
+    {
+      "name": "PostIncrement",
+      "symbol": "native_operators::Number::operator++",
+      "noEscape": true,
+      "trustReason": "Reviewed synchronous nonthrowing value operations retain no borrowed arguments; owners destroy automatically.",
+      "signature": {
+        "parameters": [
+          "i32"
+        ],
+        "result": "u64",
+        "receiver": "mutable",
+        "receiverQualifier": "&"
+      }
+    },
+    {
+      "name": "Complement",
+      "symbol": "native_operators::Number::operator~",
+      "noEscape": true,
+      "trustReason": "Reviewed synchronous nonthrowing value operations retain no borrowed arguments; owners destroy automatically.",
+      "signature": {
+        "parameters": [],
+        "result": "u64",
+        "receiver": "const",
+        "receiverQualifier": "&&"
+      }
+    }
+  ]
+}

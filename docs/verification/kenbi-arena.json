@@ -1,0 +1,244 @@
+{
+  "schemaVersion": 1,
+  "sourceFiles": {
+    "scripts/verify-kenbi-arena.py": "ff9c9f83149afdb8c6c17ac61cbb6252bb08b0a458b7382af4c7fb6ba3548326",
+    "examples/kenbi-checks/arena.kirsrc": "9edcde5184f89e71e8fc71f9f2599e00df7cc8eb243e10c5f114a0cce53ff5fb",
+    "examples/kenbi-checks/arena-reference.cpp": "4917f8cd3a63c512706afdb650d14441973562ccf04dffab293042f050690e3d",
+    "scripts/verify-kenbi-contracts.py": "37e5f2119d5528fbdff829a33b9785b24455785a2008417c29009f75a283fb58",
+    "scripts/verify-bootstrap.py": "392ecfd35bbd97e59e71c4b2372bf12a9e3bc3251067fc082ad08ea0191cd9f6"
+  },
+  "toolSHA256": {
+    "pomec": "34bfa054f2bac2c67615488b0ebdfd63fd36477ae547a6fa056b1d4b16865625",
+    "frontend": "95a3ae78d5efad79bebc7f6a8f1fcf676761d73cb465a8b7647a4cdc051488b4",
+    "kenbi": "08347f41aa2f159eacbf49ef6ea3ba38ce607c362c632328d06e83a60ffe7905",
+    "cxx": "31925065812631303cf9af9a30b2f56427d2102667a87a9fb4ba03a306104589"
+  },
+  "kenbiRevision": "540d4289b72b79c6dfee06bed91acdde09acb5be",
+  "kenbiVersion": "kenbi 0.2.0 (Ubuntu clang version 14.0.0-1ubuntu1.1)",
+  "markedLiterals": 4,
+  "scope": {
+    "functions": 68,
+    "modeled": 18,
+    "verified": 18,
+    "axes": [
+      "ownership",
+      "bounds",
+      "initialisation"
+    ]
+  },
+  "referenceScope": {
+    "functions": 1,
+    "modeled": 0,
+    "verified": 0,
+    "axes": [
+      "ownership",
+      "bounds",
+      "initialisation"
+    ]
+  },
+  "families": [
+    {
+      "name": "kir_array_region_f64",
+      "alloc": [
+        "kir_create_array_region_f64"
+      ],
+      "realloc": [],
+      "free": [
+        "kir_end_array_region_f64"
+      ],
+      "freeReturnsNull": [],
+      "freesFields": [],
+      "link": "",
+      "owner": "",
+      "declLine": 328
+    },
+    {
+      "name": "kir_array_region_i64",
+      "alloc": [
+        "kir_create_array_region_i64"
+      ],
+      "realloc": [],
+      "free": [
+        "kir_end_array_region_i64"
+      ],
+      "freeReturnsNull": [],
+      "freesFields": [],
+      "link": "",
+      "owner": "",
+      "declLine": 367
+    },
+    {
+      "name": "kir_array_region_u16",
+      "alloc": [
+        "kir_create_array_region_u16"
+      ],
+      "realloc": [],
+      "free": [
+        "kir_end_array_region_u16"
+      ],
+      "freeReturnsNull": [],
+      "freesFields": [],
+      "link": "",
+      "owner": "",
+      "declLine": 418
+    }
+  ],
+  "staticControls": {
+    "LEAK": [
+      354,
+      393,
+      405,
+      439
+    ],
+    "BORROW_OUTLIVES_OWNER": [
+      357,
+      396,
+      408,
+      442
+    ]
+  },
+  "builderFlows": [
+    {
+      "entry": "kir_build_array_region_i64",
+      "verified": true,
+      "blockers": []
+    },
+    {
+      "entry": "kir_build_array_region_u16",
+      "verified": true,
+      "blockers": []
+    },
+    {
+      "entry": "kir_build_borrowed_array_region_f64",
+      "verified": true,
+      "blockers": []
+    },
+    {
+      "entry": "kir_build_borrowed_array_region_i64",
+      "verified": true,
+      "blockers": []
+    }
+  ],
+  "stdout": "42\n",
+  "memory": [
+    {
+      "mode": "asan-O0",
+      "stdout": "42\n",
+      "exit": 0
+    },
+    {
+      "mode": "asan-O2",
+      "stdout": "42\n",
+      "exit": 0
+    },
+    {
+      "mode": "valgrind-O0",
+      "stdout": "42\n",
+      "exit": 0,
+      "memory": [
+        "in use at exit: 0 bytes in 0 blocks",
+        "total heap usage: 6 allocs, 6 frees, 76,856 bytes allocated",
+        "ERROR SUMMARY: 0 errors from 0 contexts (suppressed: 0 from 0)"
+      ]
+    },
+    {
+      "mode": "valgrind-O2",
+      "stdout": "42\n",
+      "exit": 0,
+      "memory": [
+        "in use at exit: 0 bytes in 0 blocks",
+        "total heap usage: 5 allocs, 5 frees, 76,848 bytes allocated",
+        "ERROR SUMMARY: 0 errors from 0 contexts (suppressed: 0 from 0)"
+      ]
+    },
+    {
+      "mode": "lsan-O2",
+      "status": "skipped",
+      "reason": "LeakSanitizer blocked by ptrace"
+    }
+  ],
+  "frontendMemory": {
+    "exit": 0,
+    "memory": [
+      "in use at exit: 0 bytes in 0 blocks",
+      "ERROR SUMMARY: 0 errors from 0 contexts (suppressed: 0 from 0)"
+    ]
+  },
+  "ordinaryArrayMemory": {
+    "mode": "valgrind-O2",
+    "stdout": "42\n",
+    "exit": 0,
+    "memory": [
+      "in use at exit: 0 bytes in 0 blocks",
+      "total heap usage: 5 allocs, 5 frees, 76,848 bytes allocated",
+      "ERROR SUMMARY: 0 errors from 0 contexts (suppressed: 0 from 0)"
+    ]
+  },
+  "rejections": [
+    {
+      "case": "function",
+      "diagnostic": "Kenbi arena annotations require one numeric Array literal declaration"
+    },
+    {
+      "case": "scalar",
+      "diagnostic": "Kenbi arena annotations require one numeric Array literal declaration"
+    },
+    {
+      "case": "boolean",
+      "diagnostic": "Kenbi arena annotations require one numeric Array literal declaration"
+    },
+    {
+      "case": "nonliteral",
+      "diagnostic": "Kenbi arena annotations require one numeric Array literal declaration"
+    },
+    {
+      "case": "duplicate-allocator",
+      "diagnostic": "duplicate @arena_alloc"
+    },
+    {
+      "case": "wrong-borrow-line",
+      "diagnostic": "Kenbi omitted 1 expired arena findings"
+    },
+    {
+      "case": "unverified-builder",
+      "diagnostic": "Kenbi reports an unverified @arena flow"
+    }
+  ],
+  "frontendPreBuild": {
+    "sourceFiles": 219,
+    "functionNameEntries": 711,
+    "red": 0
+  },
+  "standaloneLeakSanitizer": {
+    "mode": "lsan-O2",
+    "stdout": "42\n",
+    "stderr": "",
+    "exit": 0,
+    "generatedSHA256": "57f13c2fcafd267fc9af4aa57094a64f219f70e9949d273531313f9ae23629d3",
+    "binarySHA256": "2e1f537af449d1ebf774b6cbbc6a525cf62f3d74e4efb67dfa43a106fe0d30d6"
+  },
+  "regressions": {
+    "scriptsPassed": [
+      "compiler",
+      "escapes",
+      "variant"
+    ],
+    "redRejections": [
+      "legacy-stdout",
+      "cpp-stdout",
+      "kir-file",
+      "cpp-header",
+      "cabi-header",
+      "assembly",
+      "build",
+      "check",
+      "run",
+      "test"
+    ]
+  },
+  "combinedVariant": {
+    "length": 1024,
+    "stdout": "42\n",
+    "gate": "kenbi positive control passed; 1 translation units: memoryFunctions=9 verified=9 red=0; ownership,bounds,initialisation,taggedUnions scope=file for 1 units/42 reported function-name entries"
+  }
+}

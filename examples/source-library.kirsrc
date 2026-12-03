@@ -1,0 +1,9 @@
+function increment(value: int64): int64 {
+    return value + 1;
+}
+
+export function add(left: int64, right: int64): int64 {
+    return increment(left) + right;
+}
+
+export const positive = (value: int64): boolean => value > 0;

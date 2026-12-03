@@ -1,0 +1,11 @@
+function result(): int64 {
+  const divided = tryDiv(84, 2)
+  const invalid = tryDiv(1, 0)
+  assert(divided.ok && !invalid.ok && invalid.value == 0)
+  const minimum: int64 = -9223372036854775808
+  assert(!tryNeg(minimum).ok && !tryAbs(minimum).ok)
+  assert(tryRem(minimum, -1).ok && tryRem(minimum, -1).value == 0)
+  assert(saturatingAbs(minimum) == 9223372036854775807)
+  assert(saturatingNeg(uint64(1)) == uint64(0))
+  return divided.value
+}

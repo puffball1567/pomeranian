@@ -1,0 +1,14 @@
+class Counter {
+  owner: Box<int64>
+  Read(): int64 { return boxRead(this.owner); }
+  Adopt(next: Box<int64>, value: int64): int64 {
+    boxWrite(next, value);
+    this.owner = next;
+    return this.Read();
+  }
+}
+function result(): int64 {
+  let counter = new Counter(box(40));
+  const replacement = box(0);
+  return counter.Adopt(replacement, counter.Read() + 2);
+}

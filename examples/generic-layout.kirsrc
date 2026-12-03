@@ -1,0 +1,11 @@
+function payloadOffset<T extends number, U extends number>(a: T, b: U): int64 {
+  staticAssert(sizeOf<T>() > 0 && alignOf<U>() > 0);
+  staticAssert(offsetOf<{ header: uint8, payload: { a: T, b: U } }>(payload.b)
+    >= offsetOf<{ header: uint8, payload: { a: T, b: U } }>(payload.a));
+  return offsetOf<{ header: uint8, payload: { a: T, b: U } }>(payload.b);
+}
+
+function result(): int64 {
+  const offset = payloadOffset(int8(0), float64(0.0));
+  return offset > 0 ? 42 : 0;
+}

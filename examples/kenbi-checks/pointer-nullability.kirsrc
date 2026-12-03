@@ -1,0 +1,21 @@
+// @nonnull(input)
+// @nullable
+// @returns_into(input)
+// @counted_by(input: count)
+import cpp { Select } from "checked"
+
+// @nullable
+// @returns_into(input)
+import cpp { SelectEmpty } from "checked"
+
+function result(): uint64 {
+  const first = Select([11, 21, 30, 31], 0)
+  const last = Select([11, 21, 30, 31], 3)
+  const onePast = Select([11, 21, 30, 31], 4)
+  const missing = Select([11, 21, 30, 31], 5)
+  const empty = SelectEmpty([], 0)
+  if (first.present && last.present && !onePast.present && !missing.present && !empty.present) {
+    return first.value + last.value
+  }
+  return 0
+}

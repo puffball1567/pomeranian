@@ -1,0 +1,3 @@
+export function positiveKey<V, K extends integer>(value: V, key: K): boolean {
+  return key > K(0)
+}

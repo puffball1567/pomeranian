@@ -1,0 +1,106 @@
+# Checked native builds
+
+`pomec build` generates C++, verifies it with Kenbi, and compiles and links a
+hosted executable. The initial verified profile is Linux x86_64 with a checked
+Pomeranian frontend, Clang/C++20 and libstdc++. Use
+[getting started](getting-started.md) to build the compiler bundle.
+Use [`pomec run`](running-programs.md) to execute a temporary build instead.
+Both commands accept an explicit [`-project` file](project-files.md) for shared
+entry/output paths, search paths, tool selection and resource/deadline settings.
+
+```sh
+build/pomeranian/pomec build -kenbi "<path-to-kenbi>" \
+  -o build/main examples/quickstart/main.kirsrc
+./build/main
+```
+
+The program prints `42`. Options can appear before or after the single source
+filename. `--` introduces a literal filename, including one starting with a
+dash. An entry filename and output are required, supplied by CLI options or an
+explicit project file.
+
+## Verification and output lifecycle
+
+The command validates options, resolves the selected tools and generates C++
+with the same frontend, KIR validator and emitter as source-only generation.
+Ownership, bounds and initialization opt-ins are shared by both paths. Kenbi
+must detect the deliberately invalid static controls and accept the complete
+generated translation unit with all three axes in file mode and zero unsafe
+vouches. Only `LLM_REVIEW` advisories tied to source
+`@llm` notes are accepted and displayed. Static controls are analyzed only.
+
+Only then does the native compiler run. Generated C++ is hashed across checking
+and compilation; detected changes abort publication. Compilation uses C++20,
+`-Wall -Wextra -Werror` and the selected optimization level. Include directories
+are passed to both the checker and native compiler. Commands use argument
+arrays; paths containing spaces are supported without shell interpolation.
+The result must have a Linux x86_64 ELF executable/PIE header and nonzero entry
+point; other architectures, object files and non-ELF outputs are rejected.
+
+All generated files live in a private staging directory beside the requested
+output. On success the executable is renamed into place. An existing regular
+executable can be replaced; inputs, tools, symlinks, directories, nonexecutable
+files and source/catalog files are protected. Check/compiler failure preserves
+an existing output. Staging is removed on success, failure or handled
+cancellation. Compiler diagnostics and progress go to stderr; the command does
+not run the resulting executable or emit generated C++ to stdout.
+
+## Options
+
+| Option | Meaning |
+| --- | --- |
+| `-o <file>` | Required output executable. |
+| `-project <file>` | Explicit version-1 project JSON; may supply the entry and output. |
+| `-kenbi <file>` | Required release checker; defaults to `KIR_KENBI`. |
+| `-frontend <file>` | Checked frontend override; otherwise select the sibling `pomeranian-frontend`. |
+| `-cxx <file>` | Host C++20 compiler; defaults to `clang++`. |
+| `-O <0..3>` | Optimization level; default 2. |
+| `-I <directory>` | Repeatable native include directory, shared with Kenbi. |
+| `-D NAME[=TOKEN]` | Repeatable C++ preprocessor definition, shared with Kenbi. Definitions can also come from project `cppDefines`; each name may be supplied once. |
+| `-L <directory>` | Repeatable native library search directory. |
+| `-l <name>` | Repeatable linked library name. |
+| `-cpp-bindings <file>` | Reviewed native binding catalog. |
+| `-module-root <directory>` | Allowed source module root. |
+| `-box-slots <0..4096>` | Optional scalar-owner pool capacity; not a total-heap limit. |
+| `-timeout <duration>` | Complete generation/check/compile deadline; default `2m`. |
+
+For a selected native import:
+
+```sh
+build/pomeranian/pomeranian-bindings \
+  -plan examples/native-string-arrays/selections.json \
+  -I examples/native-string-arrays > build/strings.bindings.json
+build/pomeranian/pomec build -kenbi "<path-to-kenbi>" \
+  -cpp-bindings build/strings.bindings.json -I examples/native-string-arrays \
+  -o build/strings examples/native-string-arrays/main.kirsrc
+```
+
+Catalog lifetime/effect contracts remain reviewed external assumptions. Linking
+a prebuilt library does not verify that library's implementation. This command
+does not establish arbitrary-library safety or a hermetic toolchain environment.
+
+This first native profile uses the host data model and a hosted executable.
+Cross targets, custom compiler flags, source libraries, C ABI libraries and
+freestanding builds continue through the explicit
+[source-generation interface](cpp-source-driver.md).
+
+## Verification matrix
+
+```sh
+python3 scripts/verify-native-build.py --driver build/pomeranian/pomec \
+  --bindings build/pomeranian/pomeranian-bindings \
+  --kenbi "<path-to-kenbi>" --report build/native-build-smoke.json
+```
+
+The matrix builds three committed examples at O0/O2, checks their output against
+independently handwritten C++, runs full Valgrind, and checks separately gated
+ASan/UBSan builds of public C++ output. It also runs the three examples through
+`pomec run` at O0/O2, plus native stdin and normal nonzero-exit examples.
+It verifies rebuilds, paths with spaces,
+include/library flags and preservation of an existing executable after invalid
+source or a missing checker. The script requires Python 3, Go, Clang and
+Valgrind, and removes its own scratch files. ASan leak detection is disabled;
+the matrix uses full Valgrind for leaks and does not run LSan.
+
+The [recorded native-build results](verification/native-build.md) include the
+independent comparison, failure-policy tests and artifact identities.

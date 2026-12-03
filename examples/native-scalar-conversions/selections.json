@@ -1,0 +1,207 @@
+{
+  "version": 1,
+  "library": "conversions",
+  "header": "number.hpp",
+  "functions": [
+    {
+      "name": "Create",
+      "symbol": "scalar_conversions::Number::Number",
+      "noEscape": true,
+      "trustReason": "Reviewed synchronous nonthrowing scalar conversion; no receiver or argument is retained, and native storage destroys automatically.",
+      "signature": {
+        "parameters": [
+          "u64"
+        ],
+        "result": "void"
+      }
+    },
+    {
+      "name": "ToBool",
+      "symbol": "scalar_conversions::Alias::operator bool",
+      "noEscape": true,
+      "trustReason": "Reviewed synchronous nonthrowing scalar conversion; no receiver or argument is retained, and native storage destroys automatically.",
+      "signature": {
+        "parameters": [],
+        "result": "bool",
+        "receiver": "const",
+        "receiverQualifier": "&"
+      }
+    },
+    {
+      "name": "ToI8",
+      "symbol": "scalar_conversions::Alias::operator std::int8_t",
+      "noEscape": true,
+      "trustReason": "Reviewed synchronous nonthrowing scalar conversion; no receiver or argument is retained, and native storage destroys automatically.",
+      "signature": {
+        "parameters": [],
+        "result": "i8",
+        "receiver": "const",
+        "receiverQualifier": "&"
+      }
+    },
+    {
+      "name": "ToU8",
+      "symbol": "scalar_conversions::Alias::operator std::uint8_t",
+      "noEscape": true,
+      "trustReason": "Reviewed synchronous nonthrowing scalar conversion; no receiver or argument is retained, and native storage destroys automatically.",
+      "signature": {
+        "parameters": [],
+        "result": "u8",
+        "receiver": "const",
+        "receiverQualifier": "&"
+      }
+    },
+    {
+      "name": "ToI16",
+      "symbol": "scalar_conversions::Alias::operator std::int16_t",
+      "noEscape": true,
+      "trustReason": "Reviewed synchronous nonthrowing scalar conversion; no receiver or argument is retained, and native storage destroys automatically.",
+      "signature": {
+        "parameters": [],
+        "result": "i16",
+        "receiver": "const",
+        "receiverQualifier": "&"
+      }
+    },
+    {
+      "name": "ToU16",
+      "symbol": "scalar_conversions::Alias::operator std::uint16_t",
+      "noEscape": true,
+      "trustReason": "Reviewed synchronous nonthrowing scalar conversion; no receiver or argument is retained, and native storage destroys automatically.",
+      "signature": {
+        "parameters": [],
+        "result": "u16",
+        "receiver": "const",
+        "receiverQualifier": "&"
+      }
+    },
+    {
+      "name": "ToI32",
+      "symbol": "scalar_conversions::Alias::operator std::int32_t",
+      "noEscape": true,
+      "trustReason": "Reviewed synchronous nonthrowing scalar conversion; no receiver or argument is retained, and native storage destroys automatically.",
+      "signature": {
+        "parameters": [],
+        "result": "i32",
+        "receiver": "const",
+        "receiverQualifier": "&"
+      }
+    },
+    {
+      "name": "ToU32",
+      "symbol": "scalar_conversions::Alias::operator std::uint32_t",
+      "noEscape": true,
+      "trustReason": "Reviewed synchronous nonthrowing scalar conversion; no receiver or argument is retained, and native storage destroys automatically.",
+      "signature": {
+        "parameters": [],
+        "result": "u32",
+        "receiver": "const",
+        "receiverQualifier": "&"
+      }
+    },
+    {
+      "name": "ToI64",
+      "symbol": "scalar_conversions::Alias::operator std::int64_t",
+      "noEscape": true,
+      "trustReason": "Reviewed synchronous nonthrowing scalar conversion; no receiver or argument is retained, and native storage destroys automatically.",
+      "signature": {
+        "parameters": [],
+        "result": "i64",
+        "receiver": "const",
+        "receiverQualifier": "&"
+      }
+    },
+    {
+      "name": "ToU64",
+      "symbol": "scalar_conversions::Alias::operator std::uint64_t",
+      "noEscape": true,
+      "trustReason": "Reviewed synchronous nonthrowing scalar conversion; no receiver or argument is retained, and native storage destroys automatically.",
+      "signature": {
+        "parameters": [],
+        "result": "u64",
+        "receiver": "const",
+        "receiverQualifier": "&"
+      }
+    },
+    {
+      "name": "ToF32",
+      "symbol": "scalar_conversions::Alias::operator float",
+      "noEscape": true,
+      "trustReason": "Reviewed synchronous nonthrowing scalar conversion; no receiver or argument is retained, and native storage destroys automatically.",
+      "signature": {
+        "parameters": [],
+        "result": "f32",
+        "receiver": "const",
+        "receiverQualifier": "&"
+      }
+    },
+    {
+      "name": "ToF64",
+      "symbol": "scalar_conversions::Alias::operator double",
+      "noEscape": true,
+      "trustReason": "Reviewed synchronous nonthrowing scalar conversion; no receiver or argument is retained, and native storage destroys automatically.",
+      "signature": {
+        "parameters": [],
+        "result": "f64",
+        "receiver": "const",
+        "receiverQualifier": "&"
+      }
+    },
+    {
+      "name": "Change",
+      "symbol": "scalar_conversions::Alias::operator std::uint64_t",
+      "noEscape": true,
+      "trustReason": "Reviewed synchronous nonthrowing scalar conversion; no receiver or argument is retained, and native storage destroys automatically.",
+      "signature": {
+        "parameters": [],
+        "result": "u64",
+        "receiver": "mutable",
+        "receiverQualifier": "&"
+      }
+    },
+    {
+      "name": "Finish",
+      "symbol": "scalar_conversions::Alias::operator std::uint64_t",
+      "noEscape": true,
+      "trustReason": "Reviewed synchronous nonthrowing scalar conversion; no receiver or argument is retained, and native storage destroys automatically.",
+      "signature": {
+        "parameters": [],
+        "result": "u64",
+        "receiver": "mutable",
+        "receiverQualifier": "&&"
+      }
+    },
+    {
+      "name": "FinishConst",
+      "symbol": "scalar_conversions::Alias::operator std::uint64_t",
+      "noEscape": true,
+      "trustReason": "Reviewed synchronous nonthrowing scalar conversion; no receiver or argument is retained, and native storage destroys automatically.",
+      "signature": {
+        "parameters": [],
+        "result": "u64",
+        "receiver": "const",
+        "receiverQualifier": "&&"
+      }
+    },
+    {
+      "name": "Reset",
+      "symbol": "scalar_conversions::reset",
+      "trustReason": "Reviewed scalar lifetime counters; reset is used only when no resources are live."
+    },
+    {
+      "name": "Live",
+      "symbol": "scalar_conversions::live_count",
+      "trustReason": "Reviewed scalar lifetime counters; reset is used only when no resources are live."
+    },
+    {
+      "name": "Created",
+      "symbol": "scalar_conversions::created_count",
+      "trustReason": "Reviewed scalar lifetime counters; reset is used only when no resources are live."
+    },
+    {
+      "name": "Released",
+      "symbol": "scalar_conversions::released_count",
+      "trustReason": "Reviewed scalar lifetime counters; reset is used only when no resources are live."
+    }
+  ]
+}

@@ -1,0 +1,118 @@
+{
+  "version": 1,
+  "libraries": [
+    {
+      "name": "builder",
+      "functions": [
+        {
+          "name": "Make",
+          "parameters": [
+            {
+              "name": "initial",
+              "type": "u64"
+            }
+          ],
+          "result": "cpp-owned:{\"header\":\"builder.hpp\",\"symbol\":\"example::Builder\"}",
+          "contract": {
+            "header": "builder.hpp",
+            "symbol": "example::make_builder",
+            "objectOperation": "factory",
+            "effects": "stateful",
+            "noThrow": true,
+            "noEscape": true,
+            "safety": "trusted",
+            "trustReason": "Reviewed independent native value results and synchronous non-retaining methods."
+          }
+        },
+        {
+          "name": "Add",
+          "parameters": [
+            {
+              "name": "self",
+              "type": "cpp-owned:{\"header\":\"builder.hpp\",\"symbol\":\"example::Builder\"}"
+            },
+            {
+              "name": "amount",
+              "type": "u64"
+            }
+          ],
+          "result": "void",
+          "contract": {
+            "header": "builder.hpp",
+            "symbol": "add",
+            "objectOperation": "method",
+            "effects": "stateful",
+            "noThrow": true,
+            "noEscape": true,
+            "safety": "trusted",
+            "trustReason": "Reviewed independent native value results and synchronous non-retaining methods.",
+            "receiverQualifier": "&"
+          }
+        },
+        {
+          "name": "Finish",
+          "parameters": [
+            {
+              "name": "self",
+              "type": "cpp-owned:{\"header\":\"builder.hpp\",\"symbol\":\"example::Builder\"}"
+            }
+          ],
+          "result": "cpp-owned:{\"header\":\"builder.hpp\",\"symbol\":\"example::Packet\"}",
+          "contract": {
+            "header": "builder.hpp",
+            "symbol": "finish",
+            "objectOperation": "method",
+            "effects": "stateful",
+            "noThrow": true,
+            "noEscape": true,
+            "safety": "trusted",
+            "trustReason": "Reviewed independent native value results and synchronous non-retaining methods.",
+            "receiverQualifier": "&&"
+          }
+        },
+        {
+          "name": "Clone",
+          "parameters": [
+            {
+              "name": "self",
+              "type": "cpp-owned:{\"header\":\"builder.hpp\",\"symbol\":\"example::Packet\"}"
+            }
+          ],
+          "result": "cpp-owned:{\"header\":\"builder.hpp\",\"symbol\":\"example::Packet\"}",
+          "contract": {
+            "header": "builder.hpp",
+            "symbol": "clone",
+            "objectOperation": "const-method",
+            "effects": "stateful",
+            "noThrow": true,
+            "noEscape": true,
+            "safety": "trusted",
+            "trustReason": "Reviewed independent native value results and synchronous non-retaining methods.",
+            "receiverQualifier": "&"
+          }
+        },
+        {
+          "name": "Read",
+          "parameters": [
+            {
+              "name": "self",
+              "type": "cpp-owned:{\"header\":\"builder.hpp\",\"symbol\":\"example::Packet\"}"
+            }
+          ],
+          "result": "u64",
+          "contract": {
+            "header": "builder.hpp",
+            "symbol": "read",
+            "objectOperation": "const-method",
+            "effects": "stateful",
+            "noThrow": true,
+            "noEscape": true,
+            "safety": "trusted",
+            "trustReason": "Reviewed independent native value results and synchronous non-retaining methods.",
+            "receiverQualifier": "&"
+          }
+        }
+      ]
+    }
+  ]
+}

@@ -1,0 +1,10 @@
+type Resource = { owner: Box<int64>, tag: int64 }
+
+function value(record: Resource): int64 {
+  return boxRead(record.owner) > 0 ? record.tag : 0
+}
+
+function result(): int64 {
+  const record: Resource = { owner: box(1), tag: 42 }
+  return value(record)
+}

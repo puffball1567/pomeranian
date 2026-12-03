@@ -1,0 +1,39 @@
+import * as console from "std/console"
+
+function choose(value: int64): boolean {
+  console.log("choose", value)
+  return value === 0
+}
+
+function take(value: int64): [2]uint8 {
+  console.log("take", value)
+  return [17, 18]
+}
+
+function main(): void {
+  const input: Array<int64> = [0, 1]
+  const saved: [2]uint8 = [7, 8]
+  const extra: Array<uint8> = [9, 10]
+  const fixed: Array<uint8> = input.flatMap(value => [30, ...concat([31], saved), 32])
+  console.log(len(fixed), fixed.at(0).value, fixed.at(1).value, fixed.at(3).value, fixed.at(4).value)
+
+  const selected: Array<uint8> = input.flatMap(value =>
+    concat([40], choose(value) ? concat([41], take(value)) : [42, ...extra]))
+  console.log(len(selected), selected.at(0).value, selected.at(1).value, selected.at(3).value, selected.at(5).value, selected.at(7).value)
+
+  const boxes: Array<Box<int64>> = [box(0), box(1)]
+  const boxed: Array<uint8> = boxes.flatMap(value =>
+    [value === 0 ? 50 : 53, ...[51].concat([52]).concat(saved)])
+  console.log(len(boxed), boxed.at(0).value, boxed.at(2).value, boxed.at(4).value, boxed.at(5).value)
+
+  const fixedInput = [0, 1]
+  const spread: Array<uint8> = fixedInput.flatMap(value =>
+    [60, ...concat([61], value === 0 ? saved : extra)])
+  console.log(len(spread), spread.at(0).value, spread.at(1).value, spread.at(3).value, spread.at(6).value, spread.at(7).value)
+
+  const once: Array<int64> = [1]
+  const left = repeat(uint8(5), 2049)
+  const right = repeat(uint8(6), 2049)
+  const large: Array<uint8> = once.flatMap(value => [70, ...concat(left, right)])
+  console.log(len(large), large.at(0).value, large.at(2049).value, large.at(2050).value, large.at(4098).value)
+}

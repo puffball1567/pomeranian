@@ -1,0 +1,18 @@
+{
+  "version": 1,
+  "profile": "P1",
+  "types": {},
+  "functions": {
+    "Copy": {
+      "params": {
+        "destination": "borrow",
+        "source": "borrow"
+      }
+    },
+    "CopyString": {
+      "params": {
+        "destination": "borrow"
+      }
+    }
+  }
+}

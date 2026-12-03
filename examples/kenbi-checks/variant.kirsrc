@@ -1,0 +1,37 @@
+function result(): int64 {
+  const values: Array<int64> = [0, 42]
+  const flags: Array<boolean> = [false, true]
+  const samples: Array<float64> = [-0.0, 1.5]
+  const empty: Array<int64> = []
+  // @variant
+  const hit = values.read(1)
+  // @variant
+  const zero = values.read(0)
+  // @variant
+  const negative = values.read(-1)
+  // @variant
+  const huge = values.read(uint64(18446744073709551615))
+  // @variant
+  const absent = empty.read(0)
+  {
+    // @variant
+    const off = flags.read(uint8(0))
+    // @variant
+    const missing = flags.read(uint8(2))
+    if (!off.ok || off.value || missing.ok || missing.value) {
+      return 0
+    }
+  }
+  // @variant
+  const signedZero = samples.read(0)
+  // @variant
+  const missingSample = samples.read(2)
+  const bits = bitCast<uint64>(signedZero.value)
+  const missingBits = bitCast<uint64>(missingSample.value)
+  return hit.ok && zero.ok && zero.value == 0
+    && !negative.ok && negative.value == 0
+    && !huge.ok && huge.value == 0 && !absent.ok && absent.value == 0
+    && signedZero.ok && bits == uint64(9223372036854775808)
+    && !missingSample.ok && missingBits == uint64(0)
+    ? hit.value : 0
+}

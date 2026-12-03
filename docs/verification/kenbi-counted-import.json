@@ -1,0 +1,132 @@
+{
+  "schemaVersion": 1,
+  "sourceFiles": {
+    "scripts/verify-kenbi-counted-import.py": "24a0a309dad307db2727c6cdc29e3b9521da44b79f4482852a783358aaeb0195",
+    "scripts/verify-kenbi-contracts.py": "37e5f2119d5528fbdff829a33b9785b24455785a2008417c29009f75a283fb58",
+    "scripts/verify-bootstrap.py": "9a075aa4e77e335b93d84e23d57d25c29b6e9b11cf99ee7abde7024997c399e2",
+    "examples/kenbi-checks/counted-import/adapter.hpp": "61a2d4dc85a0b921fe2fa63510f02481475395d7278930b781c8526410e14cb3",
+    "examples/kenbi-checks/counted-import/bindings.json": "47cf397853dbb988c1b18873e15984f7dd178a6b328d7b93e5cc1941ae0f8309",
+    "examples/kenbi-checks/counted-import/main.kirsrc": "8a1b9708c481a9a6ff4caf437a87d7daf6842ea67f18822b8ad5e0a304924b0c",
+    "examples/kenbi-checks/counted-import/reference.cpp": "ad23c2a000c58bda1ee994b9aa96270f61c127e0bbf6fd8573ad405eee4d753d"
+  },
+  "toolSHA256": {
+    "pomec": "50c21dade1696234aec1e112ccfb524d79bb9c262ba6d89d4783afea48ccf56d",
+    "frontend": "7a1d03a819563f2f3b1f59ee60a85a59413d5229c55c78d9ba1c82437af86644",
+    "kenbi": "cd2e22d8ea645ef02aa565d79f6a592f9c520564bbfbbdbd8ab0a700dfe7b436",
+    "cxx": "31925065812631303cf9af9a30b2f56427d2102667a87a9fb4ba03a306104589"
+  },
+  "kenbiVersion": "kenbi 0.1.3 (Ubuntu clang version 14.0.0-1ubuntu1.1)",
+  "countedImports": {
+    "Sum": {
+      "pointer": "input",
+      "count": "count"
+    },
+    "Empty": {
+      "pointer": "input",
+      "count": "count"
+    }
+  },
+  "scope": {
+    "functions": 35,
+    "modeled": 7,
+    "verified": 7,
+    "axes": [
+      "ownership",
+      "bounds",
+      "initialisation"
+    ]
+  },
+  "referenceScope": {
+    "functions": 2,
+    "modeled": 0,
+    "verified": 0,
+    "axes": [
+      "ownership",
+      "bounds",
+      "initialisation"
+    ]
+  },
+  "stdout": "42\n",
+  "memory": [
+    {
+      "mode": "asan-O0",
+      "stdout": "42\n",
+      "exit": 0
+    },
+    {
+      "mode": "asan-O2",
+      "stdout": "42\n",
+      "exit": 0
+    },
+    {
+      "mode": "valgrind-O0",
+      "stdout": "42\n",
+      "exit": 0,
+      "memory": [
+        "in use at exit: 0 bytes in 0 blocks",
+        "total heap usage: 2 allocs, 2 frees, 76,800 bytes allocated",
+        "ERROR SUMMARY: 0 errors from 0 contexts (suppressed: 0 from 0)"
+      ]
+    },
+    {
+      "mode": "valgrind-O2",
+      "stdout": "42\n",
+      "exit": 0,
+      "memory": [
+        "in use at exit: 0 bytes in 0 blocks",
+        "total heap usage: 2 allocs, 2 frees, 76,800 bytes allocated",
+        "ERROR SUMMARY: 0 errors from 0 contexts (suppressed: 0 from 0)"
+      ]
+    },
+    {
+      "mode": "lsan-O2",
+      "status": "skipped",
+      "reason": "LeakSanitizer blocked by ptrace"
+    }
+  ],
+  "rejections": [
+    {
+      "case": "off-by-one",
+      "diagnostic": "INAPPROPRIATE_BOUND"
+    },
+    {
+      "case": "stale-header-bound",
+      "diagnostic": "INAPPROPRIATE_BOUND"
+    },
+    {
+      "case": "wrong-pointer",
+      "diagnostic": "borrowed native pointer"
+    },
+    {
+      "case": "wrong-count-position",
+      "diagnostic": "count argument 3"
+    },
+    {
+      "case": "missing-native-borrow",
+      "diagnostic": "fully verified memory coverage"
+    },
+    {
+      "case": "ambiguous-definition-line",
+      "diagnostic": "conflicts with an annotation later"
+    },
+    {
+      "case": "source-function",
+      "diagnostic": "@counted_by requires import cpp"
+    },
+    {
+      "case": "conflicting-unannotated-binding",
+      "diagnostic": "disagrees with the @counted_by pointer/count positions"
+    },
+    {
+      "case": "missing-native-bounds-scope",
+      "diagnostic": "requires file-wide Kenbi bounds verification"
+    }
+  ],
+  "frontendMemcheck": {
+    "exit": 1,
+    "memory": [
+      "in use at exit: 0 bytes in 0 blocks",
+      "ERROR SUMMARY: 0 errors from 0 contexts (suppressed: 0 from 0)"
+    ]
+  }
+}

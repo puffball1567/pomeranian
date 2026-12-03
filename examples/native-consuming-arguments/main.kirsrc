@@ -1,0 +1,13 @@
+import cpp { Make, Take, TakeRvalue, TakeConst } from "parcel";
+type Parcel = CppObject<"parcel.hpp", "example::Parcel">;
+
+function Finish(parcel: Parcel): uint64 {
+  return Take(parcel);
+}
+
+function result(): int64 {
+  const first = Make(uint64(20));
+  const second = Make(uint64(21));
+  const third = Make(uint64(1));
+  return int64(Finish(first) + TakeRvalue(second) + TakeConst(third));
+}

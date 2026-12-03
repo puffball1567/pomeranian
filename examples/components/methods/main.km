@@ -1,0 +1,3 @@
+import { Count, State, Props } from "./counter";
+const Card = (props: Props): int64 => int64(props.count.clamp()) + props.state.score();
+const App = (): int64 => Card({ count: Count(1), state: State.Ready });

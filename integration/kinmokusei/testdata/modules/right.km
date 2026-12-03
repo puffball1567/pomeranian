@@ -1,0 +1,4 @@
+import { Id } from "./shared";
+alias Local = { value: int64, offset: int64 };
+function helper(value: int64): int64 { const p: Local = { value: value, offset: 2 }; return p.value - p.offset; }
+function Right(value: int64): int64 { return helper(Id(value)); }

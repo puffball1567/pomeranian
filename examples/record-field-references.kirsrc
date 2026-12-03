@@ -1,0 +1,10 @@
+function result(): int64 {
+ let counter = { value: box(40), tag: 7 }
+ let before = 0
+ {
+  const view = boxRef(counter.value)
+  before = refRead(view).value
+ }
+ counter.value = box(before + 2)
+ return boxRead(counter.value)
+}

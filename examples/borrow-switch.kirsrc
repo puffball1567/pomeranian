@@ -1,0 +1,14 @@
+function result(): int64 {
+  let counter = { value: box(40) }
+  let observed = 0
+  switch (boxRead(counter.value)) {
+    case 40: {
+      const view = boxRef(counter.value)
+      observed = refRead(view).value
+    }
+    default: {
+      counter.value = box(observed + 2)
+    }
+  }
+  return boxRead(counter.value)
+}

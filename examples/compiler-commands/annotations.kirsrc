@@ -1,0 +1,22 @@
+function increment(value: int64): int64 {
+  return value + 1;
+}
+
+// @borrows(job)
+function read(job: Task<int64>): int64 {
+  const received = taskJoin(job);
+  return received.ok ? received.value : 0;
+}
+
+// @kenbi
+function checked(value: int64): int64 {
+  return value;
+}
+
+function result(): int64 {
+  // @kenbi
+  {
+    const job = startTask(increment, 41);
+    return checked(read(job));
+  }
+}

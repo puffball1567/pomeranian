@@ -1,0 +1,27 @@
+package kir
+
+import "testing"
+
+func TestSaturatingArithmeticContract(t *testing.T) {
+	for _, typ := range []Type{TypeI8, TypeU8, TypeI16, TypeU16, TypeI32, TypeU32, TypeI64, TypeU64} {
+		for _, op := range []string{"saturating-add", "saturating-sub", "saturating-mul"} {
+			e := Expression{Op: op, Type: typ, Arguments: []Expression{{Op: "constant", Type: typ, Value: "1"}, {Op: "constant", Type: typ, Value: "2"}}}
+			m := testRecordModule()
+			m.Functions[0].Body = []Statement{ownedReturn(Expression{Op: "convert", Type: TypeI64, Target: string(TypeI64), Arguments: []Expression{e}})}
+			if _, err := EmitCPP(m); err != nil {
+				t.Fatal(err)
+			}
+			if _, err := EmitGo(m, "sample"); err == nil {
+				t.Fatal("Go accepted native saturation")
+			}
+			for _, mutate := range []func(*Expression){func(e *Expression) { e.Type = TypeBool }, func(e *Expression) { e.Arguments = e.Arguments[:1] }, func(e *Expression) { e.Arguments[1].Type = TypeBool }, func(e *Expression) { e.Operator = "+" }} {
+				bad := e
+				bad.Arguments = append([]Expression(nil), e.Arguments...)
+				mutate(&bad)
+				if validateSaturatingArithmetic(bad) == nil {
+					t.Fatal("invalid operation accepted")
+				}
+			}
+		}
+	}
+}

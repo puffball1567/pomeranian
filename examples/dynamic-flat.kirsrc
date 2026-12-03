@@ -1,0 +1,19 @@
+const DEPTH: uint8 = 2
+
+function flatten<T extends comparable>(rows: Array<Array<T>>): Array<T> {
+  return flat(rows)
+}
+
+function result(): int64 {
+  const chunks: Array<Array<int64>> = [[20], [], [22]]
+  const fixed: [2]Array<int64> = [[20], [22]]
+  const mixed: Array<[1]Array<int64>> = [[[20]], [[]], [[22]]]
+  const copied = flat(mixed, DEPTH)
+  const changed = arrayWrite(copied, 0, 99).value
+  const fixedFlat = flat(fixed)
+  return arrayRead(changed, 0).value == 99
+      && arrayRead(copied, 0).value == 20
+      && arrayRead(fixedFlat, 1).value == 22
+    ? arrayRead(flatten(chunks), 0).value + arrayRead(copied, 1).value
+    : 0
+}

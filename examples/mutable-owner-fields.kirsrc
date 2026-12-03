@@ -1,0 +1,11 @@
+type Counter = { value: Box<int64>, tag: int64 }
+
+function add(counter: Counter, amount: int64): void {
+ boxWrite(counter.value, boxRead(counter.value) + amount)
+}
+
+function result(): int64 {
+ let counter: Counter = { value: box(40), tag: 7 }
+ add(counter, 2)
+ return boxRead(counter.value)
+}

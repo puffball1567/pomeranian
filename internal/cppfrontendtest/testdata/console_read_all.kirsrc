@@ -1,0 +1,23 @@
+import * as console from "std/console"
+import { readAllBytes as readBinary } from "std/console"
+
+function report(ok: boolean, tooLong: boolean, length: int64): void {
+  console.println((ok ? "1" : "0") + (tooLong ? "1" : "0") + " " + formatInteger(length))
+}
+
+function main(): void {
+  const mode = console.readByte().value
+  const size = console.readByte().value as int64
+  const limit = size == 254 ? -1 : size == 255 ? 4097 : size
+  if (mode == 84 || mode == 116) {
+    const content = mode == 84 ? console.readAllText(limit) : console.readAllText()
+    report(content.ok, content.tooLong, len(content.value))
+    console.print(content.value)
+  } else {
+    const content = mode == 66 ? readBinary(limit) : readBinary()
+    report(content.ok, content.tooLong, len(content.value))
+    console.writeBytes(content.value)
+  }
+  const next = console.readByte()
+  console.println((next.ok ? "1" : "0") + (next.eof ? "1" : "0") + " " + formatInteger(next.value))
+}

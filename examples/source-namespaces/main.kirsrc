@@ -1,0 +1,15 @@
+namespace Arithmetic {
+  function add(left: int64, right: int64): int64 {
+    return left + right;
+  }
+}
+
+namespace Arithmetic {
+  function answer(): int64 {
+    return add(20, 22);
+  }
+}
+
+function result(): int64 {
+  return Arithmetic.answer();
+}

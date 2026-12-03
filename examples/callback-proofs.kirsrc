@@ -1,0 +1,8 @@
+function result(): int64 {
+  const readings: Array<int64> = [20, -1, 22]
+  const positive = (value: int64): boolean => value > 0
+  const predicate = positive
+  const add = (sum: int64, value: int64): int64 => sum + value
+  const selected = filter(readings, predicate)
+  return reduce(selected, add, 0)
+}

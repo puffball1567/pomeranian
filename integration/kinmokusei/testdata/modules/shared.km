@@ -1,0 +1,8 @@
+import { Pair, Transform, Integer } from "./types";
+function Id<T>(value: T): T { return value; }
+function Map<T>(values: Pair<T>, transform: Transform<T>): Pair<T> {
+    return [transform(values[0]), transform(values[1])];
+}
+function Clamp<T extends Integer>(value: T, limit: T): T { return min(max(value, T(0)), limit); }
+function Zero(): int64 { return 0; }
+function Negative(): int64 { return -1; }

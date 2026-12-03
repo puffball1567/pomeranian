@@ -1,0 +1,88 @@
+{
+  "schemaVersion": 1,
+  "kenbi": {
+    "revision": "1686e14292e96c52175e969286cd3b7f88b5fc6e",
+    "buildSource": "committed archive",
+    "version": "kenbi 0.2.0 (Ubuntu clang version 14.0.0-1ubuntu1.1)",
+    "sha256": "23bcbc753ef26b0a4efa327101431728fda92bc74dc27daa9669670be61eb16b",
+    "generated": {
+      "checkedAxes": {
+        "ownership": {
+          "mode": "file",
+          "checked": 113,
+          "unchecked": []
+        },
+        "bounds": {
+          "mode": "file",
+          "checked": 113,
+          "unchecked": []
+        },
+        "initialisation": {
+          "mode": "file",
+          "checked": 113,
+          "unchecked": []
+        }
+      },
+      "functionNameEntries": 113,
+      "modeledMemoryFunctions": 6,
+      "verifiedMemoryFunctions": 6,
+      "red": 0,
+      "unsafeVouches": []
+    }
+  },
+  "toolSHA256": {
+    "pomec": "3fa5a12fb267dfd826b5a3c9955d6a79c6bf7c48cc32489ab3fcc077eea332f4",
+    "frontend": "9fa62dd1d083c5f269467df23e52613c02498f6ae15dfc6dd9c83a5279f44fe2",
+    "kenbi": "23bcbc753ef26b0a4efa327101431728fda92bc74dc27daa9669670be61eb16b",
+    "bindings": "a1ffdff9d8b6fc8fec37444fa92dc499d205a9a5432509cd3bb1f62c4b946125",
+    "go": "8f3933b800849aee6562618e1cc4326cc2d690585d6409abdf7702cc4f874308",
+    "cxx": "31925065812631303cf9af9a30b2f56427d2102667a87a9fb4ba03a306104589"
+  },
+  "sourceSHA256": {
+    "frontend/cpp/text_sizing.cpp": "61b77d893f50703d759b58535031fee98dedd196abb20c474ed85eaa3793437c",
+    "frontend/cpp/text_sizing.hpp": "8e39d60495188909248f7cb575af1c9e9194b9f92c3c46754a42269bd44de396",
+    "frontend/cpp/source_stdlib_text_sizing.cpp": "d45ea03752923704b4f3b4445c77b3eabfc3d5b3480f366354085d7394bdee0d",
+    "kir/text_sizing.go": "96809bc3135159b76c26ecbc5a9a808768d7ad41b11a315d22fec3954a3cb7be",
+    "kir/text_sizing_test.go": "a055dc8bab2dfd9937af7c7a3433ac644c9602dda9e59667c6a55b031eca6aa6",
+    "internal/cppfrontendtest/text_sizing_test.go": "944e467c2a780ba3dc78b99b5983628121d1c3c1eecd0d936da4ab68ddcd7953",
+    "internal/cppfrontendtest/testdata/text_sizing.kirsrc": "98bbcd24dbddad5ee83ceb3870c3ca101eaa9de99c84126d3bc508398edec2b1",
+    "internal/cppfrontendtest/testdata/text_sizing_reference.cpp": "205ace3f9812868d7d2e6cdc169684bfdb39d2fd3b6d822c6aaa4b2f36bfe466",
+    "internal/cppfrontendtest/testdata/optional_calls.hpp": "f4659fa51bf2cec87deb854563142c77b6b7ac90437b307701b6b42d97a8ffb0"
+  },
+  "frontend": {
+    "translationUnits": 223,
+    "functionNameEntries": 723,
+    "modeledMemoryFunctions": 0,
+    "red": 0,
+    "snapshotSHA256": "494282fa20e4929e2c46e8965caaee8b2f777c6281a7b64e2ddde41343b7fc45",
+    "memcheck": {
+      "errors": 0,
+      "liveBytes": 0,
+      "sameKIR": true
+    }
+  },
+  "comparison": {
+    "matrixInputCombinations": 1280,
+    "outputFields": 11540,
+    "stdoutSHA256": "c710f67a5d04a0e2f4255407c883849abd24e1e73aa88ff24e04ac21cddfeef9",
+    "sourceRejections": 9,
+    "modes": [
+      "O2",
+      "ASan/UBSan O0",
+      "ASan/UBSan O2",
+      "Valgrind O0",
+      "Valgrind O2"
+    ],
+    "standaloneLSan": {
+      "status": "passed outside ptrace-restricted sandbox",
+      "generatedSourceSHA256": "9fbc880e1a65161e947bf94c7200c028fc2ad6cedb9326a51e96c73fdd4060c4",
+      "binarySHA256": "b087ff0737cc9d4f293dfe9fe66708dc979029da10e2ae6701df9a5ea09021a5",
+      "stdoutSHA256": "c710f67a5d04a0e2f4255407c883849abd24e1e73aa88ff24e04ac21cddfeef9"
+    }
+  },
+  "regressions": {
+    "frontendNativeMatrixSHA256": "0e8a6b068cd4411c8fe4d760c6a230b6088601000a9b657087937242dfe61b18",
+    "compilerCommandsSHA256": "813564dd6e216b2f4071d953ac567544f93ff807c2c5806ff17abc4fcad7e2f7",
+    "inSandboxLSan": "skipped on ptrace diagnostic"
+  }
+}

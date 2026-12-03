@@ -1,0 +1,9 @@
+#pragma once
+#include "syntax.hpp"
+
+namespace source_frontend {
+std::string task_type(const std::string& result);
+std::string task_element(const std::string& type);
+void check_task(Expression& value, const std::string& expected);
+bool functions_use_tasks(const std::vector<Function>& functions);
+}

@@ -1,0 +1,7 @@
+// @counted_by(input: count)
+import cpp { Sum, Empty } from "checked"
+
+function result(): uint64 {
+  const empty = Empty([], 100)
+  return empty == 100 ? Sum([1, 2, 3, 4], 32) : 0
+}

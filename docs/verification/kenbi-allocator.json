@@ -1,0 +1,149 @@
+{
+  "schemaVersion": 1,
+  "sourceFiles": {
+    "scripts/verify-kenbi-allocator.py": "edeec16cd4ade118b06ac66f134ee0d2d73e817cbce7abbb20d4f2dad6072e77",
+    "examples/kenbi-checks/allocator.kirsrc": "ccd10da251eb563e3c61ad04ebc357db41e3518ba02dc52a6084c3e0683c6ca6",
+    "examples/kenbi-checks/allocator-reference.cpp": "6e2349be92dcd7f35435e5e6330859fc3381e3b40364b0c077157361d901aa42",
+    "scripts/verify-kenbi-contracts.py": "37e5f2119d5528fbdff829a33b9785b24455785a2008417c29009f75a283fb58",
+    "scripts/verify-bootstrap.py": "9a075aa4e77e335b93d84e23d57d25c29b6e9b11cf99ee7abde7024997c399e2"
+  },
+  "toolSHA256": {
+    "pomec": "ccf9644bde6986e8441b3fe57a7289da7bb17f8d379e7310280cdaa9c15d51d5",
+    "frontend": "a193acf499c2b85ca39b2cfff96e5049e6cb45bf0fd760dc102217777d58859b",
+    "kenbi": "089b33011db152d817f1d5624ed1d3d520d808a9c250362861b2b251aea11f37",
+    "cxx": "31925065812631303cf9af9a30b2f56427d2102667a87a9fb4ba03a306104589"
+  },
+  "kenbiVersion": "kenbi 0.1.3 (Ubuntu clang version 14.0.0-1ubuntu1.1)",
+  "scope": {
+    "functions": 43,
+    "modeled": 13,
+    "verified": 13,
+    "axes": [
+      "ownership",
+      "bounds",
+      "initialisation"
+    ]
+  },
+  "referenceScope": {
+    "functions": 2,
+    "modeled": 2,
+    "verified": 2,
+    "axes": [
+      "ownership",
+      "bounds",
+      "initialisation"
+    ]
+  },
+  "family": {
+    "name": "kir_box_family",
+    "alloc": [
+      "kir_box_family_allocate"
+    ],
+    "realloc": [],
+    "free": [
+      "delete"
+    ],
+    "freeReturnsNull": [],
+    "freesFields": [],
+    "link": "",
+    "owner": "",
+    "declLine": 193
+  },
+  "releaseControl": {
+    "matchingReleaseAccepted": true,
+    "wrongReleaseDiagnostic": "WRONG_DEALLOCATOR"
+  },
+  "stdout": "42\n",
+  "memory": [
+    {
+      "mode": "asan-O0",
+      "stdout": "42\n",
+      "exit": 0
+    },
+    {
+      "mode": "asan-O2",
+      "stdout": "42\n",
+      "exit": 0
+    },
+    {
+      "mode": "valgrind-O0",
+      "stdout": "42\n",
+      "exit": 0,
+      "memory": [
+        "in use at exit: 0 bytes in 0 blocks",
+        "total heap usage: 9 allocs, 9 frees, 77,015 bytes allocated",
+        "ERROR SUMMARY: 0 errors from 0 contexts (suppressed: 0 from 0)"
+      ]
+    },
+    {
+      "mode": "valgrind-O2",
+      "stdout": "42\n",
+      "exit": 0,
+      "memory": [
+        "in use at exit: 0 bytes in 0 blocks",
+        "total heap usage: 6 allocs, 6 frees, 76,991 bytes allocated",
+        "ERROR SUMMARY: 0 errors from 0 contexts (suppressed: 0 from 0)"
+      ]
+    },
+    {
+      "mode": "lsan-O2",
+      "status": "skipped",
+      "reason": "LeakSanitizer blocked by ptrace"
+    }
+  ],
+  "frontendMemory": {
+    "exit": 0,
+    "memory": [
+      "in use at exit: 0 bytes in 0 blocks",
+      "ERROR SUMMARY: 0 errors from 0 contexts (suppressed: 0 from 0)"
+    ]
+  },
+  "unmarkedMemory": {
+    "mode": "valgrind-O2",
+    "stdout": "42\n",
+    "exit": 0,
+    "memory": [
+      "in use at exit: 0 bytes in 0 blocks",
+      "total heap usage: 6 allocs, 6 frees, 76,991 bytes allocated",
+      "ERROR SUMMARY: 0 errors from 0 contexts (suppressed: 0 from 0)"
+    ]
+  },
+  "rejections": [
+    {
+      "case": "unowned-scalar",
+      "diagnostic": "@allocator requires a declaration initialized with box(...)"
+    },
+    {
+      "case": "existing-owner",
+      "diagnostic": "@allocator requires a declaration initialized with box(...)"
+    },
+    {
+      "case": "bad-placement",
+      "diagnostic": "@allocator requires a single named declaration initialized with box(...)"
+    },
+    {
+      "case": "duplicate",
+      "diagnostic": "duplicate @allocator annotation"
+    },
+    {
+      "case": "conflicting-metadata",
+      "diagnostic": "@allocator requires a single named declaration initialized with box(...)"
+    },
+    {
+      "case": "missing-family",
+      "diagnostic": "Kenbi omitted the generated Box allocator family"
+    },
+    {
+      "case": "wrong-release",
+      "diagnostic": "Kenbi reported a different generated Box allocator family"
+    },
+    {
+      "case": "missing-deallocator-finding",
+      "diagnostic": "Kenbi did not identify the mismatched Box deallocator"
+    },
+    {
+      "case": "wrong-deallocator-site",
+      "diagnostic": "unexpected Kenbi Box allocator control finding WRONG_DEALLOCATOR"
+    }
+  ]
+}

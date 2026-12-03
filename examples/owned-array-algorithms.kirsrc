@@ -1,0 +1,18 @@
+function Inspect(value: int64, index: int64): void {
+  formatInteger(value + index);
+}
+
+function result(): int64 {
+  const owners: Array<Box<int64>> = [box(4), box(2)];
+  const values = map(owners, (value: int64): int64 => value);
+  const pairs = flatMap(owners, (value: int64): [2]int64 => [value, value + 1]);
+  const decimal = reduce(owners,
+    (acc: int64, value: int64): int64 => acc * 10 + value, 0);
+  const reverse = reduceRight(owners,
+    (acc: int64, value: int64): int64 => acc * 10 + value, 0);
+  forEach(owners, Inspect);
+  return decimal == 42 && reverse == 24 && len(values) == 2 && len(pairs) == 4 &&
+    findIndex(owners, (value: int64): boolean => value == 2) == 1 &&
+    countIf(owners, (value: int64): boolean => value > 0) == 2 &&
+    arrayBoxRead(owners, 0).value == 4 ? 42 : 0;
+}

@@ -1,0 +1,54 @@
+{
+  "version": 1,
+  "libraries": [
+    {
+      "name": "checked",
+      "functions": [
+        {
+          "name": "Select",
+          "parameters": [
+            {"name": "values", "type": "array:4:u64"},
+            {"name": "index", "type": "u64"}
+          ],
+          "result": "record:[{\"name\":\"present\",\"type\":\"bool\"},{\"name\":\"value\",\"type\":\"u64\"}]",
+          "contract": {
+            "header": "adapter.hpp",
+            "symbol": "select_buffer",
+            "effects": "stateful",
+            "noThrow": true,
+            "safety": "trusted",
+            "trustReason": "The adapter selects an element in the passed buffer.",
+            "parameterPassing": ["const-buffer", "value"],
+            "nativeArgumentOrder": [2, 0, 1],
+            "noEscape": true,
+            "borrowParameter": "input",
+            "resultPassing": "optional-value-const-pointer-copy",
+            "resultLifetime": "until-copy"
+          }
+        },
+        {
+          "name": "SelectEmpty",
+          "parameters": [
+            {"name": "values", "type": "array:0:u64"},
+            {"name": "index", "type": "u64"}
+          ],
+          "result": "record:[{\"name\":\"present\",\"type\":\"bool\"},{\"name\":\"value\",\"type\":\"u64\"}]",
+          "contract": {
+            "header": "adapter.hpp",
+            "symbol": "select_buffer",
+            "effects": "stateful",
+            "noThrow": true,
+            "safety": "trusted",
+            "trustReason": "The adapter selects an element in the passed buffer.",
+            "parameterPassing": ["const-buffer", "value"],
+            "nativeArgumentOrder": [2, 0, 1],
+            "noEscape": true,
+            "borrowParameter": "input",
+            "resultPassing": "optional-value-const-pointer-copy",
+            "resultLifetime": "until-copy"
+          }
+        }
+      ]
+    }
+  ]
+}

@@ -1,0 +1,211 @@
+{
+  "version": 1,
+  "header": "number.hpp",
+  "library": "operators",
+  "functions": [
+    {
+      "name": "Create",
+      "symbol": "free_ops::Number::Number",
+      "noEscape": true,
+      "trustReason": "Reviewed synchronous operators retain no borrowed arguments; value and rvalue parameters transfer ownership and results destroy automatically.",
+      "signature": {
+        "parameters": [
+          "u64"
+        ],
+        "result": "void"
+      }
+    },
+    {
+      "name": "Read",
+      "symbol": "free_ops::Number::read",
+      "noEscape": true,
+      "trustReason": "Reviewed synchronous operators retain no borrowed arguments; value and rvalue parameters transfer ownership and results destroy automatically.",
+      "signature": {
+        "parameters": [],
+        "result": "u64",
+        "receiver": "const"
+      }
+    },
+    {
+      "name": "Add",
+      "symbol": "free_ops::operator+",
+      "noEscape": true,
+      "trustReason": "Reviewed synchronous operators retain no borrowed arguments; value and rvalue parameters transfer ownership and results destroy automatically.",
+      "signature": {
+        "parameters": [
+          "cpp-owned:{\"header\":\"number.hpp\",\"symbol\":\"free_ops::Number\"}",
+          "cpp-owned:{\"header\":\"number.hpp\",\"symbol\":\"free_ops::Number\"}"
+        ],
+        "result": "cpp-owned:{\"header\":\"number.hpp\",\"symbol\":\"free_ops::Number\"}",
+        "parameterPassing": [
+          "const-ref",
+          "const-ref"
+        ]
+      }
+    },
+    {
+      "name": "AddScalar",
+      "symbol": "free_ops::operator+",
+      "noEscape": true,
+      "trustReason": "Reviewed synchronous operators retain no borrowed arguments; value and rvalue parameters transfer ownership and results destroy automatically.",
+      "signature": {
+        "parameters": [
+          "cpp-owned:{\"header\":\"number.hpp\",\"symbol\":\"free_ops::Number\"}",
+          "u64"
+        ],
+        "result": "u64",
+        "parameterPassing": [
+          "const-ref",
+          "value"
+        ]
+      }
+    },
+    {
+      "name": "LeftAdd",
+      "symbol": "free_ops::operator+",
+      "noEscape": true,
+      "trustReason": "Reviewed synchronous operators retain no borrowed arguments; value and rvalue parameters transfer ownership and results destroy automatically.",
+      "signature": {
+        "parameters": [
+          "u64",
+          "cpp-owned:{\"header\":\"number.hpp\",\"symbol\":\"free_ops::Number\"}"
+        ],
+        "result": "cpp-owned:{\"header\":\"number.hpp\",\"symbol\":\"free_ops::Number\"}",
+        "parameterPassing": [
+          "value",
+          "const-ref"
+        ]
+      }
+    },
+    {
+      "name": "Negate",
+      "symbol": "free_ops::operator-",
+      "noEscape": true,
+      "trustReason": "Reviewed synchronous operators retain no borrowed arguments; value and rvalue parameters transfer ownership and results destroy automatically.",
+      "signature": {
+        "parameters": [
+          "cpp-owned:{\"header\":\"number.hpp\",\"symbol\":\"free_ops::Number\"}"
+        ],
+        "result": "cpp-owned:{\"header\":\"number.hpp\",\"symbol\":\"free_ops::Number\"}",
+        "parameterPassing": [
+          "const-ref"
+        ]
+      }
+    },
+    {
+      "name": "Equal",
+      "symbol": "free_ops::operator==",
+      "noEscape": true,
+      "trustReason": "Reviewed synchronous operators retain no borrowed arguments; value and rvalue parameters transfer ownership and results destroy automatically.",
+      "signature": {
+        "parameters": [
+          "cpp-owned:{\"header\":\"number.hpp\",\"symbol\":\"free_ops::Number\"}",
+          "cpp-owned:{\"header\":\"number.hpp\",\"symbol\":\"free_ops::Number\"}"
+        ],
+        "result": "bool",
+        "parameterPassing": [
+          "const-ref",
+          "const-ref"
+        ]
+      }
+    },
+    {
+      "name": "Zero",
+      "symbol": "free_ops::operator!",
+      "noEscape": true,
+      "trustReason": "Reviewed synchronous operators retain no borrowed arguments; value and rvalue parameters transfer ownership and results destroy automatically.",
+      "signature": {
+        "parameters": [
+          "cpp-owned:{\"header\":\"number.hpp\",\"symbol\":\"free_ops::Number\"}"
+        ],
+        "result": "bool",
+        "parameterPassing": [
+          "const-ref"
+        ]
+      }
+    },
+    {
+      "name": "AddAssign",
+      "symbol": "free_ops::operator+=",
+      "noEscape": true,
+      "trustReason": "Reviewed synchronous operators retain no borrowed arguments; value and rvalue parameters transfer ownership and results destroy automatically.",
+      "signature": {
+        "parameters": [
+          "cpp-owned:{\"header\":\"number.hpp\",\"symbol\":\"free_ops::Number\"}",
+          "u64"
+        ],
+        "result": "void",
+        "parameterPassing": [
+          "ref",
+          "value"
+        ]
+      }
+    },
+    {
+      "name": "TakeXor",
+      "symbol": "free_ops::operator^",
+      "noEscape": true,
+      "trustReason": "Reviewed synchronous operators retain no borrowed arguments; value and rvalue parameters transfer ownership and results destroy automatically.",
+      "signature": {
+        "parameters": [
+          "cpp-owned:{\"header\":\"number.hpp\",\"symbol\":\"free_ops::Number\"}",
+          "cpp-owned:{\"header\":\"number.hpp\",\"symbol\":\"free_ops::Number\"}"
+        ],
+        "result": "cpp-owned:{\"header\":\"number.hpp\",\"symbol\":\"free_ops::Number\"}",
+        "parameterPassing": [
+          "value",
+          "value"
+        ]
+      }
+    },
+    {
+      "name": "Relay",
+      "symbol": "free_ops::operator~",
+      "noEscape": true,
+      "trustReason": "Reviewed synchronous operators retain no borrowed arguments; value and rvalue parameters transfer ownership and results destroy automatically.",
+      "signature": {
+        "parameters": [
+          "cpp-owned:{\"header\":\"number.hpp\",\"symbol\":\"free_ops::Number\"}"
+        ],
+        "result": "cpp-owned:{\"header\":\"number.hpp\",\"symbol\":\"free_ops::Number\"}",
+        "parameterPassing": [
+          "rvalue-ref"
+        ]
+      }
+    },
+    {
+      "name": "Either",
+      "symbol": "free_ops::operator||",
+      "noEscape": true,
+      "trustReason": "Reviewed synchronous operators retain no borrowed arguments; value and rvalue parameters transfer ownership and results destroy automatically.",
+      "signature": {
+        "parameters": [
+          "cpp-owned:{\"header\":\"number.hpp\",\"symbol\":\"free_ops::Number\"}",
+          "u64"
+        ],
+        "result": "bool",
+        "parameterPassing": [
+          "const-ref",
+          "value"
+        ]
+      }
+    },
+    {
+      "name": "Less",
+      "symbol": "operator<",
+      "noEscape": true,
+      "trustReason": "Reviewed synchronous operators retain no borrowed arguments; value and rvalue parameters transfer ownership and results destroy automatically.",
+      "signature": {
+        "parameters": [
+          "cpp-owned:{\"header\":\"number.hpp\",\"symbol\":\"free_ops::Number\"}",
+          "cpp-owned:{\"header\":\"number.hpp\",\"symbol\":\"free_ops::Number\"}"
+        ],
+        "result": "bool",
+        "parameterPassing": [
+          "const-ref",
+          "const-ref"
+        ]
+      }
+    }
+  ]
+}

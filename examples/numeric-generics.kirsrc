@@ -1,0 +1,21 @@
+function add<T extends number = int64>(left: T, right: T = left): T {
+  return left + right
+}
+
+function product<T extends floating>(left: T, right: T): T {
+  return left * right
+}
+
+function sum<T extends number>(initial: T, ...values: Array<T>): T {
+  let total = initial
+  for (const value of values) {
+    total += value
+  }
+  return total
+}
+
+function result(): int64 {
+  const calculate: (left: float32, right: float32) => float32 = add
+  const value = product(calculate(float32(2.0), float32(4.0)), float32(7.0))
+  return value == float32(42.0) ? sum(20, 20, 2) : 0
+}

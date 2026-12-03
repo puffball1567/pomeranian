@@ -1,0 +1,46 @@
+import * as console from "std/console"
+
+type Label = { code: uint16, active: boolean }
+
+function seed(): uint8 {
+  console.log("seed")
+  return 0
+}
+
+function visit(label: string, value: int64): int64 {
+  console.log(label, value)
+  return value
+}
+
+function main(): void {
+  const fixed = [1, 2, 3]
+  const mapped: [3]uint8 = fixed.map((value: int64) => value === 2 ? 42 : 7)
+  const records: [3]Label = fixed.map(value => ({code: 500, active: value === 2}))
+  console.log(mapped[0], mapped[1], mapped[2], records[1].code, records[1].active)
+
+  const values: Array<int64> = [40, 41]
+  const text = "capture with independent string storage"
+  const messages: Array<string> = values.map((value: int64) => value === 40 ? text : "last")
+  const narrow: Array<uint8> = values.map((value, index) => index === 0 ? 42 : 43)
+  console.log(messages.at(0).value, messages.at(1).value, narrow.at(0).value, narrow.at(1).value)
+
+  const left = fixed.reduce((sum: uint8, value: int64, index: int64) => {
+    visit("left", index)
+    if (value === 3) { return 42 }
+    return 7
+  }, seed())
+  const right = values.reduceRight((sum: uint8, value: int64, index: int64) => {
+    visit("right", index)
+    if (value === 40) { return 43 }
+    return 44
+  }, 0)
+  fixed.forEach((value: int64) => visit("fixed", value))
+  values.forEach((value: int64) => visit("dynamic", value))
+
+  let owners: Array<Box<uint8>> = [box(uint8(40)), box(uint8(41))]
+  const before: Array<uint8> = owners.map((value: uint8) => value === 40 ? 8 : 9)
+  const changed = arrayBoxTransform(owners, (value: uint8) => value > 40 ? 42 : 41)
+  const folded = arrayBoxReduce(owners, (sum: uint8, value: uint8) => value > 41 ? value : 7, 0)
+  owners.forEach((value: uint8) => visit("box", int64(value)))
+  console.log(left, right, before.at(0).value, before.at(1).value, changed, folded)
+}

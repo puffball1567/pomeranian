@@ -1,0 +1,29 @@
+function copyState<T extends comparable>(
+  value: { rows: Array<Map<string, T>> }
+): { rows: Array<Map<string, T>> } {
+  return value
+}
+
+function result(): int64 {
+  const original: { rows: Array<Map<string, int64>> } = {
+    rows: [
+      mapSet(new Map<string, int64>(), "value", 20),
+      mapSet(new Map<string, int64>(), "value", 22)
+    ]
+  }
+  let changed = copyState(original)
+  const first = arrayRead(changed.rows, 0).value
+  changed.rows = arrayWrite(changed.rows, 0, mapSet(first, "value", 99)).value
+  if (mapGet(arrayRead(original.rows, 0).value, "value").value != 20) {
+    return 0
+  }
+  if (mapGet(arrayRead(changed.rows, 0).value, "value").value != 99) {
+    return 0
+  }
+  const groups = mapSet(new Map<string, Array<Map<string, int64>>>(), "values", original.rows)
+  let sum = 0
+  for (const table of mapGet(groups, "values").value) {
+    sum += mapGet(table, "value").value
+  }
+  return sum
+}

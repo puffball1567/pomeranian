@@ -1,0 +1,21 @@
+function result(): int64 {
+  let owner = sharedBox(42)
+  const observer = weakBox(owner)
+  let saved = 0
+  for (let i = 0; i < 2; i++) {
+    switch (i) {
+      case 0: {
+        const alias = owner
+        owner = null
+        saved = weakRead(observer).value
+        sharedRead(alias)
+      }
+      break
+      default: {
+        if (weakRead(observer).ok) { return 0 }
+      }
+      break
+    }
+  }
+  return saved
+}

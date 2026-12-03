@@ -1,0 +1,8 @@
+function keep<P, V>(marker: P, value: V): V { return value }
+
+function result(): int64 {
+  const text = keep<int8>(7, "answer")
+  const selected: (marker: int8, value: int64) => int64 = keep<int8>
+  if (text != "answer") { return -1 }
+  return selected(7, 42)
+}

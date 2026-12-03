@@ -1,0 +1,13 @@
+import * as console from "std/console"
+import { print, println } from "std/console"
+
+function main(): void {
+  print("prompt> ")
+  if (!console.flush()) {
+    console.error("stdout flush failed")
+    return
+  }
+  println("こんにちは")
+  console.warn("note")
+  console.flushError()
+}

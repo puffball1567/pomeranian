@@ -1,0 +1,17 @@
+type TextOwner = Box<string>
+
+// @raii(TextOwner)
+function consume(owner: TextOwner): int64 {
+  const saved = owner
+  return boxRead(saved) == "Keep this long string alive through the owning move." ? 41 : 0
+}
+
+function result(): int64 {
+  let total = 0
+  // @raii(Box)
+  {
+    const local = box(1)
+    total = boxRead(local)
+  }
+  return total + consume(box("Keep this long string alive through the owning move."))
+}

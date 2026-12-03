@@ -1,0 +1,37 @@
+import * as console from "std/console"
+
+function tap(label: string, value: int64): uint8 {
+  console.log(label, value)
+  return 42
+}
+
+function main(): void {
+  const fixed = [1, 2]
+  const pair: [4]uint8 = fixed.flatMap(value => [value === 1 ? 41 : 42, 7])
+  const discarded: [0]uint8 = fixed.flatMap((value: int64) => [])
+  const empty: [0]int64 = []
+  const unvisited: [0]uint8 = empty.flatMap(value => [tap("empty", value), 7])
+  console.log(pair[0], pair[1], pair[2], pair[3], len(discarded), len(unvisited))
+
+  const dynamic: Array<int64> = [0, 1, 2]
+  const variable: Array<uint8> = dynamic.flatMap((value, index) => value === 0 ? [] : [tap("dynamic", index), 43])
+  console.log(len(variable), variable.at(0).value, variable.at(3).value)
+
+  const fromFixed: Array<uint8> = flatMap(fixed, value => value === 1 ? [] : [tap("fixed", value)])
+  const nothing: Array<uint8> = dynamic.flatMap((value: int64) => [])
+  const saved: [1]uint8 = [9]
+  const mixed: Array<uint8> = dynamic.flatMap((value: int64) => {
+    if (value === 2) { return [7] }
+    return saved
+  })
+  const known: Array<uint8> = [11, 12]
+  const copied: Array<uint8> = dynamic.flatMap(value => known)
+  console.log(len(fromFixed), fromFixed.at(0).value, len(nothing), mixed.at(0).value, mixed.at(2).value, len(copied))
+
+  const owners: Array<Box<int64>> = [box(1), box(2), box(3)]
+  const label = "captured text with independent storage"
+  const kept: Array<string> = owners.flatMap((value: int64, index: int64) => value === 2 ? [] : [label])
+  const bytes: Array<uint8> = arrayBoxFlatMap(owners, (value: int64) => [3, 4])
+  const total = arrayBoxReduce(owners, (sum: int64, value: int64) => sum + value, 0)
+  console.log(kept.at(0).value, len(kept), bytes.at(0).value, bytes.at(5).value, total)
+}

@@ -1,0 +1,12 @@
+alias Props = { value: int64 };
+
+function MapPair<T, U>(values: [2]T, transform: (item: T) => U): [2]U {
+  return [transform(values[0]), transform(values[1])];
+}
+
+const Card = (props: Props): int64 => props.value * 2;
+const App = (): int64 => {
+  const props: [2]Props = [{ value: 10 }, { value: 11 }];
+  const results = MapPair(props, Card);
+  return results[0] + results[1];
+};

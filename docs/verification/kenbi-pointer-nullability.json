@@ -1,0 +1,129 @@
+{
+  "schemaVersion": 1,
+  "sourceFiles": {
+    "scripts/verify-kenbi-pointer-nullability.py": "ff0a18b28d08224ee19b8ab83d12db0fe8ed73b7ba417314e7ea2be7dfad3c92",
+    "examples/kenbi-checks/pointer-nullability.kirsrc": "3ee6500a25ccd66d7a5e690750c79594e22c9b2ba8012a941fed49b2dd3eff48",
+    "examples/kenbi-checks/returns-into/bindings.json": "d5a5484d1f66e709411f82d9260fee2a3eabc9d691ec4be51d8f58dbba335d4a",
+    "examples/kenbi-checks/returns-into/adapter.hpp": "9e5e2b35412c885a960311fec7558a0dc005ae693563c4d8067dc0419d52e8f8",
+    "examples/kenbi-checks/returns-into/reference.cpp": "8be917c807daefb2ba5ebf2e864517bbb7dedfb177165f1252c38632d1f1336b",
+    "examples/kenbi-checks/counted-import/main.kirsrc": "8a1b9708c481a9a6ff4caf437a87d7daf6842ea67f18822b8ad5e0a304924b0c",
+    "examples/kenbi-checks/counted-import/bindings.json": "47cf397853dbb988c1b18873e15984f7dd178a6b328d7b93e5cc1941ae0f8309",
+    "examples/kenbi-checks/counted-import/adapter.hpp": "61a2d4dc85a0b921fe2fa63510f02481475395d7278930b781c8526410e14cb3",
+    "scripts/verify-kenbi-contracts.py": "37e5f2119d5528fbdff829a33b9785b24455785a2008417c29009f75a283fb58",
+    "scripts/verify-kenbi-returns-into.py": "5b4e8d3f440cfbde042b02c9e391773e33bca5a897cf4774aacda551371baaef",
+    "scripts/verify-bootstrap.py": "9a075aa4e77e335b93d84e23d57d25c29b6e9b11cf99ee7abde7024997c399e2"
+  },
+  "toolSHA256": {
+    "pomec": "3ecbfed1899445239935988d3471c2b83a0b92ffd85c58232513440b02e6d9da",
+    "frontend": "6f5203e45f0e444c3d7ff5cbe1c3e9160f268f70b6d1a85866b5cd5d6a9f38f2",
+    "kenbi": "1ed00b9c43f6697933aa958741b053e92e8494133c7f233bc3dc61ef1403a1b8",
+    "cxx": "31925065812631303cf9af9a30b2f56427d2102667a87a9fb4ba03a306104589"
+  },
+  "kenbiVersion": "kenbi 0.1.3 (Ubuntu clang version 14.0.0-1ubuntu1.1)",
+  "checkedImports": {
+    "Select": {
+      "nonnull": "input",
+      "nullable": true
+    },
+    "SelectEmpty": {
+      "nonnull": null,
+      "nullable": true
+    }
+  },
+  "scope": {
+    "functions": 35,
+    "modeled": 7,
+    "verified": 7,
+    "axes": [
+      "ownership",
+      "bounds",
+      "initialisation",
+      "references"
+    ]
+  },
+  "referenceScope": {
+    "functions": 2,
+    "modeled": 0,
+    "verified": 0,
+    "axes": [
+      "ownership",
+      "bounds",
+      "initialisation",
+      "references"
+    ]
+  },
+  "stdout": "42\n",
+  "memory": [
+    {
+      "mode": "asan-O0",
+      "stdout": "42\n",
+      "exit": 0
+    },
+    {
+      "mode": "asan-O2",
+      "stdout": "42\n",
+      "exit": 0
+    },
+    {
+      "mode": "valgrind-O0",
+      "stdout": "42\n",
+      "exit": 0,
+      "memory": [
+        "in use at exit: 0 bytes in 0 blocks",
+        "total heap usage: 2 allocs, 2 frees, 76,800 bytes allocated",
+        "ERROR SUMMARY: 0 errors from 0 contexts (suppressed: 0 from 0)"
+      ]
+    },
+    {
+      "mode": "valgrind-O2",
+      "stdout": "42\n",
+      "exit": 0,
+      "memory": [
+        "in use at exit: 0 bytes in 0 blocks",
+        "total heap usage: 2 allocs, 2 frees, 76,800 bytes allocated",
+        "ERROR SUMMARY: 0 errors from 0 contexts (suppressed: 0 from 0)"
+      ]
+    },
+    {
+      "mode": "lsan-O2",
+      "status": "skipped",
+      "reason": "LeakSanitizer blocked by ptrace"
+    }
+  ],
+  "optimizedAssemblySHA256": "c6087464649488c35c1d46ad5bbae11961cba316b7a68be9c484c9abc8ac211a",
+  "scalarResultStdout": "42\n",
+  "rejections": [
+    {
+      "case": "wrong-input",
+      "diagnostic": "@nonnull requires the borrowed native pointer"
+    },
+    {
+      "case": "empty-input",
+      "diagnostic": "@nonnull requires a nonempty fixed buffer"
+    },
+    {
+      "case": "unverified-result",
+      "diagnostic": "@nullable requires a checked @returns_into pointer result"
+    },
+    {
+      "case": "source-function",
+      "diagnostic": "@nullable requires import cpp"
+    },
+    {
+      "case": "duplicate-nullable",
+      "diagnostic": "duplicate @nullable annotation"
+    },
+    {
+      "case": "duplicate-nonnull",
+      "diagnostic": "duplicate @nonnull annotation"
+    },
+    {
+      "case": "missing-null-finding",
+      "diagnostic": "nullability control expected only NULL_DEREF on nullable_pointer"
+    },
+    {
+      "case": "ignored-nonnull-marker",
+      "diagnostic": "nullability control expected only NULL_DEREF on nullable_pointer"
+    }
+  ]
+}

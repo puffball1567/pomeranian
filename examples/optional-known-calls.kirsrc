@@ -1,0 +1,19 @@
+function visit(value: int64, copy: int64 = value): void {}
+function visit(value: boolean): void {}
+
+class Events {
+  static visit(value: int64 = 42): void {}
+  static visit(value: boolean): void {}
+}
+
+function result(): int64 {
+  type Local = Events
+  visit?.(7)
+  visit?.(true)
+  Local["visit"]?.()
+  const saved: (value: int64) => void = Local.visit
+  saved?.()
+  const arrow = (value: int64 = 42): void => {}
+  arrow?.()
+  return 42
+}

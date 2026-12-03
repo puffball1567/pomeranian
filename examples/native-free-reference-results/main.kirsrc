@@ -1,0 +1,8 @@
+import cpp { Create, Bump, StaticRead, StaticTake } from "references";
+
+function result(): int64 {
+  let value = Create(uint64(35));
+  const saved = Bump(value, uint64(7));
+  assert(saved == StaticRead(value));
+  return int64(StaticTake(value));
+}

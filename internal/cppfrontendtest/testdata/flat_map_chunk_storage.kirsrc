@@ -1,0 +1,62 @@
+import * as console from "std/console"
+
+function expand(value: int64, index: int64): Array<string> {
+  console.log("expand", value, index)
+  if (value === 0) { return [] }
+  if (value === 1) {
+    return ["alpha payload with independent storage", "beta payload with independent storage"]
+  }
+  return ["gamma payload with independent storage"]
+}
+
+function fixedWords(value: int64): [2]string {
+  if (value === 1) {
+    return ["alpha payload with independent storage", "beta payload with independent storage"]
+  }
+  return ["delta payload with independent storage", "gamma payload with independent storage"]
+}
+
+function bits(value: boolean): Array<boolean> {
+  if (value) { return [true, false] }
+  return []
+}
+
+function fixedBit(value: boolean): [1]boolean {
+  return [!value]
+}
+
+function main(): void {
+  const input: Array<int64> = [0, 1, 2]
+  const text = input.flatMap(expand)
+  console.log(len(text), text.at(0).value, text.at(1).value, text.at(2).value)
+
+  const fixed: Array<string> = flatMap([1, 2], fixedWords)
+  console.log(len(fixed), fixed.at(0).value, fixed.at(2).value, fixed.at(3).value)
+
+  const owners: Array<Box<int64>> = [box(0), box(1), box(2)]
+  const fromOwners = arrayBoxFlatMap(owners, expand)
+  const ownersFixed = owners.flatMap(fixedWords)
+  const sum = arrayBoxReduce(owners, (total: int64, value: int64) => total + value, 0)
+  console.log(len(fromOwners), fromOwners.at(0).value, fromOwners.at(2).value, sum)
+  console.log(len(ownersFixed), ownersFixed.at(1).value, ownersFixed.at(2).value)
+
+  const saved: Array<Array<string>> = [["retained nested payload with independent storage"]]
+  const rows: Array<Array<string>> = input.flatMap((value: int64): Array<Array<string>> => {
+    if (value === 0) { return [] }
+    return saved
+  })
+  const row = rows.at(1).value
+  const original = saved.at(0).value
+  console.log(len(rows), row.at(0).value, original.at(0).value)
+
+  const flags: Array<boolean> = [false, true, false, true]
+  const copiedFlags = flags.flatMap(bits)
+  const fixedFlags = flags.flatMap(fixedBit)
+  const boxedFlags: Array<Box<boolean>> = [box(false), box(true), box(true)]
+  const fromFlagOwners = boxedFlags.flatMap(bits)
+  const empty: [0]boolean = []
+  const noFlags: Array<boolean> = flatMap(empty, fixedBit)
+  console.log(len(copiedFlags), copiedFlags.at(0).value, copiedFlags.at(3).value)
+  console.log(len(fixedFlags), fixedFlags.at(0).value, fixedFlags.at(1).value)
+  console.log(len(fromFlagOwners), fromFlagOwners.at(2).value, fromFlagOwners.at(3).value, len(noFlags))
+}

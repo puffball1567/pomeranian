@@ -1,0 +1,47 @@
+import * as console from "std/console"
+
+function choose(value: int64): boolean {
+  console.log("choose", value)
+  return value === 0
+}
+
+function emptyByte(value: int64): [0]uint8 {
+  console.log("byte", value)
+  return []
+}
+
+function emptyText(value: int64): [0]string {
+  console.log("text", value)
+  return []
+}
+
+function emptyOwning(value: int64): Array<uint8> {
+  console.log("owning", value)
+  return []
+}
+
+function main(): void {
+  const appended = flatMap([0, 1], value => (choose(value) ? [] : emptyByte(value)).concat([7]))
+  console.log(len(appended), appended[0], appended[1])
+
+  const emptyFixed = flatMap([0, 1], value => value === 0 ? [] : emptyByte(value))
+  console.log(len(emptyFixed))
+
+  const input: Array<int64> = [0, 1]
+  const texts = input.flatMap(value => {
+    if (value === 0) { return concat([], []) }
+    return emptyText(value)
+  })
+  console.log(len(texts))
+
+  const dynamic = input.flatMap(value => (value === 0 ? [] : emptyOwning(value)).concat([9]))
+  console.log(len(dynamic), dynamic.at(0).value, dynamic.at(1).value)
+
+  const boxes: Array<Box<int64>> = [box(0), box(1)]
+  const boxed = boxes.flatMap(value => {
+    if (value === 0) { return [] }
+    return emptyByte(value)
+  })
+  const total = arrayBoxReduce(boxes, (sum: int64, value: int64) => sum + value, 0)
+  console.log(len(boxed), total)
+}

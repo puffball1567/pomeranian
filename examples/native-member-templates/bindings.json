@@ -1,0 +1,130 @@
+{
+  "version": 1,
+  "libraries": [
+    {
+      "name": "cell",
+      "functions": [
+        {
+          "name": "Create",
+          "parameters": [
+            {
+              "name": "value",
+              "type": "u64"
+            }
+          ],
+          "result": "cpp-owned:{\"header\":\"cell.hpp\",\"symbol\":\"example::Cell\"}",
+          "contract": {
+            "header": "cell.hpp",
+            "symbol": "example::Cell",
+            "objectOperation": "constructor",
+            "effects": "stateful",
+            "noThrow": true,
+            "noEscape": true,
+            "safety": "trusted",
+            "trustReason": "Reviewed explicit member specializations use synchronous nonescaping values and automatic native owners."
+          }
+        },
+        {
+          "name": "Read",
+          "parameters": [
+            {
+              "name": "self",
+              "type": "cpp-owned:{\"header\":\"cell.hpp\",\"symbol\":\"example::Cell\"}"
+            }
+          ],
+          "result": "u64",
+          "contract": {
+            "header": "cell.hpp",
+            "symbol": "read",
+            "objectOperation": "const-method",
+            "effects": "stateful",
+            "noThrow": true,
+            "noEscape": true,
+            "safety": "trusted",
+            "trustReason": "Reviewed explicit member specializations use synchronous nonescaping values and automatic native owners.",
+            "receiverQualifier": "&",
+            "templateArguments": [
+              "u64"
+            ]
+          }
+        },
+        {
+          "name": "Write",
+          "parameters": [
+            {
+              "name": "self",
+              "type": "cpp-owned:{\"header\":\"cell.hpp\",\"symbol\":\"example::Cell\"}"
+            },
+            {
+              "name": "value",
+              "type": "u64"
+            }
+          ],
+          "result": "void",
+          "contract": {
+            "header": "cell.hpp",
+            "symbol": "write",
+            "objectOperation": "method",
+            "effects": "stateful",
+            "noThrow": true,
+            "noEscape": true,
+            "safety": "trusted",
+            "trustReason": "Reviewed explicit member specializations use synchronous nonescaping values and automatic native owners.",
+            "receiverQualifier": "&",
+            "templateArguments": [
+              "u64"
+            ]
+          }
+        },
+        {
+          "name": "Clone",
+          "parameters": [
+            {
+              "name": "self",
+              "type": "cpp-owned:{\"header\":\"cell.hpp\",\"symbol\":\"example::Cell\"}"
+            }
+          ],
+          "result": "cpp-owned:{\"header\":\"cell.hpp\",\"symbol\":\"example::Cell\"}",
+          "contract": {
+            "header": "cell.hpp",
+            "symbol": "clone",
+            "objectOperation": "const-method",
+            "effects": "stateful",
+            "noThrow": true,
+            "noEscape": true,
+            "safety": "trusted",
+            "trustReason": "Reviewed explicit member specializations use synchronous nonescaping values and automatic native owners.",
+            "receiverQualifier": "&",
+            "templateArguments": [
+              "u64"
+            ]
+          }
+        },
+        {
+          "name": "Take",
+          "parameters": [
+            {
+              "name": "self",
+              "type": "cpp-owned:{\"header\":\"cell.hpp\",\"symbol\":\"example::Cell\"}"
+            }
+          ],
+          "result": "u64",
+          "contract": {
+            "header": "cell.hpp",
+            "symbol": "take",
+            "objectOperation": "method",
+            "effects": "stateful",
+            "noThrow": true,
+            "noEscape": true,
+            "safety": "trusted",
+            "trustReason": "Reviewed explicit member specializations use synchronous nonescaping values and automatic native owners.",
+            "receiverQualifier": "&&",
+            "templateArguments": [
+              "u64"
+            ]
+          }
+        }
+      ]
+    }
+  ]
+}

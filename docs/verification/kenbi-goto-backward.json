@@ -1,0 +1,179 @@
+{
+  "schemaVersion": 1,
+  "sourceFiles": {
+    "scripts/verify-kenbi-goto-backward.py": "b18a17976ac9a47c441bc7f3b8ec62c07c7eb2a7fb03ac70eeb1e77bd54043cb",
+    "examples/kenbi-checks/goto-backward.kirsrc": "3d6d7a8aac2de91e6b8d89b4a6acef1d316d0e69ac6e075d92eab46fd3238c43",
+    "examples/kenbi-checks/goto-backward-reference.cpp": "5538c942d72ad5abce6a5167237560456b6a384b390c0f89a8f29f9b7121cc62",
+    "scripts/verify-kenbi-contracts.py": "37e5f2119d5528fbdff829a33b9785b24455785a2008417c29009f75a283fb58",
+    "scripts/verify-bootstrap.py": "392ecfd35bbd97e59e71c4b2372bf12a9e3bc3251067fc082ad08ea0191cd9f6"
+  },
+  "toolSHA256": {
+    "pomec": "1a03c861e9c73f0593b0b573a3a6a157b156388817d10c831114f4f21cb6e329",
+    "frontend": "19f382091277d24a91d06d1dc5f24c255f8cdaa024741159e4c87e33004a3724",
+    "kenbi": "dd42d7ebf7a7cddcfde6eff76d410eb55c7e9397653de09df501de0cc90ae346",
+    "cxx": "31925065812631303cf9af9a30b2f56427d2102667a87a9fb4ba03a306104589"
+  },
+  "kenbiRevision": "bb924492a246047a574002e8fbdded2153b686ca",
+  "kenbiVersion": "kenbi 0.1.3 (Ubuntu clang version 14.0.0-1ubuntu1.1)",
+  "scope": {
+    "functions": 34,
+    "modeled": 10,
+    "verified": 10,
+    "axes": [
+      "ownership",
+      "bounds",
+      "initialisation"
+    ]
+  },
+  "referenceScope": {
+    "functions": 3,
+    "modeled": 1,
+    "verified": 1,
+    "axes": [
+      "ownership",
+      "bounds",
+      "initialisation"
+    ]
+  },
+  "staticControls": [
+    {
+      "line": 196,
+      "diagnostic": "UNSTRUCTURED_GOTO"
+    },
+    {
+      "line": 208,
+      "diagnostic": "UNSTRUCTURED_GOTO"
+    }
+  ],
+  "shortFileScope": {
+    "functions": 2,
+    "modeled": 0,
+    "verified": 0,
+    "axes": [
+      "ownership",
+      "bounds",
+      "initialisation"
+    ]
+  },
+  "fileMarkers": [
+    "// @kenbi file",
+    "// @spatial file",
+    "// @initcheck file"
+  ],
+  "stdout": "42\n",
+  "memory": [
+    {
+      "mode": "asan-O0",
+      "stdout": "42\n",
+      "exit": 0
+    },
+    {
+      "mode": "asan-O2",
+      "stdout": "42\n",
+      "exit": 0
+    },
+    {
+      "mode": "valgrind-O0",
+      "stdout": "42\n",
+      "exit": 0,
+      "memory": [
+        "in use at exit: 0 bytes in 0 blocks",
+        "total heap usage: 5 allocs, 5 frees, 76,824 bytes allocated",
+        "ERROR SUMMARY: 0 errors from 0 contexts (suppressed: 0 from 0)"
+      ]
+    },
+    {
+      "mode": "valgrind-O2",
+      "stdout": "42\n",
+      "exit": 0,
+      "memory": [
+        "in use at exit: 0 bytes in 0 blocks",
+        "total heap usage: 2 allocs, 2 frees, 76,800 bytes allocated",
+        "ERROR SUMMARY: 0 errors from 0 contexts (suppressed: 0 from 0)"
+      ]
+    },
+    {
+      "mode": "lsan-O2",
+      "status": "skipped",
+      "reason": "LeakSanitizer blocked by ptrace"
+    }
+  ],
+  "frontendMemory": {
+    "exit": 0,
+    "memory": [
+      "in use at exit: 0 bytes in 0 blocks",
+      "ERROR SUMMARY: 0 errors from 0 contexts (suppressed: 0 from 0)"
+    ]
+  },
+  "ordinaryLoopMemory": {
+    "mode": "valgrind-O2",
+    "stdout": "42\n",
+    "exit": 0,
+    "memory": [
+      "in use at exit: 0 bytes in 0 blocks",
+      "total heap usage: 2 allocs, 2 frees, 76,800 bytes allocated",
+      "ERROR SUMMARY: 0 errors from 0 contexts (suppressed: 0 from 0)"
+    ]
+  },
+  "rejections": [
+    {
+      "case": "function",
+      "diagnostic": "@goto_backward requires a top-level while"
+    },
+    {
+      "case": "nested",
+      "diagnostic": "@goto_backward requires a top-level while"
+    },
+    {
+      "case": "duplicate-loop",
+      "diagnostic": "@goto_backward requires one plain top-level while loop"
+    },
+    {
+      "case": "break",
+      "diagnostic": "no jumps targeting the marked loop"
+    },
+    {
+      "case": "continue",
+      "diagnostic": "no jumps targeting the marked loop"
+    },
+    {
+      "case": "wrong-control-line",
+      "diagnostic": "Kenbi omitted an unmarked back edge finding"
+    }
+  ],
+  "frontendPreBuild": {
+    "sourceFiles": 219,
+    "functionNameEntries": 710,
+    "red": 0
+  },
+  "standaloneLeakSanitizer": {
+    "mode": "lsan-O2",
+    "stdout": "42\n",
+    "stderr": "",
+    "exit": 0,
+    "generatedSHA256": "3109eb1a6dabfd4375f576ab0ad6109da659c585ecd62070ada5bca2d1595335",
+    "binarySHA256": "7fa47dd14284efb2756c54586fc3fe958bad19895de21a2d57366931f23e9c09"
+  },
+  "regressionCommands": {
+    "passed": [
+      "compiler",
+      "workflow",
+      "adopts",
+      "returns-into",
+      "reference-contracts"
+    ],
+    "redRejections": [
+      "legacy-stdout",
+      "cpp-stdout",
+      "kir-file",
+      "cpp-header",
+      "cabi-header",
+      "assembly",
+      "build",
+      "check",
+      "run",
+      "test"
+    ],
+    "allAxisAcceptance": "kenbi positive control passed; 1 translation units: memoryFunctions=0 verified=0 red=0; ownership,bounds,initialisation,locks,taggedUnions,references scope=file for 1 units/21 reported function-name entries"
+  }
+}

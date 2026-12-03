@@ -1,0 +1,15 @@
+import {encodeBase64, decodeBase64, encodeBase64Url, decodeBase64Url} from "std/text"
+
+function result(): int64 {
+  const encoded = encodeBase64("40\0+2")
+  assert(encoded.ok && encoded.value == "NDAAKzI=")
+  const decoded = decodeBase64(encoded.value)
+  assert(decoded.ok && decoded.value == "40\0+2")
+  const url = encodeBase64Url("\xff")
+  assert(url.ok && url.value == "_w")
+  assert(decodeBase64Url(url.value).value == "\xff")
+  assert(!"Zh==".decodeBase64().ok)
+  assert(!"Zh".decodeBase64Url().ok)
+  assert(!"Zg==".decodeBase64Url().ok)
+  return parseInteger<int64>("NDI=".decodeBase64().value).value
+}

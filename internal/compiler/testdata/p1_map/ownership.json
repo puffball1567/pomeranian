@@ -1,0 +1,52 @@
+{
+  "version": 1,
+  "profile": "P1",
+  "types": {},
+  "functions": {
+    "NewValues": {
+      "results": ["owned"]
+    },
+    "Put": {
+      "params": { "values": "borrow" }
+    },
+    "CopyRead": {
+      "params": { "values": "copy" }
+    },
+    "Consume": {
+      "params": { "values": "transfer" }
+    },
+    "Lookup": {
+      "params": { "values": "borrow" }
+    },
+    "Delete": {
+      "params": { "values": "borrow" }
+    },
+    "Clear": {
+      "params": { "values": "borrow" }
+    },
+    "NewScores": {
+      "results": ["owned"]
+    },
+    "Score": {
+      "params": { "values": "borrow" }
+    },
+    "RangeChecksum": {
+      "params": { "values": "borrow" }
+    },
+    "RangeKeys": {
+      "params": { "values": "borrow" }
+    },
+    "RangeValues": {
+      "params": { "values": "borrow" }
+    },
+    "RangeNil": {
+      "params": { "values": "borrow" }
+    },
+    "RangeAssign": {
+      "params": { "values": "borrow" }
+    },
+    "ArrayLookup": {
+      "params": { "values": "borrow" }
+    }
+  }
+}

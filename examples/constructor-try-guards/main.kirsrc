@@ -1,0 +1,32 @@
+class CheckedReading {
+  value: int64;
+  label: string;
+
+  constructor(input: int64) {
+    try {
+      if (input >= 0) {
+        const scoped = box(input + 1);
+        this.value = boxRead(scoped);
+        this.label = "accepted-abcdefghijklmnopqrstuvwxyzABCDEFGHIJKLMNOPQRSTUVWXYZ0123456789";
+      } else {
+        throw input;
+      }
+      this.value += 1;
+      this.label += "!";
+    } catch (code) {
+      this.value = 42;
+      this.label = "recovered-abcdefghijklmnopqrstuvwxyzABCDEFGHIJKLMNOPQRSTUVWXYZ0123456789" + formatInteger(code);
+    }
+  }
+}
+
+function result(): int64 {
+  let value = new CheckedReading(-7);
+  const saved = value;
+  const original = value.label;
+  value.label += "!";
+  assert(saved.label == original);
+  assert(value.label == original + "!");
+  assert(new CheckedReading(40).value == 42);
+  return saved.value;
+}

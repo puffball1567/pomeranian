@@ -1,0 +1,16 @@
+import cpp { Make, Add, Finish, Clone, Read } from "builder";
+
+type Builder = CppObject<"builder.hpp", "example::Builder">;
+type Packet = CppObject<"builder.hpp", "example::Packet">;
+
+function Complete(builder: Builder): Packet {
+  return Finish(builder);
+}
+
+function result(): int64 {
+  let builder = Make(uint64(20));
+  Add(builder, uint64(22));
+  const packet = Complete(builder);
+  const independent = Clone(packet);
+  return int64(Read(independent));
+}

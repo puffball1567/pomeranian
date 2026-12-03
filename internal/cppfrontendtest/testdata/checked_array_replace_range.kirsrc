@@ -1,0 +1,109 @@
+import cpp { Traceuint64 as Trace, Tracestring as TraceBytes } from "output";
+
+type Numbers = Array<int64>;
+type Replacement = {ok: boolean, value: Numbers};
+
+function Flag(value: boolean): void { Trace(value ? uint64(1) : uint64(0)); }
+
+function Encode(values: Numbers): uint64 {
+  let code: uint64 = 0;
+  for (const item of values) { code = code * uint64(64) + uint64(item); }
+  return code;
+}
+
+function Exchange<T extends comparable, S extends integer, C extends integer>
+    (values: Array<T>, start: S, count: C, items: Array<T>): {ok: boolean, rest: Array<T>, value: Array<T>} {
+  return values.exchangeRange(start, count, items);
+}
+
+function Compare(start: int64, count: int64, items: Numbers): void {
+  const original: Numbers = [10, 20, 30, 40];
+  const exchanged = Exchange(original, start, count, items);
+  const replaced = original["replaceRange"](start, count, items);
+  Flag(exchanged.ok);
+  Trace(uint64(exchanged.value.length));
+  Trace(Encode(exchanged.value));
+  Trace(uint64(exchanged.rest.length));
+  Trace(Encode(exchanged.rest));
+  Flag(replaced.ok);
+  Trace(uint64(replaced.value.length));
+  Trace(Encode(replaced.value));
+  Trace(Encode(original));
+}
+
+function Evaluate(start: int64, count: int64): void {
+  Compare(start, count, []);
+  Compare(start, count, [1, 2]);
+  Compare(start, count, [1, 2, 3, 4, 5]);
+}
+
+function Bits(values: Array<boolean>): uint64 {
+  let code: uint64 = 1;
+  for (const flag of values) { code = code * uint64(2) + (flag ? uint64(1) : uint64(0)); }
+  return code;
+}
+
+function ReadBits(): Array<boolean> { return [true, false, false]; }
+
+function Values(): void {
+  const bits: Array<boolean> = [true, false, true, false];
+  const replaced = bits.replaceRange(uint8(1), int16(2), [false, true, true]);
+  const exchanged = arrayExchangeRange(bits, uint16(1), uint32(3), ReadBits());
+  Flag(replaced.ok);
+  Trace(Bits(replaced.value));
+  Flag(exchanged.ok);
+  Trace(Bits(exchanged.value));
+  Trace(Bits(exchanged.rest));
+  Trace(Bits(bits));
+  Flag(bits.replaceRange(4, uint64(18446744073709551615), []).ok);
+  Flag(bits.exchangeRange(uint64(18446744073709551615), 0, []).ok);
+
+  const words: Array<Array<string>> = [["old\0\xff-01234567890123456789"], ["tail"]];
+  const swapped = arrayExchangeRange(words, 0, 1, [["new\x80-01234567890123456789"]]);
+  Flag(swapped.ok);
+  TraceBytes(swapped.value.read(0).value.atOr(0, ""));
+  TraceBytes(words.read(0).value.atOr(0, ""));
+  TraceBytes(swapped.rest.read(0).value.atOr(0, ""));
+  TraceBytes(swapped.rest.read(1).value.atOr(0, ""));
+
+  const empty: Replacement = arrayReplaceRange([], 0, 0, []);
+  Flag(empty.ok);
+  Trace(uint64(empty.value.length));
+  const prefix: Numbers = [7];
+  let self: Numbers = [10, 20, 30, 40];
+  self = self.replaceRange(1, 2, self).value;
+  Trace(Encode(self));
+  self = arrayReplaceRange(self, 0, 2, [8, ...prefix]).value;
+  Trace(Encode(self));
+  self = self.exchangeRange(2, 2, []).rest;
+  Trace(Encode(self));
+}
+
+function Source(): Numbers { Trace(70); return [42, 7]; }
+function Start(start: int64): int64 { Trace(80); return start; }
+function Count(count: int64): int64 { Trace(90); return count; }
+function Segment(): Numbers { Trace(91); return [1, 2, 3]; }
+
+function Effects(): void {
+  const hit = Source().exchangeRange(Start(0), Count(1), Segment());
+  Flag(hit.ok);
+  Trace(Encode(hit.value));
+  Trace(Encode(hit.rest));
+  const miss = Source().replaceRange(Start(2), Count(1), Segment());
+  Flag(miss.ok);
+  Trace(Encode(miss.value));
+  Source().replaceRange(Start(-1), Count(0), Segment());
+}
+
+function result(): int64 {
+  for (let start: int64 = -6; start <= 6; start += 1) {
+    for (let count: int64 = -6; count <= 6; count += 1) { Evaluate(start, count); }
+  }
+  Evaluate(-9223372036854775808, 0);
+  Evaluate(9223372036854775807, 0);
+  Evaluate(0, -9223372036854775808);
+  Evaluate(0, 9223372036854775807);
+  Values();
+  Effects();
+  return 42;
+}

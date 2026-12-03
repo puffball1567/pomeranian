@@ -1,0 +1,32 @@
+package cppfrontendtest
+
+import (
+	"bytes"
+	"fmt"
+	"go-to-nim/internal/sourcecompiler"
+	"go-to-nim/kir"
+	"testing"
+)
+
+func TestCPPFrontendBorrowedInferencePreflight(t *testing.T) {
+	for i, s := range append([]string{borrowedInferenceSource(), borrowedInferenceScalar}, borrowedInferenceShapes()...) {
+		t.Run(fmt.Sprint(i), func(t *testing.T) {
+			m := standardTextModule(t, map[string]string{"main.kirsrc": s}, "main.kirsrc", sourcecompiler.Options{})
+			data, _, err := kir.Encode(m)
+			if err != nil {
+				t.Fatal(err)
+			}
+			n, err := kir.Decode(data)
+			if err != nil {
+				t.Fatal(err)
+			}
+			again, _, err := kir.Encode(n)
+			if err != nil || !bytes.Equal(data, again) {
+				t.Fatal("inferred borrowed callback transport", err)
+			}
+			if _, err := kir.EmitCPP(n); err != nil {
+				t.Fatal(err)
+			}
+		})
+	}
+}

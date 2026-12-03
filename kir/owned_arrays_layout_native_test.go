@@ -1,0 +1,58 @@
+package kir
+
+import "testing"
+
+// Exercise the KIR backend independently of source parsing, including the two
+// rotate directions, signed-minimum lengths and maximum unsigned lengths.
+func TestOwnedArrayLayoutNativeSafety(t *testing.T) {
+	m := ownedArrayModule()
+	for _, item := range []struct{ op, symbol string }{
+		{"dynamic-box-swap", "layout_swap"},
+		{"dynamic-box-move", "layout_move"},
+		{"dynamic-box-clear", "layout_clear"},
+		{"dynamic-box-truncate", "layout_cut"},
+		{"dynamic-box-truncate", "layout_cut_unsigned"},
+	} {
+		f := ownedArrayLayoutModule(item.op).Functions[3]
+		f.Name, f.Symbol = item.symbol, item.symbol
+		for i := 1; i < len(f.Body[0].Value.Arguments); i++ {
+			typ := TypeI64
+			if item.symbol == "layout_cut_unsigned" {
+				typ = TypeU64
+			}
+			name := "a"
+			if i == 2 {
+				name = "b"
+			}
+			f.Parameters = append(f.Parameters, Value{Name: name, Type: typ})
+			f.Body[0].Value.Arguments[i] = ownedVar(name, typ)
+		}
+		m.Functions = append(m.Functions, f)
+	}
+	cpp, err := EmitCPP(m)
+	if err != nil {
+		t.Fatal(err)
+	}
+	cpp = append(cpp, []byte(`
+#include <cstdio>
+int main(){for(std::int64_t n=0;n<128;++n){
+ std::vector<kir_owned_scalar<std::int64_t>> xs;
+ for(std::int64_t i=0;i<5;++i)xs.emplace_back(n+i);
+ if(!layout_swap(xs,0,4)||!layout_move(xs,4,1))return 1;
+ if(xs.at(0).read()!=n+4||xs.at(1).read()!=n||xs.at(4).read()!=n+3)return 2;
+ if(!layout_move(xs,1,4)||xs.at(4).read()!=n)return 3;
+ if(!layout_swap(xs,2,2)||!layout_move(xs,1,1))return 4;
+ if(layout_swap(xs,-1,0)||layout_move(xs,0,5))return 5;
+ if(layout_cut(xs,std::numeric_limits<std::int64_t>::min()))return 6;
+ if(layout_cut_unsigned(xs,std::numeric_limits<std::uint64_t>::max()))return 7;
+ if(!layout_cut(xs,5)||xs.size()!=5)return 8;
+ if(!layout_cut(xs,3)||xs.size()!=3)return 9;
+ if(layout_clear(xs)!=3||layout_clear(xs)!=0||!xs.empty())return 10;
+ if(!layout_cut_unsigned(xs,0)||layout_swap(xs,0,0)||layout_move(xs,0,0))return 11;
+ }std::puts("ok");}
+// @kenbi file-wide ownership checking; no declaration follows this marker.
+// @spatial
+// @initcheck
+`)...)
+	runForeignNativeMatrix(t, cpp, "", []byte("ok\n"))
+}

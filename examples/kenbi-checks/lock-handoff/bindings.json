@@ -1,0 +1,42 @@
+{
+  "version": 1,
+  "libraries": [
+    {
+      "name": "checked",
+      "functions": [
+        {
+          "name": "Sum",
+          "parameters": [{"name": "values", "type": "array:4:u64"}],
+          "result": "u64",
+          "contract": {
+            "header": "adapter.hpp",
+            "symbol": "sum_counter",
+            "effects": "stateful",
+            "noThrow": true,
+            "safety": "trusted",
+            "trustReason": "The adapter confines the counter and its lock to the caller frame.",
+            "parameterPassing": ["const-buffer"],
+            "noEscape": true,
+            "borrowParameter": "input"
+          }
+        },
+        {
+          "name": "Empty",
+          "parameters": [{"name": "values", "type": "array:0:u64"}],
+          "result": "u64",
+          "contract": {
+            "header": "adapter.hpp",
+            "symbol": "sum_counter",
+            "effects": "stateful",
+            "noThrow": true,
+            "safety": "trusted",
+            "trustReason": "The adapter confines the counter and its lock to the caller frame.",
+            "parameterPassing": ["const-buffer"],
+            "noEscape": true,
+            "borrowParameter": "input"
+          }
+        }
+      ]
+    }
+  ]
+}

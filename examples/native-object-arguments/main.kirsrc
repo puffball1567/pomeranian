@@ -1,0 +1,15 @@
+import cpp { Make, Read, Copy, Same, Snapshot, Restore } from "cells";
+type Cell = CppObject<"cells.hpp", "example::Cell">;
+
+function CopyInto(target: Cell, source: Cell): void {
+  Copy(target, source);
+}
+
+function result(): int64 {
+  const source = Make(uint64(42));
+  let target = Make(uint64(1));
+  CopyInto(target, source);
+  const snapshot = Snapshot(target);
+  Restore(snapshot, target);
+  return Same(target, target) && !Same(source, target) ? int64(Read(target)) : int64(0);
+}

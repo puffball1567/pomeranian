@@ -1,0 +1,18 @@
+function span<T extends number>(left: T, right: T): [2]T {
+  return [min(left, right), max(left, right)]
+}
+
+function rounded<T extends floating = float64>(value: T): T {
+  return round(value)
+}
+
+function width<T extends unsignedInteger>(value: T): int64 {
+  return countLeadingZeros(value) + countTrailingZeros(value)
+}
+
+function result(): int64 {
+  const values = span(20, 42)
+  const calculate: (value: float32) => float32 = rounded
+  return calculate(float32(41.5)) == float32(42.0)
+    && width(uint8(0)) == 16 && values[0] == 20 ? values[1] : 0
+}

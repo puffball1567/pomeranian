@@ -1,0 +1,31 @@
+{
+  "version": 1,
+  "library": "counter",
+  "header": "counter.hpp",
+  "functions": [
+    {
+      "name": "Create",
+      "symbol": "demo::Counter::Counter",
+      "noEscape": true,
+      "trustReason": "Reviewed nothrow move-only counter with automatic private storage."
+    },
+    {
+      "name": "Has",
+      "symbol": "demo::Counter::has",
+      "noEscape": true,
+      "trustReason": "Reviewed synchronous presence observation with no retained references."
+    },
+    {
+      "name": "Read",
+      "symbol": "demo::Counter::read",
+      "noEscape": true,
+      "trustReason": "Reviewed checked read with no retained references."
+    },
+    {
+      "name": "Add",
+      "symbol": "demo::Counter::add",
+      "noEscape": true,
+      "trustReason": "Reviewed checked update with no retained references."
+    }
+  ]
+}

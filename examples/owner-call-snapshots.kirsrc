@@ -1,0 +1,10 @@
+class Counter {
+  owner: Box<int64>
+  Read(): int64 { return boxRead(this.owner); }
+  Put(next: int64): void { boxWrite(this.owner, next); }
+}
+function result(): int64 {
+  let counter = new Counter(box(41));
+  counter.Put(counter.Read() + 1);
+  return counter.Read();
+}

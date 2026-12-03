@@ -1,0 +1,18 @@
+class Totals {
+  bias: int64
+  sum(head: int64 = this.bias, ...values: Array<int64>): int64 {
+    let total = head
+    for (const value of values) { total += value }
+    return total
+  }
+  static collect<T>(head: T, ...values: Array<T>): Array<T> {
+    return [head, ...values]
+  }
+}
+
+function result(): int64 {
+  const totals = new Totals(30)
+  assert(totals.sum() == 30)
+  const values = Totals.collect<int64>(5, 7)
+  return totals.sum(30, ...values)
+}

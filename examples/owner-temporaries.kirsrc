@@ -1,0 +1,8 @@
+function Increment(p: Box<int64>, amount: int64): int64 {
+  boxWrite(p, boxRead(p) + amount);
+  return boxRead(p);
+}
+
+function result(): int64 {
+  return Increment(box(40), boxRead(box(2)));
+}

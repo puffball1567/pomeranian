@@ -1,0 +1,37 @@
+class Reading {
+  value: int64;
+
+  constructor(input: int64) {
+    if (input > 0) {
+      let total = 0;
+      for (let index = 0; index < 3; index++) {
+        switch (index) {
+          case 0:
+            total += input;
+            break;
+          case 1:
+            total += 2;
+            continue;
+          default:
+            total += 3;
+        }
+        total += 1;
+      }
+      this.value = total;
+    } else {
+      let total = 0;
+      switch (input) {
+        case 0:
+          total = 42;
+          break;
+        default:
+          total = 0;
+      }
+      this.value = total;
+    }
+  }
+}
+
+function result(): int64 {
+  return new Reading(35).value;
+}

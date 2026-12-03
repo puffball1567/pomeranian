@@ -1,0 +1,41 @@
+class Inspector {
+  expected: int64
+  verify(head: int64 = this.expected, ...values: Array<int64>): Array<int64> {
+    assert(head == this.expected)
+    for (const value of values) { assert(value == head) }
+    return values
+  }
+  static collect<T extends comparable>(head: T, ...values: Array<T>): Array<T> {
+    for (const value of values) { assert(value == head) }
+    return [head, ...values]
+  }
+}
+
+function verifyValue<T extends comparable>(this: T, value: T = this): void {
+  assert(value == this)
+}
+
+function same<T extends comparable>(head: T, ...values: Array<T>): void {
+  for (const value of values) { assert(value == head) }
+}
+
+function check(value: int64): void { assert(value == 7) }
+
+class Slot {
+  action: (value: int64) => void
+  get computed(): (value: int64) => void { return this.action }
+}
+
+function result(): int64 {
+  const inspector = new Inspector(7)
+  const values: Array<int64> = [7, 7]
+  inspector.verify?.()
+  inspector.verify?.(7, ...values)
+  Inspector.collect<int64>?.(7, ...values)
+  same?.(7, ...values)
+  const value: int64 = 7
+  value.verifyValue?.()
+  new Slot(check).computed?.(7)
+  new Slot(null).action?.(7)
+  return 42
+}

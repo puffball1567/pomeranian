@@ -1,0 +1,28 @@
+class Reading {
+  value: int64;
+  label: string;
+
+  constructor(input: int64) {
+    try {
+      this.label = "pending-abcdefghijklmnopqrstuvwxyzABCDEFGHIJKLMNOPQRSTUVWXYZ0123456789\0\xff";
+      if (input < 0) {
+        throw input;
+      }
+      this.value = input + 1;
+      this.label += "ok";
+    } catch (code) {
+      this.label = "caught-abcdefghijklmnopqrstuvwxyzABCDEFGHIJKLMNOPQRSTUVWXYZ0123456789\0\xff" + formatInteger(code);
+      this.value = 42;
+    }
+  }
+}
+
+function result(): int64 {
+  let value = new Reading(-7);
+  const original = value.label;
+  const saved = value;
+  value.label += "!";
+  assert(saved.label == original);
+  assert(value.label == original + "!");
+  return saved.value;
+}

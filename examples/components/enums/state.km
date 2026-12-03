@@ -1,0 +1,3 @@
+enum State: uint16 { Empty, Ready = 41, Complete }
+alias Props = { state: State, advance: (value: State) => State };
+function Next(value: State): State { return min(value + 1, State.Complete); }

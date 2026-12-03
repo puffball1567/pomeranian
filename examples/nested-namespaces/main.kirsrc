@@ -1,0 +1,21 @@
+namespace Geometry {
+  function offset(value: int64): int64 {
+    return value + 2;
+  }
+
+  namespace Point {
+    function coordinate(value: int64): int64 {
+      return offset(value);
+    }
+  }
+}
+
+namespace Geometry.Point {
+  function answer(): int64 {
+    return coordinate(40);
+  }
+}
+
+function result(): int64 {
+  return Geometry.Point.answer();
+}

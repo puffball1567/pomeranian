@@ -1,0 +1,14 @@
+function plus(this: int64, step: int64 = 2, ...values: Array<int64>): int64 {
+  let total = this + step
+  for (const value of values) { total += value }
+  return total
+}
+
+function result(): int64 {
+  let original: int64 = 30
+  const saved = original.plus
+  const alias = saved
+  original = 0
+  alias?.()
+  return (alias)(5, ...[3, 4])
+}

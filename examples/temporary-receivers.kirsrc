@@ -1,0 +1,14 @@
+class Cell {
+  owner: Box<int64>
+  Read(): int64 { return boxRead(this.owner); }
+  Replace(next: Box<int64>, before: int64 = this.Read()): int64 {
+    this.owner = next;
+    return before + this.Read();
+  }
+}
+function makeCell(value: int64): Cell {
+  return new Cell(box(value));
+}
+function result(): int64 {
+  return makeCell(20).Replace(box(22));
+}

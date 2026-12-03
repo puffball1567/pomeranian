@@ -1,0 +1,15 @@
+alias Props = { value: int64, offset: int64 };
+alias View = { total: int64, visible: boolean };
+
+const Card = (props: Props): View => ({
+  total: props.value * 2 + props.offset,
+  visible: true
+});
+
+const App = (): int64 => {
+  const measure = (view: View): int64 => {
+    if (view.visible) { return view.total; }
+    return 0;
+  };
+  return measure(Card({ offset: 2, value: 20 }));
+};

@@ -1,0 +1,5 @@
+import { Id } from "./api";
+const Offset: int64 = 13;
+function hidden(value: int64): int64 { return value + Offset; }
+export function Shared(value: int64): int64 { return hidden(Id(value)); }
+export function Right(value: int64): int64 { return Shared(value); }

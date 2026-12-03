@@ -1,0 +1,201 @@
+{
+  "schemaVersion": 1,
+  "platform": "linux/amd64",
+  "tools": {
+    "clang": "14.0.0",
+    "gcc": "11.4.0",
+    "go": "1.26.10",
+    "valgrind": "3.18.1"
+  },
+  "kenbi": {
+    "revision": "3c168d25d2c67392883c91e215f1eb905cb1f3fe",
+    "priorVerifiedRevision": "b2b71d60c0f997efdb4ea032b45048e22dbf8558",
+    "version": "kenbi 0.2.0 (Ubuntu clang version 14.0.0-1ubuntu1.1)",
+    "buildSource": "committed archive, release mode",
+    "sha256": "03e0924db37e49c976ba22abcbac30826b83e218aa7f325df1f93c33c7366502",
+    "frontend": {
+      "translationUnits": 230,
+      "functionNameEntries": 755,
+      "red": 0,
+      "checkedAxes": [
+        "ownership",
+        "bounds",
+        "initialisation"
+      ]
+    },
+    "generated": {
+      "functionNameEntries": 72,
+      "checkedAxes": {
+        "ownership": {
+          "mode": "file",
+          "checked": 72,
+          "unchecked": []
+        },
+        "bounds": {
+          "mode": "file",
+          "checked": 72,
+          "unchecked": []
+        },
+        "initialisation": {
+          "mode": "file",
+          "checked": 72,
+          "unchecked": []
+        }
+      },
+      "modeledMemoryFunctions": 8,
+      "verifiedMemoryFunctions": 8,
+      "red": 0,
+      "unsafeVouches": 0
+    },
+    "handwritten": {
+      "functionNameEntries": 18,
+      "checkedAxes": {
+        "ownership": {
+          "mode": "file",
+          "checked": 18,
+          "unchecked": []
+        },
+        "bounds": {
+          "mode": "file",
+          "checked": 18,
+          "unchecked": []
+        },
+        "initialisation": {
+          "mode": "file",
+          "checked": 18,
+          "unchecked": []
+        }
+      },
+      "modeledMemoryFunctions": 0,
+      "verifiedMemoryFunctions": 0,
+      "red": 0,
+      "unsafeVouches": 0
+    }
+  },
+  "artifacts": {
+    "pomec": "a08a755f19db805a55437f4172881a20d5a8f5566caa17f93410ab50a63e3293",
+    "snapshot/frontend": "59a53bd76f96cb906bb77659337ad047b21f48b2f1da7ea909bcbb2c1620c377",
+    "snapshot/manifest.json": "4ff8b5d2a15cb5d84d5e1cca20711d0703e65aed30c95b9eb8c8b2e0b833a402",
+    "generated.cpp": "9c66ab10f1a958478de71fbabda8cd774380077844117c470c4e39a36113ee01"
+  },
+  "fixtures": {
+    "array_set_ops.kirsrc": "f43a09ca3cbbf72c341a7f98e1eae3470a91089f75913ac2c61aea24ba3c92e8",
+    "array_set_ops_reference.cpp": "1452e96c5452ab012355f74531fa08b0ba6f0adabe2aa312cfdb438091f8ef2e",
+    "optional_calls.hpp": "f4659fa51bf2cec87deb854563142c77b6b7ac90437b307701b6b42d97a8ffb0"
+  },
+  "differential": {
+    "inputPairs": 64,
+    "outputFields": 512,
+    "invalidSourceForms": 10,
+    "referenceOutputSHA256": "6545526f60822eaf4b40de46a1283cba490ca1ee9b9e8bcbdc17bb4c5bbbdb77",
+    "inSandboxLSan": "skipped on ptrace diagnostic",
+    "standaloneLSan": "passed outside sandbox",
+    "runs": {
+      "asan-O0": {
+        "outputSHA256": "6545526f60822eaf4b40de46a1283cba490ca1ee9b9e8bcbdc17bb4c5bbbdb77"
+      },
+      "asan-O2": {
+        "outputSHA256": "6545526f60822eaf4b40de46a1283cba490ca1ee9b9e8bcbdc17bb4c5bbbdb77"
+      },
+      "memcheck-O0": {
+        "outputSHA256": "6545526f60822eaf4b40de46a1283cba490ca1ee9b9e8bcbdc17bb4c5bbbdb77",
+        "allocations": 3420,
+        "frees": 3420,
+        "allocatedBytes": 180516,
+        "liveBytes": 0,
+        "errors": 0
+      },
+      "memcheck-O2": {
+        "outputSHA256": "6545526f60822eaf4b40de46a1283cba490ca1ee9b9e8bcbdc17bb4c5bbbdb77",
+        "allocations": 3420,
+        "frees": 3420,
+        "allocatedBytes": 180516,
+        "liveBytes": 0,
+        "errors": 0
+      },
+      "lsan": {
+        "outputSHA256": "6545526f60822eaf4b40de46a1283cba490ca1ee9b9e8bcbdc17bb4c5bbbdb77"
+      },
+      "feature-build": {
+        "outputSHA256": "6545526f60822eaf4b40de46a1283cba490ca1ee9b9e8bcbdc17bb4c5bbbdb77"
+      },
+      "feature-run": {
+        "outputSHA256": "6545526f60822eaf4b40de46a1283cba490ca1ee9b9e8bcbdc17bb4c5bbbdb77"
+      }
+    }
+  },
+  "allocationProbe": {
+    "inputElements": 128,
+    "optimization": "O0",
+    "output": 11,
+    "sourceSHA256": "2ee49d79257e4becf31b6e6d37aeee8ab9610d3569704339610f9a151efc5c22",
+    "allocationsRemoved": 516,
+    "allocationReductionPercent": 77.7,
+    "runs": {
+      "borr": {
+        "cppSHA256": "159a1ee4021e3dd47e3e005d4794aea1b04169caceb70be4c59ae0cd4bb26c50",
+        "allocations": 148,
+        "frees": 148,
+        "allocatedBytes": 91532,
+        "liveBytes": 0,
+        "errors": 0
+      },
+      "copy": {
+        "cppSHA256": "96c014ee7edabb4d9485bc9fb67e4880416274f7c5d2283fd8ee059aa62fcdc5",
+        "allocations": 664,
+        "frees": 664,
+        "allocatedBytes": 131980,
+        "liveBytes": 0,
+        "errors": 0
+      }
+    }
+  },
+  "commands": {
+    "feature": [
+      "emit",
+      "check",
+      "build",
+      "run"
+    ],
+    "smokeExamples": [
+      "quickstart",
+      "modules",
+      "native-strings"
+    ],
+    "nativeRunChecks": 8,
+    "redRejections": [
+      "legacy-stdout",
+      "cpp-stdout",
+      "kir-file",
+      "cpp-header",
+      "cabi-header",
+      "assembly",
+      "build",
+      "check",
+      "run",
+      "test"
+    ],
+    "reportRejections": {
+      "missing-report": [
+        "check",
+        "build",
+        "run"
+      ],
+      "unsafe-vouch": [
+        "check",
+        "build",
+        "run"
+      ]
+    },
+    "smokeReportSHA256": {
+      "commands.json": "d5ed53a5c521252490b92c1572195c602892ae66d9113d12c8f61ed7ec9a3a97",
+      "native-build.json": "e54ffa323039d55ffe3c875494a08515d85385c3ed6f32e822278d90c99eb7c7"
+    }
+  },
+  "regressions": {
+    "frontend.log": "7bb8d5d7c3eb0c282ecceb7db0a62f6dfd21b30d31e9c8b147bc47d92c388082",
+    "kir-final.log": "f440277650671a205510d83c7f1c8db7f65d3ddd2ea570e64c65348b8bf193cf",
+    "go-final.log": "34cab9bbd85330ef4c377c8094e727d6e1b57df47bdb6e197a92b0dbab5785fe",
+    "cmake.log": "4a9f9c8e880600c4d27090eea7c58c409945e890b0f736cc7ae28cbbc8e24204"
+  }
+}

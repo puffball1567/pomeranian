@@ -1,0 +1,33 @@
+// @must_use
+// @invariant(value >= 2)
+function scale(value: int64): int64 {
+  return value * 2;
+}
+
+// @invariant(input >= 2)
+// @invariant(offset >= 0)
+function forward(offset: int64, input: int64): int64 {
+  return scale(input) + offset;
+}
+
+// @must_use
+function status(value: int64 = 21): int64 {
+  if (value >= 2) {
+    return forward(0, value);
+  }
+  return forward(0, 2);
+}
+
+function signal(value: int64): void {
+  throw value;
+}
+
+// @nothrow
+function result(): int64 {
+  try {
+    signal(status());
+    return 0;
+  } catch (error) {
+    return status(0) == 4 ? error : 0;
+  }
+}

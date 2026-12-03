@@ -1,0 +1,49 @@
+alias Unary = (value: int64) => int64;
+alias Props = { value: int64, callback: Unary };
+alias Group = { rows: [2]Props };
+function Add(x: int64): int64 { return x + 3; }
+const Double = (x: int64): int64 => x * 2;
+function Choose(x:int64):Unary { if((x&1)==0){return Add;}return Double; }
+function Make(x:int64):Props {return {value:x,callback:Choose(x)};}
+function MakeArray():[2]Unary { return [Add,Double]; }
+function Changed(p:Props):Props {p.callback=Double;p.value++;return p;}
+const Render=(p:Props):int64=>p.callback(p.value);
+function Apply(p:Props,x:int64):int64 {return p.callback(x);}
+function Ignore(x:int64):void {if(x==0){return;}}
+function Evaluate(x:int64,mode:uint32):int64 {
+ switch(mode){
+  case 0 {const p:Props={value:x,callback:Add};return p.callback(p.value);}
+  case 1 {const p={callback:(v:int64):int64=>v^7,value:x};return Render(p);}
+  case 2 {let p=Make(x);const saved=p;p.callback=Double;return Render(p)^Render(saved);}
+  case 3 {return Make(x).callback(x);}
+  case 4 {const p=Make(x);const f=p.callback;return f(x);}
+  case 5 {return Changed(Make(x)).callback(x);}
+  case 6 {const fs:[2]Unary=[Add,Double];return fs[x&1](x);}
+  case 7 {let fs=MakeArray();const saved=fs;fs[0]=Double;return fs[0](x)^saved[0](x);}
+  case 8 {return MakeArray()[x&1](x);}
+  case 9 {let g:Group={rows:[Make(x),Make(x+1)]};const saved=g;g.rows[0].callback=Double;return Render(g.rows[0])^Render(saved.rows[0]);}
+  case 10 {let a:[2][2]Unary=[[Add,Double],[Double,Add]];a[1][0]=Choose(x);return a[1][0](x);}
+  case 11 {const a:[2]Unary=[Add,Double];let total=x;for(const f of a){total=f(total);}return total;}
+  case 12 {let a:[2]Unary=[Add,Double];let total=x;for(const f of a){a[1]=Add;total=f(total);}return total;}
+  case 13 {let rows:[2]Props=[Make(x),Make(x+1)];let total:int64=0;for(let p of rows){p.callback=Double;total+=Render(p);}return total^Render(rows[0]);}
+  case 14 {let p=Make(x);for(let n:int64=0;n<3;n++){p.value=p.callback(p.value);p.callback=Choose(n);}return p.value;}
+  case 15 {const p={callback:Ignore};p.callback(x);return x;}
+  case 16 {const p={choose:Choose};return p.choose(x)(x);}
+  case 17 {const components:[2](p:Props)=>int64=[Render,Render];return components[x&1](Make(x));}
+  case 18 {const p={array:MakeArray};return p.array()[x&1](x);}
+  case 19 {let fs:[0]Unary=[];const saved=fs;return int64(len(saved))+x;}
+  case 20 {const p={outer:{callback:Double}};return p.outer.callback(x);}
+  case 21 {let p=Make(x);const f=p.callback;p.callback=Double;return Apply(p,x)^f(x);}
+  case 22 {const p={callback:(v:boolean):boolean=>!v};if(p.callback(x==0)){return x;}return 7;}
+  default {const p={callback:(v:uint64):uint64=>v*3+1};return int64(p.callback(uint64(x)));}
+ }
+}
+const result=():int64=>Render({value:21,callback:Double});
+function Negative():int64{return -1;}
+function Zero():int64{return 0;}
+function Fail(mode:uint32):int64 {
+ if(mode==0){return MakeArray()[Negative()](1);}
+ if(mode==1){const p={callback:(v:int64):int64=>1/v};return p.callback(Zero());}
+ if(mode==2){const p={callback:(v:int64):int64=>1<<v};return p.callback(Negative());}
+ let p:{callbacks:[2]Unary}={callbacks:[Add,Double]};p.callbacks[Negative()]=Double;return 0;
+}

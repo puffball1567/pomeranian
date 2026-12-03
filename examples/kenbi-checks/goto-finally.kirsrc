@@ -1,0 +1,27 @@
+function next(counter: Box<int64>): int64 {
+  const value = boxRead(counter) + 1
+  boxWrite(counter, value)
+  return value
+}
+
+function result(): int64 {
+  let values: Array<Box<int64>> = [box(19), box(1)]
+  let labels: Array<Box<string>> = [box("first")]
+  let counter = box(19)
+  // @goto_finally
+  const negative = values.insert(-1, box(next(counter)))
+  // @goto_finally
+  const oversize = values.insert(uint64(18446744073709551615), box(next(counter)))
+  // @goto_finally
+  const inserted = values.insert(1, box(next(counter)))
+  {
+    // @goto_finally
+    labels.insert(uint8(3), box("a rejected label that needs a heap allocation"))
+  }
+  // @goto_finally
+  const appended = labels.insert(uint8(1), box("a retained label that needs a heap allocation"))
+  return !negative && !oversize && inserted && appended && boxRead(counter) == 22
+    && len(values) == 3 && len(labels) == 2 && labels.read(0).value == "first"
+    && labels.read(1).value == "a retained label that needs a heap allocation"
+    ? values.read(0).value + values.read(1).value + values.read(2).value : 0
+}

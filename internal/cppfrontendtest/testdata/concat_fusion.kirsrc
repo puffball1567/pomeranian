@@ -1,0 +1,47 @@
+import * as console from "std/console"
+
+function fixedPart(value: int64): [1]int64 {
+  console.log("fixed", value)
+  return [value]
+}
+
+function owningPart(value: int64, empty: boolean): Array<string> {
+  console.log("owning", value)
+  if (empty) { return [] }
+  return ["long-produced-string-0123456789-" + formatInteger(value)]
+}
+
+function mutate(owner: Box<int64>, digit: int64): int64 {
+  boxWrite(owner, boxRead(owner) * 10 + digit)
+  return boxRead(owner)
+}
+
+function stateFixed(owner: Box<int64>, digit: int64): [1]int64 {
+  return [mutate(owner, digit)]
+}
+
+function stateOwning(owner: Box<int64>, digit: int64): Array<int64> {
+  return [mutate(owner, digit)]
+}
+
+function main(): void {
+  const fixed = fixedPart(1).concat(fixedPart(2)).concat(fixedPart(3))
+  console.log(len(fixed), fixed[0], fixed[1], fixed[2])
+
+  const head: [1]string = ["long-fixed-prefix-0123456789"]
+  const saved: Array<string> = ["long-saved-word-0123456789"]
+  const words = concat(concat(head, saved), concat(owningPart(4, true), owningPart(5, false)),
+    ["long-owning-tail-0123456789"])
+  console.log(len(words), words.at(0).value, words.at(1).value, words.at(2).value,
+    words.at(3).value, saved.at(0).value)
+
+  let owner = box(0)
+  const states = concat(concat(stateFixed(owner, 1), stateOwning(owner, 2)), stateFixed(owner, 3))
+  console.log(len(states), states.at(0).value, states.at(1).value, states.at(2).value, boxRead(owner))
+
+  const input: Array<int64> = [0, 1]
+  const tag: [1]uint8 = [9]
+  const bytes = input.flatMap(value => [10].concat(tag).concat(value === 0 ? [11] : [12]))
+  console.log(len(bytes), bytes.at(0).value, bytes.at(1).value, bytes.at(2).value,
+    bytes.at(3).value, bytes.at(4).value, bytes.at(5).value)
+}

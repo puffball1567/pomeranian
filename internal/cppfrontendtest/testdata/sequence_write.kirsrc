@@ -1,0 +1,71 @@
+import cpp { Traceuint64 as Trace, Tracestring as TraceBytes } from "output";
+
+function Replace<T extends comparable, I extends integer>(values: Array<T>, index: I, replacement: T)
+    : {ok: boolean, value: Array<T>} {
+  return values.with(index, replacement);
+}
+
+function ReportFixed(edited: {ok: boolean, value: [3]int64}): void {
+  Trace(edited.ok ? uint64(1) : uint64(0));
+  for (const item of edited.value) { Trace(uint64(item)); }
+}
+
+function ReportText(edited: {ok: boolean, value: string}): void {
+  Trace(edited.ok ? uint64(1) : uint64(0));
+  TraceBytes(edited.value);
+}
+
+function Evaluate(index: int64): void {
+  const fixed: [3]int64 = [7, 0, 8];
+  const flags: Array<boolean> = [true, false, true];
+  const text = "A\0\xff";
+  ReportFixed(fixed["with"](index, 42));
+  const edited = Replace(flags, index, false);
+  Trace(edited.ok ? uint64(1) : uint64(0));
+  for (const flag of edited.value) { Trace(flag ? uint64(1) : uint64(0)); }
+  ReportText(text.with(index, 128));
+  ReportText(text.write(index, 128));
+}
+
+function Widths(): void {
+  const values: [3]int64 = [7, 0, 8];
+  ReportFixed(values.with(int8(-2), 42));
+  ReportFixed(values.with(int16(-1), 42));
+  ReportFixed(values.with(int32(0), 42));
+  ReportFixed(values.with(int64(1), 42));
+  ReportFixed(values.with(uint8(0), 42));
+  ReportFixed(values.with(uint16(1), 42));
+  ReportFixed(values.with(uint32(3), 42));
+  ReportFixed(values.with(uint64(18446744073709551615), 42));
+}
+
+function Ownership(): void {
+  const rows: Array<Array<string>> = [["owned data 01234567890123456789"], ["tail"]];
+  const edited = rows.with(-1, ["replacement 01234567890123456789"]);
+  const changed = edited.value.atOr(0, []).write(0, "new").value;
+  Trace(edited.ok ? uint64(1) : uint64(0));
+  Trace(uint64(changed.atOr(0, "").length));
+  Trace(uint64(rows.atOr(0, []).atOr(0, "").length));
+  Trace(uint64(edited.value.atOr(-1, []).atOr(0, "").length));
+}
+
+function Source(): string { Trace(1); return "A\0\xff"; }
+function Position(index: int64): int64 { Trace(2); return index; }
+function Substitute(): uint8 { Trace(3); return 255; }
+
+function result(): int64 {
+  for (let index: int64 = -256; index < 256; index += 1) { Evaluate(index); }
+  Evaluate(-9223372036854775808);
+  Evaluate(9223372036854775807);
+  Widths();
+  Ownership();
+  const empty: [0]int64 = [];
+  const unchanged = empty.with(-1, 42);
+  Trace(unchanged.ok ? uint64(1) : uint64(0));
+  Trace(uint64(unchanged.value.length));
+  ReportText("".write(0, 0));
+  ReportText(Source().with(Position(-2), Substitute()));
+  Source().write(Position(-2), Substitute());
+  ReportText(Source().write(Position(0), Substitute()));
+  return 42;
+}

@@ -1,0 +1,56 @@
+import cpp { Traceuint64 as Trace } from "output";
+
+function At<T extends comparable, I extends integer>(values: Array<T>, index: I, fallback: T): T {
+  return values.atOr(index, fallback)
+}
+
+function Evaluate(index: int64): void {
+  const fixed: [3]uint8 = [0, 20, 22]
+  const values: Array<string> = ["owned value 01234567890123456789", ""]
+  const table = new Map<string, Array<string>>().set("present", values)
+  const chosen = table.getOr(index % 2 == 0 ? "present" : "missing", ["fallback"])
+  Trace(uint64(fixed["atOr"](index, 99)))
+  Trace(uint64(fixed.readOr(index, 87)))
+  Trace(uint64(At(values, index, "default").length))
+  Trace(uint64("A\0\xff".atOr(index, 240)))
+  Trace(uint64("A\0\xff".readOr(index, 241)))
+  Trace(uint64(chosen.length))
+  Trace(uint64(chosen.atOr(0, "").length))
+}
+
+function Source(): Array<int64> {
+  Trace(1)
+  return [42]
+}
+function Index(index: int64): int64 {
+  Trace(2)
+  return index
+}
+function Default(): int64 {
+  Trace(3)
+  return 17
+}
+function Table(): Map<string, int64> {
+  Trace(4)
+  return new Map<string, int64>().set("value", 0)
+}
+function Key(key: string): string {
+  Trace(5)
+  return key
+}
+
+function result(): int64 {
+  for (let i: int64 = -512; i < 512; i += 1) {
+    Evaluate(i)
+  }
+  Evaluate(-9223372036854775808)
+  Evaluate(9223372036854775807)
+  const empty: [0]uint8 = []
+  Trace(uint64(empty.atOr(0, 255)))
+  Trace(uint64("Z".readOr(uint64(18446744073709551615), 129)))
+  Trace(uint64(Source().atOr(Index(-1), Default())))
+  Source().readOr(Index(-1), Default())
+  Trace(uint64(mapGetOr(Table(), Key("value"), Default())))
+  Trace(uint64(Table()["getOr"](Key("missing"), Default())))
+  return 42
+}

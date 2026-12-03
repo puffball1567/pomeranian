@@ -1,0 +1,10 @@
+import cpp { FromArray, ReadU64, Replace, FreeTake } from "arrays";
+
+function result(): int64 {
+  let value = FromArray([uint64(40), uint64(1), uint64(1)]);
+  const saved = ReadU64(value);
+  Replace(value, [uint64(0), uint64(0), uint64(0)]);
+  const changed = FreeTake(value);
+  assert(changed[0] == uint64(0));
+  return int64(saved[0] + saved[1] + saved[2]);
+}

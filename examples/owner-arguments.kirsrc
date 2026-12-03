@@ -1,0 +1,14 @@
+import cpp { Create, Read } from "counter"
+
+type Counter = CppObject<"native-controls.hpp", "native_control_example::Counter">
+
+function Consume(counter: Counter, increment: int64): int64 {
+  const taken = counter
+  return Read(taken) + increment
+}
+
+function result(): int64 {
+  let counter = Create(2)
+  let other = Create(40)
+  return Consume(counter, Read(other))
+}

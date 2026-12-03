@@ -1,0 +1,10 @@
+import cpp { Create, Add, Read, Finish } from "references";
+
+function result(): int64 {
+  let value = Create(uint64(40));
+  Add(value, uint64(2));
+  const saved = Read(value);
+  const copied = Finish(value);
+  assert(saved == copied);
+  return int64(copied);
+}

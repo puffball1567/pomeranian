@@ -1,0 +1,163 @@
+{
+  "schemaVersion": 1,
+  "profile": "linux/amd64 hosted C++20",
+  "environment": {
+    "go": "1.26.10",
+    "clang": "14.0.0",
+    "gcc": "11.4.0",
+    "valgrind": "3.18.1"
+  },
+  "kenbi": {
+    "version": "0.2.0",
+    "commit": "3c168d25d2c67392883c91e215f1eb905cb1f3fe",
+    "binarySHA256": "53c55be77381ce7ef72810f7130d5932261ff42ecf430046ab0a3cf34dfd85bb",
+    "fileAxes": [
+      "ownership",
+      "bounds",
+      "initialisation"
+    ],
+    "frontendTranslationUnits": 233,
+    "frontendReportedFunctionNames": 762,
+    "generatedReportedFunctionNames": 68,
+    "generatedVerifiedMemoryFunctions": 6,
+    "referenceReportedFunctionNames": 3,
+    "partialAdapterReportedFunctionNames": 3,
+    "red": 0,
+    "unsafeVouches": 0
+  },
+  "differential": {
+    "sourceFiles": {
+      "internal/cppfrontendtest/testdata/console_bytes.kirsrc": "1c98578d608a6c140a0cb20254e5de53714d38c9579350fe094c903e4635d623",
+      "internal/cppfrontendtest/testdata/console_bytes_partial.cpp": "516ab27ac44bae045ad72f9db194e457355a05a20f7a1f669fa74bf06c48598b",
+      "internal/cppfrontendtest/testdata/console_bytes_partial.kirsrc": "7b25794a43ac58b255c5576f5265f82d4f84b20691e4b390f1675796a4b7d9ed",
+      "internal/cppfrontendtest/testdata/console_bytes_reference.cpp": "d9753ea1209c760e57a2f081d21c4fd06754fa15f09d33e2a2a6a10483320c72"
+    },
+    "generatedCPPSHA256": "245a64ab07479efd2c39dec2411af482a9ad758fdda1cc40713f94833bdf97b6",
+    "ordinaryInputSHA256": "fefd7525f8911bf9601d56eac5347b1a7f4fa482b7ae9eac3cfcb3ab422240c3",
+    "bulkPayloadBytes": 9000,
+    "largeReadRequestedBytes": 1000000,
+    "largeReadReceivedBytes": 4,
+    "partialReadPreservedBytes": 3,
+    "partialWriteAcceptedBytes": 2,
+    "transcripts": {
+      "ordinary": {
+        "stdoutBytes": 9113,
+        "stdoutSHA256": "fb89e9e748197c93e0bc1c34877a4d2d246a2f7623d2ef5554c1f25343980077",
+        "status": 0,
+        "stderrBytes": 4,
+        "stderrSHA256": "f474676c75e488e84e18f37502e7fc3e7b8850471fae5251290ff6cc4c8843bc"
+      },
+      "read-error": {
+        "stdoutBytes": 85,
+        "stdoutSHA256": "bbdfa6cf725a82bb1d3962733363b3ca494202219ef1f4279bfcbb944fe37dfc",
+        "status": 0,
+        "stderrBytes": 4,
+        "stderrSHA256": "f474676c75e488e84e18f37502e7fc3e7b8850471fae5251290ff6cc4c8843bc"
+      },
+      "write-error": {
+        "stdoutBytes": 9113,
+        "stdoutSHA256": "01981c5a20c266832432e37b90819724c84a731482bb2f4cc0f4509f136e8d26",
+        "status": 0,
+        "stderrDestination": "/dev/full"
+      }
+    }
+  },
+  "memory": {
+    "valgrind": {
+      "O0-ordinary": {
+        "allocations": 25,
+        "frees": 25,
+        "bytesAllocated": 140707,
+        "liveBytes": 0,
+        "errors": 0
+      },
+      "O2-ordinary": {
+        "allocations": 25,
+        "frees": 25,
+        "bytesAllocated": 140707,
+        "liveBytes": 0,
+        "errors": 0
+      },
+      "O0-read-error": {
+        "allocations": 9,
+        "frees": 9,
+        "bytesAllocated": 89099,
+        "liveBytes": 0,
+        "errors": 0
+      },
+      "O2-read-error": {
+        "allocations": 9,
+        "frees": 9,
+        "bytesAllocated": 89099,
+        "liveBytes": 0,
+        "errors": 0
+      },
+      "O0-write-error": {
+        "allocations": 25,
+        "frees": 25,
+        "bytesAllocated": 140707,
+        "liveBytes": 0,
+        "errors": 0
+      },
+      "O2-write-error": {
+        "allocations": 25,
+        "frees": 25,
+        "bytesAllocated": 140707,
+        "liveBytes": 0,
+        "errors": 0
+      },
+      "O2-partial": {
+        "allocations": 7,
+        "frees": 7,
+        "bytesAllocated": 89652,
+        "liveBytes": 0,
+        "errors": 0
+      }
+    },
+    "clangAsanUBSan": [
+      "O0",
+      "O2"
+    ],
+    "ubsanO2Primary": [
+      "clang",
+      "gcc"
+    ],
+    "lsan": {
+      "optimization": "O2",
+      "sandbox": "skipped-ptrace",
+      "standalone": "three-main-path-transcripts-matched"
+    }
+  },
+  "frontendRegressionGroups": [
+    "TestCPPFrontendConsoleBytes",
+    "TestCPPFrontendConsoleBytesRejections",
+    "TestCPPFrontendConsoleInput",
+    "TestCPPFrontendConsoleInputRejections",
+    "TestCPPFrontendConsoleMain",
+    "TestCPPFrontendConsoleMainEntrySelection",
+    "TestCPPFrontendConsoleMainRejections",
+    "TestCPPFrontendPipeline",
+    "TestCPPFrontendKenbi",
+    "TestCPPFrontendStandardConsole",
+    "TestCPPFrontendStandardConsoleRejections",
+    "TestCPPFrontendConsoleBytesPartialIO"
+  ],
+  "commands": [
+    "emit",
+    "check",
+    "build",
+    "run"
+  ],
+  "redRejectedCommandPaths": [
+    "legacy-stdout",
+    "cpp-stdout",
+    "kir-file",
+    "cpp-header",
+    "cabi-header",
+    "assembly",
+    "build",
+    "check",
+    "run",
+    "test"
+  ]
+}

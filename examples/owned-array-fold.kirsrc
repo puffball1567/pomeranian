@@ -1,0 +1,13 @@
+type Summary = { count: int64; total: int64 };
+
+function result(): int64 {
+  const values: Array<Box<int64>> = [box(4), box(2)];
+  const decimal = (acc: int64, value: int64): int64 => acc * 10 + value;
+  const left = arrayBoxReduce(values, decimal, 0);
+  const right = arrayBoxReduceRight(values, decimal, 0);
+  const summary = arrayBoxReduce(values,
+    (acc: Summary, value: int64): Summary =>
+      ({ count: acc.count + 1, total: acc.total + value }),
+    { count: 0, total: 0 });
+  return left == 42 && right == 24 && summary.count == 2 && summary.total == 6 ? 42 : 0;
+}

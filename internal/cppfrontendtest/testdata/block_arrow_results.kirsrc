@@ -1,0 +1,77 @@
+import * as console from "std/console"
+
+type Mapper = (value: int64) => int64
+
+function apply(mapper: Mapper = (value: int64) => {
+  if (value == 0) { return 42 }
+  return value
+}): int64 {
+  return mapper(0)
+}
+
+function generic<T extends integer>(first: T, second: T, keep: boolean): T {
+  const chooseFirst = keep
+  const choose = (a: T, b: T) => {
+    if (chooseFirst) { return a }
+    return b
+  }
+  return choose(first, second)
+}
+
+function main(): void {
+  const offset = 40
+  const choose = (value: int64) => {
+    const next = offset + value
+    if (value < 0) {
+      if (value < -2) { return next - 1 }
+      return next
+    }
+    return next + 1
+  }
+  console.log(choose(-3), choose(-1), choose(1))
+
+  const collect = (values: [3]int64) => {
+    let total = 0
+    for (const value of values) {
+      if (value >= 40) { return value }
+      total += value
+    }
+    return total
+  }
+  console.log(collect([10, 42, 2]), collect([10, 12, 20]))
+
+  const classify = (value: int64) => {
+    switch (value) {
+      case 0: return 11
+      case 1:
+      case 2: return 22
+      default: return 33
+    }
+  }
+  console.log(classify(0), classify(1), classify(5))
+
+  const record = ({left, right}: {left: int64, right: int64}) => left + right
+  const pair = ([left, right]: [2]int64) => { return left + right }
+  console.log(record({left: 19, right: 23}), pair([20, 22]), apply())
+  console.log(generic(42 as uint8, 41 as uint8, true), generic(41 as uint8, 42 as uint8, false))
+
+  const message = (flag: boolean, value: string) => {
+    if (flag) { return {text: value + " with independent storage"} }
+    return {text: "fallback"}
+  }
+  console.log(message(true, "block result").text, message(false, "unused").text)
+
+  const silent = () => {}
+  silent()
+  const announce = (value: int64) => {
+    if (value < 0) { return }
+    const increment = (input: int64) => { return input + 1 }
+    console.log("void", increment(value))
+  }
+  announce(-1)
+  announce(41)
+  const callback = (value: int64) => { return value + 1 }
+  const values: Array<int64> = [41, 42]
+  const mapped = values.map(callback)
+  console.log(mapped.at(0).value, mapped.at(1).value)
+}

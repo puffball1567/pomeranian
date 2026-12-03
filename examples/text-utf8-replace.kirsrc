@@ -1,0 +1,19 @@
+import {replaceAllUtf8} from "std/text";
+
+function result(): int64 {
+  let text = "A🐱B🐱";
+  const first = text.replaceUtf8("🐱", "猫");
+  const all = replaceAllUtf8(text, "🐱", "猫");
+  text = "changed";
+  if (!first.ok || first.value != "A猫B🐱" || !all.ok || all.value != "A猫B猫") {
+    return -1;
+  }
+  const boundaries = "A🐱".replaceAllUtf8("", "|");
+  const literal = "🐱".replaceUtf8("🐱", "$&");
+  const invalid = text.replaceAllUtf8("missing", "\xff");
+  if (!boundaries.ok || boundaries.value != "|A|🐱|" ||
+      !literal.ok || literal.value != "$&" || invalid.ok || invalid.value != "") {
+    return -2;
+  }
+  return 42;
+}

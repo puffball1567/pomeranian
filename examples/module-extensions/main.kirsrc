@@ -1,0 +1,12 @@
+import Add, { increment } from "./api.kirsrc"
+
+function seed(): int64 { return 99 }
+
+function result(): int64 {
+  let value: int64 = 39
+  const saved = value.increment
+  value = 0
+  const other: int64 = 39
+  assert(other.Add() == 42)
+  return saved()
+}

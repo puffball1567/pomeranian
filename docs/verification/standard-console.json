@@ -1,0 +1,99 @@
+{
+  "schemaVersion": 1,
+  "profile": "linux/amd64 hosted C++20",
+  "environment": {
+    "go": "1.26.10",
+    "clang": "14.0.0",
+    "gcc": "11.4.0",
+    "valgrind": "3.18.1"
+  },
+  "kenbi": {
+    "version": "0.2.0",
+    "commit": "3c168d25d2c67392883c91e215f1eb905cb1f3fe",
+    "binarySHA256": "88557ab48bbb80949e5b53f5bae89aef0c7f34a8f35f55401fe409ecf0087acb",
+    "fileAxes": [
+      "ownership",
+      "bounds",
+      "initialisation"
+    ],
+    "frontendTranslationUnits": 233,
+    "frontendReportedFunctionNames": 761,
+    "generatedReportedFunctionNames": 114,
+    "generatedVerifiedMemoryFunctions": 6,
+    "referenceReportedFunctionNames": 2,
+    "red": 0,
+    "unsafeVouches": 0
+  },
+  "differential": {
+    "source": "internal/cppfrontendtest/testdata/standard_console.kirsrc",
+    "sourceSHA256": "d7036305112c6e4fbc5e3fbd5a9a4dea2e448efaf0c0f4c7484f5638a67aaf51",
+    "reference": "internal/cppfrontendtest/testdata/standard_console_reference.cpp",
+    "referenceSHA256": "b20b19eaf99a539982a1a6731fde370b4b80b982f946fbff7c12be026405fc22",
+    "generatedCPPSHA256": "0ce9b69fa75cea89cccb83e32aaa62899b56384f4743a701ddd9a089ea4b89f1",
+    "stdoutBytes": 40,
+    "stderrBytes": 14,
+    "stdoutSHA256": "bb2a4db6045e16abed869dbf89c9f3214bebd8326518c10396e719431f1a6c5f",
+    "stderrSHA256": "83f4523aed6116d444fe8e6174ddf6095a8973a245d719a3496d0d0c7675821b",
+    "failedStderrWrite": "false from warn on /dev/full"
+  },
+  "memory": {
+    "valgrind": {
+      "O0": {
+        "allocations": 4,
+        "frees": 4,
+        "bytesAllocated": 76808,
+        "liveBytes": 0,
+        "errors": 0
+      },
+      "O2": {
+        "allocations": 4,
+        "frees": 4,
+        "bytesAllocated": 76808,
+        "liveBytes": 0,
+        "errors": 0
+      }
+    },
+    "clangAsanUBSan": [
+      "O0",
+      "O2"
+    ],
+    "ubsanO2": [
+      "clang",
+      "gcc"
+    ],
+    "lsan": {
+      "optimization": "O2",
+      "sandbox": "skipped-ptrace",
+      "standalone": "passed-and-streams-matched"
+    }
+  },
+  "frontendRegressionGroups": [
+    "TestCPPFrontendCollectionMethods",
+    "TestCPPFrontendPipeline",
+    "TestCPPFrontendMapPredicates",
+    "TestCPPFrontendMapPredicateRejections",
+    "TestCPPFrontendStandardConsole",
+    "TestCPPFrontendStandardConsoleRejections",
+    "TestCPPFrontendStandardNumericDifferential",
+    "TestCPPFrontendStandardLibraryRejectsUnknownModule",
+    "TestCPPFrontendStandardText"
+  ],
+  "commands": [
+    "emit",
+    "check",
+    "build",
+    "run"
+  ],
+  "redRejectedCommandPaths": [
+    "legacy-stdout",
+    "cpp-stdout",
+    "kir-file",
+    "cpp-header",
+    "cabi-header",
+    "assembly",
+    "build",
+    "check",
+    "run",
+    "test"
+  ]
+}

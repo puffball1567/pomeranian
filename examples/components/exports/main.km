@@ -1,0 +1,2 @@
+import { Card, Limit } from "./card";
+export const App = (): int64 => Card({ value: 50, limit: Limit });

@@ -1,0 +1,6 @@
+import cpp { Create, ToU64 } from "conversions";
+
+function result(): int64 {
+  const value = Create(uint64(42));
+  return int64(ToU64(value));
+}

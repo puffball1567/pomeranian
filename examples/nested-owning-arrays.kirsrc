@@ -1,0 +1,22 @@
+function identity<T>(value: T): T { return value }
+
+function cloneRows<T extends comparable>(rows: Array<Array<T>>): Array<Array<T>> {
+  return map(rows, identity<Array<T>>)
+}
+
+function result(): int64 {
+  const rows: Array<Array<int64>> = [[20, 22], []]
+  const copy = cloneRows(rows)
+  const changed = arrayWrite(arrayRead(copy, 0).value, 0, 99).value
+  const modified = arrayWrite(copy, 0, changed).value
+
+  const handlers: Array<(value: int64) => int64> = [null, identity<int64>]
+  const packets: Array<{
+    items: Array<int64>, run: (value: int64) => int64
+  }> = [{ items: arrayRead(rows, 0).value, run: arrayRead(handlers, 1).value }]
+  const packet = arrayRead(packets, 0).value
+  const run = packet.run ?? identity<int64>
+  return arrayRead(arrayRead(modified, 0).value, 0).value == 99
+    ? run(arrayRead(packet.items, 0).value) + arrayRead(packet.items, 1).value
+    : 0
+}

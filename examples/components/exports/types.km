@@ -1,0 +1,2 @@
+export { Props };
+alias Props<T> = { value: T, limit: T };

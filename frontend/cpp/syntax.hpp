@@ -1,0 +1,207 @@
+#pragma once
+#include <cstddef>
+#include <map>
+#include <string>
+#include <vector>
+#include <utility>
+#include <set>
+
+namespace source_frontend {
+struct Token {
+  std::string text;
+  std::size_t offset;
+  bool line_break_before = false;
+  // For a Kenbi comment, the offset of the code token it annotates.
+  std::size_t kenbi_target = std::string::npos;
+};
+struct Expression {
+  std::string kind;
+  std::string text;
+  std::vector<Expression> arguments;
+  std::string type = "i64";
+  std::vector<std::string> fields = {};
+  std::vector<std::string> type_arguments = {};
+  bool rest_packed = false;
+  // A compiler-selected function identity cannot be redirected by a local
+  // value with the same source spelling. This flag never enters KIR.
+  bool resolved_target = false;
+  // Frontend-only non-null evidence for immutable callable values. The leaf
+  // is a pure function reference; no initializer expression is replayed.
+  std::vector<Expression> callable_fallback = {};
+  // Module-resolved extension identity. Keep text as the source property name
+  // for field/getter precedence, lexical shadowing and diagnostics.
+  std::string method_lookup = {};
+  // Snapshot concrete value arguments before borrowing an owning receiver.
+  bool snapshot_arguments = false;
+  // Statically selected synchronous callback; never a callable value ABI.
+  std::string borrowed_array_target = {};
+};
+struct SwitchCase;
+struct ValueStep { std::string field; Expression index; };
+struct Statement {
+  std::string kind;
+  std::string name;
+  std::string type;
+  Expression value;
+  std::vector<Statement> body;
+  std::vector<Statement> alternative;
+  std::vector<SwitchCase> cases;
+  Expression index;
+  std::string operation;
+  std::vector<Expression> indices;
+  std::vector<ValueStep> path = {};
+  unsigned loop_body_start = 0;
+  std::string label = {};
+  bool maintains_invariant = false;
+  bool kenbi_copy = false;
+  bool kenbi_mem = false;
+  bool kenbi_allocator = false;
+  bool kenbi_move = false;
+  bool kenbi_adopts = false;
+  bool kenbi_goto_finally = false;
+  bool kenbi_goto_noreturn = false;
+  bool kenbi_variant = false;
+  bool kenbi_escapes = false;
+  bool kenbi_arena = false;
+  bool kenbi_arena_alloc = false;
+  bool kenbi_goto_backward = false;
+  std::vector<Expression> kenbi_call_targets = {};
+};
+struct SwitchCase {
+  Expression value;
+  bool is_default = false;
+  bool fallthrough = false;
+  std::vector<Statement> body;
+};
+bool falls_through(const Statement& statement);
+bool falls_through(const std::vector<Statement>& body);
+// Every syntactically reachable boundary exit is a source throw.
+bool throws_only(const std::vector<Statement>& body);
+Statement lower_scoped_initializer(std::vector<Statement> initializer, Statement statement);
+struct Parameter {
+  std::string name; std::string type; Expression default_value = {};
+  // Private synchronous captures borrow retained owners through checked KIR.
+  bool no_consume = false;
+};
+struct ParameterOrder {
+  std::string upper;
+  bool strict;
+};
+
+struct CPPImportAnnotations {
+  std::pair<std::string, std::string> counted_by = {};
+  std::pair<std::string, std::string> list = {};
+  std::string drains = {};
+  std::string jumping_helper = {};
+  std::pair<std::string, std::string> jump_target = {};
+  std::pair<std::string, std::string> realloc = {};
+  std::vector<std::string> distinct = {};
+  std::string unsafe_release = {};
+  std::vector<std::pair<std::string, std::string>> lock_classes = {};
+  std::pair<std::string, std::string> lock_order = {};
+  std::vector<std::string> guarded_field = {};
+  std::map<std::string, std::pair<std::string, std::string>> lock_handoff = {};
+  std::string unique = {};
+  std::string returns_into = {};
+  std::string nonnull = {};
+  bool nullable = false;
+  bool has_locks() const {
+    return !lock_classes.empty() || !lock_order.first.empty() || !guarded_field.empty() || !lock_handoff.empty();
+  }
+  bool has_jump() const {
+    return !jumping_helper.empty() || !jump_target.first.empty();
+  }
+  bool any() const {
+    return !counted_by.first.empty() || !list.first.empty() || !drains.empty() ||
+        has_locks() || has_jump() || !realloc.first.empty() || !distinct.empty() || !unsafe_release.empty() ||
+        !unique.empty() || !returns_into.empty() || !nonnull.empty() || nullable;
+  }
+};
+struct SourceContractPackage {
+  std::string name;
+  std::string version;
+  std::vector<std::pair<std::string, std::string>> requires_definitions;
+};
+
+struct Function {
+  std::string name;
+  std::vector<std::string> type_parameters = {};
+  std::vector<std::string> type_parameter_constraints = {};
+  std::vector<std::string> type_parameter_defaults = {};
+  std::vector<Parameter> parameters;
+  std::string result_type;
+  std::vector<Statement> body;
+  bool global_constant = false;
+  Expression constant_value = {};
+  bool public_export = false;
+  bool c_export = false;
+  bool value_method = false;
+  std::string default_target = {};
+  std::string foreign_cpp = {};
+  std::string foreign_library = {};
+  std::string foreign_name = {};
+  std::string value_method_name = {};
+  bool named_function = false;
+  // Module declarations remain distinct from lifted scope-bound arrows.
+  bool module_arrow = false;
+  bool local_arrow = false;
+  bool inferred_expression_arrow = false;
+  bool contextual_arrow_parameters = false;
+  std::string function_overload_name = {};
+  bool class_member = false;
+  bool class_constructor = false;
+  std::vector<Parameter> class_fields = {};
+  bool constructor_snapshot = false;
+  bool class_getter = false;
+  bool class_setter = false;
+  bool class_static_getter = false;
+  std::vector<std::string> class_readonly_fields = {};
+  // Frontend-only module visibility; no source module names enter KIR types.
+  std::string source_module = {};
+  std::set<std::string> source_imports = {};
+  bool rest_parameter = false;
+  bool throws_source_error = false;
+  bool require_kenbi = false;
+  CPPImportAnnotations cpp_annotations = {};
+  std::set<std::string> kenbi_checks = {};
+  std::string kenbi_review = {};
+  bool kenbi_box_raii = false;
+  std::set<std::string> kenbi_moves = {};
+  std::set<std::string> kenbi_frees = {};
+  bool kenbi_ownership_overlay = false;
+  SourceContractPackage kenbi_contract_package = {};
+  bool kenbi_owns_result = false;
+  bool must_use_result = false;
+  bool no_source_throw = false;
+  std::map<std::string, std::string> parameter_minimums = {};
+  std::map<std::string, ParameterOrder> parameter_orders = {};
+  std::map<std::string, std::string> reference_effects = {};
+  // Parser-only namespace context; removed after lexical reference binding.
+  std::string declaration_namespace = {};
+};
+std::vector<Token> lex(const std::string& source);
+std::vector<Function> parse(const std::vector<Token>& tokens, unsigned pointer_bits = 0, const std::string& data_model = "", const std::vector<Function>& bindings = {}, bool binding_prelude = false);
+void lower_default_parameters(std::vector<Function>& functions);
+void lower_labeled_loops(std::vector<Function>& functions);
+void label_loop(Statement& statement, const std::string& label);
+bool has_default_parameters(const std::vector<Parameter>& parameters);
+std::string default_adapter_name(const std::string& name, std::size_t arity);
+Statement lower_for(std::vector<Statement> initializer, Expression condition,
+                    std::vector<Statement> update, std::vector<Statement> body,
+                    std::size_t ordinal);
+void check(std::vector<Function>& functions, const std::string& entry);
+void check_library_exports(const std::vector<Function>& functions, bool library);
+Statement lower_do(Expression condition, std::vector<Statement> body,
+                   std::size_t ordinal);
+Statement lower_range(const std::string& kind, const std::string& name,
+                      Expression source, std::vector<Statement> body,
+                      std::size_t ordinal, const std::string& index_name = "");
+Statement lower_array_logical(Statement update, std::size_t ordinal);
+Statement lower_pattern_range(const std::string& kind, const Expression& pattern,
+    Expression source, std::vector<Statement> body,
+    std::size_t ordinal, std::size_t pattern_ordinal);
+std::vector<Statement> lower_destructuring(const std::string& kind,
+    const Expression& pattern, Expression value,
+    const std::string& type, std::size_t ordinal);
+std::string lower(std::vector<Function> functions, const std::string& entry, unsigned pointer_bits = 0, const std::string& data_model = "");
+}

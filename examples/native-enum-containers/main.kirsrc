@@ -1,0 +1,13 @@
+import type { Mode, Modes, ModeTable } from "./types.kirsrc"
+
+function result(): int64 {
+  const idle = enumFromValue<Mode>(uint8(0))
+  const ready = enumFromValue<Mode>(uint8(42))
+  let modes: Modes = [idle, ready]
+  const saved = modes
+  modes = arrayWrite(modes, 0, ready).value
+
+  const table: ModeTable = mapSet(new Map<string, Mode>(), "active", arrayRead(modes, 0).value)
+  if (arrayRead(saved, 0).value != idle) { return -1 }
+  return int64(enumValue(mapGet(table, "active").value))
+}

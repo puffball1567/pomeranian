@@ -1,0 +1,6 @@
+function result(): int64 {
+  const prefix: [1]int64 = [20]
+  const suffix: Array<int64> = [22]
+  const values = concat(prefix, suffix)
+  return arrayRead(values, 0).value + arrayRead(values, 1).value
+}

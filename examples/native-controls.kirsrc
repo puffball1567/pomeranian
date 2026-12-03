@@ -1,0 +1,10 @@
+import cpp { Create, Read } from "counter"
+function result(): int64 {
+  let counter = Create(2)
+  for (let i = 0; i < 4; i++) {
+    const previous = counter
+    counter = Create(Read(previous) + 10)
+    if (i % 2 == 0) { continue }
+  }
+  return Read(counter)
+}

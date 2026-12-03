@@ -1,0 +1,27 @@
+function adjusted<T extends number>(left: T, right: T): T {
+  let state = { values: [left, right] }
+  state.values[0] += state.values[1]
+  return state.values[0]
+}
+
+function boundedAdd<T extends integer>(left: T, right: T): T {
+  const checked = checkedAdd(left, right)
+  return checked.overflow ? saturatingAdd(left, right) : checked.value
+}
+
+function shifted<T extends number>(values: [2]T, offset: T): [2]T {
+  values[0] += offset
+  values[1] -= offset
+  return values
+}
+
+function result(): int64 {
+  const value = boundedAdd(20, 22)
+  const capped = boundedAdd(uint8(250), uint8(10))
+  const real = adjusted(float32(20.0), float32(22.0))
+  const original: [2]int64 = [20, 22]
+  const copy = shifted(original, 22)
+  return capped == uint8(255) && real == float32(42.0)
+    && original[0] == 20 && original[1] == 22
+    && copy[0] == 42 && copy[1] == 0 ? value : 0
+}

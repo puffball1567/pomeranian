@@ -1,0 +1,27 @@
+{
+  "version": 3,
+  "target": "freestanding-example",
+  "runtime": {
+    "model": "freestanding",
+    "memoryManager": "none",
+    "operatingSystem": "none",
+    "libc": "none",
+    "startup": "external",
+    "exceptions": "disabled"
+  },
+  "memory": {
+    "allocator": "fixed-arena",
+    "arenaBytes": 262144,
+    "maxStaticBytes": 524288,
+    "maxStackBytes": 65536,
+    "maxObjects": 1024,
+    "maxSliceBytes": 4096,
+    "maxMapEntries": 128,
+    "maxOwnershipDepth": 32,
+    "allowAllocationAfterInit": false
+  },
+  "execution": {
+    "maxLoopIterations": 10000,
+    "maxOperationBudget": 120000
+  }
+}

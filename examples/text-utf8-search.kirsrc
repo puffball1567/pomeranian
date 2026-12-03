@@ -1,0 +1,17 @@
+import {indexOfUtf8} from "std/text";
+
+function result(): int64 {
+  const text = "A🐱B🐱";
+  const first = indexOfUtf8(text, "🐱");
+  const last = text.lastIndexOfUtf8("🐱");
+  const part = text.sliceUtf8CodePoints(first.value, last.value);
+  if (!first.ok || !last.ok || first.value != 1 || last.value != 3 ||
+      !part.ok || part.value != "🐱B") {
+    return -1;
+  }
+  const missing = text.indexOfUtf8("犬");
+  if (!missing.ok || missing.value != -1 || "A\xff".indexOfUtf8("A").ok) {
+    return -2;
+  }
+  return 42;
+}

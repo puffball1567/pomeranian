@@ -1,0 +1,22 @@
+import * as console from "std/console"
+
+function same<T extends comparable>(a: {value: T}, b: {value: T}): boolean {
+  return a == b
+}
+
+function increment(n: int64): int64 {
+  return n + 1
+}
+
+function main(): void {
+  const left = {value: [{value: "alpha-01234567890123456789"}, {value: "beta-01234567890123456789"}]}
+  let changed = left
+  changed.value[1].value = "gamma-01234567890123456789"
+  const empty: {value: [0]int64} = {value: []}
+  const callback: (n: int64) => int64 = increment
+  const saved = {value: callback}
+  const invoke = saved.value
+
+  console.log(same(left, left), same(left, changed), left.value[1].value, changed.value[1].value)
+  console.log(same(empty, empty), same({value: 42}, {value: 41}), invoke(41))
+}

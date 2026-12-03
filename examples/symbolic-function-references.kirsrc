@@ -1,0 +1,16 @@
+function identity<V>(value: V): V { return value }
+
+function factory<T extends comparable>(): (value: T) => T {
+  return identity<T>
+}
+
+function copyPair<T extends comparable>(values: [2]T): [2]T {
+  const copy: (items: [2]T) => [2]T = identity
+  return copy(values)
+}
+
+function result(): int64 {
+  const label = "owned\0🐱-long-string-012345678901234567890123456789"
+  const labels = copyPair([label, label])
+  return factory<string>()(labels[0]) == label ? factory<int64>()(42) : 0
+}

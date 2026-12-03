@@ -1,0 +1,13 @@
+class Counter {
+  owner: Box<int64>
+  Read(): int64 { return boxRead(this.owner); }
+  Copy(source: Box<int64>, add: int64): int64 {
+    boxWrite(this.owner, boxRead(source) + add);
+    return this.Read();
+  }
+}
+function result(): int64 {
+  let counter = new Counter(box(20));
+  const source = { owner: box(22) };
+  return counter.Copy(source.owner, counter.Read());
+}

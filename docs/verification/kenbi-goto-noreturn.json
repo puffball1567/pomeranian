@@ -1,0 +1,161 @@
+{
+  "schemaVersion": 1,
+  "sourceFiles": {
+    "scripts/verify-kenbi-goto-noreturn.py": "0f2225cc3d79034670ea800c8dccf3199099e5a4afabf5c8c609c09df55a430b",
+    "examples/kenbi-checks/goto-noreturn.kirsrc": "31beae8874fc6b0bca8f6e1a596da06415aa58df8576209959e39a22d364d981",
+    "examples/kenbi-checks/goto-noreturn-reference.cpp": "2cb815185d5856110ec1ef4a35cd4320ac590bdf724e22b1e3542d264a55d114",
+    "scripts/verify-kenbi-contracts.py": "37e5f2119d5528fbdff829a33b9785b24455785a2008417c29009f75a283fb58",
+    "scripts/verify-bootstrap.py": "392ecfd35bbd97e59e71c4b2372bf12a9e3bc3251067fc082ad08ea0191cd9f6"
+  },
+  "toolSHA256": {
+    "pomec": "4e13fd56aef63145ff059e7a6d20d1d53cafa0e440ce20eb0ac1bbb444ad479b",
+    "frontend": "d62997297908b11231db7dc66ac02998cc9446194154074f6812b1e471c55606",
+    "kenbi": "3c04d4cfa3917a257a05726d4f53477b4a1834501cd68658f9f9c43114748429",
+    "cxx": "31925065812631303cf9af9a30b2f56427d2102667a87a9fb4ba03a306104589"
+  },
+  "kenbiRevision": "bb924492a246047a574002e8fbdded2153b686ca",
+  "kenbiVersion": "kenbi 0.1.3 (Ubuntu clang version 14.0.0-1ubuntu1.1)",
+  "scope": {
+    "functions": 33,
+    "modeled": 10,
+    "verified": 10,
+    "axes": [
+      "ownership",
+      "bounds",
+      "initialisation"
+    ]
+  },
+  "referenceScope": {
+    "functions": 2,
+    "modeled": 1,
+    "verified": 1,
+    "axes": [
+      "ownership",
+      "bounds",
+      "initialisation"
+    ]
+  },
+  "staticControl": {
+    "markedScope": {
+      "functions": 2,
+      "modeled": 1,
+      "verified": 1,
+      "axes": [
+        "ownership",
+        "bounds",
+        "initialisation"
+      ]
+    },
+    "unmarkedFinding": "UNSTRUCTURED_GOTO",
+    "line": 11
+  },
+  "stdout": "42\n",
+  "memory": [
+    {
+      "mode": "asan-O0",
+      "stdout": "42\n",
+      "exit": 0
+    },
+    {
+      "mode": "asan-O2",
+      "stdout": "42\n",
+      "exit": 0
+    },
+    {
+      "mode": "valgrind-O0",
+      "stdout": "42\n",
+      "exit": 0,
+      "memory": [
+        "in use at exit: 0 bytes in 0 blocks",
+        "total heap usage: 4 allocs, 4 frees, 76,816 bytes allocated",
+        "ERROR SUMMARY: 0 errors from 0 contexts (suppressed: 0 from 0)"
+      ]
+    },
+    {
+      "mode": "valgrind-O2",
+      "stdout": "42\n",
+      "exit": 0,
+      "memory": [
+        "in use at exit: 0 bytes in 0 blocks",
+        "total heap usage: 2 allocs, 2 frees, 76,800 bytes allocated",
+        "ERROR SUMMARY: 0 errors from 0 contexts (suppressed: 0 from 0)"
+      ]
+    },
+    {
+      "mode": "lsan-O2",
+      "status": "skipped",
+      "reason": "LeakSanitizer blocked by ptrace"
+    }
+  ],
+  "frontendMemory": {
+    "exit": 0,
+    "memory": [
+      "in use at exit: 0 bytes in 0 blocks",
+      "ERROR SUMMARY: 0 errors from 0 contexts (suppressed: 0 from 0)"
+    ]
+  },
+  "ordinaryTerminalMemory": {
+    "mode": "valgrind-O2",
+    "stdout": "42\n",
+    "exit": 0,
+    "memory": [
+      "in use at exit: 0 bytes in 0 blocks",
+      "total heap usage: 2 allocs, 2 frees, 76,800 bytes allocated",
+      "ERROR SUMMARY: 0 errors from 0 contexts (suppressed: 0 from 0)"
+    ]
+  },
+  "rejections": [
+    {
+      "case": "function",
+      "diagnostic": "@goto_noreturn requires trap() or a standalone assert(...)"
+    },
+    {
+      "case": "declaration",
+      "diagnostic": "@goto_noreturn requires trap() or a standalone assert(...)"
+    },
+    {
+      "case": "return",
+      "diagnostic": "@goto_noreturn requires trap() or a standalone assert(...)"
+    },
+    {
+      "case": "duplicate",
+      "diagnostic": "duplicate @goto_noreturn"
+    },
+    {
+      "case": "wrong-control-line",
+      "diagnostic": "Kenbi omitted the unmarked terminal jump finding"
+    },
+    {
+      "case": "unverified-control",
+      "diagnostic": "Kenbi reports an unverified @goto_noreturn flow"
+    }
+  ],
+  "frontendPreBuild": {
+    "sourceFiles": 219,
+    "functionNameEntries": 711,
+    "red": 0
+  },
+  "standaloneLeakSanitizer": {
+    "mode": "lsan-O2",
+    "stdout": "42\n",
+    "stderr": "",
+    "exit": 0,
+    "generatedSHA256": "9cf5c3ed16fd2c91e08284f8555f69b931906243226927a8ead1fa84dec0fab4",
+    "binarySHA256": "67c51ff77ae2f0ee714011b864cc06da19357a82fb9658db4229ff7ef3c1c4c0"
+  },
+  "macroReplacement": {
+    "diagnostic": "PARSE_ERROR",
+    "nativeCompilerInvoked": false
+  },
+  "freestandingObject": {
+    "sourceSHA256": "2e82d095fddbab81699b908407f34eda03241b88774d1122d2336802eaf26bba",
+    "objectSHA256": "82166a98f11a5f8aae2b5a65c5dcd835777c0bd8b615e6cddc37f3a03c6b4e73",
+    "gate": "kenbi positive control passed; 1 translation units: memoryFunctions=0 verified=0 red=0; ownership,bounds,initialisation scope=file for 1 units/19 reported function-name entries"
+  },
+  "regressions": {
+    "scriptsPassed": [
+      "goto-finally",
+      "goto-backward"
+    ]
+  }
+}

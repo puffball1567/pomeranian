@@ -1,0 +1,12 @@
+type Counter = { value: Box<int64>, tag: int64 }
+
+function install(counter: Counter, next: Box<int64>): void {
+ counter.value = next
+}
+
+function result(): int64 {
+ let counter: Counter = { value: box(1), tag: 7 }
+ const next = box(42)
+ install(counter, next)
+ return boxRead(counter.value)
+}

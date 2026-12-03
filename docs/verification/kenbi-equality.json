@@ -1,0 +1,195 @@
+{
+  "schemaVersion": 1,
+  "sourceFiles": {
+    "examples/kenbi-checks/equality-contracts.kirsrc": "c22314e5f8ecc81fc2f16b6aa5433424a9689666300da81cf10042c22202406e",
+    "examples/kenbi-checks/equality-contracts-reference.cpp": "baa6d241183bae54222c91445f6d163b83416e526acc7ed8377773cc973d92de",
+    "scripts/verify-kenbi-equality.py": "15acb21e375889f0f1896c8eb40701f54d755add4450f54103727f4c4ae177bf",
+    "scripts/verify-kenbi-fixed-width.py": "9bf97ee81d672f96b6e6cdc2b11117c099930ca9ab7cc1cb36408917504bb013",
+    "scripts/verify-kenbi-contracts.py": "733fa523e4a7565dc62a46f17e3fefeb27f416af183379bde07fc3b847153610",
+    "scripts/verify-bootstrap.py": "9a075aa4e77e335b93d84e23d57d25c29b6e9b11cf99ee7abde7024997c399e2"
+  },
+  "toolSHA256": {
+    "pomec": "dc24791f834f2b2e5595a9803b8d7a303aae104afed7bfd1fe1bd79d1a726e5f",
+    "frontend": "a2112c27c150dc13164f12efb7ab1ca3613aec6cb2d37954b54a91b14af4a7f2",
+    "kenbi": "fe7fdfea72c3e82b832e20672d5cdafa6a8c7a659d574ec79ac3cac42bca5d2c",
+    "cxx": "31925065812631303cf9af9a30b2f56427d2102667a87a9fb4ba03a306104589"
+  },
+  "kenbiVersion": "kenbi 0.1.3 (Ubuntu clang version 14.0.0-1ubuntu1.1)",
+  "orders": [
+    {
+      "parameter_0": {
+        "upper": "parameter_1"
+      },
+      "parameter_1": {
+        "upper": "parameter_0"
+      }
+    },
+    {
+      "parameter_0": {
+        "upper": "parameter_1"
+      },
+      "parameter_1": {
+        "upper": "parameter_0"
+      }
+    }
+  ],
+  "strictMinima": [
+    "4294967295",
+    "-128"
+  ],
+  "scope": {
+    "functions": 28,
+    "modeled": 0,
+    "verified": 0,
+    "axes": [
+      "ownership",
+      "bounds",
+      "initialisation"
+    ]
+  },
+  "referenceScope": {
+    "functions": 2,
+    "modeled": 0,
+    "verified": 0,
+    "axes": [
+      "ownership",
+      "bounds",
+      "initialisation"
+    ]
+  },
+  "stdout": "42\n",
+  "memory": [
+    {
+      "mode": "asan-O0",
+      "stdout": "42\n",
+      "exit": 0
+    },
+    {
+      "mode": "asan-O2",
+      "stdout": "42\n",
+      "exit": 0
+    },
+    {
+      "mode": "valgrind-O0",
+      "stdout": "42\n",
+      "exit": 0,
+      "memory": [
+        "in use at exit: 0 bytes in 0 blocks",
+        "total heap usage: 2 allocs, 2 frees, 76,800 bytes allocated",
+        "ERROR SUMMARY: 0 errors from 0 contexts (suppressed: 0 from 0)"
+      ]
+    },
+    {
+      "mode": "valgrind-O2",
+      "stdout": "42\n",
+      "exit": 0,
+      "memory": [
+        "in use at exit: 0 bytes in 0 blocks",
+        "total heap usage: 2 allocs, 2 frees, 76,800 bytes allocated",
+        "ERROR SUMMARY: 0 errors from 0 contexts (suppressed: 0 from 0)"
+      ]
+    },
+    {
+      "mode": "lsan-O2",
+      "status": "skipped",
+      "reason": "LeakSanitizer blocked by ptrace"
+    }
+  ],
+  "frontendMemcheck": {
+    "exit": 0,
+    "memory": [
+      "in use at exit: 0 bytes in 0 blocks",
+      "ERROR SUMMARY: 0 errors from 0 contexts (suppressed: 0 from 0)"
+    ]
+  },
+  "rejections": [
+    {
+      "case": "left-greater",
+      "diagnostic": "INVARIANT_NOT_MAINTAINED",
+      "commands": [
+        "emit",
+        "run"
+      ]
+    },
+    {
+      "case": "right-greater",
+      "diagnostic": "INVARIANT_NOT_MAINTAINED",
+      "commands": [
+        "emit",
+        "run"
+      ]
+    },
+    {
+      "case": "one-way-guard",
+      "diagnostic": "INVARIANT_NOT_MAINTAINED",
+      "commands": [
+        "emit",
+        "run"
+      ]
+    },
+    {
+      "case": "disjunction",
+      "diagnostic": "INVARIANT_NOT_MAINTAINED",
+      "commands": [
+        "emit",
+        "run"
+      ]
+    },
+    {
+      "case": "stale-equality",
+      "diagnostic": "INVARIANT_NOT_MAINTAINED",
+      "commands": [
+        "emit",
+        "run"
+      ]
+    },
+    {
+      "case": "changed-equal-parameter",
+      "diagnostic": "must not be reassigned",
+      "commands": [
+        "emit",
+        "run"
+      ]
+    },
+    {
+      "case": "mixed-types",
+      "diagnostic": "same integer type",
+      "commands": [
+        "emit",
+        "run"
+      ]
+    },
+    {
+      "case": "conflicting-relation",
+      "diagnostic": "equality conflicts",
+      "commands": [
+        "emit",
+        "run"
+      ]
+    },
+    {
+      "case": "strict-literal-equality",
+      "diagnostic": "INVARIANT_NOT_MAINTAINED",
+      "commands": [
+        "emit",
+        "run"
+      ]
+    },
+    {
+      "case": "strict-width-overflow",
+      "diagnostic": "outside u8",
+      "commands": [
+        "emit",
+        "run"
+      ]
+    },
+    {
+      "case": "strict-normalization-overflow",
+      "diagnostic": "strict lower bound cannot be represented",
+      "commands": [
+        "emit",
+        "run"
+      ]
+    }
+  ]
+}

@@ -1,0 +1,12 @@
+import { twice } from "./numbers.kirsrc";
+
+class Point {
+  x: int64;
+  y: int64;
+  Total(): int64 { return this.x + this.y; }
+}
+
+function result(): int64 {
+  const point = new Point(10, 11);
+  return twice(point.Total());
+}

@@ -1,0 +1,2404 @@
+{
+  "version": 1,
+  "library": "free_values",
+  "header": "api.hpp",
+  "functions": [
+    {
+      "name": "ScalarBoolRead",
+      "symbol": "free_values::read",
+      "trustReason": "Reviewed synchronous independent value inputs and explicit reference/view copies before wrapper storage is released; no argument object or address is retained.",
+      "noEscape": true,
+      "signature": {
+        "parameters": [
+          "bool"
+        ],
+        "result": "bool",
+        "parameterPassing": [
+          "const-ref"
+        ]
+      },
+      "resultPassing": "const-ref-copy",
+      "resultLifetime": "until-copy"
+    },
+    {
+      "name": "ScalarBoolLvalue",
+      "symbol": "free_values::lvalue",
+      "trustReason": "Reviewed synchronous independent value inputs and explicit reference/view copies before wrapper storage is released; no argument object or address is retained.",
+      "noEscape": true,
+      "signature": {
+        "parameters": [
+          "bool"
+        ],
+        "result": "bool",
+        "parameterPassing": [
+          "rvalue-ref"
+        ]
+      },
+      "resultPassing": "ref-copy",
+      "resultLifetime": "until-copy"
+    },
+    {
+      "name": "ScalarBoolMove",
+      "symbol": "free_values::move",
+      "trustReason": "Reviewed synchronous independent value inputs and explicit reference/view copies before wrapper storage is released; no argument object or address is retained.",
+      "noEscape": true,
+      "signature": {
+        "parameters": [
+          "bool"
+        ],
+        "result": "bool",
+        "parameterPassing": [
+          "rvalue-ref"
+        ]
+      },
+      "resultPassing": "rvalue-ref-copy",
+      "resultLifetime": "until-copy"
+    },
+    {
+      "name": "ScalarBoolConst",
+      "symbol": "free_values::const_move",
+      "trustReason": "Reviewed synchronous independent value inputs and explicit reference/view copies before wrapper storage is released; no argument object or address is retained.",
+      "noEscape": true,
+      "signature": {
+        "parameters": [
+          "bool"
+        ],
+        "result": "bool",
+        "parameterPassing": [
+          "const-rvalue-ref"
+        ]
+      },
+      "resultPassing": "const-rvalue-ref-copy",
+      "resultLifetime": "until-copy"
+    },
+    {
+      "name": "ScalarBoolMutate",
+      "symbol": "free_values::mutate",
+      "trustReason": "Reviewed synchronous independent value inputs and explicit reference/view copies before wrapper storage is released; no argument object or address is retained.",
+      "noEscape": true,
+      "signature": {
+        "parameters": [
+          "bool"
+        ],
+        "result": "bool",
+        "parameterPassing": [
+          "rvalue-ref"
+        ]
+      }
+    },
+    {
+      "name": "ArrayBoolRead",
+      "symbol": "free_values::read",
+      "trustReason": "Reviewed synchronous independent value inputs and explicit reference/view copies before wrapper storage is released; no argument object or address is retained.",
+      "noEscape": true,
+      "signature": {
+        "parameters": [
+          "array:3:bool"
+        ],
+        "result": "array:3:bool",
+        "parameterPassing": [
+          "const-ref"
+        ]
+      },
+      "resultPassing": "const-ref-copy",
+      "resultLifetime": "until-copy"
+    },
+    {
+      "name": "ArrayBoolLvalue",
+      "symbol": "free_values::lvalue",
+      "trustReason": "Reviewed synchronous independent value inputs and explicit reference/view copies before wrapper storage is released; no argument object or address is retained.",
+      "noEscape": true,
+      "signature": {
+        "parameters": [
+          "array:3:bool"
+        ],
+        "result": "array:3:bool",
+        "parameterPassing": [
+          "rvalue-ref"
+        ]
+      },
+      "resultPassing": "ref-copy",
+      "resultLifetime": "until-copy"
+    },
+    {
+      "name": "ArrayBoolMove",
+      "symbol": "free_values::move",
+      "trustReason": "Reviewed synchronous independent value inputs and explicit reference/view copies before wrapper storage is released; no argument object or address is retained.",
+      "noEscape": true,
+      "signature": {
+        "parameters": [
+          "array:3:bool"
+        ],
+        "result": "array:3:bool",
+        "parameterPassing": [
+          "rvalue-ref"
+        ]
+      },
+      "resultPassing": "rvalue-ref-copy",
+      "resultLifetime": "until-copy"
+    },
+    {
+      "name": "ArrayBoolConst",
+      "symbol": "free_values::const_move",
+      "trustReason": "Reviewed synchronous independent value inputs and explicit reference/view copies before wrapper storage is released; no argument object or address is retained.",
+      "noEscape": true,
+      "signature": {
+        "parameters": [
+          "array:3:bool"
+        ],
+        "result": "array:3:bool",
+        "parameterPassing": [
+          "const-rvalue-ref"
+        ]
+      },
+      "resultPassing": "const-rvalue-ref-copy",
+      "resultLifetime": "until-copy"
+    },
+    {
+      "name": "ArrayBoolMutate",
+      "symbol": "free_values::mutate",
+      "trustReason": "Reviewed synchronous independent value inputs and explicit reference/view copies before wrapper storage is released; no argument object or address is retained.",
+      "noEscape": true,
+      "signature": {
+        "parameters": [
+          "array:3:bool"
+        ],
+        "result": "array:3:bool",
+        "parameterPassing": [
+          "rvalue-ref"
+        ]
+      }
+    },
+    {
+      "name": "ScalarI8Read",
+      "symbol": "free_values::read",
+      "trustReason": "Reviewed synchronous independent value inputs and explicit reference/view copies before wrapper storage is released; no argument object or address is retained.",
+      "noEscape": true,
+      "signature": {
+        "parameters": [
+          "i8"
+        ],
+        "result": "i8",
+        "parameterPassing": [
+          "const-ref"
+        ]
+      },
+      "resultPassing": "const-ref-copy",
+      "resultLifetime": "until-copy"
+    },
+    {
+      "name": "ScalarI8Lvalue",
+      "symbol": "free_values::lvalue",
+      "trustReason": "Reviewed synchronous independent value inputs and explicit reference/view copies before wrapper storage is released; no argument object or address is retained.",
+      "noEscape": true,
+      "signature": {
+        "parameters": [
+          "i8"
+        ],
+        "result": "i8",
+        "parameterPassing": [
+          "rvalue-ref"
+        ]
+      },
+      "resultPassing": "ref-copy",
+      "resultLifetime": "until-copy"
+    },
+    {
+      "name": "ScalarI8Move",
+      "symbol": "free_values::move",
+      "trustReason": "Reviewed synchronous independent value inputs and explicit reference/view copies before wrapper storage is released; no argument object or address is retained.",
+      "noEscape": true,
+      "signature": {
+        "parameters": [
+          "i8"
+        ],
+        "result": "i8",
+        "parameterPassing": [
+          "rvalue-ref"
+        ]
+      },
+      "resultPassing": "rvalue-ref-copy",
+      "resultLifetime": "until-copy"
+    },
+    {
+      "name": "ScalarI8Const",
+      "symbol": "free_values::const_move",
+      "trustReason": "Reviewed synchronous independent value inputs and explicit reference/view copies before wrapper storage is released; no argument object or address is retained.",
+      "noEscape": true,
+      "signature": {
+        "parameters": [
+          "i8"
+        ],
+        "result": "i8",
+        "parameterPassing": [
+          "const-rvalue-ref"
+        ]
+      },
+      "resultPassing": "const-rvalue-ref-copy",
+      "resultLifetime": "until-copy"
+    },
+    {
+      "name": "ScalarI8Mutate",
+      "symbol": "free_values::mutate",
+      "trustReason": "Reviewed synchronous independent value inputs and explicit reference/view copies before wrapper storage is released; no argument object or address is retained.",
+      "noEscape": true,
+      "signature": {
+        "parameters": [
+          "i8"
+        ],
+        "result": "i8",
+        "parameterPassing": [
+          "rvalue-ref"
+        ]
+      }
+    },
+    {
+      "name": "ArrayI8Read",
+      "symbol": "free_values::read",
+      "trustReason": "Reviewed synchronous independent value inputs and explicit reference/view copies before wrapper storage is released; no argument object or address is retained.",
+      "noEscape": true,
+      "signature": {
+        "parameters": [
+          "array:3:i8"
+        ],
+        "result": "array:3:i8",
+        "parameterPassing": [
+          "const-ref"
+        ]
+      },
+      "resultPassing": "const-ref-copy",
+      "resultLifetime": "until-copy"
+    },
+    {
+      "name": "ArrayI8Lvalue",
+      "symbol": "free_values::lvalue",
+      "trustReason": "Reviewed synchronous independent value inputs and explicit reference/view copies before wrapper storage is released; no argument object or address is retained.",
+      "noEscape": true,
+      "signature": {
+        "parameters": [
+          "array:3:i8"
+        ],
+        "result": "array:3:i8",
+        "parameterPassing": [
+          "rvalue-ref"
+        ]
+      },
+      "resultPassing": "ref-copy",
+      "resultLifetime": "until-copy"
+    },
+    {
+      "name": "ArrayI8Move",
+      "symbol": "free_values::move",
+      "trustReason": "Reviewed synchronous independent value inputs and explicit reference/view copies before wrapper storage is released; no argument object or address is retained.",
+      "noEscape": true,
+      "signature": {
+        "parameters": [
+          "array:3:i8"
+        ],
+        "result": "array:3:i8",
+        "parameterPassing": [
+          "rvalue-ref"
+        ]
+      },
+      "resultPassing": "rvalue-ref-copy",
+      "resultLifetime": "until-copy"
+    },
+    {
+      "name": "ArrayI8Const",
+      "symbol": "free_values::const_move",
+      "trustReason": "Reviewed synchronous independent value inputs and explicit reference/view copies before wrapper storage is released; no argument object or address is retained.",
+      "noEscape": true,
+      "signature": {
+        "parameters": [
+          "array:3:i8"
+        ],
+        "result": "array:3:i8",
+        "parameterPassing": [
+          "const-rvalue-ref"
+        ]
+      },
+      "resultPassing": "const-rvalue-ref-copy",
+      "resultLifetime": "until-copy"
+    },
+    {
+      "name": "ArrayI8Mutate",
+      "symbol": "free_values::mutate",
+      "trustReason": "Reviewed synchronous independent value inputs and explicit reference/view copies before wrapper storage is released; no argument object or address is retained.",
+      "noEscape": true,
+      "signature": {
+        "parameters": [
+          "array:3:i8"
+        ],
+        "result": "array:3:i8",
+        "parameterPassing": [
+          "rvalue-ref"
+        ]
+      }
+    },
+    {
+      "name": "ScalarU8Read",
+      "symbol": "free_values::read",
+      "trustReason": "Reviewed synchronous independent value inputs and explicit reference/view copies before wrapper storage is released; no argument object or address is retained.",
+      "noEscape": true,
+      "signature": {
+        "parameters": [
+          "u8"
+        ],
+        "result": "u8",
+        "parameterPassing": [
+          "const-ref"
+        ]
+      },
+      "resultPassing": "const-ref-copy",
+      "resultLifetime": "until-copy"
+    },
+    {
+      "name": "ScalarU8Lvalue",
+      "symbol": "free_values::lvalue",
+      "trustReason": "Reviewed synchronous independent value inputs and explicit reference/view copies before wrapper storage is released; no argument object or address is retained.",
+      "noEscape": true,
+      "signature": {
+        "parameters": [
+          "u8"
+        ],
+        "result": "u8",
+        "parameterPassing": [
+          "rvalue-ref"
+        ]
+      },
+      "resultPassing": "ref-copy",
+      "resultLifetime": "until-copy"
+    },
+    {
+      "name": "ScalarU8Move",
+      "symbol": "free_values::move",
+      "trustReason": "Reviewed synchronous independent value inputs and explicit reference/view copies before wrapper storage is released; no argument object or address is retained.",
+      "noEscape": true,
+      "signature": {
+        "parameters": [
+          "u8"
+        ],
+        "result": "u8",
+        "parameterPassing": [
+          "rvalue-ref"
+        ]
+      },
+      "resultPassing": "rvalue-ref-copy",
+      "resultLifetime": "until-copy"
+    },
+    {
+      "name": "ScalarU8Const",
+      "symbol": "free_values::const_move",
+      "trustReason": "Reviewed synchronous independent value inputs and explicit reference/view copies before wrapper storage is released; no argument object or address is retained.",
+      "noEscape": true,
+      "signature": {
+        "parameters": [
+          "u8"
+        ],
+        "result": "u8",
+        "parameterPassing": [
+          "const-rvalue-ref"
+        ]
+      },
+      "resultPassing": "const-rvalue-ref-copy",
+      "resultLifetime": "until-copy"
+    },
+    {
+      "name": "ScalarU8Mutate",
+      "symbol": "free_values::mutate",
+      "trustReason": "Reviewed synchronous independent value inputs and explicit reference/view copies before wrapper storage is released; no argument object or address is retained.",
+      "noEscape": true,
+      "signature": {
+        "parameters": [
+          "u8"
+        ],
+        "result": "u8",
+        "parameterPassing": [
+          "rvalue-ref"
+        ]
+      }
+    },
+    {
+      "name": "ArrayU8Read",
+      "symbol": "free_values::read",
+      "trustReason": "Reviewed synchronous independent value inputs and explicit reference/view copies before wrapper storage is released; no argument object or address is retained.",
+      "noEscape": true,
+      "signature": {
+        "parameters": [
+          "array:3:u8"
+        ],
+        "result": "array:3:u8",
+        "parameterPassing": [
+          "const-ref"
+        ]
+      },
+      "resultPassing": "const-ref-copy",
+      "resultLifetime": "until-copy"
+    },
+    {
+      "name": "ArrayU8Lvalue",
+      "symbol": "free_values::lvalue",
+      "trustReason": "Reviewed synchronous independent value inputs and explicit reference/view copies before wrapper storage is released; no argument object or address is retained.",
+      "noEscape": true,
+      "signature": {
+        "parameters": [
+          "array:3:u8"
+        ],
+        "result": "array:3:u8",
+        "parameterPassing": [
+          "rvalue-ref"
+        ]
+      },
+      "resultPassing": "ref-copy",
+      "resultLifetime": "until-copy"
+    },
+    {
+      "name": "ArrayU8Move",
+      "symbol": "free_values::move",
+      "trustReason": "Reviewed synchronous independent value inputs and explicit reference/view copies before wrapper storage is released; no argument object or address is retained.",
+      "noEscape": true,
+      "signature": {
+        "parameters": [
+          "array:3:u8"
+        ],
+        "result": "array:3:u8",
+        "parameterPassing": [
+          "rvalue-ref"
+        ]
+      },
+      "resultPassing": "rvalue-ref-copy",
+      "resultLifetime": "until-copy"
+    },
+    {
+      "name": "ArrayU8Const",
+      "symbol": "free_values::const_move",
+      "trustReason": "Reviewed synchronous independent value inputs and explicit reference/view copies before wrapper storage is released; no argument object or address is retained.",
+      "noEscape": true,
+      "signature": {
+        "parameters": [
+          "array:3:u8"
+        ],
+        "result": "array:3:u8",
+        "parameterPassing": [
+          "const-rvalue-ref"
+        ]
+      },
+      "resultPassing": "const-rvalue-ref-copy",
+      "resultLifetime": "until-copy"
+    },
+    {
+      "name": "ArrayU8Mutate",
+      "symbol": "free_values::mutate",
+      "trustReason": "Reviewed synchronous independent value inputs and explicit reference/view copies before wrapper storage is released; no argument object or address is retained.",
+      "noEscape": true,
+      "signature": {
+        "parameters": [
+          "array:3:u8"
+        ],
+        "result": "array:3:u8",
+        "parameterPassing": [
+          "rvalue-ref"
+        ]
+      }
+    },
+    {
+      "name": "ScalarI16Read",
+      "symbol": "free_values::read",
+      "trustReason": "Reviewed synchronous independent value inputs and explicit reference/view copies before wrapper storage is released; no argument object or address is retained.",
+      "noEscape": true,
+      "signature": {
+        "parameters": [
+          "i16"
+        ],
+        "result": "i16",
+        "parameterPassing": [
+          "const-ref"
+        ]
+      },
+      "resultPassing": "const-ref-copy",
+      "resultLifetime": "until-copy"
+    },
+    {
+      "name": "ScalarI16Lvalue",
+      "symbol": "free_values::lvalue",
+      "trustReason": "Reviewed synchronous independent value inputs and explicit reference/view copies before wrapper storage is released; no argument object or address is retained.",
+      "noEscape": true,
+      "signature": {
+        "parameters": [
+          "i16"
+        ],
+        "result": "i16",
+        "parameterPassing": [
+          "rvalue-ref"
+        ]
+      },
+      "resultPassing": "ref-copy",
+      "resultLifetime": "until-copy"
+    },
+    {
+      "name": "ScalarI16Move",
+      "symbol": "free_values::move",
+      "trustReason": "Reviewed synchronous independent value inputs and explicit reference/view copies before wrapper storage is released; no argument object or address is retained.",
+      "noEscape": true,
+      "signature": {
+        "parameters": [
+          "i16"
+        ],
+        "result": "i16",
+        "parameterPassing": [
+          "rvalue-ref"
+        ]
+      },
+      "resultPassing": "rvalue-ref-copy",
+      "resultLifetime": "until-copy"
+    },
+    {
+      "name": "ScalarI16Const",
+      "symbol": "free_values::const_move",
+      "trustReason": "Reviewed synchronous independent value inputs and explicit reference/view copies before wrapper storage is released; no argument object or address is retained.",
+      "noEscape": true,
+      "signature": {
+        "parameters": [
+          "i16"
+        ],
+        "result": "i16",
+        "parameterPassing": [
+          "const-rvalue-ref"
+        ]
+      },
+      "resultPassing": "const-rvalue-ref-copy",
+      "resultLifetime": "until-copy"
+    },
+    {
+      "name": "ScalarI16Mutate",
+      "symbol": "free_values::mutate",
+      "trustReason": "Reviewed synchronous independent value inputs and explicit reference/view copies before wrapper storage is released; no argument object or address is retained.",
+      "noEscape": true,
+      "signature": {
+        "parameters": [
+          "i16"
+        ],
+        "result": "i16",
+        "parameterPassing": [
+          "rvalue-ref"
+        ]
+      }
+    },
+    {
+      "name": "ArrayI16Read",
+      "symbol": "free_values::read",
+      "trustReason": "Reviewed synchronous independent value inputs and explicit reference/view copies before wrapper storage is released; no argument object or address is retained.",
+      "noEscape": true,
+      "signature": {
+        "parameters": [
+          "array:3:i16"
+        ],
+        "result": "array:3:i16",
+        "parameterPassing": [
+          "const-ref"
+        ]
+      },
+      "resultPassing": "const-ref-copy",
+      "resultLifetime": "until-copy"
+    },
+    {
+      "name": "ArrayI16Lvalue",
+      "symbol": "free_values::lvalue",
+      "trustReason": "Reviewed synchronous independent value inputs and explicit reference/view copies before wrapper storage is released; no argument object or address is retained.",
+      "noEscape": true,
+      "signature": {
+        "parameters": [
+          "array:3:i16"
+        ],
+        "result": "array:3:i16",
+        "parameterPassing": [
+          "rvalue-ref"
+        ]
+      },
+      "resultPassing": "ref-copy",
+      "resultLifetime": "until-copy"
+    },
+    {
+      "name": "ArrayI16Move",
+      "symbol": "free_values::move",
+      "trustReason": "Reviewed synchronous independent value inputs and explicit reference/view copies before wrapper storage is released; no argument object or address is retained.",
+      "noEscape": true,
+      "signature": {
+        "parameters": [
+          "array:3:i16"
+        ],
+        "result": "array:3:i16",
+        "parameterPassing": [
+          "rvalue-ref"
+        ]
+      },
+      "resultPassing": "rvalue-ref-copy",
+      "resultLifetime": "until-copy"
+    },
+    {
+      "name": "ArrayI16Const",
+      "symbol": "free_values::const_move",
+      "trustReason": "Reviewed synchronous independent value inputs and explicit reference/view copies before wrapper storage is released; no argument object or address is retained.",
+      "noEscape": true,
+      "signature": {
+        "parameters": [
+          "array:3:i16"
+        ],
+        "result": "array:3:i16",
+        "parameterPassing": [
+          "const-rvalue-ref"
+        ]
+      },
+      "resultPassing": "const-rvalue-ref-copy",
+      "resultLifetime": "until-copy"
+    },
+    {
+      "name": "ArrayI16Mutate",
+      "symbol": "free_values::mutate",
+      "trustReason": "Reviewed synchronous independent value inputs and explicit reference/view copies before wrapper storage is released; no argument object or address is retained.",
+      "noEscape": true,
+      "signature": {
+        "parameters": [
+          "array:3:i16"
+        ],
+        "result": "array:3:i16",
+        "parameterPassing": [
+          "rvalue-ref"
+        ]
+      }
+    },
+    {
+      "name": "ScalarU16Read",
+      "symbol": "free_values::read",
+      "trustReason": "Reviewed synchronous independent value inputs and explicit reference/view copies before wrapper storage is released; no argument object or address is retained.",
+      "noEscape": true,
+      "signature": {
+        "parameters": [
+          "u16"
+        ],
+        "result": "u16",
+        "parameterPassing": [
+          "const-ref"
+        ]
+      },
+      "resultPassing": "const-ref-copy",
+      "resultLifetime": "until-copy"
+    },
+    {
+      "name": "ScalarU16Lvalue",
+      "symbol": "free_values::lvalue",
+      "trustReason": "Reviewed synchronous independent value inputs and explicit reference/view copies before wrapper storage is released; no argument object or address is retained.",
+      "noEscape": true,
+      "signature": {
+        "parameters": [
+          "u16"
+        ],
+        "result": "u16",
+        "parameterPassing": [
+          "rvalue-ref"
+        ]
+      },
+      "resultPassing": "ref-copy",
+      "resultLifetime": "until-copy"
+    },
+    {
+      "name": "ScalarU16Move",
+      "symbol": "free_values::move",
+      "trustReason": "Reviewed synchronous independent value inputs and explicit reference/view copies before wrapper storage is released; no argument object or address is retained.",
+      "noEscape": true,
+      "signature": {
+        "parameters": [
+          "u16"
+        ],
+        "result": "u16",
+        "parameterPassing": [
+          "rvalue-ref"
+        ]
+      },
+      "resultPassing": "rvalue-ref-copy",
+      "resultLifetime": "until-copy"
+    },
+    {
+      "name": "ScalarU16Const",
+      "symbol": "free_values::const_move",
+      "trustReason": "Reviewed synchronous independent value inputs and explicit reference/view copies before wrapper storage is released; no argument object or address is retained.",
+      "noEscape": true,
+      "signature": {
+        "parameters": [
+          "u16"
+        ],
+        "result": "u16",
+        "parameterPassing": [
+          "const-rvalue-ref"
+        ]
+      },
+      "resultPassing": "const-rvalue-ref-copy",
+      "resultLifetime": "until-copy"
+    },
+    {
+      "name": "ScalarU16Mutate",
+      "symbol": "free_values::mutate",
+      "trustReason": "Reviewed synchronous independent value inputs and explicit reference/view copies before wrapper storage is released; no argument object or address is retained.",
+      "noEscape": true,
+      "signature": {
+        "parameters": [
+          "u16"
+        ],
+        "result": "u16",
+        "parameterPassing": [
+          "rvalue-ref"
+        ]
+      }
+    },
+    {
+      "name": "ArrayU16Read",
+      "symbol": "free_values::read",
+      "trustReason": "Reviewed synchronous independent value inputs and explicit reference/view copies before wrapper storage is released; no argument object or address is retained.",
+      "noEscape": true,
+      "signature": {
+        "parameters": [
+          "array:3:u16"
+        ],
+        "result": "array:3:u16",
+        "parameterPassing": [
+          "const-ref"
+        ]
+      },
+      "resultPassing": "const-ref-copy",
+      "resultLifetime": "until-copy"
+    },
+    {
+      "name": "ArrayU16Lvalue",
+      "symbol": "free_values::lvalue",
+      "trustReason": "Reviewed synchronous independent value inputs and explicit reference/view copies before wrapper storage is released; no argument object or address is retained.",
+      "noEscape": true,
+      "signature": {
+        "parameters": [
+          "array:3:u16"
+        ],
+        "result": "array:3:u16",
+        "parameterPassing": [
+          "rvalue-ref"
+        ]
+      },
+      "resultPassing": "ref-copy",
+      "resultLifetime": "until-copy"
+    },
+    {
+      "name": "ArrayU16Move",
+      "symbol": "free_values::move",
+      "trustReason": "Reviewed synchronous independent value inputs and explicit reference/view copies before wrapper storage is released; no argument object or address is retained.",
+      "noEscape": true,
+      "signature": {
+        "parameters": [
+          "array:3:u16"
+        ],
+        "result": "array:3:u16",
+        "parameterPassing": [
+          "rvalue-ref"
+        ]
+      },
+      "resultPassing": "rvalue-ref-copy",
+      "resultLifetime": "until-copy"
+    },
+    {
+      "name": "ArrayU16Const",
+      "symbol": "free_values::const_move",
+      "trustReason": "Reviewed synchronous independent value inputs and explicit reference/view copies before wrapper storage is released; no argument object or address is retained.",
+      "noEscape": true,
+      "signature": {
+        "parameters": [
+          "array:3:u16"
+        ],
+        "result": "array:3:u16",
+        "parameterPassing": [
+          "const-rvalue-ref"
+        ]
+      },
+      "resultPassing": "const-rvalue-ref-copy",
+      "resultLifetime": "until-copy"
+    },
+    {
+      "name": "ArrayU16Mutate",
+      "symbol": "free_values::mutate",
+      "trustReason": "Reviewed synchronous independent value inputs and explicit reference/view copies before wrapper storage is released; no argument object or address is retained.",
+      "noEscape": true,
+      "signature": {
+        "parameters": [
+          "array:3:u16"
+        ],
+        "result": "array:3:u16",
+        "parameterPassing": [
+          "rvalue-ref"
+        ]
+      }
+    },
+    {
+      "name": "ScalarI32Read",
+      "symbol": "free_values::read",
+      "trustReason": "Reviewed synchronous independent value inputs and explicit reference/view copies before wrapper storage is released; no argument object or address is retained.",
+      "noEscape": true,
+      "signature": {
+        "parameters": [
+          "i32"
+        ],
+        "result": "i32",
+        "parameterPassing": [
+          "const-ref"
+        ]
+      },
+      "resultPassing": "const-ref-copy",
+      "resultLifetime": "until-copy"
+    },
+    {
+      "name": "ScalarI32Lvalue",
+      "symbol": "free_values::lvalue",
+      "trustReason": "Reviewed synchronous independent value inputs and explicit reference/view copies before wrapper storage is released; no argument object or address is retained.",
+      "noEscape": true,
+      "signature": {
+        "parameters": [
+          "i32"
+        ],
+        "result": "i32",
+        "parameterPassing": [
+          "rvalue-ref"
+        ]
+      },
+      "resultPassing": "ref-copy",
+      "resultLifetime": "until-copy"
+    },
+    {
+      "name": "ScalarI32Move",
+      "symbol": "free_values::move",
+      "trustReason": "Reviewed synchronous independent value inputs and explicit reference/view copies before wrapper storage is released; no argument object or address is retained.",
+      "noEscape": true,
+      "signature": {
+        "parameters": [
+          "i32"
+        ],
+        "result": "i32",
+        "parameterPassing": [
+          "rvalue-ref"
+        ]
+      },
+      "resultPassing": "rvalue-ref-copy",
+      "resultLifetime": "until-copy"
+    },
+    {
+      "name": "ScalarI32Const",
+      "symbol": "free_values::const_move",
+      "trustReason": "Reviewed synchronous independent value inputs and explicit reference/view copies before wrapper storage is released; no argument object or address is retained.",
+      "noEscape": true,
+      "signature": {
+        "parameters": [
+          "i32"
+        ],
+        "result": "i32",
+        "parameterPassing": [
+          "const-rvalue-ref"
+        ]
+      },
+      "resultPassing": "const-rvalue-ref-copy",
+      "resultLifetime": "until-copy"
+    },
+    {
+      "name": "ScalarI32Mutate",
+      "symbol": "free_values::mutate",
+      "trustReason": "Reviewed synchronous independent value inputs and explicit reference/view copies before wrapper storage is released; no argument object or address is retained.",
+      "noEscape": true,
+      "signature": {
+        "parameters": [
+          "i32"
+        ],
+        "result": "i32",
+        "parameterPassing": [
+          "rvalue-ref"
+        ]
+      }
+    },
+    {
+      "name": "ArrayI32Read",
+      "symbol": "free_values::read",
+      "trustReason": "Reviewed synchronous independent value inputs and explicit reference/view copies before wrapper storage is released; no argument object or address is retained.",
+      "noEscape": true,
+      "signature": {
+        "parameters": [
+          "array:3:i32"
+        ],
+        "result": "array:3:i32",
+        "parameterPassing": [
+          "const-ref"
+        ]
+      },
+      "resultPassing": "const-ref-copy",
+      "resultLifetime": "until-copy"
+    },
+    {
+      "name": "ArrayI32Lvalue",
+      "symbol": "free_values::lvalue",
+      "trustReason": "Reviewed synchronous independent value inputs and explicit reference/view copies before wrapper storage is released; no argument object or address is retained.",
+      "noEscape": true,
+      "signature": {
+        "parameters": [
+          "array:3:i32"
+        ],
+        "result": "array:3:i32",
+        "parameterPassing": [
+          "rvalue-ref"
+        ]
+      },
+      "resultPassing": "ref-copy",
+      "resultLifetime": "until-copy"
+    },
+    {
+      "name": "ArrayI32Move",
+      "symbol": "free_values::move",
+      "trustReason": "Reviewed synchronous independent value inputs and explicit reference/view copies before wrapper storage is released; no argument object or address is retained.",
+      "noEscape": true,
+      "signature": {
+        "parameters": [
+          "array:3:i32"
+        ],
+        "result": "array:3:i32",
+        "parameterPassing": [
+          "rvalue-ref"
+        ]
+      },
+      "resultPassing": "rvalue-ref-copy",
+      "resultLifetime": "until-copy"
+    },
+    {
+      "name": "ArrayI32Const",
+      "symbol": "free_values::const_move",
+      "trustReason": "Reviewed synchronous independent value inputs and explicit reference/view copies before wrapper storage is released; no argument object or address is retained.",
+      "noEscape": true,
+      "signature": {
+        "parameters": [
+          "array:3:i32"
+        ],
+        "result": "array:3:i32",
+        "parameterPassing": [
+          "const-rvalue-ref"
+        ]
+      },
+      "resultPassing": "const-rvalue-ref-copy",
+      "resultLifetime": "until-copy"
+    },
+    {
+      "name": "ArrayI32Mutate",
+      "symbol": "free_values::mutate",
+      "trustReason": "Reviewed synchronous independent value inputs and explicit reference/view copies before wrapper storage is released; no argument object or address is retained.",
+      "noEscape": true,
+      "signature": {
+        "parameters": [
+          "array:3:i32"
+        ],
+        "result": "array:3:i32",
+        "parameterPassing": [
+          "rvalue-ref"
+        ]
+      }
+    },
+    {
+      "name": "ScalarU32Read",
+      "symbol": "free_values::read",
+      "trustReason": "Reviewed synchronous independent value inputs and explicit reference/view copies before wrapper storage is released; no argument object or address is retained.",
+      "noEscape": true,
+      "signature": {
+        "parameters": [
+          "u32"
+        ],
+        "result": "u32",
+        "parameterPassing": [
+          "const-ref"
+        ]
+      },
+      "resultPassing": "const-ref-copy",
+      "resultLifetime": "until-copy"
+    },
+    {
+      "name": "ScalarU32Lvalue",
+      "symbol": "free_values::lvalue",
+      "trustReason": "Reviewed synchronous independent value inputs and explicit reference/view copies before wrapper storage is released; no argument object or address is retained.",
+      "noEscape": true,
+      "signature": {
+        "parameters": [
+          "u32"
+        ],
+        "result": "u32",
+        "parameterPassing": [
+          "rvalue-ref"
+        ]
+      },
+      "resultPassing": "ref-copy",
+      "resultLifetime": "until-copy"
+    },
+    {
+      "name": "ScalarU32Move",
+      "symbol": "free_values::move",
+      "trustReason": "Reviewed synchronous independent value inputs and explicit reference/view copies before wrapper storage is released; no argument object or address is retained.",
+      "noEscape": true,
+      "signature": {
+        "parameters": [
+          "u32"
+        ],
+        "result": "u32",
+        "parameterPassing": [
+          "rvalue-ref"
+        ]
+      },
+      "resultPassing": "rvalue-ref-copy",
+      "resultLifetime": "until-copy"
+    },
+    {
+      "name": "ScalarU32Const",
+      "symbol": "free_values::const_move",
+      "trustReason": "Reviewed synchronous independent value inputs and explicit reference/view copies before wrapper storage is released; no argument object or address is retained.",
+      "noEscape": true,
+      "signature": {
+        "parameters": [
+          "u32"
+        ],
+        "result": "u32",
+        "parameterPassing": [
+          "const-rvalue-ref"
+        ]
+      },
+      "resultPassing": "const-rvalue-ref-copy",
+      "resultLifetime": "until-copy"
+    },
+    {
+      "name": "ScalarU32Mutate",
+      "symbol": "free_values::mutate",
+      "trustReason": "Reviewed synchronous independent value inputs and explicit reference/view copies before wrapper storage is released; no argument object or address is retained.",
+      "noEscape": true,
+      "signature": {
+        "parameters": [
+          "u32"
+        ],
+        "result": "u32",
+        "parameterPassing": [
+          "rvalue-ref"
+        ]
+      }
+    },
+    {
+      "name": "ArrayU32Read",
+      "symbol": "free_values::read",
+      "trustReason": "Reviewed synchronous independent value inputs and explicit reference/view copies before wrapper storage is released; no argument object or address is retained.",
+      "noEscape": true,
+      "signature": {
+        "parameters": [
+          "array:3:u32"
+        ],
+        "result": "array:3:u32",
+        "parameterPassing": [
+          "const-ref"
+        ]
+      },
+      "resultPassing": "const-ref-copy",
+      "resultLifetime": "until-copy"
+    },
+    {
+      "name": "ArrayU32Lvalue",
+      "symbol": "free_values::lvalue",
+      "trustReason": "Reviewed synchronous independent value inputs and explicit reference/view copies before wrapper storage is released; no argument object or address is retained.",
+      "noEscape": true,
+      "signature": {
+        "parameters": [
+          "array:3:u32"
+        ],
+        "result": "array:3:u32",
+        "parameterPassing": [
+          "rvalue-ref"
+        ]
+      },
+      "resultPassing": "ref-copy",
+      "resultLifetime": "until-copy"
+    },
+    {
+      "name": "ArrayU32Move",
+      "symbol": "free_values::move",
+      "trustReason": "Reviewed synchronous independent value inputs and explicit reference/view copies before wrapper storage is released; no argument object or address is retained.",
+      "noEscape": true,
+      "signature": {
+        "parameters": [
+          "array:3:u32"
+        ],
+        "result": "array:3:u32",
+        "parameterPassing": [
+          "rvalue-ref"
+        ]
+      },
+      "resultPassing": "rvalue-ref-copy",
+      "resultLifetime": "until-copy"
+    },
+    {
+      "name": "ArrayU32Const",
+      "symbol": "free_values::const_move",
+      "trustReason": "Reviewed synchronous independent value inputs and explicit reference/view copies before wrapper storage is released; no argument object or address is retained.",
+      "noEscape": true,
+      "signature": {
+        "parameters": [
+          "array:3:u32"
+        ],
+        "result": "array:3:u32",
+        "parameterPassing": [
+          "const-rvalue-ref"
+        ]
+      },
+      "resultPassing": "const-rvalue-ref-copy",
+      "resultLifetime": "until-copy"
+    },
+    {
+      "name": "ArrayU32Mutate",
+      "symbol": "free_values::mutate",
+      "trustReason": "Reviewed synchronous independent value inputs and explicit reference/view copies before wrapper storage is released; no argument object or address is retained.",
+      "noEscape": true,
+      "signature": {
+        "parameters": [
+          "array:3:u32"
+        ],
+        "result": "array:3:u32",
+        "parameterPassing": [
+          "rvalue-ref"
+        ]
+      }
+    },
+    {
+      "name": "ScalarI64Read",
+      "symbol": "free_values::read",
+      "trustReason": "Reviewed synchronous independent value inputs and explicit reference/view copies before wrapper storage is released; no argument object or address is retained.",
+      "noEscape": true,
+      "signature": {
+        "parameters": [
+          "i64"
+        ],
+        "result": "i64",
+        "parameterPassing": [
+          "const-ref"
+        ]
+      },
+      "resultPassing": "const-ref-copy",
+      "resultLifetime": "until-copy"
+    },
+    {
+      "name": "ScalarI64Lvalue",
+      "symbol": "free_values::lvalue",
+      "trustReason": "Reviewed synchronous independent value inputs and explicit reference/view copies before wrapper storage is released; no argument object or address is retained.",
+      "noEscape": true,
+      "signature": {
+        "parameters": [
+          "i64"
+        ],
+        "result": "i64",
+        "parameterPassing": [
+          "rvalue-ref"
+        ]
+      },
+      "resultPassing": "ref-copy",
+      "resultLifetime": "until-copy"
+    },
+    {
+      "name": "ScalarI64Move",
+      "symbol": "free_values::move",
+      "trustReason": "Reviewed synchronous independent value inputs and explicit reference/view copies before wrapper storage is released; no argument object or address is retained.",
+      "noEscape": true,
+      "signature": {
+        "parameters": [
+          "i64"
+        ],
+        "result": "i64",
+        "parameterPassing": [
+          "rvalue-ref"
+        ]
+      },
+      "resultPassing": "rvalue-ref-copy",
+      "resultLifetime": "until-copy"
+    },
+    {
+      "name": "ScalarI64Const",
+      "symbol": "free_values::const_move",
+      "trustReason": "Reviewed synchronous independent value inputs and explicit reference/view copies before wrapper storage is released; no argument object or address is retained.",
+      "noEscape": true,
+      "signature": {
+        "parameters": [
+          "i64"
+        ],
+        "result": "i64",
+        "parameterPassing": [
+          "const-rvalue-ref"
+        ]
+      },
+      "resultPassing": "const-rvalue-ref-copy",
+      "resultLifetime": "until-copy"
+    },
+    {
+      "name": "ScalarI64Mutate",
+      "symbol": "free_values::mutate",
+      "trustReason": "Reviewed synchronous independent value inputs and explicit reference/view copies before wrapper storage is released; no argument object or address is retained.",
+      "noEscape": true,
+      "signature": {
+        "parameters": [
+          "i64"
+        ],
+        "result": "i64",
+        "parameterPassing": [
+          "rvalue-ref"
+        ]
+      }
+    },
+    {
+      "name": "ArrayI64Read",
+      "symbol": "free_values::read",
+      "trustReason": "Reviewed synchronous independent value inputs and explicit reference/view copies before wrapper storage is released; no argument object or address is retained.",
+      "noEscape": true,
+      "signature": {
+        "parameters": [
+          "array:3:i64"
+        ],
+        "result": "array:3:i64",
+        "parameterPassing": [
+          "const-ref"
+        ]
+      },
+      "resultPassing": "const-ref-copy",
+      "resultLifetime": "until-copy"
+    },
+    {
+      "name": "ArrayI64Lvalue",
+      "symbol": "free_values::lvalue",
+      "trustReason": "Reviewed synchronous independent value inputs and explicit reference/view copies before wrapper storage is released; no argument object or address is retained.",
+      "noEscape": true,
+      "signature": {
+        "parameters": [
+          "array:3:i64"
+        ],
+        "result": "array:3:i64",
+        "parameterPassing": [
+          "rvalue-ref"
+        ]
+      },
+      "resultPassing": "ref-copy",
+      "resultLifetime": "until-copy"
+    },
+    {
+      "name": "ArrayI64Move",
+      "symbol": "free_values::move",
+      "trustReason": "Reviewed synchronous independent value inputs and explicit reference/view copies before wrapper storage is released; no argument object or address is retained.",
+      "noEscape": true,
+      "signature": {
+        "parameters": [
+          "array:3:i64"
+        ],
+        "result": "array:3:i64",
+        "parameterPassing": [
+          "rvalue-ref"
+        ]
+      },
+      "resultPassing": "rvalue-ref-copy",
+      "resultLifetime": "until-copy"
+    },
+    {
+      "name": "ArrayI64Const",
+      "symbol": "free_values::const_move",
+      "trustReason": "Reviewed synchronous independent value inputs and explicit reference/view copies before wrapper storage is released; no argument object or address is retained.",
+      "noEscape": true,
+      "signature": {
+        "parameters": [
+          "array:3:i64"
+        ],
+        "result": "array:3:i64",
+        "parameterPassing": [
+          "const-rvalue-ref"
+        ]
+      },
+      "resultPassing": "const-rvalue-ref-copy",
+      "resultLifetime": "until-copy"
+    },
+    {
+      "name": "ArrayI64Mutate",
+      "symbol": "free_values::mutate",
+      "trustReason": "Reviewed synchronous independent value inputs and explicit reference/view copies before wrapper storage is released; no argument object or address is retained.",
+      "noEscape": true,
+      "signature": {
+        "parameters": [
+          "array:3:i64"
+        ],
+        "result": "array:3:i64",
+        "parameterPassing": [
+          "rvalue-ref"
+        ]
+      }
+    },
+    {
+      "name": "ScalarU64Read",
+      "symbol": "free_values::read",
+      "trustReason": "Reviewed synchronous independent value inputs and explicit reference/view copies before wrapper storage is released; no argument object or address is retained.",
+      "noEscape": true,
+      "signature": {
+        "parameters": [
+          "u64"
+        ],
+        "result": "u64",
+        "parameterPassing": [
+          "const-ref"
+        ]
+      },
+      "resultPassing": "const-ref-copy",
+      "resultLifetime": "until-copy"
+    },
+    {
+      "name": "ScalarU64Lvalue",
+      "symbol": "free_values::lvalue",
+      "trustReason": "Reviewed synchronous independent value inputs and explicit reference/view copies before wrapper storage is released; no argument object or address is retained.",
+      "noEscape": true,
+      "signature": {
+        "parameters": [
+          "u64"
+        ],
+        "result": "u64",
+        "parameterPassing": [
+          "rvalue-ref"
+        ]
+      },
+      "resultPassing": "ref-copy",
+      "resultLifetime": "until-copy"
+    },
+    {
+      "name": "ScalarU64Move",
+      "symbol": "free_values::move",
+      "trustReason": "Reviewed synchronous independent value inputs and explicit reference/view copies before wrapper storage is released; no argument object or address is retained.",
+      "noEscape": true,
+      "signature": {
+        "parameters": [
+          "u64"
+        ],
+        "result": "u64",
+        "parameterPassing": [
+          "rvalue-ref"
+        ]
+      },
+      "resultPassing": "rvalue-ref-copy",
+      "resultLifetime": "until-copy"
+    },
+    {
+      "name": "ScalarU64Const",
+      "symbol": "free_values::const_move",
+      "trustReason": "Reviewed synchronous independent value inputs and explicit reference/view copies before wrapper storage is released; no argument object or address is retained.",
+      "noEscape": true,
+      "signature": {
+        "parameters": [
+          "u64"
+        ],
+        "result": "u64",
+        "parameterPassing": [
+          "const-rvalue-ref"
+        ]
+      },
+      "resultPassing": "const-rvalue-ref-copy",
+      "resultLifetime": "until-copy"
+    },
+    {
+      "name": "ScalarU64Mutate",
+      "symbol": "free_values::mutate",
+      "trustReason": "Reviewed synchronous independent value inputs and explicit reference/view copies before wrapper storage is released; no argument object or address is retained.",
+      "noEscape": true,
+      "signature": {
+        "parameters": [
+          "u64"
+        ],
+        "result": "u64",
+        "parameterPassing": [
+          "rvalue-ref"
+        ]
+      }
+    },
+    {
+      "name": "ArrayU64Read",
+      "symbol": "free_values::read",
+      "trustReason": "Reviewed synchronous independent value inputs and explicit reference/view copies before wrapper storage is released; no argument object or address is retained.",
+      "noEscape": true,
+      "signature": {
+        "parameters": [
+          "array:3:u64"
+        ],
+        "result": "array:3:u64",
+        "parameterPassing": [
+          "const-ref"
+        ]
+      },
+      "resultPassing": "const-ref-copy",
+      "resultLifetime": "until-copy"
+    },
+    {
+      "name": "ArrayU64Lvalue",
+      "symbol": "free_values::lvalue",
+      "trustReason": "Reviewed synchronous independent value inputs and explicit reference/view copies before wrapper storage is released; no argument object or address is retained.",
+      "noEscape": true,
+      "signature": {
+        "parameters": [
+          "array:3:u64"
+        ],
+        "result": "array:3:u64",
+        "parameterPassing": [
+          "rvalue-ref"
+        ]
+      },
+      "resultPassing": "ref-copy",
+      "resultLifetime": "until-copy"
+    },
+    {
+      "name": "ArrayU64Move",
+      "symbol": "free_values::move",
+      "trustReason": "Reviewed synchronous independent value inputs and explicit reference/view copies before wrapper storage is released; no argument object or address is retained.",
+      "noEscape": true,
+      "signature": {
+        "parameters": [
+          "array:3:u64"
+        ],
+        "result": "array:3:u64",
+        "parameterPassing": [
+          "rvalue-ref"
+        ]
+      },
+      "resultPassing": "rvalue-ref-copy",
+      "resultLifetime": "until-copy"
+    },
+    {
+      "name": "ArrayU64Const",
+      "symbol": "free_values::const_move",
+      "trustReason": "Reviewed synchronous independent value inputs and explicit reference/view copies before wrapper storage is released; no argument object or address is retained.",
+      "noEscape": true,
+      "signature": {
+        "parameters": [
+          "array:3:u64"
+        ],
+        "result": "array:3:u64",
+        "parameterPassing": [
+          "const-rvalue-ref"
+        ]
+      },
+      "resultPassing": "const-rvalue-ref-copy",
+      "resultLifetime": "until-copy"
+    },
+    {
+      "name": "ArrayU64Mutate",
+      "symbol": "free_values::mutate",
+      "trustReason": "Reviewed synchronous independent value inputs and explicit reference/view copies before wrapper storage is released; no argument object or address is retained.",
+      "noEscape": true,
+      "signature": {
+        "parameters": [
+          "array:3:u64"
+        ],
+        "result": "array:3:u64",
+        "parameterPassing": [
+          "rvalue-ref"
+        ]
+      }
+    },
+    {
+      "name": "ScalarF32Read",
+      "symbol": "free_values::read",
+      "trustReason": "Reviewed synchronous independent value inputs and explicit reference/view copies before wrapper storage is released; no argument object or address is retained.",
+      "noEscape": true,
+      "signature": {
+        "parameters": [
+          "f32"
+        ],
+        "result": "f32",
+        "parameterPassing": [
+          "const-ref"
+        ]
+      },
+      "resultPassing": "const-ref-copy",
+      "resultLifetime": "until-copy"
+    },
+    {
+      "name": "ScalarF32Lvalue",
+      "symbol": "free_values::lvalue",
+      "trustReason": "Reviewed synchronous independent value inputs and explicit reference/view copies before wrapper storage is released; no argument object or address is retained.",
+      "noEscape": true,
+      "signature": {
+        "parameters": [
+          "f32"
+        ],
+        "result": "f32",
+        "parameterPassing": [
+          "rvalue-ref"
+        ]
+      },
+      "resultPassing": "ref-copy",
+      "resultLifetime": "until-copy"
+    },
+    {
+      "name": "ScalarF32Move",
+      "symbol": "free_values::move",
+      "trustReason": "Reviewed synchronous independent value inputs and explicit reference/view copies before wrapper storage is released; no argument object or address is retained.",
+      "noEscape": true,
+      "signature": {
+        "parameters": [
+          "f32"
+        ],
+        "result": "f32",
+        "parameterPassing": [
+          "rvalue-ref"
+        ]
+      },
+      "resultPassing": "rvalue-ref-copy",
+      "resultLifetime": "until-copy"
+    },
+    {
+      "name": "ScalarF32Const",
+      "symbol": "free_values::const_move",
+      "trustReason": "Reviewed synchronous independent value inputs and explicit reference/view copies before wrapper storage is released; no argument object or address is retained.",
+      "noEscape": true,
+      "signature": {
+        "parameters": [
+          "f32"
+        ],
+        "result": "f32",
+        "parameterPassing": [
+          "const-rvalue-ref"
+        ]
+      },
+      "resultPassing": "const-rvalue-ref-copy",
+      "resultLifetime": "until-copy"
+    },
+    {
+      "name": "ScalarF32Mutate",
+      "symbol": "free_values::mutate",
+      "trustReason": "Reviewed synchronous independent value inputs and explicit reference/view copies before wrapper storage is released; no argument object or address is retained.",
+      "noEscape": true,
+      "signature": {
+        "parameters": [
+          "f32"
+        ],
+        "result": "f32",
+        "parameterPassing": [
+          "rvalue-ref"
+        ]
+      }
+    },
+    {
+      "name": "ArrayF32Read",
+      "symbol": "free_values::read",
+      "trustReason": "Reviewed synchronous independent value inputs and explicit reference/view copies before wrapper storage is released; no argument object or address is retained.",
+      "noEscape": true,
+      "signature": {
+        "parameters": [
+          "array:3:f32"
+        ],
+        "result": "array:3:f32",
+        "parameterPassing": [
+          "const-ref"
+        ]
+      },
+      "resultPassing": "const-ref-copy",
+      "resultLifetime": "until-copy"
+    },
+    {
+      "name": "ArrayF32Lvalue",
+      "symbol": "free_values::lvalue",
+      "trustReason": "Reviewed synchronous independent value inputs and explicit reference/view copies before wrapper storage is released; no argument object or address is retained.",
+      "noEscape": true,
+      "signature": {
+        "parameters": [
+          "array:3:f32"
+        ],
+        "result": "array:3:f32",
+        "parameterPassing": [
+          "rvalue-ref"
+        ]
+      },
+      "resultPassing": "ref-copy",
+      "resultLifetime": "until-copy"
+    },
+    {
+      "name": "ArrayF32Move",
+      "symbol": "free_values::move",
+      "trustReason": "Reviewed synchronous independent value inputs and explicit reference/view copies before wrapper storage is released; no argument object or address is retained.",
+      "noEscape": true,
+      "signature": {
+        "parameters": [
+          "array:3:f32"
+        ],
+        "result": "array:3:f32",
+        "parameterPassing": [
+          "rvalue-ref"
+        ]
+      },
+      "resultPassing": "rvalue-ref-copy",
+      "resultLifetime": "until-copy"
+    },
+    {
+      "name": "ArrayF32Const",
+      "symbol": "free_values::const_move",
+      "trustReason": "Reviewed synchronous independent value inputs and explicit reference/view copies before wrapper storage is released; no argument object or address is retained.",
+      "noEscape": true,
+      "signature": {
+        "parameters": [
+          "array:3:f32"
+        ],
+        "result": "array:3:f32",
+        "parameterPassing": [
+          "const-rvalue-ref"
+        ]
+      },
+      "resultPassing": "const-rvalue-ref-copy",
+      "resultLifetime": "until-copy"
+    },
+    {
+      "name": "ArrayF32Mutate",
+      "symbol": "free_values::mutate",
+      "trustReason": "Reviewed synchronous independent value inputs and explicit reference/view copies before wrapper storage is released; no argument object or address is retained.",
+      "noEscape": true,
+      "signature": {
+        "parameters": [
+          "array:3:f32"
+        ],
+        "result": "array:3:f32",
+        "parameterPassing": [
+          "rvalue-ref"
+        ]
+      }
+    },
+    {
+      "name": "ScalarF64Read",
+      "symbol": "free_values::read",
+      "trustReason": "Reviewed synchronous independent value inputs and explicit reference/view copies before wrapper storage is released; no argument object or address is retained.",
+      "noEscape": true,
+      "signature": {
+        "parameters": [
+          "f64"
+        ],
+        "result": "f64",
+        "parameterPassing": [
+          "const-ref"
+        ]
+      },
+      "resultPassing": "const-ref-copy",
+      "resultLifetime": "until-copy"
+    },
+    {
+      "name": "ScalarF64Lvalue",
+      "symbol": "free_values::lvalue",
+      "trustReason": "Reviewed synchronous independent value inputs and explicit reference/view copies before wrapper storage is released; no argument object or address is retained.",
+      "noEscape": true,
+      "signature": {
+        "parameters": [
+          "f64"
+        ],
+        "result": "f64",
+        "parameterPassing": [
+          "rvalue-ref"
+        ]
+      },
+      "resultPassing": "ref-copy",
+      "resultLifetime": "until-copy"
+    },
+    {
+      "name": "ScalarF64Move",
+      "symbol": "free_values::move",
+      "trustReason": "Reviewed synchronous independent value inputs and explicit reference/view copies before wrapper storage is released; no argument object or address is retained.",
+      "noEscape": true,
+      "signature": {
+        "parameters": [
+          "f64"
+        ],
+        "result": "f64",
+        "parameterPassing": [
+          "rvalue-ref"
+        ]
+      },
+      "resultPassing": "rvalue-ref-copy",
+      "resultLifetime": "until-copy"
+    },
+    {
+      "name": "ScalarF64Const",
+      "symbol": "free_values::const_move",
+      "trustReason": "Reviewed synchronous independent value inputs and explicit reference/view copies before wrapper storage is released; no argument object or address is retained.",
+      "noEscape": true,
+      "signature": {
+        "parameters": [
+          "f64"
+        ],
+        "result": "f64",
+        "parameterPassing": [
+          "const-rvalue-ref"
+        ]
+      },
+      "resultPassing": "const-rvalue-ref-copy",
+      "resultLifetime": "until-copy"
+    },
+    {
+      "name": "ScalarF64Mutate",
+      "symbol": "free_values::mutate",
+      "trustReason": "Reviewed synchronous independent value inputs and explicit reference/view copies before wrapper storage is released; no argument object or address is retained.",
+      "noEscape": true,
+      "signature": {
+        "parameters": [
+          "f64"
+        ],
+        "result": "f64",
+        "parameterPassing": [
+          "rvalue-ref"
+        ]
+      }
+    },
+    {
+      "name": "ArrayF64Read",
+      "symbol": "free_values::read",
+      "trustReason": "Reviewed synchronous independent value inputs and explicit reference/view copies before wrapper storage is released; no argument object or address is retained.",
+      "noEscape": true,
+      "signature": {
+        "parameters": [
+          "array:3:f64"
+        ],
+        "result": "array:3:f64",
+        "parameterPassing": [
+          "const-ref"
+        ]
+      },
+      "resultPassing": "const-ref-copy",
+      "resultLifetime": "until-copy"
+    },
+    {
+      "name": "ArrayF64Lvalue",
+      "symbol": "free_values::lvalue",
+      "trustReason": "Reviewed synchronous independent value inputs and explicit reference/view copies before wrapper storage is released; no argument object or address is retained.",
+      "noEscape": true,
+      "signature": {
+        "parameters": [
+          "array:3:f64"
+        ],
+        "result": "array:3:f64",
+        "parameterPassing": [
+          "rvalue-ref"
+        ]
+      },
+      "resultPassing": "ref-copy",
+      "resultLifetime": "until-copy"
+    },
+    {
+      "name": "ArrayF64Move",
+      "symbol": "free_values::move",
+      "trustReason": "Reviewed synchronous independent value inputs and explicit reference/view copies before wrapper storage is released; no argument object or address is retained.",
+      "noEscape": true,
+      "signature": {
+        "parameters": [
+          "array:3:f64"
+        ],
+        "result": "array:3:f64",
+        "parameterPassing": [
+          "rvalue-ref"
+        ]
+      },
+      "resultPassing": "rvalue-ref-copy",
+      "resultLifetime": "until-copy"
+    },
+    {
+      "name": "ArrayF64Const",
+      "symbol": "free_values::const_move",
+      "trustReason": "Reviewed synchronous independent value inputs and explicit reference/view copies before wrapper storage is released; no argument object or address is retained.",
+      "noEscape": true,
+      "signature": {
+        "parameters": [
+          "array:3:f64"
+        ],
+        "result": "array:3:f64",
+        "parameterPassing": [
+          "const-rvalue-ref"
+        ]
+      },
+      "resultPassing": "const-rvalue-ref-copy",
+      "resultLifetime": "until-copy"
+    },
+    {
+      "name": "ArrayF64Mutate",
+      "symbol": "free_values::mutate",
+      "trustReason": "Reviewed synchronous independent value inputs and explicit reference/view copies before wrapper storage is released; no argument object or address is retained.",
+      "noEscape": true,
+      "signature": {
+        "parameters": [
+          "array:3:f64"
+        ],
+        "result": "array:3:f64",
+        "parameterPassing": [
+          "rvalue-ref"
+        ]
+      }
+    },
+    {
+      "name": "ScalarModeRead",
+      "symbol": "free_values::read",
+      "trustReason": "Reviewed synchronous independent value inputs and explicit reference/view copies before wrapper storage is released; no argument object or address is retained.",
+      "noEscape": true,
+      "signature": {
+        "parameters": [
+          "cpp-enum:{\"header\":\"api.hpp\",\"symbol\":\"free_values::Mode\",\"underlying\":\"u8\"}"
+        ],
+        "result": "cpp-enum:{\"header\":\"api.hpp\",\"symbol\":\"free_values::Mode\",\"underlying\":\"u8\"}",
+        "parameterPassing": [
+          "const-ref"
+        ]
+      },
+      "resultPassing": "const-ref-copy",
+      "resultLifetime": "until-copy"
+    },
+    {
+      "name": "ScalarModeLvalue",
+      "symbol": "free_values::lvalue",
+      "trustReason": "Reviewed synchronous independent value inputs and explicit reference/view copies before wrapper storage is released; no argument object or address is retained.",
+      "noEscape": true,
+      "signature": {
+        "parameters": [
+          "cpp-enum:{\"header\":\"api.hpp\",\"symbol\":\"free_values::Mode\",\"underlying\":\"u8\"}"
+        ],
+        "result": "cpp-enum:{\"header\":\"api.hpp\",\"symbol\":\"free_values::Mode\",\"underlying\":\"u8\"}",
+        "parameterPassing": [
+          "rvalue-ref"
+        ]
+      },
+      "resultPassing": "ref-copy",
+      "resultLifetime": "until-copy"
+    },
+    {
+      "name": "ScalarModeMove",
+      "symbol": "free_values::move",
+      "trustReason": "Reviewed synchronous independent value inputs and explicit reference/view copies before wrapper storage is released; no argument object or address is retained.",
+      "noEscape": true,
+      "signature": {
+        "parameters": [
+          "cpp-enum:{\"header\":\"api.hpp\",\"symbol\":\"free_values::Mode\",\"underlying\":\"u8\"}"
+        ],
+        "result": "cpp-enum:{\"header\":\"api.hpp\",\"symbol\":\"free_values::Mode\",\"underlying\":\"u8\"}",
+        "parameterPassing": [
+          "rvalue-ref"
+        ]
+      },
+      "resultPassing": "rvalue-ref-copy",
+      "resultLifetime": "until-copy"
+    },
+    {
+      "name": "ScalarModeConst",
+      "symbol": "free_values::const_move",
+      "trustReason": "Reviewed synchronous independent value inputs and explicit reference/view copies before wrapper storage is released; no argument object or address is retained.",
+      "noEscape": true,
+      "signature": {
+        "parameters": [
+          "cpp-enum:{\"header\":\"api.hpp\",\"symbol\":\"free_values::Mode\",\"underlying\":\"u8\"}"
+        ],
+        "result": "cpp-enum:{\"header\":\"api.hpp\",\"symbol\":\"free_values::Mode\",\"underlying\":\"u8\"}",
+        "parameterPassing": [
+          "const-rvalue-ref"
+        ]
+      },
+      "resultPassing": "const-rvalue-ref-copy",
+      "resultLifetime": "until-copy"
+    },
+    {
+      "name": "ScalarModeMutate",
+      "symbol": "free_values::mutate",
+      "trustReason": "Reviewed synchronous independent value inputs and explicit reference/view copies before wrapper storage is released; no argument object or address is retained.",
+      "noEscape": true,
+      "signature": {
+        "parameters": [
+          "cpp-enum:{\"header\":\"api.hpp\",\"symbol\":\"free_values::Mode\",\"underlying\":\"u8\"}"
+        ],
+        "result": "cpp-enum:{\"header\":\"api.hpp\",\"symbol\":\"free_values::Mode\",\"underlying\":\"u8\"}",
+        "parameterPassing": [
+          "rvalue-ref"
+        ]
+      }
+    },
+    {
+      "name": "ArrayModeRead",
+      "symbol": "free_values::read",
+      "trustReason": "Reviewed synchronous independent value inputs and explicit reference/view copies before wrapper storage is released; no argument object or address is retained.",
+      "noEscape": true,
+      "signature": {
+        "parameters": [
+          "array:3:cpp-enum:{\"header\":\"api.hpp\",\"symbol\":\"free_values::Mode\",\"underlying\":\"u8\"}"
+        ],
+        "result": "array:3:cpp-enum:{\"header\":\"api.hpp\",\"symbol\":\"free_values::Mode\",\"underlying\":\"u8\"}",
+        "parameterPassing": [
+          "const-ref"
+        ]
+      },
+      "resultPassing": "const-ref-copy",
+      "resultLifetime": "until-copy"
+    },
+    {
+      "name": "ArrayModeLvalue",
+      "symbol": "free_values::lvalue",
+      "trustReason": "Reviewed synchronous independent value inputs and explicit reference/view copies before wrapper storage is released; no argument object or address is retained.",
+      "noEscape": true,
+      "signature": {
+        "parameters": [
+          "array:3:cpp-enum:{\"header\":\"api.hpp\",\"symbol\":\"free_values::Mode\",\"underlying\":\"u8\"}"
+        ],
+        "result": "array:3:cpp-enum:{\"header\":\"api.hpp\",\"symbol\":\"free_values::Mode\",\"underlying\":\"u8\"}",
+        "parameterPassing": [
+          "rvalue-ref"
+        ]
+      },
+      "resultPassing": "ref-copy",
+      "resultLifetime": "until-copy"
+    },
+    {
+      "name": "ArrayModeMove",
+      "symbol": "free_values::move",
+      "trustReason": "Reviewed synchronous independent value inputs and explicit reference/view copies before wrapper storage is released; no argument object or address is retained.",
+      "noEscape": true,
+      "signature": {
+        "parameters": [
+          "array:3:cpp-enum:{\"header\":\"api.hpp\",\"symbol\":\"free_values::Mode\",\"underlying\":\"u8\"}"
+        ],
+        "result": "array:3:cpp-enum:{\"header\":\"api.hpp\",\"symbol\":\"free_values::Mode\",\"underlying\":\"u8\"}",
+        "parameterPassing": [
+          "rvalue-ref"
+        ]
+      },
+      "resultPassing": "rvalue-ref-copy",
+      "resultLifetime": "until-copy"
+    },
+    {
+      "name": "ArrayModeConst",
+      "symbol": "free_values::const_move",
+      "trustReason": "Reviewed synchronous independent value inputs and explicit reference/view copies before wrapper storage is released; no argument object or address is retained.",
+      "noEscape": true,
+      "signature": {
+        "parameters": [
+          "array:3:cpp-enum:{\"header\":\"api.hpp\",\"symbol\":\"free_values::Mode\",\"underlying\":\"u8\"}"
+        ],
+        "result": "array:3:cpp-enum:{\"header\":\"api.hpp\",\"symbol\":\"free_values::Mode\",\"underlying\":\"u8\"}",
+        "parameterPassing": [
+          "const-rvalue-ref"
+        ]
+      },
+      "resultPassing": "const-rvalue-ref-copy",
+      "resultLifetime": "until-copy"
+    },
+    {
+      "name": "ArrayModeMutate",
+      "symbol": "free_values::mutate",
+      "trustReason": "Reviewed synchronous independent value inputs and explicit reference/view copies before wrapper storage is released; no argument object or address is retained.",
+      "noEscape": true,
+      "signature": {
+        "parameters": [
+          "array:3:cpp-enum:{\"header\":\"api.hpp\",\"symbol\":\"free_values::Mode\",\"underlying\":\"u8\"}"
+        ],
+        "result": "array:3:cpp-enum:{\"header\":\"api.hpp\",\"symbol\":\"free_values::Mode\",\"underlying\":\"u8\"}",
+        "parameterPassing": [
+          "rvalue-ref"
+        ]
+      }
+    },
+    {
+      "name": "NestedRead",
+      "symbol": "free_values::read",
+      "trustReason": "Reviewed synchronous independent value inputs and explicit reference/view copies before wrapper storage is released; no argument object or address is retained.",
+      "noEscape": true,
+      "signature": {
+        "parameters": [
+          "array:2:array:2:u64"
+        ],
+        "result": "array:2:array:2:u64",
+        "parameterPassing": [
+          "const-ref"
+        ]
+      },
+      "resultPassing": "const-ref-copy",
+      "resultLifetime": "until-copy"
+    },
+    {
+      "name": "NestedLvalue",
+      "symbol": "free_values::lvalue",
+      "trustReason": "Reviewed synchronous independent value inputs and explicit reference/view copies before wrapper storage is released; no argument object or address is retained.",
+      "noEscape": true,
+      "signature": {
+        "parameters": [
+          "array:2:array:2:u64"
+        ],
+        "result": "array:2:array:2:u64",
+        "parameterPassing": [
+          "rvalue-ref"
+        ]
+      },
+      "resultPassing": "ref-copy",
+      "resultLifetime": "until-copy"
+    },
+    {
+      "name": "NestedMove",
+      "symbol": "free_values::move",
+      "trustReason": "Reviewed synchronous independent value inputs and explicit reference/view copies before wrapper storage is released; no argument object or address is retained.",
+      "noEscape": true,
+      "signature": {
+        "parameters": [
+          "array:2:array:2:u64"
+        ],
+        "result": "array:2:array:2:u64",
+        "parameterPassing": [
+          "rvalue-ref"
+        ]
+      },
+      "resultPassing": "rvalue-ref-copy",
+      "resultLifetime": "until-copy"
+    },
+    {
+      "name": "NestedConst",
+      "symbol": "free_values::const_move",
+      "trustReason": "Reviewed synchronous independent value inputs and explicit reference/view copies before wrapper storage is released; no argument object or address is retained.",
+      "noEscape": true,
+      "signature": {
+        "parameters": [
+          "array:2:array:2:u64"
+        ],
+        "result": "array:2:array:2:u64",
+        "parameterPassing": [
+          "const-rvalue-ref"
+        ]
+      },
+      "resultPassing": "const-rvalue-ref-copy",
+      "resultLifetime": "until-copy"
+    },
+    {
+      "name": "NestedMutate",
+      "symbol": "free_values::mutate",
+      "trustReason": "Reviewed synchronous independent value inputs and explicit reference/view copies before wrapper storage is released; no argument object or address is retained.",
+      "noEscape": true,
+      "signature": {
+        "parameters": [
+          "array:2:array:2:u64"
+        ],
+        "result": "array:2:array:2:u64",
+        "parameterPassing": [
+          "rvalue-ref"
+        ]
+      }
+    },
+    {
+      "name": "EmptyRead",
+      "symbol": "free_values::read",
+      "trustReason": "Reviewed synchronous independent value inputs and explicit reference/view copies before wrapper storage is released; no argument object or address is retained.",
+      "noEscape": true,
+      "signature": {
+        "parameters": [
+          "array:0:u8"
+        ],
+        "result": "array:0:u8",
+        "parameterPassing": [
+          "const-ref"
+        ]
+      },
+      "resultPassing": "const-ref-copy",
+      "resultLifetime": "until-copy"
+    },
+    {
+      "name": "EmptyLvalue",
+      "symbol": "free_values::lvalue",
+      "trustReason": "Reviewed synchronous independent value inputs and explicit reference/view copies before wrapper storage is released; no argument object or address is retained.",
+      "noEscape": true,
+      "signature": {
+        "parameters": [
+          "array:0:u8"
+        ],
+        "result": "array:0:u8",
+        "parameterPassing": [
+          "rvalue-ref"
+        ]
+      },
+      "resultPassing": "ref-copy",
+      "resultLifetime": "until-copy"
+    },
+    {
+      "name": "EmptyMove",
+      "symbol": "free_values::move",
+      "trustReason": "Reviewed synchronous independent value inputs and explicit reference/view copies before wrapper storage is released; no argument object or address is retained.",
+      "noEscape": true,
+      "signature": {
+        "parameters": [
+          "array:0:u8"
+        ],
+        "result": "array:0:u8",
+        "parameterPassing": [
+          "rvalue-ref"
+        ]
+      },
+      "resultPassing": "rvalue-ref-copy",
+      "resultLifetime": "until-copy"
+    },
+    {
+      "name": "EmptyConst",
+      "symbol": "free_values::const_move",
+      "trustReason": "Reviewed synchronous independent value inputs and explicit reference/view copies before wrapper storage is released; no argument object or address is retained.",
+      "noEscape": true,
+      "signature": {
+        "parameters": [
+          "array:0:u8"
+        ],
+        "result": "array:0:u8",
+        "parameterPassing": [
+          "const-rvalue-ref"
+        ]
+      },
+      "resultPassing": "const-rvalue-ref-copy",
+      "resultLifetime": "until-copy"
+    },
+    {
+      "name": "EmptyMutate",
+      "symbol": "free_values::mutate",
+      "trustReason": "Reviewed synchronous independent value inputs and explicit reference/view copies before wrapper storage is released; no argument object or address is retained.",
+      "noEscape": true,
+      "signature": {
+        "parameters": [
+          "array:0:u8"
+        ],
+        "result": "array:0:u8",
+        "parameterPassing": [
+          "rvalue-ref"
+        ]
+      }
+    },
+    {
+      "name": "TextRead",
+      "symbol": "free_values::text_read",
+      "trustReason": "Reviewed synchronous independent value inputs and explicit reference/view copies before wrapper storage is released; no argument object or address is retained.",
+      "noEscape": true,
+      "signature": {
+        "parameters": [
+          "string"
+        ],
+        "result": "string",
+        "parameterPassing": [
+          "string-const-ref"
+        ]
+      },
+      "resultPassing": "const-ref-copy",
+      "resultLifetime": "until-copy"
+    },
+    {
+      "name": "TextLvalue",
+      "symbol": "free_values::text_lvalue",
+      "trustReason": "Reviewed synchronous independent value inputs and explicit reference/view copies before wrapper storage is released; no argument object or address is retained.",
+      "noEscape": true,
+      "signature": {
+        "parameters": [
+          "string"
+        ],
+        "result": "string",
+        "parameterPassing": [
+          "string-rvalue-ref"
+        ]
+      },
+      "resultPassing": "ref-copy",
+      "resultLifetime": "until-copy"
+    },
+    {
+      "name": "TextMove",
+      "symbol": "free_values::text_move",
+      "trustReason": "Reviewed synchronous independent value inputs and explicit reference/view copies before wrapper storage is released; no argument object or address is retained.",
+      "noEscape": true,
+      "signature": {
+        "parameters": [
+          "string"
+        ],
+        "result": "string",
+        "parameterPassing": [
+          "string-rvalue-ref"
+        ]
+      },
+      "resultPassing": "rvalue-ref-copy",
+      "resultLifetime": "until-copy"
+    },
+    {
+      "name": "TextConst",
+      "symbol": "free_values::text_const",
+      "trustReason": "Reviewed synchronous independent value inputs and explicit reference/view copies before wrapper storage is released; no argument object or address is retained.",
+      "noEscape": true,
+      "signature": {
+        "parameters": [
+          "string"
+        ],
+        "result": "string",
+        "parameterPassing": [
+          "string-const-rvalue-ref"
+        ]
+      },
+      "resultPassing": "const-rvalue-ref-copy",
+      "resultLifetime": "until-copy"
+    },
+    {
+      "name": "TextValue",
+      "symbol": "free_values::text_value",
+      "trustReason": "Reviewed synchronous independent value inputs and explicit reference/view copies before wrapper storage is released; no argument object or address is retained.",
+      "noEscape": true,
+      "signature": {
+        "parameters": [
+          "string"
+        ],
+        "result": "string",
+        "parameterPassing": [
+          "string-rvalue-ref"
+        ]
+      },
+      "resultPassing": "string-value"
+    },
+    {
+      "name": "TextConstValue",
+      "symbol": "free_values::text_const_value",
+      "trustReason": "Reviewed synchronous independent value inputs and explicit reference/view copies before wrapper storage is released; no argument object or address is retained.",
+      "noEscape": true,
+      "signature": {
+        "parameters": [
+          "string"
+        ],
+        "result": "string",
+        "parameterPassing": [
+          "string-const-rvalue-ref"
+        ]
+      },
+      "resultPassing": "string-value"
+    },
+    {
+      "name": "TextView",
+      "symbol": "free_values::text_view",
+      "trustReason": "Reviewed synchronous independent value inputs and explicit reference/view copies before wrapper storage is released; no argument object or address is retained.",
+      "noEscape": true,
+      "signature": {
+        "parameters": [
+          "string"
+        ],
+        "result": "string",
+        "parameterPassing": [
+          "string-view-const-ref"
+        ]
+      },
+      "resultPassing": "string-view-copy",
+      "resultLifetime": "until-copy"
+    },
+    {
+      "name": "StaticTextMove",
+      "symbol": "free_values::Bridge::text_move",
+      "trustReason": "Reviewed synchronous independent value inputs and explicit reference/view copies before wrapper storage is released; no argument object or address is retained.",
+      "noEscape": true,
+      "signature": {
+        "parameters": [
+          "string"
+        ],
+        "result": "string",
+        "parameterPassing": [
+          "string-rvalue-ref"
+        ]
+      },
+      "resultPassing": "rvalue-ref-copy",
+      "resultLifetime": "until-copy"
+    },
+    {
+      "name": "Store",
+      "symbol": "free_values::store",
+      "trustReason": "Reviewed synchronous independent value inputs and explicit reference/view copies before wrapper storage is released; no argument object or address is retained.",
+      "noEscape": true,
+      "signature": {
+        "parameters": [
+          "string"
+        ],
+        "result": "void",
+        "parameterPassing": [
+          "string-rvalue-ref"
+        ]
+      }
+    },
+    {
+      "name": "GlobalLvalue",
+      "symbol": "free_values::global_lvalue",
+      "trustReason": "Reviewed synchronous independent value inputs and explicit reference/view copies before wrapper storage is released; no argument object or address is retained.",
+      "resultPassing": "ref-copy",
+      "resultLifetime": "until-copy"
+    },
+    {
+      "name": "GlobalMove",
+      "symbol": "free_values::global_move",
+      "trustReason": "Reviewed synchronous independent value inputs and explicit reference/view copies before wrapper storage is released; no argument object or address is retained.",
+      "resultPassing": "rvalue-ref-copy",
+      "resultLifetime": "until-copy"
+    },
+    {
+      "name": "GlobalConst",
+      "symbol": "free_values::global_const",
+      "trustReason": "Reviewed synchronous independent value inputs and explicit reference/view copies before wrapper storage is released; no argument object or address is retained.",
+      "resultPassing": "const-rvalue-ref-copy",
+      "resultLifetime": "until-copy"
+    },
+    {
+      "name": "GlobalRead",
+      "symbol": "free_values::global_read",
+      "trustReason": "Reviewed synchronous independent value inputs and explicit reference/view copies before wrapper storage is released; no argument object or address is retained.",
+      "resultPassing": "const-ref-copy",
+      "resultLifetime": "until-copy"
+    },
+    {
+      "name": "EmptyView",
+      "symbol": "free_values::empty_view",
+      "trustReason": "Reviewed synchronous independent value inputs and explicit reference/view copies before wrapper storage is released; no argument object or address is retained.",
+      "resultPassing": "string-view-copy",
+      "resultLifetime": "until-copy"
+    },
+    {
+      "name": "Clear",
+      "symbol": "free_values::clear",
+      "trustReason": "Reviewed synchronous independent value inputs and explicit reference/view copies before wrapper storage is released; no argument object or address is retained."
+    },
+    {
+      "name": "Reset",
+      "symbol": "free_values::reset",
+      "trustReason": "Reviewed synchronous independent value inputs and explicit reference/view copies before wrapper storage is released; no argument object or address is retained."
+    },
+    {
+      "name": "Reads",
+      "symbol": "free_values::read_count",
+      "trustReason": "Reviewed synchronous independent value inputs and explicit reference/view copies before wrapper storage is released; no argument object or address is retained."
+    },
+    {
+      "name": "Lvalues",
+      "symbol": "free_values::lvalue_count",
+      "trustReason": "Reviewed synchronous independent value inputs and explicit reference/view copies before wrapper storage is released; no argument object or address is retained."
+    },
+    {
+      "name": "Moves",
+      "symbol": "free_values::move_count",
+      "trustReason": "Reviewed synchronous independent value inputs and explicit reference/view copies before wrapper storage is released; no argument object or address is retained."
+    },
+    {
+      "name": "ConstMoves",
+      "symbol": "free_values::const_move_count",
+      "trustReason": "Reviewed synchronous independent value inputs and explicit reference/view copies before wrapper storage is released; no argument object or address is retained."
+    },
+    {
+      "name": "Mutations",
+      "symbol": "free_values::mutation_count",
+      "trustReason": "Reviewed synchronous independent value inputs and explicit reference/view copies before wrapper storage is released; no argument object or address is retained."
+    },
+    {
+      "name": "FromF32",
+      "symbol": "free_values::from_f32",
+      "trustReason": "Reviewed synchronous independent value inputs and explicit reference/view copies before wrapper storage is released; no argument object or address is retained."
+    },
+    {
+      "name": "FromF64",
+      "symbol": "free_values::from_f64",
+      "trustReason": "Reviewed synchronous independent value inputs and explicit reference/view copies before wrapper storage is released; no argument object or address is retained."
+    },
+    {
+      "name": "BitsF32",
+      "symbol": "free_values::bits_f32",
+      "trustReason": "Reviewed synchronous independent value inputs and explicit reference/view copies before wrapper storage is released; no argument object or address is retained."
+    },
+    {
+      "name": "BitsF64",
+      "symbol": "free_values::bits_f64",
+      "trustReason": "Reviewed synchronous independent value inputs and explicit reference/view copies before wrapper storage is released; no argument object or address is retained."
+    }
+  ]
+}

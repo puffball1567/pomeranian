@@ -1,0 +1,42 @@
+{
+  "version": 1,
+  "libraries": [
+    {
+      "name": "modes",
+      "functions": [
+        {
+          "name": "Ready",
+          "parameters": [],
+          "result": "cpp-enum:{\"header\":\"modes.hpp\",\"symbol\":\"app::Mode\",\"underlying\":\"u8\"}",
+          "contract": {
+            "header": "modes.hpp",
+            "symbol": "app::Mode::Ready",
+            "effects": "pure",
+            "noThrow": true,
+            "safety": "trusted",
+            "trustReason": "Reviewed scalar enum member/identity example; no retained arguments.",
+            "resultPassing": "enum-member"
+          }
+        },
+        {
+          "name": "Echo",
+          "parameters": [
+            {
+              "name": "value",
+              "type": "cpp-enum:{\"header\":\"modes.hpp\",\"symbol\":\"app::Mode\",\"underlying\":\"u8\"}"
+            }
+          ],
+          "result": "cpp-enum:{\"header\":\"modes.hpp\",\"symbol\":\"app::Mode\",\"underlying\":\"u8\"}",
+          "contract": {
+            "header": "modes.hpp",
+            "symbol": "app::echo",
+            "effects": "pure",
+            "noThrow": true,
+            "safety": "trusted",
+            "trustReason": "Reviewed scalar enum member/identity example; no retained arguments."
+          }
+        }
+      ]
+    }
+  ]
+}

@@ -1,0 +1,10 @@
+function result(): int64 {
+  const values: Array<int64> = [3, 1, 2]
+  const selected = values.map((v: int64): int64 => v * 7)
+                         .filter((v: int64): boolean => v > 7)
+                         .toSorted()
+  const total = selected.reduce((acc: int64, v: int64): int64 => acc + v, 7)
+  assert("pomeranian".includes("pome"))
+  "haku".concat("ryu")
+  return total
+}

@@ -1,0 +1,32 @@
+type Owners = Array<Box<int64>>
+
+// @preserves(keepers, values)
+function count(keepers: Owners, values: Array<int64>, extra: int64 = 0): int64 {
+  return len(keepers) + len(values) + extra
+}
+
+// @invalidates(items)
+function grow(items: Owners, value: int64 = 20): boolean {
+  return items.push(box(value))
+}
+
+// @preserves(items)
+function writeFirst(items: Owners, value: int64): boolean {
+  return items.write(0, value)
+}
+
+// @preserves(keepers)
+// @invalidates(items)
+function advance(keepers: Owners, items: Owners): int64 {
+  const measured = count(keepers, [1, 2])
+  return writeFirst(keepers, 17) && grow(items) ? measured + len(items) : 0
+}
+
+function result(): int64 {
+  let keepers: Owners = [box(0)]
+  let items: Owners = [box(0)]
+  const measured = advance(keepers, items)
+  const kept = keepers.read(0)
+  const added = items.read(1)
+  return kept.ok && added.ok ? kept.value + added.value + measured : 0
+}

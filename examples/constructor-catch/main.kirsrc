@@ -1,0 +1,30 @@
+class Reading {
+  value: int64;
+
+  constructor(input: int64) {
+    if (input > 0) {
+      let total = input;
+      try {
+        if (input == 7) {
+          throw 35;
+        }
+        total++;
+      } catch (code) {
+        total = code + 7;
+      }
+      this.value = total;
+    } else {
+      let total = 40;
+      try {
+        throw 2;
+      } catch (code) {
+        total += code;
+      }
+      this.value = total;
+    }
+  }
+}
+
+function result(): int64 {
+  return new Reading(7).value;
+}

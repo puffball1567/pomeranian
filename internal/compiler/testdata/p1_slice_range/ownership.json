@@ -1,0 +1,13 @@
+{
+  "version": 1,
+  "profile": "P1",
+  "types": {},
+  "functions": {
+    "nextSlice": {
+      "results": ["owned"]
+    },
+    "ContinueBreak": {
+      "params": {"values": "borrow"}
+    }
+  }
+}

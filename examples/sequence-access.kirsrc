@@ -1,0 +1,11 @@
+function result(): int64 {
+  const values: Array<int64> = [40, 2]
+  const last = values.at(-1)
+  const first = values.at(0)
+  const missing = values.at(-3)
+  const table = new Map<string, int64>().set("answer", 42)
+  assert(values.length == 2 && table.size == 1 && !missing.ok)
+  assert("A\0\xff".at(-1).value == uint8(255))
+  assert(!"abc".read(-1).ok && "abc".length == 3)
+  return first.ok && last.ok ? first.value + last.value : 0
+}

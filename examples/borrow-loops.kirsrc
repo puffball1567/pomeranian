@@ -1,0 +1,13 @@
+function result(): int64 {
+  let counter = { value: box(0), tag: 0 }
+  for (let i = 0; i < 6; i++) {
+    let observed = 0
+    {
+      const view = boxRef(counter.value)
+      observed = refRead(view).value
+    }
+    counter.tag += observed
+    counter.value = box(boxRead(counter.value) + 7)
+  }
+  return boxRead(counter.value)
+}

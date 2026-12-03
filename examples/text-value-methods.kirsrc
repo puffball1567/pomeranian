@@ -1,0 +1,9 @@
+function result(): int64 {
+  const fields = "  40 : 2  ".trimAscii().split(":")
+  const cleaned = fields.map((field: string): string => field.trimAscii())
+  const rebuilt = cleaned.join("+")
+  assert(rebuilt == "40+2")
+  const first = parseInteger<int64>(cleaned.read(0).value)
+  const second = parseInteger<int64>(cleaned.read(1).value)
+  return first.ok && second.ok ? first.value + second.value : 0
+}

@@ -1,0 +1,10 @@
+const Width: uint8 = tryInteger<uint8>(ceil(nextUp(float32(3)))).value;
+const Element: int64 = tryInteger<int64>(round(copySign(-20.5, 1.0))).value;
+const Ready: boolean = signBit(nextAfter(0.0, -0.0)) && signBit(nextDown(0.0));
+type Table = [tryInteger<uint8>(ceil(nextUp(float32(3)))).value]int64;
+const Values: Table = repeat(Element, Width);
+
+function result(): int64 {
+  staticAssert(Ready);
+  return Values[0] + Values[3];
+}

@@ -1,0 +1,2 @@
+export type Mode = CppEnum<"device.hpp", "devices::Mode", uint8>
+export type Device = CppObject<"device.hpp", "devices::Device">

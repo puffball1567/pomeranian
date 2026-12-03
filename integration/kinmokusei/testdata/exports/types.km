@@ -1,0 +1,17 @@
+export { Count, State, Props, Pair, Step, Number, I8, I16, I32, I64, U8, U16, U32, U64 };
+type Count = distinct int64;
+enum State: uint16 { Empty, Ready = 41, Complete }
+alias Props<T> = { value: T, limit: T };
+alias Pair<T> = [2]T;
+alias Step = (value: Count) => Count;
+constraint Number = ~int8 | ~int16 | ~int32 | ~int64 | ~uint8 | ~uint16 | ~uint32 | ~uint64;
+const I8: int8 = -128;
+const I16: int16 = -32768;
+const I32: int32 = -2147483648;
+const I64: int64 = -9223372036854775808;
+const U8: uint8 = 255;
+const U16: uint16 = 65535;
+const U32: uint32 = 4294967295;
+const U64: uint64 = 18446744073709551615;
+public function next(this: Count): Count { return this + 1; }
+public function score(this: State): int64 { return int64(this); }

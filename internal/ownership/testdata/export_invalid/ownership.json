@@ -1,0 +1,21 @@
+{
+  "version": 1,
+  "profile": "P1",
+  "types": {},
+  "functions": {
+    "Leak": {
+      "params": {
+        "value": "borrow"
+      },
+      "results": ["owned"],
+      "export": {
+        "name": "gtn_leak"
+      }
+    },
+    "Scalar": {
+      "export": {
+        "name": "int"
+      }
+    }
+  }
+}

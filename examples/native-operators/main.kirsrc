@@ -1,0 +1,8 @@
+import cpp { Create, Add, Read, Valid } from "operators";
+
+function result(): int64 {
+  const first = Create(uint64(20));
+  const second = Create(uint64(22));
+  const total = Add(first, second);
+  return Valid(total) ? int64(Read(total)) : -1;
+}

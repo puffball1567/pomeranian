@@ -1,0 +1,69 @@
+package projectconfig
+
+import (
+	"os"
+	"path/filepath"
+	"strings"
+	"testing"
+)
+
+func write(t *testing.T, data string) string {
+	t.Helper()
+	path := filepath.Join(t.TempDir(), "pomec.json")
+	if err := os.WriteFile(path, []byte(data), 0600); err != nil {
+		t.Fatal(err)
+	}
+	return path
+}
+
+func TestReadAndResolve(t *testing.T) {
+	path := write(t, `{"version":1,"entry":"src/main.kirsrc","target":"linux-x86_64","optimization":0,"boxSlots":0,"runTimeout":"0s","tools":{"cxx":"clang++","kenbi":"../checker/bin/kenbi"}}`)
+	c, err := Read(path)
+	if err != nil || c.Optimization == nil || *c.Optimization != 0 || c.BoxSlots == nil || *c.BoxSlots != 0 {
+		t.Fatal("explicit zero values were lost", c, err)
+	}
+	if c.FilePath(*c.Entry) != filepath.Join(filepath.Dir(path), "src/main.kirsrc") || c.ToolPath(*c.Tools.CXX) != "clang++" || c.ToolPath(*c.Tools.Kenbi) != filepath.Join(filepath.Dir(path), "../checker/bin/kenbi") {
+		t.Fatal("project-relative and PATH lookup disagree", c)
+	}
+}
+
+func TestRejectAmbiguousOrUnsupportedConfiguration(t *testing.T) {
+	inputs := []string{
+		`{}`, `{"version":2}`, `{"version":1,"target":"windows-x86_64"}`,
+		`{"version":1,"typo":true}`, `{"Version":1}`, `{"version":1,"Version":1}`,
+		`{"version":1,"version":1}`, `{"version":1,"tools":{"kenbi":"a","kenbi":"b"}}`,
+		`{"version":1,"tools":{"skipKenbi":true}}`, `{"version":1,"cxx":"clang++"}`,
+		`{"version":1,"boxSlots":null}`, `{"version":1,"tools":null}`,
+		`{"version":1,"includeDirs":[null]}`, `{"version":1,"boxSlots":4097}`,
+		`{"version":1,"boxSlots":-1}`, `{"version":1,"optimization":4}`,
+		`{"version":1,"buildTimeout":"0s"}`, `{"version":1,"runTimeout":"-1s"}`,
+		`{"version":1,"buildTimeout":"not a duration"}`, `{"version":1,"entry":""}`,
+		`{"version":1,"tools":{"frontend":""}}`, `{"version":1,"entry":"a\u0000b"}`,
+		`{"version":1,"includeDirs":[""]}`, `{"version":1} {}`, `null`, `[]`, `1`,
+		`{"version":1,"tools":{"cxx":"clang++"}`, strings.Repeat("[", 34) + "0" + strings.Repeat("]", 34),
+	}
+	for _, input := range inputs {
+		t.Run(input, func(t *testing.T) {
+			if _, err := Read(write(t, input)); err == nil {
+				t.Fatal("invalid project accepted", input)
+			}
+		})
+	}
+}
+
+func TestRejectLinksAndOversizedFiles(t *testing.T) {
+	path := write(t, `{"version":1}`)
+	link := filepath.Join(t.TempDir(), "linked.json")
+	if err := os.Symlink(path, link); err != nil {
+		t.Fatal(err)
+	}
+	if _, err := Read(link); err == nil {
+		t.Fatal("project symlink accepted")
+	}
+	if err := os.WriteFile(path, []byte(strings.Repeat(" ", MaxBytes+1)), 0600); err != nil {
+		t.Fatal(err)
+	}
+	if _, err := Read(path); err == nil {
+		t.Fatal("oversized project accepted")
+	}
+}

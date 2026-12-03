@@ -1,0 +1,132 @@
+{
+  "schemaVersion": 1,
+  "sourceFiles": {
+    "scripts/verify-kenbi-contract-package.py": "c45a52992b9caee29d8497d391aafbe5a9edb1a5e424a8cd6566e238da9d6aef",
+    "examples/kenbi-checks/contract-package.kirsrc": "e310c91a1123471d501ecaae370662b624b1434bc2c0197ded17e3fa5b65accd",
+    "examples/kenbi-checks/contract-package-reference.cpp": "e6fe06b37317c2cad2bba77abd66ac83c52e4e758a9805cb04cf19088c1356cb",
+    "scripts/verify-kenbi-contracts.py": "37e5f2119d5528fbdff829a33b9785b24455785a2008417c29009f75a283fb58",
+    "scripts/verify-bootstrap.py": "9a075aa4e77e335b93d84e23d57d25c29b6e9b11cf99ee7abde7024997c399e2"
+  },
+  "toolSHA256": {
+    "pomec": "07f9ca60cdd5e30faf2e9ce8811aacd863e63a106e8b2bdd7e9cdacac3c379e4",
+    "frontend": "4897016838eca67c53a8345088b7ee132378d318372ea361458b9984e692ca45",
+    "kenbi": "dbd015bbd59ed4cbea49a903a6e515916459364c4f0f9bf99d47c3aa91fa2984",
+    "cxx": "31925065812631303cf9af9a30b2f56427d2102667a87a9fb4ba03a306104589"
+  },
+  "kenbiVersion": "kenbi 0.1.3 (Ubuntu clang version 14.0.0-1ubuntu1.1)",
+  "package": {
+    "name": "box_api",
+    "versionDeclared": "1.2.0",
+    "line": 242,
+    "requires": [
+      {
+        "name": "POME_BOX_ABI",
+        "value": "7"
+      },
+      {
+        "name": "POME_BOX_READY",
+        "value": ""
+      }
+    ],
+    "mismatched": [],
+    "unverified": [],
+    "appliesToThisBuild": true
+  },
+  "scope": {
+    "functions": 39,
+    "modeled": 8,
+    "verified": 8
+  },
+  "stdout": "42\n",
+  "projectAndCLISharedDefinitions": [
+    "POME_BOX_ABI=7",
+    "POME_BOX_READY"
+  ],
+  "memory": [
+    {
+      "mode": "asan-O0",
+      "stdout": "42\n",
+      "exit": 0
+    },
+    {
+      "mode": "asan-O2",
+      "stdout": "42\n",
+      "exit": 0
+    },
+    {
+      "mode": "valgrind-O0",
+      "stdout": "42\n",
+      "exit": 0,
+      "memory": [
+        "in use at exit: 0 bytes in 0 blocks",
+        "total heap usage: 6 allocs, 6 frees, 76,994 bytes allocated",
+        "ERROR SUMMARY: 0 errors from 0 contexts (suppressed: 0 from 0)"
+      ]
+    },
+    {
+      "mode": "valgrind-O2",
+      "stdout": "42\n",
+      "exit": 0,
+      "memory": [
+        "in use at exit: 0 bytes in 0 blocks",
+        "total heap usage: 6 allocs, 6 frees, 76,994 bytes allocated",
+        "ERROR SUMMARY: 0 errors from 0 contexts (suppressed: 0 from 0)"
+      ]
+    },
+    {
+      "mode": "lsan-O2",
+      "status": "skipped",
+      "reason": "LeakSanitizer blocked by ptrace"
+    }
+  ],
+  "frontendMemory": {
+    "exit": 0,
+    "memory": [
+      "in use at exit: 0 bytes in 0 blocks",
+      "ERROR SUMMARY: 0 errors from 0 contexts (suppressed: 0 from 0)"
+    ]
+  },
+  "commentOnlyCodeDifference": true,
+  "rejections": [
+    {
+      "case": "unspecified-macro",
+      "diagnostic": "CONTRACT_PACKAGE_UNVERIFIED"
+    },
+    {
+      "case": "wrong-macro",
+      "diagnostic": "CONTRACT_PACKAGE_MISMATCH"
+    },
+    {
+      "case": "overlapping-config",
+      "diagnostic": "duplicate C++ preprocessor definition"
+    },
+    {
+      "case": "detached-package",
+      "diagnostic": "@contracts_for requires a named @contract on the same function"
+    },
+    {
+      "case": "duplicate-requirement",
+      "diagnostic": "duplicate C++ preprocessor definition POME_BOX_ABI"
+    },
+    {
+      "case": "malformed-version",
+      "diagnostic": "@contracts_for requires a package name, a version and at least one build definition"
+    },
+    {
+      "case": "missing-package",
+      "diagnostic": "Kenbi omitted @contracts_for package box_api"
+    },
+    {
+      "case": "wrong-version",
+      "diagnostic": "invalid build applicability for @contracts_for box_api"
+    },
+    {
+      "case": "uncertain-build",
+      "diagnostic": "invalid build applicability for @contracts_for box_api"
+    },
+    {
+      "case": "false-applicability",
+      "diagnostic": "build flags do not satisfy @contracts_for box_api requirement POME_BOX_ABI=7"
+    }
+  ]
+}

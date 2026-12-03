@@ -1,0 +1,24 @@
+type Message = { values: [2]int64, sequence: int64 }
+
+function collect(input: Channel<Message>): int64 {
+  let total = 0
+  while (true) {
+    const message = channelReceive(input)
+    if (!message.ok) { break }
+    total += message.value.values[0] + message.value.values[1]
+  }
+  return total
+}
+
+function result(): int64 {
+  const input = new Channel<Message>(1)
+  if (!channelHas(input)) { return -1 }
+  const job = startTask(collect, input)
+  if (!taskHas(job)) { channelClose(input); return -1 }
+  let message: Message = { values: [20, 22], sequence: 1 }
+  channelSend(input, message)
+  message.values[0] = 0
+  channelClose(input)
+  const result = taskJoin(job)
+  return result.ok ? result.value : -1
+}

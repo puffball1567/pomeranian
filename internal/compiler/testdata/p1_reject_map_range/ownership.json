@@ -1,0 +1,16 @@
+{
+  "version": 1,
+  "profile": "P1",
+  "types": {},
+  "functions": {
+    "Mutate": {
+      "params": { "values": "borrow" }
+    },
+    "Touch": {
+      "params": { "values": "borrow" }
+    },
+    "Call": {
+      "params": { "values": "borrow" }
+    }
+  }
+}

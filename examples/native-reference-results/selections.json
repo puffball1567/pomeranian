@@ -1,0 +1,301 @@
+{
+  "version": 1,
+  "library": "references",
+  "header": "number.hpp",
+  "functions": [
+    {
+      "name": "Create",
+      "symbol": "native_ref_results::Number::Number",
+      "noEscape": true,
+      "trustReason": "Reviewed synchronous reference projection; scalar/enum referents remain valid until copied, discarded results do not escape, and native owners destroy automatically.",
+      "signature": {
+        "parameters": [
+          "u64"
+        ],
+        "result": "void"
+      }
+    },
+    {
+      "name": "ReadBool",
+      "symbol": "native_ref_results::Alias::read_bool",
+      "noEscape": true,
+      "trustReason": "Reviewed synchronous reference projection; scalar/enum referents remain valid until copied, discarded results do not escape, and native owners destroy automatically.",
+      "resultPassing": "const-ref-copy",
+      "resultLifetime": "until-copy",
+      "signature": {
+        "parameters": [],
+        "result": "bool",
+        "receiver": "const",
+        "receiverQualifier": "&"
+      }
+    },
+    {
+      "name": "ReadI8",
+      "symbol": "native_ref_results::Alias::read_i8",
+      "noEscape": true,
+      "trustReason": "Reviewed synchronous reference projection; scalar/enum referents remain valid until copied, discarded results do not escape, and native owners destroy automatically.",
+      "resultPassing": "const-ref-copy",
+      "resultLifetime": "until-copy",
+      "signature": {
+        "parameters": [],
+        "result": "i8",
+        "receiver": "const",
+        "receiverQualifier": "&"
+      }
+    },
+    {
+      "name": "ReadU8",
+      "symbol": "native_ref_results::Alias::read_u8",
+      "noEscape": true,
+      "trustReason": "Reviewed synchronous reference projection; scalar/enum referents remain valid until copied, discarded results do not escape, and native owners destroy automatically.",
+      "resultPassing": "const-ref-copy",
+      "resultLifetime": "until-copy",
+      "signature": {
+        "parameters": [],
+        "result": "u8",
+        "receiver": "const",
+        "receiverQualifier": "&"
+      }
+    },
+    {
+      "name": "ReadI16",
+      "symbol": "native_ref_results::Alias::read_i16",
+      "noEscape": true,
+      "trustReason": "Reviewed synchronous reference projection; scalar/enum referents remain valid until copied, discarded results do not escape, and native owners destroy automatically.",
+      "resultPassing": "const-ref-copy",
+      "resultLifetime": "until-copy",
+      "signature": {
+        "parameters": [],
+        "result": "i16",
+        "receiver": "const",
+        "receiverQualifier": "&"
+      }
+    },
+    {
+      "name": "ReadU16",
+      "symbol": "native_ref_results::Alias::read_u16",
+      "noEscape": true,
+      "trustReason": "Reviewed synchronous reference projection; scalar/enum referents remain valid until copied, discarded results do not escape, and native owners destroy automatically.",
+      "resultPassing": "const-ref-copy",
+      "resultLifetime": "until-copy",
+      "signature": {
+        "parameters": [],
+        "result": "u16",
+        "receiver": "const",
+        "receiverQualifier": "&"
+      }
+    },
+    {
+      "name": "ReadI32",
+      "symbol": "native_ref_results::Alias::read_i32",
+      "noEscape": true,
+      "trustReason": "Reviewed synchronous reference projection; scalar/enum referents remain valid until copied, discarded results do not escape, and native owners destroy automatically.",
+      "resultPassing": "const-ref-copy",
+      "resultLifetime": "until-copy",
+      "signature": {
+        "parameters": [],
+        "result": "i32",
+        "receiver": "const",
+        "receiverQualifier": "&"
+      }
+    },
+    {
+      "name": "ReadU32",
+      "symbol": "native_ref_results::Alias::read_u32",
+      "noEscape": true,
+      "trustReason": "Reviewed synchronous reference projection; scalar/enum referents remain valid until copied, discarded results do not escape, and native owners destroy automatically.",
+      "resultPassing": "const-ref-copy",
+      "resultLifetime": "until-copy",
+      "signature": {
+        "parameters": [],
+        "result": "u32",
+        "receiver": "const",
+        "receiverQualifier": "&"
+      }
+    },
+    {
+      "name": "ReadI64",
+      "symbol": "native_ref_results::Alias::read_i64",
+      "noEscape": true,
+      "trustReason": "Reviewed synchronous reference projection; scalar/enum referents remain valid until copied, discarded results do not escape, and native owners destroy automatically.",
+      "resultPassing": "const-ref-copy",
+      "resultLifetime": "until-copy",
+      "signature": {
+        "parameters": [],
+        "result": "i64",
+        "receiver": "const",
+        "receiverQualifier": "&"
+      }
+    },
+    {
+      "name": "Read",
+      "symbol": "native_ref_results::Alias::read_u64",
+      "noEscape": true,
+      "trustReason": "Reviewed synchronous reference projection; scalar/enum referents remain valid until copied, discarded results do not escape, and native owners destroy automatically.",
+      "resultPassing": "const-ref-copy",
+      "resultLifetime": "until-copy",
+      "signature": {
+        "parameters": [],
+        "result": "u64",
+        "receiver": "const",
+        "receiverQualifier": "&"
+      }
+    },
+    {
+      "name": "ReadF32",
+      "symbol": "native_ref_results::Alias::read_f32",
+      "noEscape": true,
+      "trustReason": "Reviewed synchronous reference projection; scalar/enum referents remain valid until copied, discarded results do not escape, and native owners destroy automatically.",
+      "resultPassing": "const-ref-copy",
+      "resultLifetime": "until-copy",
+      "signature": {
+        "parameters": [],
+        "result": "f32",
+        "receiver": "const",
+        "receiverQualifier": "&"
+      }
+    },
+    {
+      "name": "ReadF64",
+      "symbol": "native_ref_results::Alias::read_f64",
+      "noEscape": true,
+      "trustReason": "Reviewed synchronous reference projection; scalar/enum referents remain valid until copied, discarded results do not escape, and native owners destroy automatically.",
+      "resultPassing": "const-ref-copy",
+      "resultLifetime": "until-copy",
+      "signature": {
+        "parameters": [],
+        "result": "f64",
+        "receiver": "const",
+        "receiverQualifier": "&"
+      }
+    },
+    {
+      "name": "ReadMode",
+      "symbol": "native_ref_results::Alias::read_mode",
+      "noEscape": true,
+      "trustReason": "Reviewed synchronous reference projection; scalar/enum referents remain valid until copied, discarded results do not escape, and native owners destroy automatically.",
+      "resultPassing": "const-ref-copy",
+      "resultLifetime": "until-copy"
+    },
+    {
+      "name": "Add",
+      "symbol": "native_ref_results::Alias::operator+=",
+      "noEscape": true,
+      "trustReason": "Reviewed synchronous reference projection; scalar/enum referents remain valid until copied, discarded results do not escape, and native owners destroy automatically.",
+      "resultPassing": "receiver-ref-discard",
+      "resultLifetime": "until-discard",
+      "signature": {
+        "parameters": [
+          "u64"
+        ],
+        "result": "void",
+        "receiver": "mutable",
+        "receiverQualifier": "&"
+      }
+    },
+    {
+      "name": "Inspect",
+      "symbol": "native_ref_results::Alias::inspect",
+      "noEscape": true,
+      "trustReason": "Reviewed synchronous reference projection; scalar/enum referents remain valid until copied, discarded results do not escape, and native owners destroy automatically.",
+      "resultPassing": "receiver-const-ref-discard",
+      "resultLifetime": "until-discard",
+      "signature": {
+        "parameters": [],
+        "result": "void",
+        "receiver": "const",
+        "receiverQualifier": "&"
+      }
+    },
+    {
+      "name": "Bump",
+      "symbol": "native_ref_results::Alias::bump",
+      "noEscape": true,
+      "trustReason": "Reviewed synchronous reference projection; scalar/enum referents remain valid until copied, discarded results do not escape, and native owners destroy automatically.",
+      "resultPassing": "ref-copy",
+      "resultLifetime": "until-copy",
+      "signature": {
+        "parameters": [],
+        "result": "u64",
+        "receiver": "mutable",
+        "receiverQualifier": "&"
+      }
+    },
+    {
+      "name": "Finish",
+      "symbol": "native_ref_results::Alias::finish",
+      "noEscape": true,
+      "trustReason": "Reviewed synchronous reference projection; scalar/enum referents remain valid until copied, discarded results do not escape, and native owners destroy automatically.",
+      "resultPassing": "const-ref-copy",
+      "resultLifetime": "until-copy",
+      "signature": {
+        "parameters": [],
+        "result": "u64",
+        "receiver": "const",
+        "receiverQualifier": "&&"
+      }
+    },
+    {
+      "name": "FinishMut",
+      "symbol": "native_ref_results::Alias::finish_mut",
+      "noEscape": true,
+      "trustReason": "Reviewed synchronous reference projection; scalar/enum referents remain valid until copied, discarded results do not escape, and native owners destroy automatically.",
+      "resultPassing": "ref-copy",
+      "resultLifetime": "until-copy",
+      "signature": {
+        "parameters": [],
+        "result": "u64",
+        "receiver": "mutable",
+        "receiverQualifier": "&&"
+      }
+    },
+    {
+      "name": "Touch",
+      "symbol": "native_ref_results::Alias::touch",
+      "noEscape": true,
+      "trustReason": "Reviewed synchronous reference projection; scalar/enum referents remain valid until copied, discarded results do not escape, and native owners destroy automatically.",
+      "resultPassing": "receiver-ref-discard",
+      "resultLifetime": "until-discard",
+      "signature": {
+        "parameters": [],
+        "result": "void",
+        "receiver": "mutable",
+        "receiverQualifier": "&&"
+      }
+    },
+    {
+      "name": "InspectR",
+      "symbol": "native_ref_results::Alias::inspect_r",
+      "noEscape": true,
+      "trustReason": "Reviewed synchronous reference projection; scalar/enum referents remain valid until copied, discarded results do not escape, and native owners destroy automatically.",
+      "resultPassing": "receiver-const-ref-discard",
+      "resultLifetime": "until-discard",
+      "signature": {
+        "parameters": [],
+        "result": "void",
+        "receiver": "const",
+        "receiverQualifier": "&&"
+      }
+    },
+    {
+      "name": "Reset",
+      "symbol": "native_ref_results::reset",
+      "trustReason": "Reviewed scalar resource counters; reset occurs only with no live objects."
+    },
+    {
+      "name": "Live",
+      "symbol": "native_ref_results::live_count",
+      "trustReason": "Reviewed scalar resource counters; reset occurs only with no live objects."
+    },
+    {
+      "name": "Created",
+      "symbol": "native_ref_results::created_count",
+      "trustReason": "Reviewed scalar resource counters; reset occurs only with no live objects."
+    },
+    {
+      "name": "Released",
+      "symbol": "native_ref_results::released_count",
+      "trustReason": "Reviewed scalar resource counters; reset occurs only with no live objects."
+    }
+  ]
+}

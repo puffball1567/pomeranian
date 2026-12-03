@@ -1,0 +1,3 @@
+function result(): int64 {
+  return 73;
+}

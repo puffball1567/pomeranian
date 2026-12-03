@@ -1,0 +1,77 @@
+// @invariant(value >= -128)
+function signed8(value: int8): int8 {
+  // @maintains
+  value = -1;
+  return value;
+}
+
+// @invariant(start < end)
+// @invariant(start >= -32768)
+function signed16(start: int16, end: int16, candidate: int16): int16 {
+  if (candidate >= -32768 && candidate < end) {
+    // @maintains
+    start = candidate;
+  }
+  return start;
+}
+
+// @invariant(value >= -2147483648)
+function signed32(value: int32): int32 {
+  // @maintains
+  value = -2147483648;
+  return value;
+}
+
+// @invariant(start <= end)
+function unsigned8(start: uint8, end: uint8): uint8 {
+  // @maintains
+  start = end;
+  return start;
+}
+
+// @invariant(start <= end)
+function unsigned16(start: uint16, end: uint16): uint16 {
+  // @maintains
+  start = 0;
+  return start;
+}
+
+// @invariant(value >= 4294967294)
+function minimum32(value: uint32): uint32 {
+  return value;
+}
+
+// @invariant(value >= 4294967294)
+function unsigned32(value: uint32): uint32 {
+  // @maintains
+  value = 4294967295;
+  const current = value;
+  if (current >= 4294967294) {
+    return minimum32(current);
+  }
+  return value;
+}
+
+function fresh32(initial: uint32): uint32 {
+  let value = initial;
+  value = 4294967294;
+  const current = value;
+  if (current >= 4294967294) {
+    return minimum32(current);
+  }
+  return 0;
+}
+
+function result(): int64 {
+  if (signed8(-128) == -1 &&
+      signed16(-32768, 8, 7) == 7 &&
+      signed16(-32768, 8, 8) == -32768 &&
+      signed32(1) == -2147483648 &&
+      unsigned8(254, 255) == 255 &&
+      unsigned16(65535, 65535) == 0 &&
+      unsigned32(4294967294) == 4294967295 &&
+      fresh32(0) == 4294967294) {
+    return 42;
+  }
+  return 0;
+}

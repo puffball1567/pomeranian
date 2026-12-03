@@ -1,0 +1,42 @@
+{
+  "version": 1,
+  "libraries": [
+    {
+      "name": "checked",
+      "functions": [
+        {
+          "name": "Sum",
+          "parameters": [{"name": "values", "type": "array:4:u64"}, {"name": "jump", "type": "bool"}],
+          "result": "u64",
+          "contract": {
+            "header": "adapter.hpp",
+            "symbol": "sum_checked",
+            "effects": "stateful",
+            "noThrow": true,
+            "safety": "trusted",
+            "trustReason": "The adapter catches its jump locally and does not retain the input.",
+            "parameterPassing": ["const-buffer", "value"],
+            "noEscape": true,
+            "borrowParameter": "input"
+          }
+        },
+        {
+          "name": "Empty",
+          "parameters": [{"name": "values", "type": "array:0:u64"}, {"name": "jump", "type": "bool"}],
+          "result": "u64",
+          "contract": {
+            "header": "adapter.hpp",
+            "symbol": "sum_checked",
+            "effects": "stateful",
+            "noThrow": true,
+            "safety": "trusted",
+            "trustReason": "The adapter catches its jump locally and does not retain the input.",
+            "parameterPassing": ["const-buffer", "value"],
+            "noEscape": true,
+            "borrowParameter": "input"
+          }
+        }
+      ]
+    }
+  ]
+}

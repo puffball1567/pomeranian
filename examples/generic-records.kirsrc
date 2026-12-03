@@ -1,0 +1,18 @@
+function pair<T extends comparable, U extends comparable>(a: T, b: U): {
+  first: T, second: U
+} {
+  return { second: b, first: a }
+}
+
+function swap<T extends comparable, U extends comparable>(p: {
+  first: T, second: U
+}): { first: U, second: T } {
+  return pair(p.second, p.first)
+}
+
+function result(): int64 {
+  const original = pair(20, 22)
+  let copy = swap(original)
+  copy.first += original.first
+  return copy.first
+}

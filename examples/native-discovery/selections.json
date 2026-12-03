@@ -1,0 +1,11 @@
+{
+  "version": 1,
+  "library": "demo",
+  "header": "api.hpp",
+  "functions": [{
+    "name": "Mix",
+    "symbol": "demo::mix",
+    "noEscape": true,
+    "trustReason": "Reviewed synchronous scalar reference is never retained."
+  }]
+}

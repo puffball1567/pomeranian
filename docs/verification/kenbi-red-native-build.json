@@ -1,0 +1,336 @@
+{
+  "schemaVersion": 2,
+  "profile": "linux/amd64-hosted-native-build",
+  "toolSHA256": {
+    "pomec": "90c2af7a1446a3c7cf2b21eeba9dabbe0ad03c69495b07086ec50edb068d7c06",
+    "frontend": "7dce9687c2ca214e2389558cceae323f550336944365c45d3bafc72aaf60b61c",
+    "kenbi": "69f1d8fdac6c273fbd6a1dfae1dbbd236cf7abd198c0a6410fd9ca171b303cd0",
+    "cxx": "31925065812631303cf9af9a30b2f56427d2102667a87a9fb4ba03a306104589",
+    "bindings": "5e721eaccc895ddb676334f8d6b53b3348d8292fe1892b4dce7e6699510ea5da"
+  },
+  "sourceFiles": {
+    "scripts/verify-native-build.py": "961af3ff5eb141f7b473a0a9ff9108f298ed82d2fc7188ef55369944f8a39e57",
+    "scripts/verify-bootstrap.py": "9a075aa4e77e335b93d84e23d57d25c29b6e9b11cf99ee7abde7024997c399e2",
+    "examples/native-build/reference.cpp": "5125be6fa6d98a52fafd640234f8bce31bd4cf07e2c50e513de64c708a6e6366",
+    "examples/quickstart/main.kirsrc": "a410398f41939220cd9e2070548b0c1d49f5f7b9420861e341972aedc70d6fa1",
+    "examples/quickstart/modules.kirsrc": "172ce1d54161054a59f7db71710d57fa4eb13acfdac9f13aec99f10620016e32",
+    "examples/quickstart/numbers.kirsrc": "6c2ec3b17dc4f869656195fd1dff267a7f72b0009d977a44ef5cdd89ca52b89a",
+    "examples/native-string-arrays/api.hpp": "932aba0dfeab5d8c0a1070cb15aa5f1af63ea24a58a42a3fef826f531293d9f3",
+    "examples/native-string-arrays/main.kirsrc": "cddd08c4649e1ca3de716c163497ab60f529b6271f4240d3868b6e19beeb6479",
+    "examples/native-string-arrays/selections.json": "91ab746cd3542a608ced7cea91a3260e23d0218a7d485ee770cb5049399ce0d0",
+    "examples/native-run/api.hpp": "4871d0519ffacd5d9116c48048e35c51f117871a683e06e1fef0c9478c85c84a",
+    "examples/native-run/exit.kirsrc": "a05b141e9ae284414c39668d16a469c4ad9d4de342b77f5353a11ed49f54672f",
+    "examples/native-run/read.kirsrc": "a08627af21315953b2ecf53ae0d33a457fd219ab982ca5cab8d20f5ece882691",
+    "examples/native-run/selections.json": "4c654d28c0e96a4b26529dc08dcde8d396e5a38cfd9849df8f3be90b06af2c19"
+  },
+  "examples": [
+    {
+      "name": "quickstart",
+      "source": "examples/quickstart/main.kirsrc",
+      "cppStdout": "42\n",
+      "builds": [
+        {
+          "optimization": 0,
+          "binarySHA256": "b2239319ef75aa4d753199c42a58223064bc04847370f20c7f95d28cc513b060",
+          "kenbi": "kenbi positive control passed; 1 translation units: memoryFunctions=0 verified=0 red=0; ownership,bounds,initialisation scope=file for 1 units/23 reported function-name entries"
+        },
+        {
+          "optimization": 2,
+          "binarySHA256": "06fb1c687a821e94f6daa2a26c982eb2c908fb6c1393d30e3c8a98913ef5ce66",
+          "kenbi": "kenbi positive control passed; 1 translation units: memoryFunctions=0 verified=0 red=0; ownership,bounds,initialisation scope=file for 1 units/23 reported function-name entries"
+        }
+      ],
+      "executions": [
+        {
+          "mode": "native-O0",
+          "stdout": "42\n",
+          "exit": 0
+        },
+        {
+          "mode": "valgrind-O0",
+          "stdout": "42\n",
+          "exit": 0,
+          "memory": [
+            "in use at exit: 0 bytes in 0 blocks",
+            "total heap usage: 2 allocs, 2 frees, 76,800 bytes allocated",
+            "ERROR SUMMARY: 0 errors from 0 contexts (suppressed: 0 from 0)"
+          ]
+        },
+        {
+          "mode": "native-O2",
+          "stdout": "42\n",
+          "exit": 0
+        },
+        {
+          "mode": "valgrind-O2",
+          "stdout": "42\n",
+          "exit": 0,
+          "memory": [
+            "in use at exit: 0 bytes in 0 blocks",
+            "total heap usage: 2 allocs, 2 frees, 76,800 bytes allocated",
+            "ERROR SUMMARY: 0 errors from 0 contexts (suppressed: 0 from 0)"
+          ]
+        },
+        {
+          "mode": "asan-O0",
+          "stdout": "42\n",
+          "exit": 0
+        },
+        {
+          "mode": "asan-O2",
+          "stdout": "42\n",
+          "exit": 0
+        }
+      ],
+      "generatedKenbi": {
+        "functions": 23,
+        "modeled": 0,
+        "verified": 0,
+        "axes": [
+          "ownership",
+          "bounds",
+          "initialisation"
+        ]
+      },
+      "cppSHA256": "f1953c9e9992460a719e3b7ac6be0dd9a9529df90c4d1f9d4e0bd42da1888e74"
+    },
+    {
+      "name": "modules",
+      "source": "examples/quickstart/modules.kirsrc",
+      "cppStdout": "42\n",
+      "builds": [
+        {
+          "optimization": 0,
+          "binarySHA256": "a4c0fb1c3e24a5d359b31d957bc414ce596c137be76d6babbcacf8d0bc87df15",
+          "kenbi": "kenbi positive control passed; 1 translation units: memoryFunctions=0 verified=0 red=0; ownership,bounds,initialisation scope=file for 1 units/23 reported function-name entries"
+        },
+        {
+          "optimization": 2,
+          "binarySHA256": "b7a746462b969b53fa8bf9137f5704c5661d6318f2d0fc72f035522660dec6b2",
+          "kenbi": "kenbi positive control passed; 1 translation units: memoryFunctions=0 verified=0 red=0; ownership,bounds,initialisation scope=file for 1 units/23 reported function-name entries"
+        }
+      ],
+      "executions": [
+        {
+          "mode": "native-O0",
+          "stdout": "42\n",
+          "exit": 0
+        },
+        {
+          "mode": "valgrind-O0",
+          "stdout": "42\n",
+          "exit": 0,
+          "memory": [
+            "in use at exit: 0 bytes in 0 blocks",
+            "total heap usage: 2 allocs, 2 frees, 76,800 bytes allocated",
+            "ERROR SUMMARY: 0 errors from 0 contexts (suppressed: 0 from 0)"
+          ]
+        },
+        {
+          "mode": "native-O2",
+          "stdout": "42\n",
+          "exit": 0
+        },
+        {
+          "mode": "valgrind-O2",
+          "stdout": "42\n",
+          "exit": 0,
+          "memory": [
+            "in use at exit: 0 bytes in 0 blocks",
+            "total heap usage: 2 allocs, 2 frees, 76,800 bytes allocated",
+            "ERROR SUMMARY: 0 errors from 0 contexts (suppressed: 0 from 0)"
+          ]
+        },
+        {
+          "mode": "asan-O0",
+          "stdout": "42\n",
+          "exit": 0
+        },
+        {
+          "mode": "asan-O2",
+          "stdout": "42\n",
+          "exit": 0
+        }
+      ],
+      "generatedKenbi": {
+        "functions": 23,
+        "modeled": 0,
+        "verified": 0,
+        "axes": [
+          "ownership",
+          "bounds",
+          "initialisation"
+        ]
+      },
+      "cppSHA256": "95891e1ef750f4ead9c68ae93b1636b6f30dd0cff05ff0d877351520d5c458bb"
+    },
+    {
+      "name": "native-strings",
+      "source": "examples/native-string-arrays/main.kirsrc",
+      "cppStdout": "42\n",
+      "builds": [
+        {
+          "optimization": 0,
+          "binarySHA256": "bffdc8b07080f715a5bc9c08110d0bef33471d4929053dd4c7cbc2edd8b64e7a",
+          "kenbi": "kenbi positive control passed; 1 translation units: memoryFunctions=6 verified=6 red=0; ownership,bounds,initialisation scope=file for 1 units/46 reported function-name entries"
+        },
+        {
+          "optimization": 2,
+          "binarySHA256": "9e7a91533c47ec51140a115fb8f4d390be08bcf3b6ce75dee4d01d21e866f238",
+          "kenbi": "kenbi positive control passed; 1 translation units: memoryFunctions=6 verified=6 red=0; ownership,bounds,initialisation scope=file for 1 units/46 reported function-name entries"
+        }
+      ],
+      "executions": [
+        {
+          "mode": "native-O0",
+          "stdout": "42\n",
+          "exit": 0
+        },
+        {
+          "mode": "valgrind-O0",
+          "stdout": "42\n",
+          "exit": 0,
+          "memory": [
+            "in use at exit: 0 bytes in 0 blocks",
+            "total heap usage: 3 allocs, 3 frees, 76,864 bytes allocated",
+            "ERROR SUMMARY: 0 errors from 0 contexts (suppressed: 0 from 0)"
+          ]
+        },
+        {
+          "mode": "native-O2",
+          "stdout": "42\n",
+          "exit": 0
+        },
+        {
+          "mode": "valgrind-O2",
+          "stdout": "42\n",
+          "exit": 0,
+          "memory": [
+            "in use at exit: 0 bytes in 0 blocks",
+            "total heap usage: 3 allocs, 3 frees, 76,864 bytes allocated",
+            "ERROR SUMMARY: 0 errors from 0 contexts (suppressed: 0 from 0)"
+          ]
+        },
+        {
+          "mode": "asan-O0",
+          "stdout": "42\n",
+          "exit": 0
+        },
+        {
+          "mode": "asan-O2",
+          "stdout": "42\n",
+          "exit": 0
+        }
+      ],
+      "generatedKenbi": {
+        "functions": 46,
+        "modeled": 6,
+        "verified": 6,
+        "axes": [
+          "ownership",
+          "bounds",
+          "initialisation"
+        ]
+      },
+      "cppSHA256": "3dafae4578e382be3004bb0df5b72212e3d455d3b8a18d8de7c8ea8c663ad133"
+    }
+  ],
+  "runChecks": [
+    {
+      "name": "quickstart",
+      "optimization": 0,
+      "stdout": "42\n",
+      "exit": 0,
+      "scratch": "empty"
+    },
+    {
+      "name": "quickstart",
+      "optimization": 2,
+      "stdout": "42\n",
+      "exit": 0,
+      "scratch": "empty"
+    },
+    {
+      "name": "modules",
+      "optimization": 0,
+      "stdout": "42\n",
+      "exit": 0,
+      "scratch": "empty"
+    },
+    {
+      "name": "modules",
+      "optimization": 2,
+      "stdout": "42\n",
+      "exit": 0,
+      "scratch": "empty"
+    },
+    {
+      "name": "native-strings",
+      "optimization": 0,
+      "stdout": "42\n",
+      "exit": 0,
+      "scratch": "empty"
+    },
+    {
+      "name": "native-strings",
+      "optimization": 2,
+      "stdout": "42\n",
+      "exit": 0,
+      "scratch": "empty"
+    },
+    {
+      "name": "stdin-character",
+      "stdout": "65\n",
+      "exit": 0,
+      "cppStdout": "65\n",
+      "cppExit": 0,
+      "programStderr": "character read\n",
+      "scratch": "empty"
+    },
+    {
+      "name": "exit-seven",
+      "stdout": "",
+      "exit": 7,
+      "cppStdout": "",
+      "cppExit": 7,
+      "programStderr": "",
+      "scratch": "empty"
+    }
+  ],
+  "nativeHeader": {
+    "functions": 37,
+    "modeled": 23,
+    "verified": 23,
+    "axes": [
+      "ownership",
+      "bounds",
+      "initialisation"
+    ]
+  },
+  "referenceKenbi": {
+    "functions": 5,
+    "modeled": 1,
+    "verified": 1,
+    "axes": [
+      "ownership",
+      "bounds",
+      "initialisation"
+    ]
+  },
+  "runHeader": {
+    "functions": 2,
+    "modeled": 0,
+    "verified": 0,
+    "axes": [
+      "ownership",
+      "bounds",
+      "initialisation"
+    ]
+  },
+  "diagnostics": {
+    "invalidSource": "rejected-retained-output",
+    "missingKenbi": "rejected-retained-output",
+    "invalidRunSource": "rejected-empty-scratch",
+    "missingRunKenbi": "rejected-empty-scratch"
+  }
+}

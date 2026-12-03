@@ -1,0 +1,51 @@
+{
+  "version": 1,
+  "libraries": [
+    {
+      "name": "counter",
+      "functions": [
+        {
+          "name": "Create",
+          "parameters": [
+            {
+              "name": "n",
+              "type": "i64"
+            }
+          ],
+          "result": "cpp-owned:{\"header\":\"native-controls.hpp\",\"symbol\":\"native_control_example::Counter\"}",
+          "contract": {
+            "header": "native-controls.hpp",
+            "effects": "stateful",
+            "noThrow": true,
+            "noEscape": true,
+            "safety": "trusted",
+            "trustReason": "Inline scalar move-only counter; constructor, moves, read and destruction are nonthrowing and retain no borrowed arguments.",
+            "symbol": "native_control_example::Counter",
+            "objectOperation": "constructor"
+          }
+        },
+        {
+          "name": "Read",
+          "parameters": [
+            {
+              "name": "self",
+              "type": "cpp-owned:{\"header\":\"native-controls.hpp\",\"symbol\":\"native_control_example::Counter\"}",
+              "ownership": "borrow"
+            }
+          ],
+          "result": "i64",
+          "contract": {
+            "header": "native-controls.hpp",
+            "effects": "stateful",
+            "noThrow": true,
+            "noEscape": true,
+            "safety": "trusted",
+            "trustReason": "Inline scalar move-only counter; constructor, moves, read and destruction are nonthrowing and retain no borrowed arguments.",
+            "symbol": "read",
+            "objectOperation": "const-method"
+          }
+        }
+      ]
+    }
+  ]
+}

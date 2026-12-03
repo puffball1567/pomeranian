@@ -1,0 +1,181 @@
+{
+  "schemaVersion": 1,
+  "sourceFiles": {
+    "examples/kenbi-checks/contracts.kirsrc": "d98c13d4d48cab425cb24dbd9add5b6f52ff5d6efba16ec96e46e378010ca130",
+    "examples/kenbi-checks/contracts-reference.cpp": "634c409d71a9e110cb54d7e4cad0c7730c0ea8b7cfc7b0dd725b9b6c2f37fa37",
+    "scripts/verify-bootstrap.py": "9a075aa4e77e335b93d84e23d57d25c29b6e9b11cf99ee7abde7024997c399e2",
+    "scripts/verify-kenbi-contracts.py": "946e1748ca996fd584285a751a00646dac7f686b5918f78bb32183611c1a5bfe"
+  },
+  "toolSHA256": {
+    "pomec": "8e12e28eff75ce66cd2adf6c379c6cd77f25b586621eea2f854f2a3d14860eab",
+    "frontend": "1683a2c87566933f22bb207d916401a5529a8d0a035ca963d51e9b223f3f30b0",
+    "kenbi": "0bb85b80303dcacecddd3bde0dd8ce8f0de85f2eceb1b227c3842fec5e0a9670",
+    "cxx": "31925065812631303cf9af9a30b2f56427d2102667a87a9fb4ba03a306104589"
+  },
+  "kenbiVersion": "kenbi 0.1.3 (Ubuntu clang version 14.0.0-1ubuntu1.1)",
+  "transported": {
+    "mustUseResult": 3,
+    "noSourceThrow": 1,
+    "parameterMinimums": 3
+  },
+  "scope": {
+    "functions": 35,
+    "modeled": 6,
+    "verified": 6,
+    "axes": [
+      "ownership",
+      "bounds",
+      "initialisation"
+    ]
+  },
+  "referenceScope": {
+    "functions": 4,
+    "modeled": 0,
+    "verified": 0,
+    "axes": [
+      "ownership",
+      "bounds",
+      "initialisation"
+    ]
+  },
+  "stdout": "42\n",
+  "memory": [
+    {
+      "mode": "asan-O0",
+      "stdout": "42\n",
+      "exit": 0
+    },
+    {
+      "mode": "asan-O2",
+      "stdout": "42\n",
+      "exit": 0
+    },
+    {
+      "mode": "valgrind-O0",
+      "stdout": "42\n",
+      "exit": 0,
+      "memory": [
+        "in use at exit: 0 bytes in 0 blocks",
+        "total heap usage: 3 allocs, 3 frees, 76,936 bytes allocated",
+        "ERROR SUMMARY: 0 errors from 0 contexts (suppressed: 0 from 0)"
+      ]
+    },
+    {
+      "mode": "valgrind-O2",
+      "stdout": "42\n",
+      "exit": 0,
+      "memory": [
+        "in use at exit: 0 bytes in 0 blocks",
+        "total heap usage: 3 allocs, 3 frees, 76,936 bytes allocated",
+        "ERROR SUMMARY: 0 errors from 0 contexts (suppressed: 0 from 0)"
+      ]
+    },
+    {
+      "mode": "lsan-O2",
+      "status": "skipped",
+      "reason": "LeakSanitizer blocked by ptrace"
+    }
+  ],
+  "frontendMemcheck": {
+    "exit": 0,
+    "memory": [
+      "in use at exit: 0 bytes in 0 blocks",
+      "ERROR SUMMARY: 0 errors from 0 contexts (suppressed: 0 from 0)"
+    ]
+  },
+  "rejections": [
+    {
+      "case": "unused-result",
+      "diagnostic": "@must_use result",
+      "commands": [
+        "emit",
+        "run"
+      ]
+    },
+    {
+      "case": "unused-default-result",
+      "diagnostic": "@must_use result",
+      "commands": [
+        "emit",
+        "run"
+      ]
+    },
+    {
+      "case": "unused-imported-result",
+      "diagnostic": "@must_use result",
+      "commands": [
+        "emit",
+        "run"
+      ]
+    },
+    {
+      "case": "result-erasing-callback",
+      "diagnostic": "cannot preserve @must_use",
+      "commands": [
+        "emit",
+        "run"
+      ]
+    },
+    {
+      "case": "below-minimum",
+      "diagnostic": "INVARIANT_NOT_MAINTAINED",
+      "commands": [
+        "emit",
+        "run"
+      ]
+    },
+    {
+      "case": "unproved-minimum",
+      "diagnostic": "INVARIANT_NOT_MAINTAINED",
+      "commands": [
+        "emit",
+        "run"
+      ]
+    },
+    {
+      "case": "changed-bounded-parameter",
+      "diagnostic": "UNGUARDED_INVARIANT_WRITE",
+      "commands": [
+        "emit",
+        "run"
+      ]
+    },
+    {
+      "case": "escaping-source-error",
+      "diagnostic": "@nothrow function can propagate",
+      "commands": [
+        "emit",
+        "run"
+      ]
+    },
+    {
+      "case": "void-result-contract",
+      "diagnostic": "@must_use requires a nonvoid result",
+      "commands": [
+        "emit",
+        "run"
+      ]
+    },
+    {
+      "case": "wrong-minimum-type",
+      "diagnostic": "@invariant requires a by-value int64 parameter",
+      "commands": [
+        "emit",
+        "run"
+      ]
+    },
+    {
+      "case": "deferred-minimum",
+      "diagnostic": "defer cannot preserve @invariant",
+      "commands": [
+        "emit",
+        "run"
+      ]
+    }
+  ],
+  "publicArtifacts": {
+    "api.cpp": "f83b09857d347920a0a9d54b112c545c1551e01f84883e793b3fde8489d47009",
+    "api.hpp": "4c95afa70594b2c4002a27b095a1cfac8768aea636a2a2089b241112237bcc92",
+    "api.h": "a36a23f694633d4b6d9e4afd55841a58287e3fc46d66bb12ad8aa33266563ace"
+  }
+}

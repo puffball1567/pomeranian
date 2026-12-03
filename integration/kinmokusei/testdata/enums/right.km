@@ -1,0 +1,2 @@
+enum Code: int16 { Ready = 13 }
+function Right(): int64 { return int64(Code.Ready); }

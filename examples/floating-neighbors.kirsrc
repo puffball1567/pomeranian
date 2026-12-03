@@ -1,0 +1,9 @@
+function result(): int64 {
+  const negativeZero = copySign(0.0, -1.0)
+  assert(signBit(negativeZero))
+  assert(bitCast<uint64>(nextUp(negativeZero)) == uint64(1))
+  assert(bitCast<uint32>(nextDown(float32(0.0))) == uint32(2147483649))
+  assert(nextAfter(1.0, 2.0) == nextUp(1.0))
+  assert(nextAfter(1.0, -1.0) == nextDown(1.0))
+  return tryInteger<int64>(copySign(-42.0, 1.0)).value
+}

@@ -1,0 +1,19 @@
+type Access = CppEnum<"native-enum-flags.hpp", "flags_example::Access", uint8>;
+
+function result(): int64 {
+  const read = enumFromValue<Access>(uint8(1));
+  const write = enumFromValue<Access>(uint8(2));
+  let state = box(read);
+  let observed = enumFromValue<Access>(uint8(0));
+  {
+    const view = boxRef(state);
+    observed = refRead(view).value;
+  }
+  boxWrite(state, enumOr(boxRead(state), write));
+  let items: Array<Box<Access>> = [state];
+  const snapshot = items.clone();
+  const selected = items.extractIf((value: Access): boolean => enumHasAny(value, write));
+  return observed == read && len(items) == 0 && len(selected) == 1
+    && enumHasAll(snapshot.read(0).value, read)
+    && enumHasAll(selected.read(0).value, write) ? 42 : 0;
+}

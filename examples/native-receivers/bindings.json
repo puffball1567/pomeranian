@@ -1,0 +1,118 @@
+{
+  "version": 1,
+  "libraries": [
+    {
+      "name": "counter",
+      "functions": [
+        {
+          "name": "Create",
+          "parameters": [
+            {
+              "name": "initial",
+              "type": "u64"
+            }
+          ],
+          "result": "cpp-owned:{\"header\":\"counter.hpp\",\"symbol\":\"example::Counter\"}",
+          "contract": {
+            "header": "counter.hpp",
+            "symbol": "example::Counter",
+            "objectOperation": "constructor",
+            "effects": "stateful",
+            "noThrow": true,
+            "noEscape": true,
+            "safety": "trusted",
+            "trustReason": "Reviewed inline scalar owner; methods do not retain caller references."
+          }
+        },
+        {
+          "name": "Read",
+          "parameters": [
+            {
+              "name": "self",
+              "type": "cpp-owned:{\"header\":\"counter.hpp\",\"symbol\":\"example::Counter\"}"
+            }
+          ],
+          "result": "u64",
+          "contract": {
+            "header": "counter.hpp",
+            "symbol": "read",
+            "objectOperation": "const-method",
+            "effects": "stateful",
+            "noThrow": true,
+            "noEscape": true,
+            "safety": "trusted",
+            "trustReason": "Reviewed inline scalar owner; methods do not retain caller references.",
+            "receiverQualifier": "&"
+          }
+        },
+        {
+          "name": "Add",
+          "parameters": [
+            {
+              "name": "self",
+              "type": "cpp-owned:{\"header\":\"counter.hpp\",\"symbol\":\"example::Counter\"}"
+            },
+            {
+              "name": "amount",
+              "type": "u64"
+            }
+          ],
+          "result": "void",
+          "contract": {
+            "header": "counter.hpp",
+            "symbol": "add",
+            "objectOperation": "method",
+            "effects": "stateful",
+            "noThrow": true,
+            "noEscape": true,
+            "safety": "trusted",
+            "trustReason": "Reviewed inline scalar owner; methods do not retain caller references.",
+            "receiverQualifier": "&"
+          }
+        },
+        {
+          "name": "Finish",
+          "parameters": [
+            {
+              "name": "self",
+              "type": "cpp-owned:{\"header\":\"counter.hpp\",\"symbol\":\"example::Counter\"}"
+            }
+          ],
+          "result": "u64",
+          "contract": {
+            "header": "counter.hpp",
+            "symbol": "finish",
+            "objectOperation": "method",
+            "effects": "stateful",
+            "noThrow": true,
+            "noEscape": true,
+            "safety": "trusted",
+            "trustReason": "Reviewed inline scalar owner; methods do not retain caller references.",
+            "receiverQualifier": "&&"
+          }
+        },
+        {
+          "name": "FinishConst",
+          "parameters": [
+            {
+              "name": "self",
+              "type": "cpp-owned:{\"header\":\"counter.hpp\",\"symbol\":\"example::Counter\"}"
+            }
+          ],
+          "result": "u64",
+          "contract": {
+            "header": "counter.hpp",
+            "symbol": "finish",
+            "objectOperation": "const-method",
+            "effects": "stateful",
+            "noThrow": true,
+            "noEscape": true,
+            "safety": "trusted",
+            "trustReason": "Reviewed inline scalar owner; methods do not retain caller references.",
+            "receiverQualifier": "&&"
+          }
+        }
+      ]
+    }
+  ]
+}

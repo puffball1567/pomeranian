@@ -1,0 +1,22 @@
+class Counter {
+  state: int64 = 0
+
+  get value(): int64 {
+    return this.state
+  }
+
+  set value(next: int64) {
+    if (next < 0) {
+      this.state = 0
+      return
+    }
+    this.state = next
+  }
+}
+
+function result(): int64 {
+  let counter = new Counter()
+  const original = counter
+  counter.value = 42
+  return original.value == 0 ? counter.value : 0
+}

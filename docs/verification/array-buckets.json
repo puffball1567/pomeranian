@@ -1,0 +1,272 @@
+{
+  "schemaVersion": 1,
+  "platform": "linux/amd64",
+  "tools": {
+    "clang": "14.0.0",
+    "gcc": "11.4.0",
+    "go": "1.26.10",
+    "valgrind": "3.18.1"
+  },
+  "kenbi": {
+    "revisions": {
+      "facefe6c272334593a5ef124db1aac88d5a3afd8": {
+        "version": "kenbi 0.2.0 (Ubuntu clang version 14.0.0-1ubuntu1.1)",
+        "buildSource": "committed archive, release mode",
+        "sha256": "57ec885403e6355fbe265279189e5e0aaf0aea70b384bb0bce60997e268da4c8",
+        "generated": {
+          "functionNameEntries": 76,
+          "checkedAxes": {
+            "ownership": {
+              "mode": "file",
+              "checked": 76,
+              "unchecked": []
+            },
+            "bounds": {
+              "mode": "file",
+              "checked": 76,
+              "unchecked": []
+            },
+            "initialisation": {
+              "mode": "file",
+              "checked": 76,
+              "unchecked": []
+            }
+          },
+          "modeledMemoryFunctions": 8,
+          "verifiedMemoryFunctions": 8,
+          "red": 0,
+          "unsafeVouches": 0
+        },
+        "handwritten": {
+          "functionNameEntries": 9,
+          "checkedAxes": {
+            "ownership": {
+              "mode": "file",
+              "checked": 9,
+              "unchecked": []
+            },
+            "bounds": {
+              "mode": "file",
+              "checked": 9,
+              "unchecked": []
+            },
+            "initialisation": {
+              "mode": "file",
+              "checked": 9,
+              "unchecked": []
+            }
+          },
+          "modeledMemoryFunctions": 0,
+          "verifiedMemoryFunctions": 0,
+          "red": 0,
+          "unsafeVouches": 0
+        },
+        "associativeSubscriptFindings": [
+          "UNVALIDATED_INDEX"
+        ]
+      },
+      "b2b71d60c0f997efdb4ea032b45048e22dbf8558": {
+        "version": "kenbi 0.2.0 (Ubuntu clang version 14.0.0-1ubuntu1.1)",
+        "buildSource": "committed archive, release mode",
+        "sha256": "aec6b4574dd1909b0f85afc8fda66d8fe04d2be1cab7efba33fda43071bedb61",
+        "generated": {
+          "functionNameEntries": 76,
+          "checkedAxes": {
+            "ownership": {
+              "mode": "file",
+              "checked": 76,
+              "unchecked": []
+            },
+            "bounds": {
+              "mode": "file",
+              "checked": 76,
+              "unchecked": []
+            },
+            "initialisation": {
+              "mode": "file",
+              "checked": 76,
+              "unchecked": []
+            }
+          },
+          "modeledMemoryFunctions": 8,
+          "verifiedMemoryFunctions": 8,
+          "red": 0,
+          "unsafeVouches": 0
+        },
+        "handwritten": {
+          "functionNameEntries": 9,
+          "checkedAxes": {
+            "ownership": {
+              "mode": "file",
+              "checked": 9,
+              "unchecked": []
+            },
+            "bounds": {
+              "mode": "file",
+              "checked": 9,
+              "unchecked": []
+            },
+            "initialisation": {
+              "mode": "file",
+              "checked": 9,
+              "unchecked": []
+            }
+          },
+          "modeledMemoryFunctions": 0,
+          "verifiedMemoryFunctions": 0,
+          "red": 0,
+          "unsafeVouches": 0
+        },
+        "associativeSubscriptFindings": [
+          "UNVALIDATED_INDEX"
+        ]
+      }
+    },
+    "frontend": {
+      "translationUnits": 227,
+      "functionNameEntries": 739,
+      "red": 0,
+      "checkedAxes": [
+        "ownership",
+        "bounds",
+        "initialisation"
+      ]
+    },
+    "associativeSubscriptControlSHA256": "d8447366b496cf6cae56bb1864b595bf8fb1cd8748d37b0010d79c681ab46f05"
+  },
+  "artifacts": {
+    "pomec": "e9434172e0c875383f25be322ece1ccaa5453e62104ca2a022cb4fde4acef0ee",
+    "snapshot/frontend": "f5ff0bf811de84c1b4986c66ba800dee9871d31d5965b252c4e3fd46759da854",
+    "snapshot/manifest.json": "04bbb5e591547dacff05c8009f32e287a7c80eef7e4d24c5e674258e92f7299d",
+    "generated.cpp": "dc289869da181fee172beb5b6fb5f491e737f6388e01192e87919296940d98ff"
+  },
+  "fixtures": {
+    "array_buckets.kirsrc": "78c8fdd588f986c284496d3dd0ef0fb210bad71c9ed2077e9a39cc365756e989",
+    "array_buckets_reference.cpp": "048cdff8f07ee8b6c4da85cdb180f5ce97e5aaf86c9ce5f731a19adc87f243b9",
+    "optional_calls.hpp": "f4659fa51bf2cec87deb854563142c77b6b7ac90437b307701b6b42d97a8ffb0"
+  },
+  "differential": {
+    "inputPairs": 64,
+    "outputFields": 1253,
+    "invalidSourceForms": 8,
+    "referenceOutputSHA256": "9ca2d9a2488803c249dc4e093682df47c78f6964ac87159d2eed907464459e46",
+    "inSandboxLSan": "skipped on ptrace diagnostic",
+    "standaloneLSan": "passed outside sandbox",
+    "runs": {
+      "asan-O0": {
+        "outputSHA256": "9ca2d9a2488803c249dc4e093682df47c78f6964ac87159d2eed907464459e46"
+      },
+      "asan-O2": {
+        "outputSHA256": "9ca2d9a2488803c249dc4e093682df47c78f6964ac87159d2eed907464459e46"
+      },
+      "memcheck-O0": {
+        "outputSHA256": "9ca2d9a2488803c249dc4e093682df47c78f6964ac87159d2eed907464459e46",
+        "allocations": 4178,
+        "frees": 4178,
+        "allocatedBytes": 184411,
+        "liveBytes": 0,
+        "errors": 0
+      },
+      "memcheck-O2": {
+        "outputSHA256": "9ca2d9a2488803c249dc4e093682df47c78f6964ac87159d2eed907464459e46",
+        "allocations": 4178,
+        "frees": 4178,
+        "allocatedBytes": 184411,
+        "liveBytes": 0,
+        "errors": 0
+      },
+      "lsan": {
+        "outputSHA256": "9ca2d9a2488803c249dc4e093682df47c78f6964ac87159d2eed907464459e46"
+      },
+      "feature-build": {
+        "outputSHA256": "9ca2d9a2488803c249dc4e093682df47c78f6964ac87159d2eed907464459e46"
+      },
+      "feature-run": {
+        "outputSHA256": "9ca2d9a2488803c249dc4e093682df47c78f6964ac87159d2eed907464459e46"
+      },
+      "next/feature-build": {
+        "outputSHA256": "9ca2d9a2488803c249dc4e093682df47c78f6964ac87159d2eed907464459e46"
+      },
+      "next/feature-run": {
+        "outputSHA256": "9ca2d9a2488803c249dc4e093682df47c78f6964ac87159d2eed907464459e46"
+      }
+    }
+  },
+  "allocationProbe": {
+    "inputElements": 256,
+    "optimization": "O0",
+    "output": 128128,
+    "allocationsRemoved": 1281,
+    "allocationReductionPercent": 61.7,
+    "runs": {
+      "partition": {
+        "sourceSHA256": "394450053b1dc0f07e3430330cb9289fc3c39e46c7b21c81275f5497e665ee1b",
+        "cppSHA256": "8af24561263ab84a8847043ab2e1ca55ae262249fadf98e6c83654c0c10234c9",
+        "allocations": 796,
+        "frees": 796,
+        "allocatedBytes": 146464,
+        "liveBytes": 0,
+        "errors": 0
+      },
+      "two-filters": {
+        "sourceSHA256": "cc0c9f426a3ae7d6ae95fcfd46a6000f22c7b3ce703811e107d26ae51fed6fb0",
+        "cppSHA256": "5aacaa4b877a5dc38a42fa86e5ee332d92b16c1c92bbc6e749ab888d8b6e179a",
+        "allocations": 2077,
+        "frees": 2077,
+        "allocatedBytes": 202656,
+        "liveBytes": 0,
+        "errors": 0
+      }
+    }
+  },
+  "commands": {
+    "feature": [
+      "emit",
+      "check",
+      "build",
+      "run"
+    ],
+    "smokeExamples": [
+      "quickstart",
+      "modules",
+      "native-strings"
+    ],
+    "nativeRunChecks": 8,
+    "redRejections": [
+      "legacy-stdout",
+      "cpp-stdout",
+      "kir-file",
+      "cpp-header",
+      "cabi-header",
+      "assembly",
+      "build",
+      "check",
+      "run",
+      "test"
+    ],
+    "reportRejections": {
+      "missing-report": [
+        "check",
+        "build",
+        "run"
+      ],
+      "unsafe-vouch": [
+        "check",
+        "build",
+        "run"
+      ]
+    },
+    "smokeReportSHA256": {
+      "next/commands.json": "bf37d3158afad185620d16aed174325bd1505d58cffb62f5ece849a4ea5897a3",
+      "next/native-build.json": "d942cfcff2c23c05d0da2f1398291da03d447381e5cdbafdcdca1e43c4b18bd6"
+    }
+  },
+  "regressions": {
+    "frontend.log": "958b2b84cfdf6b2599b4e7d5298d04ac1b42fe7a286196f749f7a353bfb74f7e",
+    "buckets-final.log": "9ad279e7434dfb024d5251edf34675180804876eeec453bb6074f4252e85163c",
+    "next/frontend.log": "b93011f402264d449c07c42613936704cd5d84658c98cec577a3f97d5b9e02a5",
+    "kir-final.log": "d4c57ab0f09157d7b91332ae26fd22bda61dfcbdfb1db819ba3b78c853328cfa",
+    "go-final.log": "038bbccf6867b4211a0b824d281fe7ea7ac00fd106d20260647eb31f67872253",
+    "cmake.log": "2c3df1e946003c3f243e6708c7967b4528f77278e9d890d73db5d40cb0d483be"
+  }
+}

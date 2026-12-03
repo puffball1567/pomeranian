@@ -1,0 +1,56 @@
+import cpp { Traceuint64 as Trace } from "output";
+
+function Fill<T extends comparable>(values: Array<T>, value: T, start: int64, end: int64): Array<T> {
+  return values.toFilled(value, start, end)
+}
+
+function Evaluate(target: int64, start: int64, end: int64): void {
+  const fixed: [6]uint8 = [1, 2, 3, 4, 5, 6]
+  const values: Array<int32> = [1, 2, 3, 4, 5, 6]
+  for (const value of fixed["toFilled"](99, start, end)) { Trace(uint64(value)); }
+  for (const value of toCopiedWithin(fixed, target, start, end)) { Trace(uint64(value)); }
+  for (const value of Fill(values, int32(99), start, end)) { Trace(uint64(value)); }
+  for (const value of values.toCopiedWithin(target, start, end)) { Trace(uint64(value)); }
+}
+
+function Ownership(): void {
+  const words: Array<string> = ["owned bytes 01234567890123456789", "original"]
+  const rows: Array<Array<string>> = [words, ["empty"]]
+  const filled = rows.toFilled(["replacement 01234567890123456789"], -1)
+  const copied = filled.toCopiedWithin(0, 1)
+  const changed = copied.atOr(0, []).write(0, "new").value
+  Trace(uint64(changed.atOr(0, "").length))
+  Trace(uint64(rows.atOr(0, []).atOr(0, "").length))
+  Trace(uint64(filled.atOr(0, []).atOr(0, "").length))
+  Trace(uint64(copied.atOr(0, []).atOr(0, "").length))
+  const flags: Array<boolean> = [true, false, true]
+  for (const flag of flags.toCopiedWithin(1, 0, 2).toFilled(false, 2)) { Trace(flag ? uint64(1) : uint64(0)); }
+  const empty: [0]int64 = []
+  Trace(uint64(empty.toFilled(42).toCopiedWithin(0, 0).length))
+}
+
+function Source(): [3]int64 {
+  Trace(1)
+  return [8, 14, 20]
+}
+
+function Mark(digit: uint64, value: int64): int64 {
+  Trace(digit)
+  return value
+}
+
+function result(): int64 {
+  const positions: [11]int64 = [-9223372036854775808, -8, -6, -3, -1, 0, 1, 3, 6, 8, 9223372036854775807]
+  for (const target of positions) {
+    for (const start of positions) {
+      for (const end of positions) { Evaluate(target, start, end); }
+    }
+  }
+  Ownership()
+  const unchanged = Source().toFilled(Mark(2, 42), Mark(3, 5), Mark(4, 1))
+  Trace(uint64(unchanged[0]))
+  Source().toCopiedWithin(Mark(5, 2), Mark(6, 1), Mark(7, 3))
+  const defaulted: Array<int64> = toFilled([3, 7], 42)
+  Trace(uint64(defaulted.atOr(1, 0)))
+  return 42
+}

@@ -1,0 +1,16 @@
+import cpp { Create, Read, Set, Make, Clone, Take, Same } from "vault";
+
+type Entry = CppObject<"vault.hpp", "native_vault::Vault::Entry">;
+
+function Forward(entry: Entry): uint64 {
+  return Take(entry);
+}
+
+function result(): int64 {
+  let first = Create(uint64(20));
+  Set(first, uint64(21));
+  const second = Make(uint64(21));
+  const copy = Clone(first);
+  if (!Same(first, first) || Same(first, copy)) { return -1; }
+  return int64(Read(copy) + Forward(second));
+}

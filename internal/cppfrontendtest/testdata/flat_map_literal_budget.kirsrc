@@ -1,0 +1,50 @@
+import * as console from "std/console"
+
+type Row = [2049]uint8
+type Deep = [1][1][1][1][1][1][1][1]uint8
+
+function choose(value: int64): boolean {
+  console.log("choose", value)
+  return value === 0
+}
+
+function main(): void {
+  const input: Array<int64> = [0, 1]
+  const left: Row = repeat(uint8(5), 2049)
+  const right: Row = repeat(uint8(6), 2049)
+  const plain: Array<Row> = input.flatMap(value => [left, right])
+  const first = plain.at(0).value
+  const last = plain.at(3).value
+  console.log(len(plain), first[2048], last[2048])
+
+  const selected: Array<Row> = input.flatMap(value => choose(value) ? [left, right] : [right])
+  const selectedFirst = selected.at(0).value
+  const selectedLast = selected.at(2).value
+  console.log(len(selected), selectedFirst[2048], selectedLast[2048])
+
+  const boxes: Array<Box<int64>> = [box(0), box(1)]
+  const boxed: Array<Row> = boxes.flatMap(value => {
+    if (value === 0) { return [] }
+    return [left, right]
+  })
+  const boxedFirst = boxed.at(0).value
+  const boxedLast = boxed.at(1).value
+  const total = arrayBoxReduce(boxes, (sum: int64, value: int64) => sum + value, 0)
+  console.log(len(boxed), boxedFirst[2048], boxedLast[2048], total)
+
+  const fixedInput = [1]
+  const fromFixed: Array<Row> = fixedInput.flatMap(value => [right, left])
+  const fixedFirst = fromFixed.at(0).value
+  const fixedLast = fromFixed.at(1).value
+  console.log(len(fromFixed), fixedFirst[2048], fixedLast[2048])
+
+  const marker: Deep = [[[[[[[[19]]]]]]]]
+  const marked: Array<Deep> = input.flatMap(value => value === 0 ? [] : [marker])
+  const item = marked.at(0).value
+  console.log(len(marked), item[0][0][0][0][0][0][0][0])
+
+  const small: Array<[2]uint8> = input.flatMap(value => [[1, 2], [3, 4]])
+  const smallFirst = small.at(0).value
+  const smallLast = small.at(3).value
+  console.log(len(small), smallFirst[1], smallLast[0])
+}

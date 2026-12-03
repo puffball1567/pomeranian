@@ -1,0 +1,8 @@
+import { twice } from "./values.kirsrc";
+
+function result(): int64 {
+  // @typecheck
+  {
+    return twice(21);
+  }
+}

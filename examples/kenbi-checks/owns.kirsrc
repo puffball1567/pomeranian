@@ -1,0 +1,19 @@
+// @owns
+function makeOwner(value: int64, direct: boolean): Box<int64> {
+  if (direct) {
+    return box(value)
+  }
+  return box(value + 2)
+}
+
+// @owns
+// @moves(owner)
+function forward(owner: Box<int64>): Box<int64> {
+  return owner
+}
+
+function result(): int64 {
+  const left = makeOwner(20, true)
+  const right = forward(makeOwner(20, false))
+  return boxRead(left) + boxRead(right)
+}

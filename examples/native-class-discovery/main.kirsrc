@@ -1,0 +1,8 @@
+import cpp { Create, Has, Read, Add } from "counter"
+
+function result(): int64 {
+  let counter = Create(20)
+  if (!Has(counter)) { return -1 }
+  Add(counter, 22)
+  return int64(Read(counter))
+}

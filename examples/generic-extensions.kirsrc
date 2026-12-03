@@ -1,0 +1,47 @@
+function choose<T>(this: T, value: T = this): T {
+  return value
+}
+
+function appendValues<T extends comparable>(
+  this: Array<T>, ...values: Array<T>
+): Array<T> {
+  return [...this, ...values]
+}
+
+function second<T>(this: [2]T): T {
+  return this[1]
+}
+
+function lookup<T extends comparable>(this: Map<string, T>, fallback: T): T {
+  const found = mapGet(this, "value")
+  if (found.ok) { return found.value }
+  return fallback
+}
+
+function apply<T extends comparable>(this: (value: T) => T, value: T): T {
+  return this(value)
+}
+
+function increment(value: int64): int64 {
+  return value + 1
+}
+
+function result(): int64 {
+  let original: int64 = 40
+  const saved = original.choose
+  original = 0
+  const values: Array<int64> = [1, 2]
+  const combined = values.appendValues(3, ...values)
+  assert(len(combined) == 5)
+  const pair: [2]int64 = [40, 42]
+  assert(pair.second() == 42)
+  let table = mapSet(new Map<string, int64>(), "value", 40)
+  const lookupSaved = table.lookup
+  table = mapSet(table, "value", 99)
+  assert(lookupSaved(0) == 40)
+  assert(table.lookup(0) == 99)
+  const callback: (value: int64) => int64 = increment
+  const applySaved = callback.apply
+  assert(applySaved(41) == 42)
+  return saved() + 2
+}

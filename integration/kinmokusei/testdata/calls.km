@@ -1,0 +1,46 @@
+function Empty():void {}
+function Guard(n:uint32):void {let probe:uint32=1/n;}
+function Early(flag:boolean):void {if(flag){return;}Guard(0);}
+function Tail(n:uint32):void {Guard(n);}
+function Recursive(n:uint32):void {if(n==0){return;}Guard(n);Recursive(n-1);}
+function Both(flag:boolean):void {if(flag){return;}else{return;}}
+function Explicit():void {return;}
+function Echo(n:uint32):uint32 {return n;}
+function Echo8(n:int8):int8 {return n;}
+function Echo16(n:int16):int16 {return n;}
+function Echo32(n:int32):int32 {return n;}
+function Echo64(n:int64):int64 {return n;}
+function EchoU8(n:uint8):uint8 {return n;}
+function EchoU16(n:uint16):uint16 {return n;}
+function EchoU64(n:uint64):uint64 {return n;}
+function EchoBool(n:boolean):boolean {return n;}
+function ExitLoop(n:uint32):void {for(let i:uint32=0;i<n;Guard(0)){return;}}
+function Loop(n:uint32):void {let i:uint32=0;while(i<n){i++;Guard(i);}}
+function Gate(flag:boolean):void {if(flag){Early(true);return;}Empty();}
+function Evaluate(value:int64,mode:uint32):int64 {
+  const n:uint32=(uint32(value)&7)+1;let i:uint32=0;
+  if(mode==0){Empty();return value;}
+  if(mode==1){Early(true);return value^1;}
+  if(mode==2){Recursive(n);return value+int64(n);}
+  if(mode==3){for(Guard(1);i<n;Guard(1)){i++;if(i==2){continue;}}return value^int64(i);}
+  if(mode==4){for(Echo(n);i<n;Echo(i)){i++;}return value+int64(i);}
+  if(mode==5){for(Empty();i<n;Guard(1)){i++;let j:uint32=0;while(j<3){j++;if(j==2){continue;}Guard(j);}if(i==2){continue;}}return value^int64(i);}
+  if(mode==6){for(Guard(1);i<n;Guard(0)){break;}return value;}
+  if(mode==7){ExitLoop(n);return value;}
+  if(mode==8){Both(value<0);return value;}
+  if(mode==9){Echo8(int8(value));Echo16(int16(value));Echo32(int32(value));Echo64(value);EchoU8(uint8(value));EchoU16(uint16(value));Echo(uint32(value));EchoU64(uint64(value));EchoBool(value<0);return value;}
+  if(mode==10){Loop(n);return value;}
+  if(mode==11){for(Early(true);false;Guard(0)){Guard(0);}return value;}
+  if(mode==12){for(Early(true);i<n;Early(true)){i++;{if(i==2){continue;}}}return value^int64(i);}
+  if(mode==13){for(Echo(1);i<n;Empty()){i++;Recursive(i);}return value+int64(i);}
+  if(mode==14){Explicit();return value;}
+  Gate(value<0);return value;
+}
+function Fail(mode:uint32):uint32 {
+  if(mode==0){Guard(0);}
+  if(mode==1){for(Guard(0);false;Empty()){} }
+  if(mode==2){for(let i:uint32=0;i<1;Guard(0)){i++;continue;}}
+  if(mode==3){Tail(0);}
+  return 7;
+}
+function result():int64{return Evaluate(7,3);}

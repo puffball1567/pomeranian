@@ -1,0 +1,13 @@
+// @counted_by(input: count)
+// @distinct(combine: left, right)
+import cpp { Sum } from "checked"
+
+// @counted_by(input: count)
+// @distinct(combine: left, right)
+import cpp { Empty } from "checked"
+
+function result(): uint64 {
+  const emptyWithBonus: uint64 = 10
+  const zero: uint64 = 0
+  return Empty([]) == emptyWithBonus ? Sum([7, 8, 9, 8]) : zero
+}

@@ -1,0 +1,562 @@
+{
+  "version": 1,
+  "library": "arrays",
+  "header": "api.hpp",
+  "functions": [
+    {
+      "name": "Create",
+      "symbol": "native_arrays::Grid::Grid",
+      "trustReason": "Reviewed nonthrowing inline scalar/enum array snapshots remain valid until copied; arguments are independent values or synchronous nonescaping borrows.",
+      "noEscape": true,
+      "signature": {
+        "parameters": [
+          "u64"
+        ],
+        "result": "void"
+      }
+    },
+    {
+      "name": "FromArray",
+      "symbol": "native_arrays::Grid::Grid",
+      "trustReason": "Reviewed nonthrowing inline scalar/enum array snapshots remain valid until copied; arguments are independent values or synchronous nonescaping borrows.",
+      "noEscape": true,
+      "signature": {
+        "parameters": [
+          "array:3:u64"
+        ],
+        "result": "void"
+      }
+    },
+    {
+      "name": "CopyBool",
+      "symbol": "native_arrays::Grid::copy_b",
+      "trustReason": "Reviewed nonthrowing inline scalar/enum array snapshots remain valid until copied; arguments are independent values or synchronous nonescaping borrows.",
+      "noEscape": true
+    },
+    {
+      "name": "ReadBool",
+      "symbol": "native_arrays::Grid::read_b",
+      "trustReason": "Reviewed nonthrowing inline scalar/enum array snapshots remain valid until copied; arguments are independent values or synchronous nonescaping borrows.",
+      "noEscape": true,
+      "resultPassing": "const-ref-copy",
+      "resultLifetime": "until-copy"
+    },
+    {
+      "name": "RefBool",
+      "symbol": "native_arrays::Grid::ref_b",
+      "trustReason": "Reviewed nonthrowing inline scalar/enum array snapshots remain valid until copied; arguments are independent values or synchronous nonescaping borrows.",
+      "noEscape": true,
+      "resultPassing": "ref-copy",
+      "resultLifetime": "until-copy"
+    },
+    {
+      "name": "TakeBool",
+      "symbol": "native_arrays::Grid::take_b",
+      "trustReason": "Reviewed nonthrowing inline scalar/enum array snapshots remain valid until copied; arguments are independent values or synchronous nonescaping borrows.",
+      "noEscape": true,
+      "resultPassing": "rvalue-ref-copy",
+      "resultLifetime": "until-copy"
+    },
+    {
+      "name": "InspectBool",
+      "symbol": "native_arrays::Grid::inspect_b",
+      "trustReason": "Reviewed nonthrowing inline scalar/enum array snapshots remain valid until copied; arguments are independent values or synchronous nonescaping borrows.",
+      "noEscape": true,
+      "resultPassing": "const-rvalue-ref-copy",
+      "resultLifetime": "until-copy"
+    },
+    {
+      "name": "CopyI8",
+      "symbol": "native_arrays::Grid::copy_i8",
+      "trustReason": "Reviewed nonthrowing inline scalar/enum array snapshots remain valid until copied; arguments are independent values or synchronous nonescaping borrows.",
+      "noEscape": true
+    },
+    {
+      "name": "ReadI8",
+      "symbol": "native_arrays::Grid::read_i8",
+      "trustReason": "Reviewed nonthrowing inline scalar/enum array snapshots remain valid until copied; arguments are independent values or synchronous nonescaping borrows.",
+      "noEscape": true,
+      "resultPassing": "const-ref-copy",
+      "resultLifetime": "until-copy"
+    },
+    {
+      "name": "RefI8",
+      "symbol": "native_arrays::Grid::ref_i8",
+      "trustReason": "Reviewed nonthrowing inline scalar/enum array snapshots remain valid until copied; arguments are independent values or synchronous nonescaping borrows.",
+      "noEscape": true,
+      "resultPassing": "ref-copy",
+      "resultLifetime": "until-copy"
+    },
+    {
+      "name": "TakeI8",
+      "symbol": "native_arrays::Grid::take_i8",
+      "trustReason": "Reviewed nonthrowing inline scalar/enum array snapshots remain valid until copied; arguments are independent values or synchronous nonescaping borrows.",
+      "noEscape": true,
+      "resultPassing": "rvalue-ref-copy",
+      "resultLifetime": "until-copy"
+    },
+    {
+      "name": "InspectI8",
+      "symbol": "native_arrays::Grid::inspect_i8",
+      "trustReason": "Reviewed nonthrowing inline scalar/enum array snapshots remain valid until copied; arguments are independent values or synchronous nonescaping borrows.",
+      "noEscape": true,
+      "resultPassing": "const-rvalue-ref-copy",
+      "resultLifetime": "until-copy"
+    },
+    {
+      "name": "CopyU8",
+      "symbol": "native_arrays::Grid::copy_u8",
+      "trustReason": "Reviewed nonthrowing inline scalar/enum array snapshots remain valid until copied; arguments are independent values or synchronous nonescaping borrows.",
+      "noEscape": true
+    },
+    {
+      "name": "ReadU8",
+      "symbol": "native_arrays::Grid::read_u8",
+      "trustReason": "Reviewed nonthrowing inline scalar/enum array snapshots remain valid until copied; arguments are independent values or synchronous nonescaping borrows.",
+      "noEscape": true,
+      "resultPassing": "const-ref-copy",
+      "resultLifetime": "until-copy"
+    },
+    {
+      "name": "RefU8",
+      "symbol": "native_arrays::Grid::ref_u8",
+      "trustReason": "Reviewed nonthrowing inline scalar/enum array snapshots remain valid until copied; arguments are independent values or synchronous nonescaping borrows.",
+      "noEscape": true,
+      "resultPassing": "ref-copy",
+      "resultLifetime": "until-copy"
+    },
+    {
+      "name": "TakeU8",
+      "symbol": "native_arrays::Grid::take_u8",
+      "trustReason": "Reviewed nonthrowing inline scalar/enum array snapshots remain valid until copied; arguments are independent values or synchronous nonescaping borrows.",
+      "noEscape": true,
+      "resultPassing": "rvalue-ref-copy",
+      "resultLifetime": "until-copy"
+    },
+    {
+      "name": "InspectU8",
+      "symbol": "native_arrays::Grid::inspect_u8",
+      "trustReason": "Reviewed nonthrowing inline scalar/enum array snapshots remain valid until copied; arguments are independent values or synchronous nonescaping borrows.",
+      "noEscape": true,
+      "resultPassing": "const-rvalue-ref-copy",
+      "resultLifetime": "until-copy"
+    },
+    {
+      "name": "CopyI16",
+      "symbol": "native_arrays::Grid::copy_i16",
+      "trustReason": "Reviewed nonthrowing inline scalar/enum array snapshots remain valid until copied; arguments are independent values or synchronous nonescaping borrows.",
+      "noEscape": true
+    },
+    {
+      "name": "ReadI16",
+      "symbol": "native_arrays::Grid::read_i16",
+      "trustReason": "Reviewed nonthrowing inline scalar/enum array snapshots remain valid until copied; arguments are independent values or synchronous nonescaping borrows.",
+      "noEscape": true,
+      "resultPassing": "const-ref-copy",
+      "resultLifetime": "until-copy"
+    },
+    {
+      "name": "RefI16",
+      "symbol": "native_arrays::Grid::ref_i16",
+      "trustReason": "Reviewed nonthrowing inline scalar/enum array snapshots remain valid until copied; arguments are independent values or synchronous nonescaping borrows.",
+      "noEscape": true,
+      "resultPassing": "ref-copy",
+      "resultLifetime": "until-copy"
+    },
+    {
+      "name": "TakeI16",
+      "symbol": "native_arrays::Grid::take_i16",
+      "trustReason": "Reviewed nonthrowing inline scalar/enum array snapshots remain valid until copied; arguments are independent values or synchronous nonescaping borrows.",
+      "noEscape": true,
+      "resultPassing": "rvalue-ref-copy",
+      "resultLifetime": "until-copy"
+    },
+    {
+      "name": "InspectI16",
+      "symbol": "native_arrays::Grid::inspect_i16",
+      "trustReason": "Reviewed nonthrowing inline scalar/enum array snapshots remain valid until copied; arguments are independent values or synchronous nonescaping borrows.",
+      "noEscape": true,
+      "resultPassing": "const-rvalue-ref-copy",
+      "resultLifetime": "until-copy"
+    },
+    {
+      "name": "CopyU16",
+      "symbol": "native_arrays::Grid::copy_u16",
+      "trustReason": "Reviewed nonthrowing inline scalar/enum array snapshots remain valid until copied; arguments are independent values or synchronous nonescaping borrows.",
+      "noEscape": true
+    },
+    {
+      "name": "ReadU16",
+      "symbol": "native_arrays::Grid::read_u16",
+      "trustReason": "Reviewed nonthrowing inline scalar/enum array snapshots remain valid until copied; arguments are independent values or synchronous nonescaping borrows.",
+      "noEscape": true,
+      "resultPassing": "const-ref-copy",
+      "resultLifetime": "until-copy"
+    },
+    {
+      "name": "RefU16",
+      "symbol": "native_arrays::Grid::ref_u16",
+      "trustReason": "Reviewed nonthrowing inline scalar/enum array snapshots remain valid until copied; arguments are independent values or synchronous nonescaping borrows.",
+      "noEscape": true,
+      "resultPassing": "ref-copy",
+      "resultLifetime": "until-copy"
+    },
+    {
+      "name": "TakeU16",
+      "symbol": "native_arrays::Grid::take_u16",
+      "trustReason": "Reviewed nonthrowing inline scalar/enum array snapshots remain valid until copied; arguments are independent values or synchronous nonescaping borrows.",
+      "noEscape": true,
+      "resultPassing": "rvalue-ref-copy",
+      "resultLifetime": "until-copy"
+    },
+    {
+      "name": "InspectU16",
+      "symbol": "native_arrays::Grid::inspect_u16",
+      "trustReason": "Reviewed nonthrowing inline scalar/enum array snapshots remain valid until copied; arguments are independent values or synchronous nonescaping borrows.",
+      "noEscape": true,
+      "resultPassing": "const-rvalue-ref-copy",
+      "resultLifetime": "until-copy"
+    },
+    {
+      "name": "CopyI32",
+      "symbol": "native_arrays::Grid::copy_i32",
+      "trustReason": "Reviewed nonthrowing inline scalar/enum array snapshots remain valid until copied; arguments are independent values or synchronous nonescaping borrows.",
+      "noEscape": true
+    },
+    {
+      "name": "ReadI32",
+      "symbol": "native_arrays::Grid::read_i32",
+      "trustReason": "Reviewed nonthrowing inline scalar/enum array snapshots remain valid until copied; arguments are independent values or synchronous nonescaping borrows.",
+      "noEscape": true,
+      "resultPassing": "const-ref-copy",
+      "resultLifetime": "until-copy"
+    },
+    {
+      "name": "RefI32",
+      "symbol": "native_arrays::Grid::ref_i32",
+      "trustReason": "Reviewed nonthrowing inline scalar/enum array snapshots remain valid until copied; arguments are independent values or synchronous nonescaping borrows.",
+      "noEscape": true,
+      "resultPassing": "ref-copy",
+      "resultLifetime": "until-copy"
+    },
+    {
+      "name": "TakeI32",
+      "symbol": "native_arrays::Grid::take_i32",
+      "trustReason": "Reviewed nonthrowing inline scalar/enum array snapshots remain valid until copied; arguments are independent values or synchronous nonescaping borrows.",
+      "noEscape": true,
+      "resultPassing": "rvalue-ref-copy",
+      "resultLifetime": "until-copy"
+    },
+    {
+      "name": "InspectI32",
+      "symbol": "native_arrays::Grid::inspect_i32",
+      "trustReason": "Reviewed nonthrowing inline scalar/enum array snapshots remain valid until copied; arguments are independent values or synchronous nonescaping borrows.",
+      "noEscape": true,
+      "resultPassing": "const-rvalue-ref-copy",
+      "resultLifetime": "until-copy"
+    },
+    {
+      "name": "CopyU32",
+      "symbol": "native_arrays::Grid::copy_u32",
+      "trustReason": "Reviewed nonthrowing inline scalar/enum array snapshots remain valid until copied; arguments are independent values or synchronous nonescaping borrows.",
+      "noEscape": true
+    },
+    {
+      "name": "ReadU32",
+      "symbol": "native_arrays::Grid::read_u32",
+      "trustReason": "Reviewed nonthrowing inline scalar/enum array snapshots remain valid until copied; arguments are independent values or synchronous nonescaping borrows.",
+      "noEscape": true,
+      "resultPassing": "const-ref-copy",
+      "resultLifetime": "until-copy"
+    },
+    {
+      "name": "RefU32",
+      "symbol": "native_arrays::Grid::ref_u32",
+      "trustReason": "Reviewed nonthrowing inline scalar/enum array snapshots remain valid until copied; arguments are independent values or synchronous nonescaping borrows.",
+      "noEscape": true,
+      "resultPassing": "ref-copy",
+      "resultLifetime": "until-copy"
+    },
+    {
+      "name": "TakeU32",
+      "symbol": "native_arrays::Grid::take_u32",
+      "trustReason": "Reviewed nonthrowing inline scalar/enum array snapshots remain valid until copied; arguments are independent values or synchronous nonescaping borrows.",
+      "noEscape": true,
+      "resultPassing": "rvalue-ref-copy",
+      "resultLifetime": "until-copy"
+    },
+    {
+      "name": "InspectU32",
+      "symbol": "native_arrays::Grid::inspect_u32",
+      "trustReason": "Reviewed nonthrowing inline scalar/enum array snapshots remain valid until copied; arguments are independent values or synchronous nonescaping borrows.",
+      "noEscape": true,
+      "resultPassing": "const-rvalue-ref-copy",
+      "resultLifetime": "until-copy"
+    },
+    {
+      "name": "CopyI64",
+      "symbol": "native_arrays::Grid::copy_i64",
+      "trustReason": "Reviewed nonthrowing inline scalar/enum array snapshots remain valid until copied; arguments are independent values or synchronous nonescaping borrows.",
+      "noEscape": true
+    },
+    {
+      "name": "ReadI64",
+      "symbol": "native_arrays::Grid::read_i64",
+      "trustReason": "Reviewed nonthrowing inline scalar/enum array snapshots remain valid until copied; arguments are independent values or synchronous nonescaping borrows.",
+      "noEscape": true,
+      "resultPassing": "const-ref-copy",
+      "resultLifetime": "until-copy"
+    },
+    {
+      "name": "RefI64",
+      "symbol": "native_arrays::Grid::ref_i64",
+      "trustReason": "Reviewed nonthrowing inline scalar/enum array snapshots remain valid until copied; arguments are independent values or synchronous nonescaping borrows.",
+      "noEscape": true,
+      "resultPassing": "ref-copy",
+      "resultLifetime": "until-copy"
+    },
+    {
+      "name": "TakeI64",
+      "symbol": "native_arrays::Grid::take_i64",
+      "trustReason": "Reviewed nonthrowing inline scalar/enum array snapshots remain valid until copied; arguments are independent values or synchronous nonescaping borrows.",
+      "noEscape": true,
+      "resultPassing": "rvalue-ref-copy",
+      "resultLifetime": "until-copy"
+    },
+    {
+      "name": "InspectI64",
+      "symbol": "native_arrays::Grid::inspect_i64",
+      "trustReason": "Reviewed nonthrowing inline scalar/enum array snapshots remain valid until copied; arguments are independent values or synchronous nonescaping borrows.",
+      "noEscape": true,
+      "resultPassing": "const-rvalue-ref-copy",
+      "resultLifetime": "until-copy"
+    },
+    {
+      "name": "CopyU64",
+      "symbol": "native_arrays::Grid::copy_u64",
+      "trustReason": "Reviewed nonthrowing inline scalar/enum array snapshots remain valid until copied; arguments are independent values or synchronous nonescaping borrows.",
+      "noEscape": true
+    },
+    {
+      "name": "ReadU64",
+      "symbol": "native_arrays::Grid::read_u64",
+      "trustReason": "Reviewed nonthrowing inline scalar/enum array snapshots remain valid until copied; arguments are independent values or synchronous nonescaping borrows.",
+      "noEscape": true,
+      "resultPassing": "const-ref-copy",
+      "resultLifetime": "until-copy"
+    },
+    {
+      "name": "RefU64",
+      "symbol": "native_arrays::Grid::ref_u64",
+      "trustReason": "Reviewed nonthrowing inline scalar/enum array snapshots remain valid until copied; arguments are independent values or synchronous nonescaping borrows.",
+      "noEscape": true,
+      "resultPassing": "ref-copy",
+      "resultLifetime": "until-copy"
+    },
+    {
+      "name": "TakeU64",
+      "symbol": "native_arrays::Grid::take_u64",
+      "trustReason": "Reviewed nonthrowing inline scalar/enum array snapshots remain valid until copied; arguments are independent values or synchronous nonescaping borrows.",
+      "noEscape": true,
+      "resultPassing": "rvalue-ref-copy",
+      "resultLifetime": "until-copy"
+    },
+    {
+      "name": "InspectU64",
+      "symbol": "native_arrays::Grid::inspect_u64",
+      "trustReason": "Reviewed nonthrowing inline scalar/enum array snapshots remain valid until copied; arguments are independent values or synchronous nonescaping borrows.",
+      "noEscape": true,
+      "resultPassing": "const-rvalue-ref-copy",
+      "resultLifetime": "until-copy"
+    },
+    {
+      "name": "CopyF32",
+      "symbol": "native_arrays::Grid::copy_f32",
+      "trustReason": "Reviewed nonthrowing inline scalar/enum array snapshots remain valid until copied; arguments are independent values or synchronous nonescaping borrows.",
+      "noEscape": true
+    },
+    {
+      "name": "ReadF32",
+      "symbol": "native_arrays::Grid::read_f32",
+      "trustReason": "Reviewed nonthrowing inline scalar/enum array snapshots remain valid until copied; arguments are independent values or synchronous nonescaping borrows.",
+      "noEscape": true,
+      "resultPassing": "const-ref-copy",
+      "resultLifetime": "until-copy"
+    },
+    {
+      "name": "RefF32",
+      "symbol": "native_arrays::Grid::ref_f32",
+      "trustReason": "Reviewed nonthrowing inline scalar/enum array snapshots remain valid until copied; arguments are independent values or synchronous nonescaping borrows.",
+      "noEscape": true,
+      "resultPassing": "ref-copy",
+      "resultLifetime": "until-copy"
+    },
+    {
+      "name": "TakeF32",
+      "symbol": "native_arrays::Grid::take_f32",
+      "trustReason": "Reviewed nonthrowing inline scalar/enum array snapshots remain valid until copied; arguments are independent values or synchronous nonescaping borrows.",
+      "noEscape": true,
+      "resultPassing": "rvalue-ref-copy",
+      "resultLifetime": "until-copy"
+    },
+    {
+      "name": "InspectF32",
+      "symbol": "native_arrays::Grid::inspect_f32",
+      "trustReason": "Reviewed nonthrowing inline scalar/enum array snapshots remain valid until copied; arguments are independent values or synchronous nonescaping borrows.",
+      "noEscape": true,
+      "resultPassing": "const-rvalue-ref-copy",
+      "resultLifetime": "until-copy"
+    },
+    {
+      "name": "CopyF64",
+      "symbol": "native_arrays::Grid::copy_f64",
+      "trustReason": "Reviewed nonthrowing inline scalar/enum array snapshots remain valid until copied; arguments are independent values or synchronous nonescaping borrows.",
+      "noEscape": true
+    },
+    {
+      "name": "ReadF64",
+      "symbol": "native_arrays::Grid::read_f64",
+      "trustReason": "Reviewed nonthrowing inline scalar/enum array snapshots remain valid until copied; arguments are independent values or synchronous nonescaping borrows.",
+      "noEscape": true,
+      "resultPassing": "const-ref-copy",
+      "resultLifetime": "until-copy"
+    },
+    {
+      "name": "RefF64",
+      "symbol": "native_arrays::Grid::ref_f64",
+      "trustReason": "Reviewed nonthrowing inline scalar/enum array snapshots remain valid until copied; arguments are independent values or synchronous nonescaping borrows.",
+      "noEscape": true,
+      "resultPassing": "ref-copy",
+      "resultLifetime": "until-copy"
+    },
+    {
+      "name": "TakeF64",
+      "symbol": "native_arrays::Grid::take_f64",
+      "trustReason": "Reviewed nonthrowing inline scalar/enum array snapshots remain valid until copied; arguments are independent values or synchronous nonescaping borrows.",
+      "noEscape": true,
+      "resultPassing": "rvalue-ref-copy",
+      "resultLifetime": "until-copy"
+    },
+    {
+      "name": "InspectF64",
+      "symbol": "native_arrays::Grid::inspect_f64",
+      "trustReason": "Reviewed nonthrowing inline scalar/enum array snapshots remain valid until copied; arguments are independent values or synchronous nonescaping borrows.",
+      "noEscape": true,
+      "resultPassing": "const-rvalue-ref-copy",
+      "resultLifetime": "until-copy"
+    },
+    {
+      "name": "CopyMode",
+      "symbol": "native_arrays::Grid::copy_mode",
+      "trustReason": "Reviewed nonthrowing inline scalar/enum array snapshots remain valid until copied; arguments are independent values or synchronous nonescaping borrows.",
+      "noEscape": true
+    },
+    {
+      "name": "ReadMode",
+      "symbol": "native_arrays::Grid::read_mode",
+      "trustReason": "Reviewed nonthrowing inline scalar/enum array snapshots remain valid until copied; arguments are independent values or synchronous nonescaping borrows.",
+      "noEscape": true,
+      "resultPassing": "const-ref-copy",
+      "resultLifetime": "until-copy"
+    },
+    {
+      "name": "RefMode",
+      "symbol": "native_arrays::Grid::ref_mode",
+      "trustReason": "Reviewed nonthrowing inline scalar/enum array snapshots remain valid until copied; arguments are independent values or synchronous nonescaping borrows.",
+      "noEscape": true,
+      "resultPassing": "ref-copy",
+      "resultLifetime": "until-copy"
+    },
+    {
+      "name": "TakeMode",
+      "symbol": "native_arrays::Grid::take_mode",
+      "trustReason": "Reviewed nonthrowing inline scalar/enum array snapshots remain valid until copied; arguments are independent values or synchronous nonescaping borrows.",
+      "noEscape": true,
+      "resultPassing": "rvalue-ref-copy",
+      "resultLifetime": "until-copy"
+    },
+    {
+      "name": "InspectMode",
+      "symbol": "native_arrays::Grid::inspect_mode",
+      "trustReason": "Reviewed nonthrowing inline scalar/enum array snapshots remain valid until copied; arguments are independent values or synchronous nonescaping borrows.",
+      "noEscape": true,
+      "resultPassing": "const-rvalue-ref-copy",
+      "resultLifetime": "until-copy"
+    },
+    {
+      "name": "Replace",
+      "symbol": "native_arrays::Grid::replace",
+      "trustReason": "Reviewed nonthrowing inline scalar/enum array snapshots remain valid until copied; arguments are independent values or synchronous nonescaping borrows.",
+      "noEscape": true
+    },
+    {
+      "name": "Nested",
+      "symbol": "native_arrays::Grid::nested",
+      "trustReason": "Reviewed nonthrowing inline scalar/enum array snapshots remain valid until copied; arguments are independent values or synchronous nonescaping borrows.",
+      "noEscape": true,
+      "resultPassing": "const-ref-copy",
+      "resultLifetime": "until-copy"
+    },
+    {
+      "name": "Empty",
+      "symbol": "native_arrays::Grid::empty",
+      "trustReason": "Reviewed nonthrowing inline scalar/enum array snapshots remain valid until copied; arguments are independent values or synchronous nonescaping borrows.",
+      "noEscape": true,
+      "resultPassing": "const-ref-copy",
+      "resultLifetime": "until-copy"
+    },
+    {
+      "name": "FreeRead",
+      "symbol": "native_arrays::read",
+      "trustReason": "Reviewed nonthrowing inline scalar/enum array snapshots remain valid until copied; arguments are independent values or synchronous nonescaping borrows.",
+      "noEscape": true,
+      "resultPassing": "const-ref-copy",
+      "resultLifetime": "until-copy"
+    },
+    {
+      "name": "FreeTake",
+      "symbol": "native_arrays::take",
+      "trustReason": "Reviewed nonthrowing inline scalar/enum array snapshots remain valid until copied; arguments are independent values or synchronous nonescaping borrows.",
+      "noEscape": true,
+      "resultPassing": "rvalue-ref-copy",
+      "resultLifetime": "until-copy"
+    },
+    {
+      "name": "Mix",
+      "symbol": "native_arrays::mix",
+      "trustReason": "Reviewed nonthrowing inline scalar/enum array snapshots remain valid until copied; arguments are independent values or synchronous nonescaping borrows.",
+      "noEscape": true
+    },
+    {
+      "name": "Increment",
+      "symbol": "native_arrays::increment",
+      "trustReason": "Reviewed nonthrowing inline scalar/enum array snapshots remain valid until copied; arguments are independent values or synchronous nonescaping borrows."
+    },
+    {
+      "name": "StaticCopy",
+      "symbol": "native_arrays::Operations::copy",
+      "trustReason": "Reviewed nonthrowing inline scalar/enum array snapshots remain valid until copied; arguments are independent values or synchronous nonescaping borrows.",
+      "noEscape": true
+    },
+    {
+      "name": "Reset",
+      "symbol": "native_arrays::reset",
+      "trustReason": "Reviewed nonthrowing inline scalar/enum array snapshots remain valid until copied; arguments are independent values or synchronous nonescaping borrows."
+    },
+    {
+      "name": "Live",
+      "symbol": "native_arrays::live_count",
+      "trustReason": "Reviewed nonthrowing inline scalar/enum array snapshots remain valid until copied; arguments are independent values or synchronous nonescaping borrows."
+    },
+    {
+      "name": "Created",
+      "symbol": "native_arrays::created_count",
+      "trustReason": "Reviewed nonthrowing inline scalar/enum array snapshots remain valid until copied; arguments are independent values or synchronous nonescaping borrows."
+    },
+    {
+      "name": "Released",
+      "symbol": "native_arrays::released_count",
+      "trustReason": "Reviewed nonthrowing inline scalar/enum array snapshots remain valid until copied; arguments are independent values or synchronous nonescaping borrows."
+    }
+  ]
+}

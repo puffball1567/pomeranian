@@ -1,0 +1,10 @@
+const Card = (x:int64):int64 => x+2;
+function increment(x:int64):int64{return x+1;}
+export c("api_card", "api_increment") {Card, increment};
+export {Card, increment};
+export c("api_evaluate") function Evaluate(x:int64, mode:uint32):int64 {
+ if(mode == 0){return Card(x);}
+ if(mode == 1){return increment(x);}
+ return Card(increment(x));
+}
+function result():int64{return Evaluate(39,2);}

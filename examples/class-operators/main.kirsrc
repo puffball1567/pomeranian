@@ -1,0 +1,17 @@
+class Distance {
+  readonly amount: uint64 = 0
+
+  operator +(other: Distance): Distance {
+    return new Distance(this.amount + other.amount);
+  }
+
+  operator ==(other: Distance): boolean {
+    return this.amount == other.amount;
+  }
+}
+
+function result(): int64 {
+  const total = new Distance(uint64(20)) + new Distance(uint64(22));
+  if (total != new Distance(uint64(42))) { return -1; }
+  return int64(total.amount);
+}

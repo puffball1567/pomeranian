@@ -1,0 +1,7 @@
+function result(): int64 {
+  let values: Array<Box<int64>> = [box(43), box(42), box(7)];
+  const ordered = arrayBoxSort(values, (a: int64, b: int64): int64 =>
+    a < b ? -1 : (a > b ? 1 : 0));
+  const grouped = arrayBoxSortBy(values, (value: int64): boolean => value != 42);
+  return ordered == 3 && grouped == 3 ? arrayBoxRead(values, 0).value : 0;
+}

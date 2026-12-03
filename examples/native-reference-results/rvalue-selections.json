@@ -1,0 +1,503 @@
+{
+  "version": 1,
+  "library": "references",
+  "header": "number.hpp",
+  "functions": [
+    {
+      "name": "Create",
+      "symbol": "native_ref_results::Number::Number",
+      "noEscape": true,
+      "trustReason": "Reviewed synchronous reference projection; scalar/enum referents remain valid until copied, discarded results do not escape, and native owners destroy automatically.",
+      "signature": {
+        "parameters": [
+          "u64"
+        ],
+        "result": "void"
+      }
+    },
+    {
+      "name": "Read",
+      "symbol": "native_ref_results::Alias::read_u64",
+      "noEscape": true,
+      "trustReason": "Reviewed synchronous reference projection; scalar/enum referents remain valid until copied, discarded results do not escape, and native owners destroy automatically.",
+      "resultPassing": "const-ref-copy",
+      "resultLifetime": "until-copy",
+      "signature": {
+        "parameters": [],
+        "result": "u64",
+        "receiver": "const",
+        "receiverQualifier": "&"
+      }
+    },
+    {
+      "name": "Add",
+      "symbol": "native_ref_results::Alias::operator+=",
+      "noEscape": true,
+      "trustReason": "Reviewed synchronous reference projection; scalar/enum referents remain valid until copied, discarded results do not escape, and native owners destroy automatically.",
+      "resultPassing": "receiver-ref-discard",
+      "resultLifetime": "until-discard",
+      "signature": {
+        "parameters": [
+          "u64"
+        ],
+        "result": "void",
+        "receiver": "mutable",
+        "receiverQualifier": "&"
+      }
+    },
+    {
+      "name": "Reset",
+      "symbol": "native_ref_results::reset",
+      "trustReason": "Reviewed scalar resource counters; reset occurs only with no live objects."
+    },
+    {
+      "name": "Live",
+      "symbol": "native_ref_results::live_count",
+      "trustReason": "Reviewed scalar resource counters; reset occurs only with no live objects."
+    },
+    {
+      "name": "Created",
+      "symbol": "native_ref_results::created_count",
+      "trustReason": "Reviewed scalar resource counters; reset occurs only with no live objects."
+    },
+    {
+      "name": "Released",
+      "symbol": "native_ref_results::released_count",
+      "trustReason": "Reviewed scalar resource counters; reset occurs only with no live objects."
+    },
+    {
+      "name": "TakeBOOL",
+      "symbol": "native_ref_results::Alias::take_bool",
+      "noEscape": true,
+      "trustReason": "Reviewed immediate scalar/enum copy completes before automatic owner destruction.",
+      "resultPassing": "rvalue-ref-copy",
+      "resultLifetime": "until-copy",
+      "signature": {
+        "parameters": [],
+        "receiver": "mutable",
+        "receiverQualifier": "&&",
+        "result": "bool"
+      }
+    },
+    {
+      "name": "ConstBOOL",
+      "symbol": "native_ref_results::Alias::take_bool",
+      "noEscape": true,
+      "trustReason": "Reviewed immediate scalar/enum copy completes before automatic owner destruction.",
+      "resultPassing": "const-rvalue-ref-copy",
+      "resultLifetime": "until-copy",
+      "signature": {
+        "parameters": [],
+        "receiver": "const",
+        "receiverQualifier": "&&",
+        "result": "bool"
+      }
+    },
+    {
+      "name": "TakeI8",
+      "symbol": "native_ref_results::Alias::take_i8",
+      "noEscape": true,
+      "trustReason": "Reviewed immediate scalar/enum copy completes before automatic owner destruction.",
+      "resultPassing": "rvalue-ref-copy",
+      "resultLifetime": "until-copy",
+      "signature": {
+        "parameters": [],
+        "receiver": "mutable",
+        "receiverQualifier": "&&",
+        "result": "i8"
+      }
+    },
+    {
+      "name": "ConstI8",
+      "symbol": "native_ref_results::Alias::take_i8",
+      "noEscape": true,
+      "trustReason": "Reviewed immediate scalar/enum copy completes before automatic owner destruction.",
+      "resultPassing": "const-rvalue-ref-copy",
+      "resultLifetime": "until-copy",
+      "signature": {
+        "parameters": [],
+        "receiver": "const",
+        "receiverQualifier": "&&",
+        "result": "i8"
+      }
+    },
+    {
+      "name": "TakeU8",
+      "symbol": "native_ref_results::Alias::take_u8",
+      "noEscape": true,
+      "trustReason": "Reviewed immediate scalar/enum copy completes before automatic owner destruction.",
+      "resultPassing": "rvalue-ref-copy",
+      "resultLifetime": "until-copy",
+      "signature": {
+        "parameters": [],
+        "receiver": "mutable",
+        "receiverQualifier": "&&",
+        "result": "u8"
+      }
+    },
+    {
+      "name": "ConstU8",
+      "symbol": "native_ref_results::Alias::take_u8",
+      "noEscape": true,
+      "trustReason": "Reviewed immediate scalar/enum copy completes before automatic owner destruction.",
+      "resultPassing": "const-rvalue-ref-copy",
+      "resultLifetime": "until-copy",
+      "signature": {
+        "parameters": [],
+        "receiver": "const",
+        "receiverQualifier": "&&",
+        "result": "u8"
+      }
+    },
+    {
+      "name": "TakeI16",
+      "symbol": "native_ref_results::Alias::take_i16",
+      "noEscape": true,
+      "trustReason": "Reviewed immediate scalar/enum copy completes before automatic owner destruction.",
+      "resultPassing": "rvalue-ref-copy",
+      "resultLifetime": "until-copy",
+      "signature": {
+        "parameters": [],
+        "receiver": "mutable",
+        "receiverQualifier": "&&",
+        "result": "i16"
+      }
+    },
+    {
+      "name": "ConstI16",
+      "symbol": "native_ref_results::Alias::take_i16",
+      "noEscape": true,
+      "trustReason": "Reviewed immediate scalar/enum copy completes before automatic owner destruction.",
+      "resultPassing": "const-rvalue-ref-copy",
+      "resultLifetime": "until-copy",
+      "signature": {
+        "parameters": [],
+        "receiver": "const",
+        "receiverQualifier": "&&",
+        "result": "i16"
+      }
+    },
+    {
+      "name": "TakeU16",
+      "symbol": "native_ref_results::Alias::take_u16",
+      "noEscape": true,
+      "trustReason": "Reviewed immediate scalar/enum copy completes before automatic owner destruction.",
+      "resultPassing": "rvalue-ref-copy",
+      "resultLifetime": "until-copy",
+      "signature": {
+        "parameters": [],
+        "receiver": "mutable",
+        "receiverQualifier": "&&",
+        "result": "u16"
+      }
+    },
+    {
+      "name": "ConstU16",
+      "symbol": "native_ref_results::Alias::take_u16",
+      "noEscape": true,
+      "trustReason": "Reviewed immediate scalar/enum copy completes before automatic owner destruction.",
+      "resultPassing": "const-rvalue-ref-copy",
+      "resultLifetime": "until-copy",
+      "signature": {
+        "parameters": [],
+        "receiver": "const",
+        "receiverQualifier": "&&",
+        "result": "u16"
+      }
+    },
+    {
+      "name": "TakeI32",
+      "symbol": "native_ref_results::Alias::take_i32",
+      "noEscape": true,
+      "trustReason": "Reviewed immediate scalar/enum copy completes before automatic owner destruction.",
+      "resultPassing": "rvalue-ref-copy",
+      "resultLifetime": "until-copy",
+      "signature": {
+        "parameters": [],
+        "receiver": "mutable",
+        "receiverQualifier": "&&",
+        "result": "i32"
+      }
+    },
+    {
+      "name": "ConstI32",
+      "symbol": "native_ref_results::Alias::take_i32",
+      "noEscape": true,
+      "trustReason": "Reviewed immediate scalar/enum copy completes before automatic owner destruction.",
+      "resultPassing": "const-rvalue-ref-copy",
+      "resultLifetime": "until-copy",
+      "signature": {
+        "parameters": [],
+        "receiver": "const",
+        "receiverQualifier": "&&",
+        "result": "i32"
+      }
+    },
+    {
+      "name": "TakeU32",
+      "symbol": "native_ref_results::Alias::take_u32",
+      "noEscape": true,
+      "trustReason": "Reviewed immediate scalar/enum copy completes before automatic owner destruction.",
+      "resultPassing": "rvalue-ref-copy",
+      "resultLifetime": "until-copy",
+      "signature": {
+        "parameters": [],
+        "receiver": "mutable",
+        "receiverQualifier": "&&",
+        "result": "u32"
+      }
+    },
+    {
+      "name": "ConstU32",
+      "symbol": "native_ref_results::Alias::take_u32",
+      "noEscape": true,
+      "trustReason": "Reviewed immediate scalar/enum copy completes before automatic owner destruction.",
+      "resultPassing": "const-rvalue-ref-copy",
+      "resultLifetime": "until-copy",
+      "signature": {
+        "parameters": [],
+        "receiver": "const",
+        "receiverQualifier": "&&",
+        "result": "u32"
+      }
+    },
+    {
+      "name": "TakeI64",
+      "symbol": "native_ref_results::Alias::take_i64",
+      "noEscape": true,
+      "trustReason": "Reviewed immediate scalar/enum copy completes before automatic owner destruction.",
+      "resultPassing": "rvalue-ref-copy",
+      "resultLifetime": "until-copy",
+      "signature": {
+        "parameters": [],
+        "receiver": "mutable",
+        "receiverQualifier": "&&",
+        "result": "i64"
+      }
+    },
+    {
+      "name": "ConstI64",
+      "symbol": "native_ref_results::Alias::take_i64",
+      "noEscape": true,
+      "trustReason": "Reviewed immediate scalar/enum copy completes before automatic owner destruction.",
+      "resultPassing": "const-rvalue-ref-copy",
+      "resultLifetime": "until-copy",
+      "signature": {
+        "parameters": [],
+        "receiver": "const",
+        "receiverQualifier": "&&",
+        "result": "i64"
+      }
+    },
+    {
+      "name": "TakeU64",
+      "symbol": "native_ref_results::Alias::take_u64",
+      "noEscape": true,
+      "trustReason": "Reviewed immediate scalar/enum copy completes before automatic owner destruction.",
+      "resultPassing": "rvalue-ref-copy",
+      "resultLifetime": "until-copy",
+      "signature": {
+        "parameters": [],
+        "receiver": "mutable",
+        "receiverQualifier": "&&",
+        "result": "u64"
+      }
+    },
+    {
+      "name": "ConstU64",
+      "symbol": "native_ref_results::Alias::take_u64",
+      "noEscape": true,
+      "trustReason": "Reviewed immediate scalar/enum copy completes before automatic owner destruction.",
+      "resultPassing": "const-rvalue-ref-copy",
+      "resultLifetime": "until-copy",
+      "signature": {
+        "parameters": [],
+        "receiver": "const",
+        "receiverQualifier": "&&",
+        "result": "u64"
+      }
+    },
+    {
+      "name": "TakeF32",
+      "symbol": "native_ref_results::Alias::take_f32",
+      "noEscape": true,
+      "trustReason": "Reviewed immediate scalar/enum copy completes before automatic owner destruction.",
+      "resultPassing": "rvalue-ref-copy",
+      "resultLifetime": "until-copy",
+      "signature": {
+        "parameters": [],
+        "receiver": "mutable",
+        "receiverQualifier": "&&",
+        "result": "f32"
+      }
+    },
+    {
+      "name": "ConstF32",
+      "symbol": "native_ref_results::Alias::take_f32",
+      "noEscape": true,
+      "trustReason": "Reviewed immediate scalar/enum copy completes before automatic owner destruction.",
+      "resultPassing": "const-rvalue-ref-copy",
+      "resultLifetime": "until-copy",
+      "signature": {
+        "parameters": [],
+        "receiver": "const",
+        "receiverQualifier": "&&",
+        "result": "f32"
+      }
+    },
+    {
+      "name": "TakeF64",
+      "symbol": "native_ref_results::Alias::take_f64",
+      "noEscape": true,
+      "trustReason": "Reviewed immediate scalar/enum copy completes before automatic owner destruction.",
+      "resultPassing": "rvalue-ref-copy",
+      "resultLifetime": "until-copy",
+      "signature": {
+        "parameters": [],
+        "receiver": "mutable",
+        "receiverQualifier": "&&",
+        "result": "f64"
+      }
+    },
+    {
+      "name": "ConstF64",
+      "symbol": "native_ref_results::Alias::take_f64",
+      "noEscape": true,
+      "trustReason": "Reviewed immediate scalar/enum copy completes before automatic owner destruction.",
+      "resultPassing": "const-rvalue-ref-copy",
+      "resultLifetime": "until-copy",
+      "signature": {
+        "parameters": [],
+        "receiver": "const",
+        "receiverQualifier": "&&",
+        "result": "f64"
+      }
+    },
+    {
+      "name": "TakeMODE",
+      "symbol": "native_ref_results::Alias::take_mode",
+      "noEscape": true,
+      "trustReason": "Reviewed immediate scalar/enum copy completes before automatic owner destruction.",
+      "resultPassing": "rvalue-ref-copy",
+      "resultLifetime": "until-copy",
+      "signature": {
+        "parameters": [],
+        "receiver": "mutable",
+        "receiverQualifier": "&&",
+        "result": "cpp-enum:{\"header\":\"number.hpp\",\"symbol\":\"native_ref_results::Mode\",\"underlying\":\"u8\"}"
+      }
+    },
+    {
+      "name": "ConstMODE",
+      "symbol": "native_ref_results::Alias::take_mode",
+      "noEscape": true,
+      "trustReason": "Reviewed immediate scalar/enum copy completes before automatic owner destruction.",
+      "resultPassing": "const-rvalue-ref-copy",
+      "resultLifetime": "until-copy",
+      "signature": {
+        "parameters": [],
+        "receiver": "const",
+        "receiverQualifier": "&&",
+        "result": "cpp-enum:{\"header\":\"number.hpp\",\"symbol\":\"native_ref_results::Mode\",\"underlying\":\"u8\"}"
+      }
+    },
+    {
+      "name": "PeekR",
+      "symbol": "native_ref_results::Alias::peek_rvalue",
+      "noEscape": true,
+      "trustReason": "Reviewed synchronous rvalue reference projection does not escape or create an owner.",
+      "resultPassing": "const-rvalue-ref-copy",
+      "resultLifetime": "until-copy",
+      "signature": {
+        "parameters": [],
+        "result": "u64",
+        "receiver": "const",
+        "receiverQualifier": "&"
+      }
+    },
+    {
+      "name": "BumpR",
+      "symbol": "native_ref_results::Alias::bump_rvalue",
+      "noEscape": true,
+      "trustReason": "Reviewed synchronous rvalue reference projection does not escape or create an owner.",
+      "resultPassing": "rvalue-ref-copy",
+      "resultLifetime": "until-copy",
+      "signature": {
+        "parameters": [],
+        "result": "u64",
+        "receiver": "mutable",
+        "receiverQualifier": "&"
+      }
+    },
+    {
+      "name": "AliasR",
+      "symbol": "native_ref_results::Alias::alias_rvalue",
+      "noEscape": true,
+      "trustReason": "Reviewed synchronous rvalue reference projection does not escape or create an owner.",
+      "resultPassing": "const-rvalue-ref-copy",
+      "resultLifetime": "until-copy",
+      "signature": {
+        "parameters": [],
+        "result": "u64",
+        "receiver": "const",
+        "receiverQualifier": "&"
+      }
+    },
+    {
+      "name": "FinishSelf",
+      "symbol": "native_ref_results::Alias::finish_self",
+      "noEscape": true,
+      "trustReason": "Reviewed synchronous rvalue reference projection does not escape or create an owner.",
+      "resultPassing": "receiver-rvalue-ref-discard",
+      "resultLifetime": "until-discard",
+      "signature": {
+        "parameters": [],
+        "result": "void",
+        "receiver": "mutable",
+        "receiverQualifier": "&&"
+      }
+    },
+    {
+      "name": "ConstFinishSelf",
+      "symbol": "native_ref_results::Alias::finish_self",
+      "noEscape": true,
+      "trustReason": "Reviewed synchronous rvalue reference projection does not escape or create an owner.",
+      "resultPassing": "receiver-const-rvalue-ref-discard",
+      "resultLifetime": "until-discard",
+      "signature": {
+        "parameters": [],
+        "result": "void",
+        "receiver": "const",
+        "receiverQualifier": "&&"
+      }
+    },
+    {
+      "name": "ViewSelf",
+      "symbol": "native_ref_results::Alias::view_self",
+      "noEscape": true,
+      "trustReason": "Reviewed synchronous rvalue reference projection does not escape or create an owner.",
+      "resultPassing": "receiver-rvalue-ref-discard",
+      "resultLifetime": "until-discard",
+      "signature": {
+        "parameters": [],
+        "result": "void",
+        "receiver": "mutable",
+        "receiverQualifier": "&"
+      }
+    },
+    {
+      "name": "ConstViewSelf",
+      "symbol": "native_ref_results::Alias::view_self",
+      "noEscape": true,
+      "trustReason": "Reviewed synchronous rvalue reference projection does not escape or create an owner.",
+      "resultPassing": "receiver-const-rvalue-ref-discard",
+      "resultLifetime": "until-discard",
+      "signature": {
+        "parameters": [],
+        "result": "void",
+        "receiver": "const",
+        "receiverQualifier": "&"
+      }
+    }
+  ]
+}

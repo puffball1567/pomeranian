@@ -1,0 +1,7 @@
+import { Props } from "./types";
+
+function bounded(value: int64, limit: int64): int64 {
+    return min(max(value, int64(0)), limit);
+}
+
+const Card = (props: Props<int64>): int64 => bounded(props.value, props.limit) * 2;

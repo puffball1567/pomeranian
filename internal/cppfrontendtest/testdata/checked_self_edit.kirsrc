@@ -1,0 +1,67 @@
+import cpp { Traceuint64 as Trace, Tracestring as TraceBytes } from "output";
+
+function Flag(value: boolean): void { Trace(value ? uint64(1) : uint64(0)); }
+
+function Evaluate(index: int64): void {
+  let xs: Array<uint64> = [7, 0, 8];
+  const saved = xs;
+  xs = xs.with(index, 42).value;
+  Trace(xs.read(0).value);
+  xs = xs.write(index, 55).value;
+  Trace(xs.read(2).value);
+  xs = xs.removeAt(index).rest;
+  Trace(uint64(xs.length));
+  xs = xs.pop().rest;
+  xs = xs.shift().rest;
+  Trace(uint64(xs.length));
+  Trace(saved.read(0).value + saved.read(2).value);
+
+  let text = "A\0\xff";
+  const originalText = text;
+  text = text.with(index, 128).value;
+  text = text.write(index, 65).value;
+  TraceBytes(text);
+  TraceBytes(originalText);
+
+  let fixed: [2]string = ["left-01234567890123456789", "right-01234567890123456789"];
+  fixed = arrayWrite(fixed, index, "changed").value;
+  TraceBytes(fixed[0]);
+  TraceBytes(fixed[1]);
+
+  let table = new Map<int64, string>().set(0, "zero").set(2, "two");
+  const originalMap = table;
+  table = table.take(index).rest;
+  Trace(uint64(table.size));
+  Flag(originalMap.has(index));
+
+  const words: Array<string> = ["owned-01234567890123456789", "tail-01234567890123456789"];
+  const taken = words.removeAt(index);
+  Flag(taken.ok);
+  TraceBytes(taken.value);
+  Trace(uint64(taken.rest.length));
+}
+
+function Key(table: Map<int64, int64>): int64 {
+  Trace(uint64(table.size));
+  return table.size - 1;
+}
+
+function Observe(): void {
+  let table = new Map<int64, int64>().set(0, 7).set(1, 22).set(2, 30);
+  table = table.take(Key(table)).rest;
+  Trace(uint64(table.size));
+  let text = "AB";
+  text = text.with(-1, text.atOr(0, 0)).value;
+  TraceBytes(text);
+  let flags: Array<boolean> = [true, false];
+  flags = flags.with(-1, flags.read(0).value).value;
+  Flag(flags.atOr(-1, false));
+}
+
+function result(): int64 {
+  for (let index: int64 = -128; index <= 128; index += 1) { Evaluate(index); }
+  Evaluate(-9223372036854775808);
+  Evaluate(9223372036854775807);
+  Observe();
+  return 42;
+}

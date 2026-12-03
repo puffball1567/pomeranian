@@ -1,0 +1,13 @@
+function encode<I extends integer, B extends integer>(value: I, base: B): string {
+  return formatInteger(value, base)
+}
+
+function decode<I extends integer, B extends integer>(text: string, base: B, fallback: I): I {
+  const result = parseInteger<I>(text, base)
+  return result.ok ? result.value : fallback
+}
+
+function result(): int64 {
+  const hex: (value: uint8, base: uint16) => string = encode
+  return int64(decode(hex(uint8(42), uint16(16)), uint64(16), uint8(0)))
+}

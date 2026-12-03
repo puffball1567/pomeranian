@@ -1,0 +1,18 @@
+function replace<K extends integer,V extends comparable>(
+  table:Map<K,V>,key:K,value:V
+):Map<K,V>{
+  return mapSet(table,key,value);
+}
+function sortedKeys<K extends integer,V extends comparable>(
+  table:Map<K,V>
+):Array<K>{
+  return toSorted(mapKeys(table));
+}
+function result():int64{
+  const original=replace(new Map<int16,string>(),int16(2),"original");
+  const changed=replace(original,int16(-1),"second");
+  const keys=sortedKeys(changed);
+  if(mapGet(original,int16(2)).value!="original"||len(original)!=1){return -1;}
+  if(arrayRead(keys,0).value!=int16(-1)||arrayRead(keys,1).value!=int16(2)){return -2;}
+  return 42;
+}

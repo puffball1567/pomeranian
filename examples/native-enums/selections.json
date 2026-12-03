@@ -1,0 +1,19 @@
+{
+  "version": 1,
+  "library": "modes",
+  "header": "modes.hpp",
+  "functions": [
+    {
+      "name": "Ready",
+      "symbol": "app::Mode::Ready",
+      "kind": "enum-member",
+      "trustReason": "Reviewed named scoped mode enumerator."
+    },
+    {
+      "name": "Echo",
+      "symbol": "app::echo",
+      "effects": "pure",
+      "trustReason": "Reviewed nonthrowing mode copy without side effects."
+    }
+  ]
+}

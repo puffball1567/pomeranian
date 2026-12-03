@@ -1,0 +1,11 @@
+class Counter {
+  static set increment(value: Box<int64>) {
+    boxWrite(value, boxRead(value) + 1);
+  }
+}
+
+function result(): int64 {
+  let value = box(41);
+  Counter.increment = value;
+  return boxRead(value);
+}

@@ -1,0 +1,45 @@
+import * as console from "std/console"
+
+function AddNumber<T extends number>(left: T, right: T): T {
+  return left + right
+}
+
+function AddInteger<T extends integer>(left: T, right: T): T {
+  return AddNumber(left, right)
+}
+
+function AddSigned<T extends signedInteger>(left: T, right: T): T {
+  return AddInteger(left, right)
+}
+
+function AddUnsigned<T extends unsignedInteger>(left: T, right: T): T {
+  return AddInteger(left, right)
+}
+
+function Less<T extends ordered>(left: T, right: T): boolean {
+  return left < right
+}
+
+function Equal<T extends comparable>(left: T, right: T): boolean {
+  return left == right
+}
+
+function main(): void {
+  console.log(
+    int64(AddSigned(int8(127), int8(1))),
+    int64(AddSigned(int16(32767), int16(1))),
+    int64(AddSigned(int32(2147483647), int32(1))),
+    AddSigned(int64(9223372036854775807), int64(1)),
+  )
+  console.log(
+    uint64(AddUnsigned(uint8(255), uint8(2))),
+    uint64(AddUnsigned(uint16(65535), uint16(2))),
+    uint64(AddUnsigned(uint32(4294967295), uint32(2))),
+    AddUnsigned(uint64(18446744073709551615), uint64(2)),
+  )
+  console.log(
+    Less(AddInteger(int64(-2), int64(1)), int64(0)),
+    Equal(AddNumber(float32(0.5), float32(0.5)), float32(1)),
+    Equal(true, true),
+  )
+}

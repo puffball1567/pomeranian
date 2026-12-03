@@ -1,0 +1,12 @@
+function result():int64{
+  const base:int64=20;
+  const add=(head:int64=base,...tail:Array<int64>):int64=>{
+    let total=head;
+    for(const value of tail){total+=value;}
+    return total;
+  };
+  const alias=add;
+  alias?.(base,...[int64(22)]);
+  if(alias()!=20){return -1;}
+  return alias(base,...[int64(22)]);
+}

@@ -1,0 +1,120 @@
+import cpp { Traceuint64 as Trace, Tracestring as TraceBytes } from "output";
+type Numbers = Array<int64>;
+
+function Encode(values: Numbers): uint64 {
+  let code: uint64 = 1;
+  for (const n of values) { code = code * uint64(64) + uint64(n); }
+  return code;
+}
+
+function Compare(a: int64, b: int64): void {
+  const left: Numbers = [a, a, b, 0, b + 2];
+  const right: [5]int64 = [b, 0, 7, a + 1, b];
+  Trace(Encode(left.distinct()));
+  Trace(Encode(left["union"](right)));
+  Trace(Encode(left.intersection(right)));
+  Trace(Encode(left.difference(right)));
+  const offset = a % 3;
+  Trace(Encode(left.distinctBy((n: int64, index: int64): int64 => (n + index + offset) % 3)));
+  Trace(Encode(left));
+  const rightCopy: Numbers = [...right];
+  Trace(Encode(rightCopy));
+}
+
+function Unique<K extends integer>(values: Array<K>): Array<K> {
+  return distinctBy(values, (value: K): K => value);
+}
+
+function Subtract<K extends integer>(left: Array<K>, right: Array<K>): Array<K> {
+  return arrayDifference(left, right);
+}
+
+function Shapes(): void {
+  const fixed: [4]int64 = [4, 1, 4, 2];
+  Trace(Encode(arrayDistinct(fixed)));
+  Trace(Encode(arrayUnion(fixed, [2, 0])));
+  Trace(Encode(arrayIntersection(fixed, [2, 4])));
+  Trace(Encode(arrayDifference(fixed, [])));
+  const empty: Numbers = arrayDistinct([]);
+  Trace(Encode(empty));
+  Trace(Encode(empty.union(fixed)));
+  Trace(Encode(empty.difference(fixed)));
+  Trace(Encode(fixed.intersection(empty)));
+  Trace(Encode(Unique(empty)));
+
+  const numbers: Array<uint8> = [uint8(2), uint8(9), uint8(2), uint8(1), uint8(9)];
+  const omit: Array<uint8> = [uint8(9)];
+  for (const n of Unique(numbers)) { Trace(uint64(n)); }
+  for (const n of Subtract(numbers, omit)) { Trace(uint64(n)); }
+  const bits: Array<boolean> = [false, true, false, true];
+  const fixedBits: [3]boolean = [true, true, true];
+  for (const bit of bits.union(fixedBits)) { Trace(bit ? uint64(1) : uint64(0)); }
+  for (const bit of bits.difference(fixedBits)) { Trace(bit ? uint64(1) : uint64(0)); }
+  for (const bit of bits.intersection(fixedBits)) { Trace(bit ? uint64(1) : uint64(0)); }
+}
+
+function Bytes(values: Array<string>): void {
+  Trace(uint64(values.length));
+  for (const word of values) { TraceBytes(word); }
+}
+
+function Strings(): void {
+  const a = "a\0\xff-01234567890123456789";
+  const b = "a\0\x80-01234567890123456789";
+  const text: Array<string> = [a, b, a, "", b];
+  const right: [4]string = [b, b, "tail", ""];
+  Bytes(text.distinct());
+  Bytes(text.union(right));
+  Bytes(text.intersection(right));
+  Bytes(text.difference(right));
+  Bytes(text.distinctBy((word: string): int64 => word.length));
+  Bytes(text);
+
+  const rows: [4]Array<string> = [[a], [b], [], ["first", "last"]];
+  const unique = rows.distinctBy((row: Array<string>): int64 => row.length);
+  Trace(uint64(unique.length));
+  TraceBytes(unique.atOr(0, []).atOr(0, ""));
+  Trace(uint64(unique.atOr(1, []).length));
+  TraceBytes(unique.atOr(2, []).atOr(1, ""));
+}
+
+class PreviousKey {
+  prior: Box<int64>;
+  Take(value: int64): int64 {
+    const previous = boxRead(this.prior);
+    boxWrite(this.prior, value);
+    return previous;
+  }
+  Current(): int64 { return boxRead(this.prior); }
+}
+
+function Borrowed(): void {
+  let key = new PreviousKey(box(1));
+  const values: [4]int64 = [2, 3, 2, 3];
+  Trace(Encode(values.distinctBy(key.Take)));
+  Trace(uint64(key.Current()));
+}
+
+function Left(): Numbers { Trace(70); return [4, 2, 4, 7]; }
+function Right(): Numbers { Trace(80); return [7, 4, 4]; }
+function KeySource(): (value: int64, index: int64) => int64 { Trace(90); return null; }
+function Key(value: int64, index: int64): int64 {
+  Trace(uint64(100 + index * 10 + value));
+  return value;
+}
+function Effects(): void {
+  Trace(Encode(Left().intersection(Right())));
+  Trace(Encode(Left().distinctBy(KeySource() ?? Key)));
+  Left().distinctBy(KeySource() ?? Key);
+}
+
+function result(): int64 {
+  for (let a: int64 = 0; a < 8; a += 1) {
+    for (let b: int64 = 0; b < 8; b += 1) { Compare(a, b); }
+  }
+  Shapes();
+  Strings();
+  Borrowed();
+  Effects();
+  return 42;
+}

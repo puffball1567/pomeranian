@@ -1,0 +1,20 @@
+class Reader {
+  base: int64
+  copy<T>(value: T, other: T = value): T {
+    return other
+  }
+  read<Z extends integer = uint16>(value: int64 = this.base): int64 {
+    const width = sizeOf<Z>()
+    return value
+  }
+}
+
+function result(): int64 {
+  let reader = new Reader(42)
+  const copy = reader.copy<int64>
+  const alias = copy
+  alias?.(7)
+  const read = reader.read
+  reader.base = 0
+  return read()
+}

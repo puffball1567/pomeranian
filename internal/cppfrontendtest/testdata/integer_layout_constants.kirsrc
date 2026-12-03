@@ -1,0 +1,12 @@
+const Width: {ok: boolean, value: uint8} = tryInteger<uint8>(Aligned.value)
+const Aligned: {ok: boolean, value: uint16} = tryAlignUp(uint16(7), uint16(4))
+const Element: int64 = tryInteger<int64>(21.75).value
+const Clamped: uint8 = saturatingInteger<uint8>(-1)
+const Ready: boolean = Width.ok && Aligned.ok && isAligned(Width.value, uint8(4)) && Clamped == uint8(0)
+type Row = [tryAlignDown(uint16(9), uint16(4)).value]int64
+const Values: Row = repeat(Element, tryBitCeil(Width.value).value)
+
+function result(): int64 {
+  staticAssert(Ready)
+  return Values[0] + Values[7]
+}

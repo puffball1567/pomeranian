@@ -1,0 +1,239 @@
+{
+  "schemaVersion": 1,
+  "sourceFiles": {
+    "scripts/verify-kenbi-escapes.py": "3436fecf2212357d7046b8e78449eefd49bff7c3382a4b2c33823be4be7ae8d4",
+    "examples/kenbi-checks/escapes.kirsrc": "40d165f262238104ea193f0a5579325e4be7f19033319317e95692c3dcf6ae39",
+    "examples/kenbi-checks/escapes-reference.cpp": "d7a9096961ea9adc626164f600ffad18aeb326400666d50ab344dc761eaafa45",
+    "scripts/verify-kenbi-contracts.py": "37e5f2119d5528fbdff829a33b9785b24455785a2008417c29009f75a283fb58",
+    "scripts/verify-bootstrap.py": "392ecfd35bbd97e59e71c4b2372bf12a9e3bc3251067fc082ad08ea0191cd9f6"
+  },
+  "toolSHA256": {
+    "pomec": "c2ee8af15374b849bfa3aa9323e054e3d469855574eb0a3a961c30453c4756ca",
+    "frontend": "a4312163ea1dcc3c20de7b7b21cf1149761d1752c66082dadea7f84cbd808e0e",
+    "kenbi": "1625338a8951489f23c88c1c929a716df6a82e5be87931011cf552cddc92e4e8",
+    "cxx": "31925065812631303cf9af9a30b2f56427d2102667a87a9fb4ba03a306104589"
+  },
+  "kenbiRevision": "540d4289b72b79c6dfee06bed91acdde09acb5be",
+  "kenbiVersion": "kenbi 0.2.0 (Ubuntu clang version 14.0.0-1ubuntu1.1)",
+  "markedInitializers": 4,
+  "scope": {
+    "functions": 48,
+    "modeled": 14,
+    "verified": 14,
+    "axes": [
+      "ownership",
+      "bounds",
+      "initialisation"
+    ]
+  },
+  "referenceScope": {
+    "functions": 2,
+    "modeled": 1,
+    "verified": 1,
+    "axes": [
+      "ownership",
+      "bounds",
+      "initialisation"
+    ]
+  },
+  "ownerContracts": [
+    {
+      "function": "kir_box_supply_escape_693634",
+      "effect": "@owns",
+      "param": "*out",
+      "line": 253,
+      "implementationSeen": true,
+      "declaredBy": "inline",
+      "status": "green"
+    },
+    {
+      "function": "kir_box_supply_escape_737472696e67",
+      "effect": "@owns",
+      "param": "*out",
+      "line": 277,
+      "implementationSeen": true,
+      "declaredBy": "inline",
+      "status": "green"
+    },
+    {
+      "function": "kir_executable_0",
+      "effect": "@owns",
+      "param": "",
+      "line": 296,
+      "implementationSeen": true,
+      "declaredBy": "inline",
+      "status": "verified"
+    }
+  ],
+  "staticControls": {
+    "unmarked": [
+      {
+        "line": 249,
+        "diagnostic": "ESCAPE_UNCHECKED"
+      },
+      {
+        "line": 273,
+        "diagnostic": "ESCAPE_UNCHECKED"
+      }
+    ],
+    "unclaimed": [
+      {
+        "line": 265,
+        "diagnostic": "LEAK"
+      },
+      {
+        "line": 289,
+        "diagnostic": "LEAK"
+      }
+    ]
+  },
+  "stdout": "42\n",
+  "memory": [
+    {
+      "mode": "asan-O0",
+      "stdout": "42\n",
+      "exit": 0
+    },
+    {
+      "mode": "asan-O2",
+      "stdout": "42\n",
+      "exit": 0
+    },
+    {
+      "mode": "valgrind-O0",
+      "stdout": "42\n",
+      "exit": 0,
+      "memory": [
+        "in use at exit: 0 bytes in 0 blocks",
+        "total heap usage: 9 allocs, 9 frees, 77,021 bytes allocated",
+        "ERROR SUMMARY: 0 errors from 0 contexts (suppressed: 0 from 0)"
+      ]
+    },
+    {
+      "mode": "valgrind-O2",
+      "stdout": "42\n",
+      "exit": 0,
+      "memory": [
+        "in use at exit: 0 bytes in 0 blocks",
+        "total heap usage: 7 allocs, 7 frees, 77,005 bytes allocated",
+        "ERROR SUMMARY: 0 errors from 0 contexts (suppressed: 0 from 0)"
+      ]
+    },
+    {
+      "mode": "lsan-O2",
+      "status": "skipped",
+      "reason": "LeakSanitizer blocked by ptrace"
+    }
+  ],
+  "frontendMemory": {
+    "exit": 0,
+    "memory": [
+      "in use at exit: 0 bytes in 0 blocks",
+      "ERROR SUMMARY: 0 errors from 0 contexts (suppressed: 0 from 0)"
+    ]
+  },
+  "ordinaryBoxMemory": {
+    "mode": "valgrind-O2",
+    "stdout": "42\n",
+    "exit": 0,
+    "memory": [
+      "in use at exit: 0 bytes in 0 blocks",
+      "total heap usage: 7 allocs, 7 frees, 77,005 bytes allocated",
+      "ERROR SUMMARY: 0 errors from 0 contexts (suppressed: 0 from 0)"
+    ]
+  },
+  "rejections": [
+    {
+      "case": "function",
+      "diagnostic": "@escapes requires a single local declaration initialized with box(...)"
+    },
+    {
+      "case": "existing-owner",
+      "diagnostic": "@escapes requires a single local declaration initialized with box(...)"
+    },
+    {
+      "case": "scalar",
+      "diagnostic": "@escapes requires a single local declaration initialized with box(...)"
+    },
+    {
+      "case": "competing-allocation",
+      "diagnostic": "@escapes requires a single local declaration initialized with box(...)"
+    },
+    {
+      "case": "duplicate",
+      "diagnostic": "duplicate @escapes"
+    },
+    {
+      "case": "wrong-store-line",
+      "diagnostic": "Kenbi omitted 1 unmarked Box escape findings"
+    },
+    {
+      "case": "wrong-receive-line",
+      "diagnostic": "Kenbi omitted 1 unclaimed Box escape findings"
+    },
+    {
+      "case": "missing-receive-contract",
+      "diagnostic": "Kenbi omitted 1 verified @owns contracts"
+    }
+  ],
+  "frontendPreBuild": {
+    "sourceFiles": 219,
+    "functionNameEntries": 711,
+    "red": 0
+  },
+  "handoffFlows": [
+    {
+      "entry": "kir_box_from_escape_693634",
+      "verified": true,
+      "blockers": []
+    },
+    {
+      "entry": "kir_box_from_escape_737472696e67",
+      "verified": true,
+      "blockers": []
+    },
+    {
+      "entry": "kir_box_store_escape_693634",
+      "verified": true,
+      "blockers": []
+    },
+    {
+      "entry": "kir_box_store_escape_737472696e67",
+      "verified": true,
+      "blockers": []
+    }
+  ],
+  "standaloneLeakSanitizer": {
+    "mode": "lsan-O2",
+    "stdout": "42\n",
+    "stderr": "",
+    "exit": 0,
+    "generatedSHA256": "87d841bcaa754c779f54da3b17408b61babd6784e180102006738f29e953923f",
+    "binarySHA256": "20f629ddd783c9d0301bac8a293462c8039a72322092eeb976cac5f3b6b55b84"
+  },
+  "regressions": {
+    "scriptsPassed": [
+      "compiler",
+      "workflow",
+      "variant",
+      "goto-finally",
+      "returns-into"
+    ],
+    "redRejections": [
+      "legacy-stdout",
+      "cpp-stdout",
+      "kir-file",
+      "cpp-header",
+      "cabi-header",
+      "assembly",
+      "build",
+      "check",
+      "run",
+      "test"
+    ]
+  },
+  "nativeEnum": {
+    "stdout": "42\n",
+    "gate": "kenbi positive control passed; 1 translation units: memoryFunctions=11 verified=11 red=0; ownership,bounds,initialisation scope=file for 1 units/35 reported function-name entries"
+  }
+}

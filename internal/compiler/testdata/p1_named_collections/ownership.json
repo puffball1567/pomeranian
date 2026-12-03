@@ -1,0 +1,31 @@
+{
+  "version": 1,
+  "profile": "P1",
+  "types": {},
+  "functions": {
+    "NewBytes": {
+      "results": ["owned"]
+    },
+    "ClearBytes": {
+      "params": {"values": "borrow"}
+    },
+    "CopyByte": {
+      "params": {"values": "copy"}
+    },
+    "NewScores": {
+      "results": ["owned"]
+    },
+    "Lookup": {
+      "params": {"values": "borrow"}
+    },
+    "RangeChecksum": {
+      "params": {"values": "borrow"}
+    },
+    "ClearScores": {
+      "params": {"values": "borrow"}
+    },
+    "CopyScore": {
+      "params": {"values": "copy"}
+    }
+  }
+}

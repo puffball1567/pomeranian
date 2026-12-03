@@ -1,0 +1,120 @@
+package projectconfig
+
+import (
+	"bytes"
+	"encoding/json"
+	"fmt"
+	"io"
+	"os"
+	"path/filepath"
+)
+
+const MaxBytes = 1 << 20
+
+// Exact spellings also reject encoding/json's case-insensitive field aliases.
+// Typed decoding subsequently checks which object may contain each field.
+var fieldNames = map[string]bool{
+	"version": true, "target": true, "entry": true, "output": true,
+	"moduleRoot": true, "cppBindings": true, "cppDefines": true, "kenbiChecks": true, "includeDirs": true,
+	"libraryDirs": true, "libraries": true, "optimization": true,
+	"boxSlots": true, "buildTimeout": true, "runTimeout": true,
+	"tools": true, "frontend": true, "kenbi": true, "cxx": true,
+}
+
+func Read(path string) (Config, error) {
+	var c Config
+	absolute, err := filepath.Abs(path)
+	if err != nil {
+		return c, err
+	}
+	info, err := os.Lstat(absolute)
+	if err != nil {
+		return c, err
+	}
+	if !info.Mode().IsRegular() || info.Size() > MaxBytes {
+		return c, fmt.Errorf("project must be a regular file of at most 1 MiB")
+	}
+	f, err := os.Open(absolute)
+	if err != nil {
+		return c, err
+	}
+	defer f.Close()
+	data, err := io.ReadAll(io.LimitReader(f, MaxBytes+1))
+	if err != nil {
+		return c, err
+	}
+	if len(data) > MaxBytes {
+		return c, fmt.Errorf("project exceeds 1 MiB")
+	}
+	if err = uniqueKeys(data); err != nil {
+		return c, err
+	}
+	decoder := json.NewDecoder(bytes.NewReader(data))
+	decoder.DisallowUnknownFields()
+	if err = decoder.Decode(&c); err != nil {
+		return c, err
+	}
+	c.Path = absolute
+	return c, c.validate()
+}
+
+// Reject ambiguous duplicate keys, explicit null and excessive nesting before
+// typed decoding; zero-valued options must not silently erase a safety bound.
+func uniqueKeys(data []byte) error {
+	d := json.NewDecoder(bytes.NewReader(data))
+	d.UseNumber()
+	var value func(int) error
+	value = func(depth int) error {
+		if depth > 32 {
+			return fmt.Errorf("project JSON exceeds nesting limit")
+		}
+		token, err := d.Token()
+		if err != nil {
+			return err
+		}
+		if token == nil {
+			return fmt.Errorf("project values cannot be null; omit unused fields")
+		}
+		if delimiter, ok := token.(json.Delim); ok {
+			switch delimiter {
+			case '{':
+				keys := map[string]bool{}
+				for d.More() {
+					key, err := d.Token()
+					if err != nil {
+						return err
+					}
+					name, ok := key.(string)
+					if !ok || keys[name] {
+						return fmt.Errorf("duplicate/invalid project key %q", name)
+					}
+					if !fieldNames[name] {
+						return fmt.Errorf("unknown project field %q", name)
+					}
+					keys[name] = true
+					if err = value(depth + 1); err != nil {
+						return err
+					}
+				}
+			case '[':
+				for d.More() {
+					if err := value(depth + 1); err != nil {
+						return err
+					}
+				}
+			default:
+				return fmt.Errorf("invalid project JSON delimiter")
+			}
+			_, err = d.Token()
+			return err
+		}
+		return nil
+	}
+	if err := value(0); err != nil {
+		return err
+	}
+	if _, err := d.Token(); err != io.EOF {
+		return fmt.Errorf("project must contain one JSON document")
+	}
+	return nil
+}

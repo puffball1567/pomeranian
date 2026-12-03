@@ -1,0 +1,270 @@
+{
+  "version": 1,
+  "library": "strings",
+  "header": "api.hpp",
+  "functions": [
+    {
+      "name": "CreateBorrow",
+      "symbol": "string_arrays::Holder::Holder",
+      "trustReason": "Reviewed synchronous owning string-array boundary: snapshots do not escape; returned references remain valid until copied.",
+      "noEscape": true,
+      "signature": {
+        "parameters": [
+          "array:2:string"
+        ],
+        "parameterPassing": [
+          "const-ref"
+        ],
+        "result": "void"
+      }
+    },
+    {
+      "name": "CreateMove",
+      "symbol": "string_arrays::Holder::Holder",
+      "trustReason": "Reviewed synchronous owning string-array boundary: snapshots do not escape; returned references remain valid until copied.",
+      "noEscape": true,
+      "signature": {
+        "parameters": [
+          "array:2:string"
+        ],
+        "parameterPassing": [
+          "rvalue-ref"
+        ],
+        "result": "void"
+      }
+    },
+    {
+      "name": "CreateConst",
+      "symbol": "string_arrays::Holder::Holder",
+      "trustReason": "Reviewed synchronous owning string-array boundary: snapshots do not escape; returned references remain valid until copied.",
+      "noEscape": true,
+      "signature": {
+        "parameters": [
+          "array:2:string"
+        ],
+        "parameterPassing": [
+          "const-rvalue-ref"
+        ],
+        "result": "void"
+      }
+    },
+    {
+      "name": "CreateValue",
+      "symbol": "string_arrays::Holder::Holder",
+      "trustReason": "Reviewed synchronous owning string-array boundary: snapshots do not escape; returned references remain valid until copied.",
+      "noEscape": true,
+      "signature": {
+        "parameters": [
+          "array:2:string",
+          "u8"
+        ],
+        "parameterPassing": [
+          "value",
+          "value"
+        ],
+        "result": "void"
+      }
+    },
+    {
+      "name": "Copy",
+      "symbol": "string_arrays::Holder::copy",
+      "trustReason": "Reviewed synchronous owning string-array boundary: snapshots do not escape; returned references remain valid until copied.",
+      "noEscape": true
+    },
+    {
+      "name": "Read",
+      "symbol": "string_arrays::Holder::read",
+      "trustReason": "Reviewed synchronous owning string-array boundary: snapshots do not escape; returned references remain valid until copied.",
+      "noEscape": true,
+      "resultPassing": "const-ref-copy",
+      "resultLifetime": "until-copy"
+    },
+    {
+      "name": "Reference",
+      "symbol": "string_arrays::Holder::reference",
+      "trustReason": "Reviewed synchronous owning string-array boundary: snapshots do not escape; returned references remain valid until copied.",
+      "noEscape": true,
+      "resultPassing": "ref-copy",
+      "resultLifetime": "until-copy"
+    },
+    {
+      "name": "Rvalue",
+      "symbol": "string_arrays::Holder::rvalue",
+      "trustReason": "Reviewed synchronous owning string-array boundary: snapshots do not escape; returned references remain valid until copied.",
+      "noEscape": true,
+      "resultPassing": "rvalue-ref-copy",
+      "resultLifetime": "until-copy"
+    },
+    {
+      "name": "ConstRvalue",
+      "symbol": "string_arrays::Holder::const_rvalue",
+      "trustReason": "Reviewed synchronous owning string-array boundary: snapshots do not escape; returned references remain valid until copied.",
+      "noEscape": true,
+      "resultPassing": "const-rvalue-ref-copy",
+      "resultLifetime": "until-copy"
+    },
+    {
+      "name": "Finish",
+      "symbol": "string_arrays::Holder::finish",
+      "trustReason": "Reviewed synchronous owning string-array boundary: snapshots do not escape; returned references remain valid until copied.",
+      "noEscape": true,
+      "resultPassing": "rvalue-ref-copy",
+      "resultLifetime": "until-copy"
+    },
+    {
+      "name": "ReplaceValue",
+      "symbol": "string_arrays::Holder::replace_value",
+      "trustReason": "Reviewed synchronous owning string-array boundary: snapshots do not escape; returned references remain valid until copied.",
+      "noEscape": true
+    },
+    {
+      "name": "ReplaceBorrow",
+      "symbol": "string_arrays::Holder::replace_borrow",
+      "trustReason": "Reviewed synchronous owning string-array boundary: snapshots do not escape; returned references remain valid until copied.",
+      "noEscape": true
+    },
+    {
+      "name": "ReplaceMove",
+      "symbol": "string_arrays::Holder::replace_move",
+      "trustReason": "Reviewed synchronous owning string-array boundary: snapshots do not escape; returned references remain valid until copied.",
+      "noEscape": true
+    },
+    {
+      "name": "ReplaceConst",
+      "symbol": "string_arrays::Holder::replace_const",
+      "trustReason": "Reviewed synchronous owning string-array boundary: snapshots do not escape; returned references remain valid until copied.",
+      "noEscape": true
+    },
+    {
+      "name": "FreeRead",
+      "symbol": "string_arrays::read",
+      "trustReason": "Reviewed synchronous owning string-array boundary: snapshots do not escape; returned references remain valid until copied.",
+      "noEscape": true,
+      "resultPassing": "const-ref-copy",
+      "resultLifetime": "until-copy"
+    },
+    {
+      "name": "FreeTake",
+      "symbol": "string_arrays::take",
+      "trustReason": "Reviewed synchronous owning string-array boundary: snapshots do not escape; returned references remain valid until copied.",
+      "noEscape": true,
+      "resultPassing": "rvalue-ref-copy",
+      "resultLifetime": "until-copy"
+    },
+    {
+      "name": "EchoBorrow",
+      "symbol": "string_arrays::echo",
+      "trustReason": "Reviewed synchronous owning string-array boundary: snapshots do not escape; returned references remain valid until copied.",
+      "noEscape": true,
+      "resultPassing": "const-ref-copy",
+      "resultLifetime": "until-copy"
+    },
+    {
+      "name": "EchoMove",
+      "symbol": "string_arrays::echo_move",
+      "trustReason": "Reviewed synchronous owning string-array boundary: snapshots do not escape; returned references remain valid until copied.",
+      "noEscape": true,
+      "resultPassing": "rvalue-ref-copy",
+      "resultLifetime": "until-copy"
+    },
+    {
+      "name": "EchoConst",
+      "symbol": "string_arrays::echo_const",
+      "trustReason": "Reviewed synchronous owning string-array boundary: snapshots do not escape; returned references remain valid until copied.",
+      "noEscape": true,
+      "resultPassing": "const-rvalue-ref-copy",
+      "resultLifetime": "until-copy"
+    },
+    {
+      "name": "Empty",
+      "symbol": "string_arrays::empty",
+      "trustReason": "Reviewed synchronous owning string-array boundary: snapshots do not escape; returned references remain valid until copied.",
+      "noEscape": true,
+      "resultPassing": "rvalue-ref-copy",
+      "resultLifetime": "until-copy"
+    },
+    {
+      "name": "Store",
+      "symbol": "string_arrays::store",
+      "trustReason": "Reviewed synchronous owning string-array boundary: snapshots do not escape; returned references remain valid until copied."
+    },
+    {
+      "name": "Clear",
+      "symbol": "string_arrays::clear",
+      "trustReason": "Reviewed synchronous owning string-array boundary: snapshots do not escape; returned references remain valid until copied."
+    },
+    {
+      "name": "Reverse",
+      "symbol": "string_arrays::reverse",
+      "trustReason": "Reviewed synchronous owning string-array boundary: snapshots do not escape; returned references remain valid until copied."
+    },
+    {
+      "name": "Reset",
+      "symbol": "string_arrays::reset",
+      "trustReason": "Reviewed synchronous owning string-array boundary: snapshots do not escape; returned references remain valid until copied."
+    },
+    {
+      "name": "Live",
+      "symbol": "string_arrays::live_count",
+      "trustReason": "Reviewed synchronous owning string-array boundary: snapshots do not escape; returned references remain valid until copied."
+    },
+    {
+      "name": "Created",
+      "symbol": "string_arrays::created_count",
+      "trustReason": "Reviewed synchronous owning string-array boundary: snapshots do not escape; returned references remain valid until copied."
+    },
+    {
+      "name": "Released",
+      "symbol": "string_arrays::released_count",
+      "trustReason": "Reviewed synchronous owning string-array boundary: snapshots do not escape; returned references remain valid until copied."
+    },
+    {
+      "name": "Borrowed",
+      "symbol": "string_arrays::borrowed_count",
+      "trustReason": "Reviewed synchronous owning string-array boundary: snapshots do not escape; returned references remain valid until copied."
+    },
+    {
+      "name": "Moved",
+      "symbol": "string_arrays::moved_count",
+      "trustReason": "Reviewed synchronous owning string-array boundary: snapshots do not escape; returned references remain valid until copied."
+    },
+    {
+      "name": "ConstMoved",
+      "symbol": "string_arrays::const_moved_count",
+      "trustReason": "Reviewed synchronous owning string-array boundary: snapshots do not escape; returned references remain valid until copied."
+    },
+    {
+      "name": "Valued",
+      "symbol": "string_arrays::valued_count",
+      "trustReason": "Reviewed synchronous owning string-array boundary: snapshots do not escape; returned references remain valid until copied."
+    },
+    {
+      "name": "GlobalReference",
+      "symbol": "string_arrays::global_reference",
+      "trustReason": "Reviewed synchronous owning string-array boundary: snapshots do not escape; returned references remain valid until copied.",
+      "resultPassing": "ref-copy",
+      "resultLifetime": "until-copy"
+    },
+    {
+      "name": "GlobalRead",
+      "symbol": "string_arrays::global_read",
+      "trustReason": "Reviewed synchronous owning string-array boundary: snapshots do not escape; returned references remain valid until copied.",
+      "resultPassing": "const-ref-copy",
+      "resultLifetime": "until-copy"
+    },
+    {
+      "name": "GlobalMove",
+      "symbol": "string_arrays::global_move",
+      "trustReason": "Reviewed synchronous owning string-array boundary: snapshots do not escape; returned references remain valid until copied.",
+      "resultPassing": "rvalue-ref-copy",
+      "resultLifetime": "until-copy"
+    },
+    {
+      "name": "GlobalConst",
+      "symbol": "string_arrays::Bridge::global_const",
+      "trustReason": "Reviewed synchronous owning string-array boundary: snapshots do not escape; returned references remain valid until copied.",
+      "resultPassing": "const-rvalue-ref-copy",
+      "resultLifetime": "until-copy"
+    }
+  ]
+}

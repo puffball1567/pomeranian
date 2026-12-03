@@ -1,0 +1,15 @@
+import cpp { Create, Read, Add, Finish } from "counter";
+
+type Counter = CppObject<"counter.hpp", "example::Counter">;
+
+function Complete(counter: Counter): uint64 {
+  return Finish(counter);
+}
+
+function result(): int64 {
+  let counter = Create(uint64(20));
+  Add(counter, uint64(22));
+  const observed = Read(counter);
+  const completed = Complete(counter);
+  return observed === completed ? int64(completed) : int64(0);
+}

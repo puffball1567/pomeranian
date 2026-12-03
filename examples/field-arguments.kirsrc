@@ -1,0 +1,18 @@
+type Pair = { left: Box<int64>, right: Box<int64> }
+
+function fresh(value: int64): Pair {
+  return { left: box(value), right: box(value + 1) }
+}
+
+function read(value: Box<int64>): int64 { return boxRead(value) }
+
+function add(value: Box<int64>, amount: int64): int64 {
+  boxWrite(value, boxRead(value) + amount)
+  return boxRead(value)
+}
+
+function result(): int64 {
+  let first = fresh(40)
+  let second = fresh(0)
+  return add(first.left, read(second.right) + 1)
+}

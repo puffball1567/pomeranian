@@ -1,0 +1,15 @@
+import cpp { CreateMove, CreateConst, ArrayU64Move, ArrayU64Const, Read } from "snapshots";
+
+function result(): int64 {
+  const input: [3]uint64 = [7, 11, 13];
+  let value = CreateMove(input);
+  const other = CreateConst(input);
+  const first = ArrayU64Move(value, input);
+  const second = ArrayU64Const(value, input);
+  assert(input[0] == uint64(7));
+  assert(first == input);
+  assert(second == input);
+  assert(Read(value) == uint64(7));
+  assert(Read(other) == uint64(7));
+  return 42;
+}

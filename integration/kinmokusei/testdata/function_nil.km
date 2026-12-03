@@ -1,0 +1,47 @@
+alias Unary = (value: int64) => int64;
+alias Maybe = Unary | null;
+alias Props = { value: int64, callback: Maybe };
+alias Predicate = (value: boolean) => boolean;
+alias Action = (value: int64) => void;
+function Add(x:int64):int64{return x+3;}
+const Double=(x:int64):int64=>x*2;
+function Choose(x:int64):Maybe{if((x&1)==0){return null;}return Double;}
+function Apply(f:Maybe,x:int64):int64{if(f===null){return x;}return f(x);}
+function Make(x:int64):Props{return {value:x,callback:Choose(x)};}
+function Identity(f:Maybe):Maybe{return f;}
+function Ignore(x:int64):void{if(x==0){return;}}
+function MaybePredicate(x:int64):Predicate|null{if((x&1)==0){return null;}return (v:boolean):boolean=>!v;}
+function MaybeAction(x:int64):Action|null{if((x&1)==0){return null;}return Ignore;}
+function Evaluate(x:int64,mode:uint32):int64{
+ switch(mode){
+ case 0 {return Apply(null,x);}
+ case 1 {return Apply(Double,x);}
+ case 2 {return Apply(Choose(x),x);}
+ case 3 {let f:Maybe=null;f=Add;return Apply(f,x);}
+ case 4 {let f:Maybe=Double;const saved=f;f=null;return Apply(saved,x)^Apply(f,x);}
+ case 5 {const f=Choose(x);if(null==f){return x+1;}return f(x);}
+ case 6 {const f=Choose(x);if(null!=f){return f(x);}return x-1;}
+ case 7 {const p=Make(x);return Apply(p.callback,p.value);}
+ case 8 {let p=Make(x);const saved=p;p.callback=null;return Apply(saved.callback,x)^Apply(p.callback,x);}
+ case 9 {let fs:[2]Maybe=[null,Double];const saved=fs;fs[1]=null;return Apply(saved[1],x)^Apply(fs[1],x);}
+ case 10 {const fs:[2]Maybe=[null,Add];let total=x;for(const f of fs){if(f!==null){total=f(total);}}return total;}
+ case 11 {let f:Maybe=null;let total=x;for(let n:int64=0;n<4;n++){total=Apply(f,total);f=Choose(n);}return total;}
+ case 12 {return Apply(Identity(Choose(x)),x);}
+ case 13 {const p={factory:Choose};return Apply(p.factory(x),x);}
+ case 14 {const f=MaybePredicate(x);if(f===null){return 7;}if(f(x==0)){return x;}return 7;}
+ case 15 {let f=MaybeAction(x);if(f!==null){f(x);}f=null;if(f===null){return x;}return 0;}
+ case 16 {const f=Choose(x);if(f===null){return 7;}if(f(x)==0){return 7;}return 3;}
+ case 17 {let p:{rows:[2]Props}={rows:[Make(x),Make(x+1)]};p.rows[0].callback=null;return Apply(p.rows[0].callback,x)^Apply(p.rows[1].callback,x);}
+ case 18 {const f:Maybe=null;if(f!==null){return f(x);}return x;}
+ default {let f:Maybe=null;if((x&1)==0){f=Add;}else{f=Double;}return f(x);}
+ }
+}
+const result=():int64=>Apply(Double,21);
+function Zero():int64{return 0;}
+function Negative():int64{return -1;}
+function Fail(mode:uint32):int64{
+ if(mode==0){const f=Choose(1);if(f===null){return 0;}return f(1/Zero());}
+ if(mode==1){const f=Choose(1);if(f===null){return 0;}return f(1<<Negative());}
+ if(mode==2){const fs:[1]Maybe=[null];return Apply(fs[Negative()],1);}
+ let p:{fs:[1]Maybe}={fs:[Double]};p.fs[Negative()]=null;return 0;
+}

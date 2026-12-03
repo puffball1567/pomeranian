@@ -1,0 +1,259 @@
+{
+  "schemaVersion": 1,
+  "kenbiRevision": "bd1ad94dd04fb36040f0a51c336e8973f1047858",
+  "sourceFiles": {
+    "examples/kenbi-checks/manual-release-review/adapter.hpp": "5a62c5430df105d52f6c193fb03281df27b841672ef57ed262a1ec92eba122f2",
+    "examples/kenbi-checks/manual-release-review/bindings.json": "e797c5ea2f96656f059d2113478caefec30cdbac235854f19c54984948751b40",
+    "examples/kenbi-checks/manual-release-review/main.kirsrc": "8e5c8fb1989847875d69be2f410450fe58367cc78a7ea0980bb4b5877992b9c3",
+    "examples/kenbi-checks/manual-release-review/reference.cpp": "4069dc78dbf6a5c7f9ed41ad8446dabd8103cd326f59ddc5fbadd4b7131528ba",
+    "scripts/verify-kenbi-unsafe-review.py": "71e2ccd14bfecb9fdee81445c6a07670e1d47003205749c607ccba37ad579a6c",
+    "scripts/verify-kenbi-native-locks.py": "fd1c3b4c52568a949a3ddf1ee0857ad5646665f364f885a889728b89cea0810a",
+    "scripts/verify-kenbi-contracts.py": "37e5f2119d5528fbdff829a33b9785b24455785a2008417c29009f75a283fb58",
+    "scripts/verify-bootstrap.py": "392ecfd35bbd97e59e71c4b2372bf12a9e3bc3251067fc082ad08ea0191cd9f6"
+  },
+  "toolSHA256": {
+    "pomec": "137b5a7a363cd167f0e1acd01d9b9acd04076cb5745fb0b7a6b4141de1ef7394",
+    "frontend": "1ac30872deb313891f6720d67e642038232b98e713e7a2c28ff058b310a00366",
+    "kenbi": "2bc6990324a7b1daf70e31e97a6bf9bd45a92ec1888758936696b836bf1482d5",
+    "cxx": "31925065812631303cf9af9a30b2f56427d2102667a87a9fb4ba03a306104589"
+  },
+  "kenbiVersion": "kenbi 0.2.0 (Ubuntu clang version 14.0.0-1ubuntu1.1)",
+  "checkedImports": {
+    "Sum": "storage"
+  },
+  "frontendMemcheck": {
+    "exit": 0,
+    "memory": [
+      "in use at exit: 0 bytes in 0 blocks",
+      "ERROR SUMMARY: 0 errors"
+    ]
+  },
+  "generatedSHA256": "81e5f6ce1fadce142de4ac3faaec4d59e70caa7c1928c2e56328f9117682a7bf",
+  "unmarkedSHA256": "5e6f7e3341f3dca3a358c3de742f40deea59f0f78cc5feca19752736e0d09803",
+  "scope": {
+    "functions": 34,
+    "modeled": 7,
+    "verified": 7,
+    "axes": [
+      "ownership",
+      "bounds",
+      "initialisation"
+    ]
+  },
+  "markedAudit": {
+    "line": 233,
+    "code": "STALE_UNSAFE",
+    "unsafeVouches": []
+  },
+  "rejections": [
+    {
+      "case": "wrong-operand",
+      "diagnostic": "requires one direct free(other) statement",
+      "commands": [
+        "emit",
+        "run"
+      ]
+    },
+    {
+      "case": "duplicate-declaration",
+      "diagnostic": "duplicate @unsafe annotation",
+      "commands": [
+        "emit",
+        "run"
+      ]
+    },
+    {
+      "case": "native-vouch",
+      "diagnostic": "verified native headers must declare @unsafe review at the Pomeranian import",
+      "commands": [
+        "emit",
+        "run"
+      ]
+    },
+    {
+      "case": "double-release-through-alias",
+      "diagnostic": "DOUBLE_FREE",
+      "commands": [
+        "emit",
+        "run"
+      ]
+    },
+    {
+      "case": "use-after-release",
+      "diagnostic": "USE_AFTER_FREE",
+      "commands": [
+        "emit",
+        "run"
+      ]
+    },
+    {
+      "case": "misplaced-double-free",
+      "diagnostic": "lacks DOUBLE_FREE on line",
+      "commands": [
+        "emit",
+        "run"
+      ]
+    },
+    {
+      "case": "missing-marked-audit",
+      "diagnostic": "omitted 1 @unsafe review confirmations",
+      "commands": [
+        "emit",
+        "run"
+      ]
+    },
+    {
+      "case": "vouched-marked-audit",
+      "diagnostic": "requires zero findings suppressed by a vouch",
+      "commands": [
+        "emit",
+        "run"
+      ]
+    },
+    {
+      "case": "double-free-in-generated-check",
+      "diagnostic": "DOUBLE_FREE",
+      "commands": [
+        "emit",
+        "run"
+      ]
+    }
+  ],
+  "stdout": "42\n",
+  "commands": [
+    "emit",
+    "check",
+    "run"
+  ],
+  "memory": [
+    {
+      "mode": "asan-O0",
+      "stdout": "42\n",
+      "exit": 0,
+      "sanitizers": [
+        "address",
+        "undefined"
+      ]
+    },
+    {
+      "mode": "asan-O2",
+      "stdout": "42\n",
+      "exit": 0,
+      "sanitizers": [
+        "address",
+        "undefined"
+      ]
+    },
+    {
+      "mode": "valgrind-O0",
+      "stdout": "42\n",
+      "exit": 0,
+      "memory": [
+        "in use at exit: 0 bytes in 0 blocks",
+        "total heap usage: 3 allocs, 3 frees, 76,801 bytes allocated",
+        "ERROR SUMMARY: 0 errors from 0 contexts (suppressed: 0 from 0)"
+      ]
+    },
+    {
+      "mode": "valgrind-O2",
+      "stdout": "42\n",
+      "exit": 0,
+      "memory": [
+        "in use at exit: 0 bytes in 0 blocks",
+        "total heap usage: 2 allocs, 2 frees, 76,800 bytes allocated",
+        "ERROR SUMMARY: 0 errors from 0 contexts (suppressed: 0 from 0)"
+      ]
+    },
+    {
+      "mode": "lsan-O2",
+      "status": "skipped",
+      "reason": "LeakSanitizer blocked by ptrace"
+    }
+  ],
+  "standaloneLeakSanitizer": {
+    "mode": "lsan-O2",
+    "context": "outside ptrace-restricted sandbox",
+    "exit": 0,
+    "stderr": "",
+    "stdout": "42\n",
+    "sourceSHA256": "81e5f6ce1fadce142de4ac3faaec4d59e70caa7c1928c2e56328f9117682a7bf",
+    "binarySHA256": "e64bdba2378126ab25fabd3b77b334153d3d23b54459d9e21f07403602bc4e40"
+  },
+  "frontendVerification": {
+    "translationUnits": 219,
+    "shards": 6,
+    "reportedFunctionNames": 712,
+    "modeledMemoryFunctions": 0,
+    "inputManifestSHA256": "cc3f14ced9f67cf6aeac3cf84b0a88ea43901c9d11f4d405f5f28f9b20d0115b"
+  },
+  "markerProbes": [
+    {
+      "mode": "marked",
+      "sourceSHA256": "602cd48fd13477b6d08a9a7ef991b1bac330e083b06776a76c225439bed1d534",
+      "exit": 1,
+      "findings": [
+        "STALE_UNSAFE"
+      ],
+      "unsafeVouchCount": 0
+    },
+    {
+      "mode": "double",
+      "sourceSHA256": "9b39d122b6ec7247708f222ac70cf541a4c8cb2fb7c5a84af36c606c3d23eafa",
+      "exit": 1,
+      "findings": [
+        "DOUBLE_FREE"
+      ],
+      "unsafeVouchCount": 0
+    },
+    {
+      "mode": "vouched",
+      "sourceSHA256": "a76082b77d7ce70bcdde153d4f0871ce250997ae957718a51323877c8e0e297b",
+      "exit": 0,
+      "findings": [],
+      "unsafeVouchCount": 1
+    }
+  ],
+  "configuredCPPProfile": {
+    "source": "// @verify(no_heap)\nint evaluate(int value) { return value + 1; }\n",
+    "configuration": {
+      "schemaVersion": 1,
+      "kind": "project",
+      "id": "cpp-probe",
+      "sources": [
+        "configured.cpp"
+      ],
+      "clangArgs": [
+        "-std=c++20"
+      ],
+      "profiles": {
+        "no_heap": {
+          "forbid": [
+            "heap_allocate"
+          ]
+        }
+      }
+    },
+    "status": "unverified",
+    "accepted": false,
+    "findings": [
+      "UNSUPPORTED_EFFECT_MODEL"
+    ]
+  },
+  "additionalVerifiedRuns": [
+    {
+      "case": "qualified std::free",
+      "stdout": "42\n",
+      "verifiedMemoryFunctions": 7
+    },
+    {
+      "case": "combined @realloc and @unsafe",
+      "stdout": "42\n",
+      "verifiedMemoryFunctions": 7
+    }
+  ],
+  "regressions": {
+    "commands": "1667227f393d29301334587489fbfeaf437e17f4f932c3ae73eb3eec201ff57e",
+    "distinct": "5aa83648c558ea0fe1ac15ac08a08879d7d68f144a9bc23a05b03bb9f2019882",
+    "realloc": "5ec22c7cca0600b1f8fca8d309e8d24e68ca9a15fff33048d0512a3def0162bf"
+  }
+}

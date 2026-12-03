@@ -1,0 +1,12 @@
+function result(): int64 {
+  const pair: [int64, int64] = [40, 2];
+  const values = pair.toArray();
+  const last = values.at(-1);
+  let total = 0;
+  for (const value of pair) {
+    total += value;
+  }
+  const empty: [] = [];
+  const zero = empty.toArray<int64>();
+  return last.ok && len(pair) == 2 ? total + empty.length + len(zero) : 0;
+}

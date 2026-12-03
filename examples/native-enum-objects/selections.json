@@ -1,0 +1,23 @@
+{
+  "version": 1,
+  "library": "devices",
+  "header": "device.hpp",
+  "functions": [
+    {
+      "name": "Ready", "symbol": "devices::Mode::Ready", "kind": "enum-member",
+      "trustReason": "Reviewed named scoped mode enumerator."
+    },
+    {
+      "name": "Create", "symbol": "devices::Device::Device", "noEscape": true,
+      "trustReason": "Reviewed nonthrowing constructor copies the enum snapshot."
+    },
+    {
+      "name": "Read", "symbol": "devices::Device::read", "noEscape": true,
+      "trustReason": "Reviewed nonthrowing const method returns an enum value."
+    },
+    {
+      "name": "Set", "symbol": "devices::Device::set", "noEscape": true,
+      "trustReason": "Reviewed nonthrowing setter copies the enum snapshot."
+    }
+  ]
+}

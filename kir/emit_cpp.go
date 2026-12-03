@@ -1,0 +1,474 @@
+package kir
+
+import (
+	"fmt"
+	"go-to-nim/internal/kenbichecks"
+	"slices"
+	"strings"
+)
+
+// EmitCPP emits the native C++20 lowering of a checked KIR module. Functions
+// marked ExportC retain a stable C ABI while internal calls remain ordinary
+// C++ calls.
+func EmitCPP(module Module) ([]byte, error) {
+	if module.Library {
+		artifact, err := EmitLibrary(module, BackendCPP, module.Name)
+		return artifact.Source, err
+	}
+	code, err := emitCPPModule(module)
+	if err != nil {
+		return nil, err
+	}
+	return appendSourceKenbiChecks(module, code)
+}
+
+func emitCPPModule(module Module) ([]byte, error) {
+	module = InferOwnership(module)
+	if err := Validate(module); err != nil {
+		return nil, err
+	}
+	if err := validateTarget(module, BackendCPP); err != nil {
+		return nil, err
+	}
+	functions := functionMap(module)
+	foreignEffects := foreignStatefulFunctions(functions)
+	verifiedHeaders, err := cppVerifiedHeaderSnapshots(module)
+	if err != nil {
+		return nil, err
+	}
+	headerCode := func(header string) string {
+		if snapshot, ok := verifiedHeaders[header]; ok {
+			return "// Frozen Kenbi-checked header: " + header + "\n" + snapshot + "\n"
+		}
+		return "#include \"" + header + "\"\n"
+	}
+	var output strings.Builder
+	output.WriteString(kenbichecks.TerminalMacroGuard)
+	output.WriteString(cppPrelude)
+	constraints := cppConstraintsForModule(module)
+	recordTypes := moduleRecordTypes(module)
+	if constraints.integer || constraints.numeric || constraints.ordered || constraints.comparable || len(recordTypes) != 0 {
+		output.WriteString(cppScalarConstraintPrelude)
+	}
+	if moduleUsesBorrowedArrayAlgorithms(module) {
+		output.WriteString("#include <functional>\n")
+	}
+	output.WriteString(cppNativeEnumHeaders(module, headerCode))
+	if moduleUsesIntegerAlignment(module) {
+		output.WriteString(cppIntegerAlignmentPrelude)
+	}
+	if moduleUsesIntegerNumberTheory(module) {
+		output.WriteString(cppIntegerNumberTheoryPrelude)
+	}
+	if moduleUsesIntegerConversion(module) {
+		output.WriteString(cppIntegerConversionPrelude)
+	}
+	if moduleUsesIntegerSafe(module) {
+		output.WriteString(cppIntegerSafePrelude)
+	}
+	if constraints.ordered {
+		output.WriteString(cppOrderedConstraint(module))
+	}
+	if moduleUsesDeferredCalls(module) {
+		output.WriteString(cppDeferredCallPrelude)
+	}
+	if moduleUsesSourceErrors(module) {
+		output.WriteString(cppSourceErrorPrelude)
+	}
+	if moduleUsesType(module, isChannel) {
+		output.WriteString(cppChannelPrelude)
+	}
+	if moduleUsesType(module, isTask) {
+		output.WriteString(cppTaskPrelude)
+	}
+	if moduleUsesBoundedBoxes(module) {
+		output.WriteString(cppBoundedBoxPrelude(*module.BoxSlots))
+	}
+	usesFloating := moduleUsesFloating(module) || constraints.numeric
+	if usesFloating {
+		output.WriteString(cppFloatingPrelude)
+		output.WriteString(cppFloatingIntegerPrelude)
+	}
+	if usesFloating || moduleUsesGenericMinMax(module) {
+		output.WriteString(cppFloatingMinMaxPrelude)
+	}
+	if constraints.numeric {
+		output.WriteString(cppNumericConstraintPrelude)
+	}
+	complexValues := moduleUsesType(module, isComplex)
+	if complexValues {
+		output.WriteString(cppComplexPrelude)
+	}
+	console := consoleUsage(module)
+	if len(console) != 0 {
+		output.WriteString("#include <cstdio>\n")
+	}
+	if console["console-write-values"] {
+		output.WriteString(cppConsoleValuesPrelude)
+	}
+	if console["console-read-byte"] {
+		output.WriteString(cppConsoleReadBytePrelude)
+	}
+	stringsUsed := moduleUsesStrings(module)
+	if stringsUsed {
+		output.WriteString(cppStringPrelude)
+		if console["console-write"] {
+			output.WriteString(cppConsolePrelude)
+		}
+		if console["console-read-line"] {
+			output.WriteString(cppConsoleReadLinePrelude)
+		}
+		output.WriteString(cppStringReplacePrelude)
+		textProcessing := moduleUsesTextProcessing(module)
+		utf8, utf8Split := textUTF8Usage(module)
+		if textProcessing || utf8Split {
+			output.WriteString(cppTextSplitPrelude)
+		}
+		if textProcessing {
+			output.WriteString(cppTextProcessingPrelude)
+		}
+		if moduleUsesTextTransforms(module) {
+			output.WriteString(cppTextTransformsPrelude)
+		}
+		if utf8 {
+			output.WriteString(cppTextUTF8Prelude)
+		}
+		if utf8Split {
+			output.WriteString(cppTextUTF8SplitPrelude)
+		}
+		if moduleUsesTextHex(module) {
+			output.WriteString(cppTextHexPrelude)
+		}
+		if moduleUsesTextBase64(module) {
+			output.WriteString(cppTextBase64Prelude)
+		}
+		if moduleUsesTextSizing(module) {
+			output.WriteString(cppTextSizingPrelude)
+		}
+		output.WriteString(cppStringIntegerPrelude)
+	}
+	output.WriteString(cppPointerWidthContract(module.PointerBits))
+	output.WriteString(cppDataModelContract(module.DataModel))
+	arrays := moduleUsesArrays(module)
+	if arrays {
+		output.WriteString(cppArrayPrelude)
+	}
+	if moduleUsesSequenceAccess(module) {
+		output.WriteString(cppSequenceAccessPrelude)
+	}
+	if moduleUsesSequenceSnapshots(module) {
+		output.WriteString(cppSequenceSnapshotPrelude)
+	}
+	if moduleUsesMaps(module) {
+		output.WriteString(cppMapPrelude)
+	}
+	dynamicArrays := moduleUsesDynamicArrays(module)
+	arrayRangeEdit := moduleUsesArrayRangeEdit(module)
+	if dynamicArrays || arrayRangeEdit {
+		output.WriteString(cppArrayRangeBoundsPrelude)
+	}
+	if arrayRangeEdit {
+		output.WriteString(cppArrayRangeEditPrelude)
+	}
+	if dynamicArrays {
+		output.WriteString(cppDynamicArrayPrelude)
+		output.WriteString(cppDynamicCollectionPrelude)
+	}
+	readAll := console["console-read-all-bytes"] || console["console-read-all-text"]
+	if console["console-read-bytes"] || readAll {
+		output.WriteString(cppConsoleFillBytesPrelude)
+	}
+	if console["console-read-bytes"] {
+		output.WriteString(cppConsoleReadBytesPrelude)
+	}
+	if readAll {
+		output.WriteString(cppConsoleReadAllPrelude)
+	}
+	if console["console-write-bytes"] {
+		output.WriteString(cppConsoleWriteBytesPrelude)
+	}
+	if dynamicArrays && moduleUsesArraySegments(module) {
+		output.WriteString(cppArraySegmentsPrelude)
+	}
+	if dynamicArrays && moduleUsesArraySets(module) {
+		output.WriteString("#include <unordered_set>\n")
+	}
+	adoptionTypes := module.kenbiBoxAdoptionTypes()
+	finallyTypes := module.kenbiBoxFinallyTypes()
+	escapeTypes := module.kenbiBoxEscapeTypes()
+	adoptsPayload := len(adoptionTypes) != 0 || len(finallyTypes) != 0 || len(escapeTypes) != 0
+	if module.Memory == MemoryHosted {
+		copyBoxes := module.HasKenbiBoxCopy()
+		allocateBoxes := module.HasKenbiBoxMem()
+		allocatorFamily := module.HasKenbiBoxAllocator()
+		freesBoxes := module.KenbiFreesCount() != 0
+		if allocatorFamily {
+			output.WriteString(cppKenbiBoxAllocator)
+		}
+		if freesBoxes {
+			output.WriteString(cppKenbiBoxFreeSink)
+		}
+		moves, owns := module.KenbiOwnershipContractCounts()
+		if moves != 0 || owns != 0 || copyBoxes || allocateBoxes || allocatorFamily || freesBoxes || module.HasKenbiBoxMove() || module.HasKenbiBoxRAII() || adoptsPayload {
+			output.WriteString("// @raii(kir_owned_scalar)\n")
+		}
+		output.WriteString(cppOwnedPrelude)
+		if copyBoxes {
+			output.WriteString(cppKenbiBoxCopy)
+		}
+		if allocateBoxes {
+			output.WriteString(cppKenbiBoxMem)
+		}
+		if allocatorFamily {
+			output.WriteString(cppKenbiBoxFamilyFactory)
+		}
+		if freesBoxes {
+			output.WriteString(cppKenbiBoxFreeMethod)
+		}
+		if adoptsPayload {
+			output.WriteString(cppKenbiBoxAdoptionFactory)
+		}
+		if copyBoxes || allocateBoxes || allocatorFamily || adoptsPayload {
+			output.WriteString(cppKenbiBoxAdoption)
+		}
+		if allocateBoxes {
+			output.WriteString(cppKenbiBoxMemPayload)
+		}
+		if copyBoxes {
+			output.WriteString(cppKenbiBoxCopyPayload)
+		}
+		output.WriteString("};\n\n")
+		if freesBoxes {
+			output.WriteString(cppKenbiBoxFreeGuard)
+		}
+	}
+	if moduleUsesType(module, isSharedHandle) {
+		output.WriteString(cppSharedBoxPrelude)
+	}
+	if len(recordTypes) != 0 || constraints.comparable {
+		for _, f := range module.Functions {
+			if f.Symbol == "kir_records" {
+				return nil, fmt.Errorf("function symbol collides with record namespace")
+			}
+		}
+		output.WriteString(emitCPPValueComparability(arrays, stringsUsed, complexValues))
+	}
+	if len(recordTypes) != 0 {
+		output.WriteString(emitCPPRecords(recordTypes))
+	}
+	headers := map[string]bool{}
+	for _, t := range nativeEnumTypes(module) {
+		header, _, _, _ := NativeEnumInfo(t)
+		headers[header] = true
+	}
+	if nativeHeaders := nativeObjectHeaders(module); len(nativeHeaders) != 0 {
+		output.WriteString(cppNativeObjectPrelude)
+		for _, header := range nativeHeaders {
+			if !headers[header] {
+				output.WriteString(headerCode(header))
+			}
+			headers[header] = true
+		}
+	}
+	if hasForeignPassingMode(module, "const-buffer") || hasForeignPassingMode(module, "string-buffer") || hasForeignSpanResult(module) || hasForeignOutBuffer(module) || hasForeignPointerResult(module) {
+		output.WriteString("#include <cstddef>\n")
+	}
+	if foreignTemplateUsesType(module, isArray) || nativeClassTemplateUsesType(module, isArray) {
+		output.WriteString("#include <array>\n")
+	}
+	if foreignTemplateUsesType(module, typeUsesStrings) || nativeClassTemplateUsesType(module, typeUsesStrings) {
+		output.WriteString("#include <string>\n")
+	}
+	if hasForeignPassingMode(module, "string-value") || hasForeignPassingMode(module, "array-value") || hasForeignRvalueArguments(module) || moduleUsesType(module, nativeStringArrayType) {
+		output.WriteString("#include <utility>\n")
+	}
+	if hasForeignPassingMode(module, "const-span") || hasForeignPassingMode(module, "const-span-fixed") || hasForeignPassingMode(module, "array-const-span") || hasForeignPassingMode(module, "array-const-span-fixed") || hasForeignSpanResult(module) || hasForeignInOutSpan(module) {
+		output.WriteString("#include <span>\n")
+	}
+	if hasForeignPassingMode(module, "string-view") || hasForeignPassingMode(module, "string-view-const-ref") || hasForeignViewResult(module) {
+		output.WriteString("#include <string_view>\n")
+	}
+	for _, function := range module.Functions {
+		if foreign := function.ForeignCPP; foreign != nil && !headers[foreign.Header] {
+			if foreign.LanguageLinkage == "c" {
+				output.WriteString("extern \"C\" {\n")
+			}
+			output.WriteString(headerCode(foreign.Header))
+			if foreign.LanguageLinkage == "c" {
+				output.WriteString("}\n")
+			}
+			headers[foreign.Header] = true
+		}
+	}
+	// All headers must be visible before enum operator checks. A later foreign
+	// header can introduce an ordinary global or ADL comparison overload.
+	output.WriteString(cppNativeEnumGuards(module))
+	output.WriteString(kenbichecks.TerminalMacroGuard)
+	for _, payload := range adoptionTypes {
+		output.WriteString(cppKenbiBoxAdoptionHelpers(payload))
+	}
+	for _, payload := range finallyTypes {
+		output.WriteString(cppKenbiBoxFinallyHelpers(payload))
+	}
+	for _, payload := range escapeTypes {
+		output.WriteString(cppKenbiBoxEscapeHelpers(payload))
+	}
+	if payloads := module.KenbiVariantPayloads(); len(payloads) != 0 {
+		output.WriteString(cppVariantCarrier)
+		for _, payload := range payloads {
+			output.WriteString(cppVariantProjection(Type(payload)))
+		}
+	}
+	if arenas := module.KenbiArrayArenas(); len(arenas) != 0 {
+		output.WriteString("#include <initializer_list>\n#include <new>\n")
+		for _, arena := range arenas {
+			output.WriteString(cppKenbiArrayArena(arena))
+		}
+	}
+	for _, function := range module.Functions {
+		header, err := cppFunctionHeader(cppInternalFunction(function))
+		if err != nil {
+			return nil, err
+		}
+		output.WriteString(header + ";\n")
+	}
+	output.WriteByte('\n')
+	hasParameterInvariants := slices.ContainsFunc(module.Functions, Function.hasParameterInvariants)
+	for _, function := range module.Functions {
+		header, _ := cppFunctionHeader(cppInternalFunction(function))
+		bindings := make(map[string]string, len(function.Parameters))
+		bindingTypes := make(map[string]Type, len(function.Parameters))
+		for index, parameter := range function.Parameters {
+			bindings[parameter.Name] = fmt.Sprintf("p%d", index)
+			bindingTypes[parameter.Name] = parameter.Type
+		}
+		if function.KenbiReview != "" {
+			output.WriteString("// @llm " + function.KenbiReview + "\n")
+		}
+		output.WriteString(cppOwnershipDefinition(function, header) + " {\n")
+		writeCPPBoxReleaseGuards(&output, function)
+		if function.ExportC && (function.ExportSymbol == "" || function.ExportSymbol == function.Symbol) {
+			for index, parameter := range function.Parameters {
+				if parameter.Type == TypeBool {
+					local := fmt.Sprintf("kir_bool_parameter_%d", index)
+					fmt.Fprintf(&output, "  [[maybe_unused]] bool %s = p%d != 0;\n", local, index)
+					bindings[parameter.Name] = local
+				}
+			}
+		}
+		if function.ForeignCPP != nil {
+			output.WriteString(cppForeignBody(function))
+			output.WriteString("}\n\n")
+			continue
+		}
+		localIndex := 0
+		var proof cppContractProof
+		if hasParameterInvariants {
+			proof = cppFunctionContractProof(function, functions)
+		}
+		statements := function.Body
+		if countKenbiCalls(statements) != 0 {
+			statements = cppCallTargetBody(statements, nil)
+		}
+		body, err := emitCPPStatements(function, statements, bindings, bindingTypes, functions, &localIndex, 1, foreignEffects, proof)
+		if err != nil {
+			return nil, err
+		}
+		output.WriteString(body)
+		output.WriteString("}\n\n")
+		if function.ExportC && function.ExportSymbol != "" && function.ExportSymbol != function.Symbol {
+			wrapper := function
+			wrapper.Symbol = function.ExportSymbol
+			wrapper.ExportSymbol = ""
+			header, err := cppFunctionHeader(wrapper)
+			if err != nil {
+				return nil, err
+			}
+			output.WriteString(header + " {\n  ")
+			if function.Result != TypeVoid {
+				output.WriteString("return ")
+			}
+			output.WriteString(function.Symbol + "(")
+			for index := range function.Parameters {
+				if index != 0 {
+					output.WriteString(", ")
+				}
+				fmt.Fprintf(&output, "p%d", index)
+			}
+			output.WriteString(");\n}\n\n")
+		}
+	}
+	return []byte(output.String()), nil
+}
+
+func cppFunctionHeader(function Function) (string, error) {
+	name := function.Symbol
+	if !isCIdentifier(name) {
+		return "", fmt.Errorf("KIR function export symbol %q is not a C++ identifier", name)
+	}
+	var output strings.Builder
+	writeCPPFunctionContracts(&output, function)
+	for index, parameter := range function.Parameters {
+		if isChannel(parameter.Type) || isSharedHandle(parameter.Type) || isTask(parameter.Type) {
+			fmt.Fprintf(&output, "// @borrows(p%d)\n", index)
+		}
+	}
+	if len(function.TypeParameters) != 0 {
+		output.WriteString("template <")
+		for index, parameter := range function.TypeParameters {
+			if index != 0 {
+				output.WriteString(", ")
+			}
+			if parameter.Constraint == "integer" {
+				output.WriteString("kir_integer " + parameter.Name)
+			} else if parameter.Constraint == "signedInteger" {
+				output.WriteString("kir_signed_integer " + parameter.Name)
+			} else if parameter.Constraint == "unsignedInteger" {
+				output.WriteString("kir_unsigned_integer " + parameter.Name)
+			} else if parameter.Constraint == "comparable" {
+				output.WriteString("kir_records::comparable " + parameter.Name)
+			} else if parameter.Constraint == "ordered" {
+				output.WriteString("kir_ordered " + parameter.Name)
+			} else if parameter.Constraint == "number" {
+				output.WriteString("kir_number " + parameter.Name)
+			} else if parameter.Constraint == "floating" {
+				output.WriteString("kir_floating " + parameter.Name)
+			} else {
+				output.WriteString("typename " + parameter.Name)
+			}
+		}
+		output.WriteString(">\n")
+	}
+	if function.ExportC {
+		output.WriteString("extern \"C\" ")
+	}
+	if function.MustUseResult {
+		output.WriteString("[[nodiscard]] ")
+	}
+	if !function.ExportC {
+		output.WriteString("[[maybe_unused]] static ")
+	}
+	resultType := cppType(function.Result)
+	if function.ExportC && function.Result == TypeBool {
+		resultType = "std::uint8_t"
+	}
+	output.WriteString(resultType + " " + name + "(")
+	for index, parameter := range function.Parameters {
+		if index != 0 {
+			output.WriteString(", ")
+		}
+		typ := cppParameterType(parameter)
+		if native, ok := cppNativeArgumentParameterType(function, index); ok {
+			typ = native
+		}
+		if function.ExportC && parameter.Type == TypeBool && parameter.Ownership == OwnershipValue {
+			typ = "std::uint8_t"
+		}
+		fmt.Fprintf(&output, "%s p%d [[maybe_unused]]", typ, index)
+	}
+	output.WriteString(")")
+	if !function.Throws {
+		output.WriteString(" noexcept")
+	}
+	return output.String(), nil
+}

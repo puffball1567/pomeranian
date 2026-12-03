@@ -1,0 +1,9 @@
+function result(): int64 {
+  const text = "Hello\0🐱"
+  const bytes = stringToBytes(text)
+  const restored = stringFromBytes(bytes)
+  let changed = bytes
+  changed = arrayWrite(changed, 0, uint8(42)).value
+  if (restored != text || arrayRead(bytes, 0).value != uint8(72)) { return -1 }
+  return int64(arrayRead(changed, 0).value)
+}

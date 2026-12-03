@@ -1,0 +1,34 @@
+import * as console from "std/console"
+import { readBytes, writeBytes, writeErrorBytes } from "std/console"
+
+type Packet = {ok: boolean, eof: boolean, value: Array<uint8>}
+type WriteResult = {ok: boolean, written: int64}
+
+function showWrite(value: WriteResult): void {
+  console.println((value.ok ? "1" : "0") + " " + formatInteger(value.written))
+}
+
+function showPacket(value: Packet): void {
+  console.println((value.ok ? "1" : "0") + (value.eof ? "1" : "0") + " " + formatInteger(len(value.value)))
+  showWrite(writeBytes(value.value))
+}
+
+function showPair(first: Packet, second: Packet): void {
+  showPacket(first)
+  showPacket(second)
+}
+
+function main(): void {
+  showPacket(readBytes(0))
+  showPacket(readBytes(-1))
+  const first = console.readByte()
+  console.println((first.ok ? "1" : "0") + (first.eof ? "1" : "0") + " " + formatInteger(first.value))
+  showPair(readBytes(2), console.readBytes(3))
+  const line = console.readLine()
+  console.println((line.ok ? "1" : "0") + (line.eof ? "1" : "0") + " " + line.value.encodeHex().value)
+  showPacket(readBytes(9000))
+  showPacket(readBytes(1000000))
+  showPacket(readBytes(2))
+  showPacket(console.readBytes(0))
+  showWrite(writeErrorBytes([0, 255, 10, 13]))
+}

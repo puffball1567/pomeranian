@@ -1,0 +1,8 @@
+import cpp { Create, Read, Write, Clone, Take } from "cell";
+
+function result(): int64 {
+  let first = Create(uint64(20));
+  Write(first, uint64(21));
+  const copy = Clone(first);
+  return int64(Read(first) + Take(copy));
+}

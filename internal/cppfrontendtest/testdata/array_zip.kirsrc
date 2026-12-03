@@ -1,0 +1,114 @@
+import cpp { Traceuint64 as Trace, Tracestring as TraceBytes } from "output";
+type Numbers = Array<int64>;
+type Flags = Array<boolean>;
+type Pairs = Array<[int64, boolean]>;
+type Split = {left: Numbers, right: Flags};
+
+function Flag(value: boolean): void { Trace(value ? uint64(1) : uint64(0)); }
+
+function Encode(values: Numbers): uint64 {
+  let code: uint64 = 1;
+  for (const value of values) { code = code * uint64(64) + uint64(value); }
+  return code;
+}
+function Bits(values: Flags): uint64 {
+  let bits: uint64 = 1;
+  for (const value of values) { bits = bits * uint64(2) + (value ? uint64(1) : uint64(0)); }
+  return bits;
+}
+
+function Report(pairs: Pairs): void {
+  Trace(uint64(pairs.length));
+  for (const [number, bit] of pairs) {
+    Trace(uint64(number));
+    Flag(bit);
+  }
+  const {left, right} = pairs.unzip();
+  Trace(Encode(left));
+  Trace(Bits(right));
+}
+
+function Exact<L extends comparable, R extends comparable>(left: Array<L>, right: Array<R>):
+    {ok: boolean, value: Array<[L, R]>} {
+  return left.zipExact(right);
+}
+
+function Matrix(): void {
+  let left: Numbers = [];
+  for (let m: int64 = 0; m <= 8; m += 1) {
+    let right: Flags = [];
+    for (let n: int64 = 0; n <= 8; n += 1) {
+      Report(left.zip(right));
+      const exact = Exact(left, right);
+      Flag(exact.ok);
+      Report(exact.value);
+      right = right.append(n % 2 == 0);
+    }
+    left = left.append(m + 1);
+  }
+}
+
+function Shapes(): void {
+  const left: [3]int64 = [13, 21, 34];
+  const right: Flags = [false, true, true, false];
+  Report(left["zip"](right));
+  const fixed: [2]boolean = [true, false];
+  const values: Numbers = [7, 10];
+  const full = arrayZipExact(values, fixed);
+  Flag(full.ok);
+  Report(full.value);
+  const positions: [2][int64, boolean] = [[11, true], [12, false]];
+  const columns = positions.unzip();
+  Trace(Encode(columns.left));
+  Trace(Bits(columns.right));
+  const empty: Pairs = arrayZip([], []);
+  Report(empty);
+  const emptyExact: {ok: boolean, value: Pairs} = arrayZipExact([], []);
+  Flag(emptyExact.ok);
+  Trace(uint64(emptyExact.value.length));
+  const blank: Split = arrayUnzip([]);
+  Trace(Encode(blank.left));
+  Trace(Bits(blank.right));
+}
+
+function OwningValues(): void {
+  const binary = "key\0\xff-01234567890123456789";
+  const words: Array<string> = [binary, "balanced", "ignored"];
+  const rows: [2]Numbers = [[1, 2], [3, 4]];
+  const paired = words.zip(rows);
+  const split = arrayUnzip(paired);
+  const changed = split.right.atOr(0, []).write(0, 42).value;
+  TraceBytes(split.left.atOr(0, ""));
+  TraceBytes(words.atOr(2, ""));
+  Trace(Encode(changed));
+  Trace(Encode(rows[0]));
+  Trace(Encode(paired.unzip().right.atOr(0, [])));
+
+  const keys: [2]string = [binary, "short"];
+  const counts: Numbers = [7, 9];
+  const dict = mapFromPairs(keys.zip(counts));
+  const parts = dict.pairs().unzip();
+  const again = mapFromPairs(parts.left.zip(parts.right));
+  Trace(uint64(again.get(binary).value));
+  Trace(uint64(again.get("short").value));
+}
+
+function Left(): Numbers { Trace(70); return [1, 2, 3]; }
+function Right(): Flags { Trace(80); return [true, false]; }
+function Effects(): void {
+  const wrong = Left().zipExact(Right());
+  Flag(wrong.ok);
+  Report(wrong.value);
+  const parts = Left().zip(Right()).unzip();
+  Trace(Encode(parts.left));
+  Trace(Bits(parts.right));
+  Left().zip(Right()).unzip();
+}
+
+function result(): int64 {
+  Matrix();
+  Shapes();
+  OwningValues();
+  Effects();
+  return 42;
+}

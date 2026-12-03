@@ -1,0 +1,22 @@
+alias Row = { value: int64, selected: boolean };
+alias Props = { rows: [2]Row };
+
+function Index(): uint32 { return 1; }
+
+const Card = (props: Props): Props => {
+  props.rows[Index()].value += props.rows[0].value;
+  props.rows[Index()].selected = true;
+  return props;
+};
+
+const App = (): int64 => {
+  const input: Props = { rows: [
+    { value: 20, selected: false },
+    { value: 22, selected: false }
+  ] };
+  const output = Card(input);
+  if (output.rows[1].selected && input.rows[1].value == 22) {
+    return output.rows[1].value;
+  }
+  return 0;
+};

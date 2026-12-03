@@ -1,0 +1,99 @@
+{
+  "version": 1,
+  "libraries": [
+    {
+      "name": "parcel",
+      "functions": [
+        {
+          "name": "Make",
+          "parameters": [
+            {
+              "name": "input",
+              "type": "u64"
+            }
+          ],
+          "result": "cpp-owned:{\"header\":\"parcel.hpp\",\"symbol\":\"example::Parcel\"}",
+          "contract": {
+            "header": "parcel.hpp",
+            "symbol": "example::make",
+            "objectOperation": "factory",
+            "effects": "stateful",
+            "noThrow": true,
+            "noEscape": true,
+            "safety": "trusted",
+            "trustReason": "Reviewed owned payload transfer and non-retaining synchronous native calls."
+          }
+        },
+        {
+          "name": "Take",
+          "parameters": [
+            {
+              "name": "input",
+              "type": "cpp-owned:{\"header\":\"parcel.hpp\",\"symbol\":\"example::Parcel\"}"
+            }
+          ],
+          "result": "u64",
+          "contract": {
+            "header": "parcel.hpp",
+            "symbol": "example::take_value",
+            "objectOperation": "function",
+            "effects": "stateful",
+            "noThrow": true,
+            "noEscape": true,
+            "safety": "trusted",
+            "trustReason": "Reviewed owned payload transfer and non-retaining synchronous native calls.",
+            "parameterPassing": [
+              "value"
+            ]
+          }
+        },
+        {
+          "name": "TakeRvalue",
+          "parameters": [
+            {
+              "name": "input",
+              "type": "cpp-owned:{\"header\":\"parcel.hpp\",\"symbol\":\"example::Parcel\"}"
+            }
+          ],
+          "result": "u64",
+          "contract": {
+            "header": "parcel.hpp",
+            "symbol": "example::take_rvalue",
+            "objectOperation": "function",
+            "effects": "stateful",
+            "noThrow": true,
+            "noEscape": true,
+            "safety": "trusted",
+            "trustReason": "Reviewed owned payload transfer and non-retaining synchronous native calls.",
+            "parameterPassing": [
+              "rvalue-ref"
+            ]
+          }
+        },
+        {
+          "name": "TakeConst",
+          "parameters": [
+            {
+              "name": "input",
+              "type": "cpp-owned:{\"header\":\"parcel.hpp\",\"symbol\":\"example::Parcel\"}"
+            }
+          ],
+          "result": "u64",
+          "contract": {
+            "header": "parcel.hpp",
+            "symbol": "example::take_const",
+            "objectOperation": "function",
+            "effects": "stateful",
+            "noThrow": true,
+            "noEscape": true,
+            "safety": "trusted",
+            "trustReason": "Reviewed owned payload transfer and non-retaining synchronous native calls.",
+            "parameterPassing": [
+              "const-rvalue-ref"
+            ]
+          }
+        }
+      ]
+    }
+  ]
+}

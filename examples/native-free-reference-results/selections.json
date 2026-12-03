@@ -1,0 +1,499 @@
+{
+  "version": 1,
+  "library": "references",
+  "header": "api.hpp",
+  "functions": [
+    {
+      "name": "Create",
+      "symbol": "free_ref_results::Number::Number",
+      "trustReason": "Reviewed synchronous scalar/enum reference copy; referents remain valid until the adapter has copied and native owners release automatically.",
+      "noEscape": true
+    },
+    {
+      "name": "Reset",
+      "symbol": "free_ref_results::reset",
+      "trustReason": "Reviewed synchronous scalar/enum reference copy; referents remain valid until the adapter has copied and native owners release automatically."
+    },
+    {
+      "name": "Live",
+      "symbol": "free_ref_results::live_count",
+      "trustReason": "Reviewed synchronous scalar/enum reference copy; referents remain valid until the adapter has copied and native owners release automatically."
+    },
+    {
+      "name": "Created",
+      "symbol": "free_ref_results::created_count",
+      "trustReason": "Reviewed synchronous scalar/enum reference copy; referents remain valid until the adapter has copied and native owners release automatically."
+    },
+    {
+      "name": "Released",
+      "symbol": "free_ref_results::released_count",
+      "trustReason": "Reviewed synchronous scalar/enum reference copy; referents remain valid until the adapter has copied and native owners release automatically."
+    },
+    {
+      "name": "ReadBool",
+      "symbol": "free_ref_results::read_boolean",
+      "trustReason": "Reviewed synchronous scalar/enum reference copy; referents remain valid until the adapter has copied and native owners release automatically.",
+      "noEscape": true,
+      "resultPassing": "const-ref-copy",
+      "resultLifetime": "until-copy"
+    },
+    {
+      "name": "RefBool",
+      "symbol": "free_ref_results::ref_boolean",
+      "trustReason": "Reviewed synchronous scalar/enum reference copy; referents remain valid until the adapter has copied and native owners release automatically.",
+      "noEscape": true,
+      "resultPassing": "ref-copy",
+      "resultLifetime": "until-copy"
+    },
+    {
+      "name": "TakeBool",
+      "symbol": "free_ref_results::take_boolean",
+      "trustReason": "Reviewed synchronous scalar/enum reference copy; referents remain valid until the adapter has copied and native owners release automatically.",
+      "noEscape": true,
+      "resultPassing": "rvalue-ref-copy",
+      "resultLifetime": "until-copy"
+    },
+    {
+      "name": "InspectBool",
+      "symbol": "free_ref_results::inspect_boolean",
+      "trustReason": "Reviewed synchronous scalar/enum reference copy; referents remain valid until the adapter has copied and native owners release automatically.",
+      "noEscape": true,
+      "resultPassing": "const-rvalue-ref-copy",
+      "resultLifetime": "until-copy"
+    },
+    {
+      "name": "ReadI8",
+      "symbol": "free_ref_results::read_i8",
+      "trustReason": "Reviewed synchronous scalar/enum reference copy; referents remain valid until the adapter has copied and native owners release automatically.",
+      "noEscape": true,
+      "resultPassing": "const-ref-copy",
+      "resultLifetime": "until-copy"
+    },
+    {
+      "name": "RefI8",
+      "symbol": "free_ref_results::ref_i8",
+      "trustReason": "Reviewed synchronous scalar/enum reference copy; referents remain valid until the adapter has copied and native owners release automatically.",
+      "noEscape": true,
+      "resultPassing": "ref-copy",
+      "resultLifetime": "until-copy"
+    },
+    {
+      "name": "TakeI8",
+      "symbol": "free_ref_results::take_i8",
+      "trustReason": "Reviewed synchronous scalar/enum reference copy; referents remain valid until the adapter has copied and native owners release automatically.",
+      "noEscape": true,
+      "resultPassing": "rvalue-ref-copy",
+      "resultLifetime": "until-copy"
+    },
+    {
+      "name": "InspectI8",
+      "symbol": "free_ref_results::inspect_i8",
+      "trustReason": "Reviewed synchronous scalar/enum reference copy; referents remain valid until the adapter has copied and native owners release automatically.",
+      "noEscape": true,
+      "resultPassing": "const-rvalue-ref-copy",
+      "resultLifetime": "until-copy"
+    },
+    {
+      "name": "ReadU8",
+      "symbol": "free_ref_results::read_u8",
+      "trustReason": "Reviewed synchronous scalar/enum reference copy; referents remain valid until the adapter has copied and native owners release automatically.",
+      "noEscape": true,
+      "resultPassing": "const-ref-copy",
+      "resultLifetime": "until-copy"
+    },
+    {
+      "name": "RefU8",
+      "symbol": "free_ref_results::ref_u8",
+      "trustReason": "Reviewed synchronous scalar/enum reference copy; referents remain valid until the adapter has copied and native owners release automatically.",
+      "noEscape": true,
+      "resultPassing": "ref-copy",
+      "resultLifetime": "until-copy"
+    },
+    {
+      "name": "TakeU8",
+      "symbol": "free_ref_results::take_u8",
+      "trustReason": "Reviewed synchronous scalar/enum reference copy; referents remain valid until the adapter has copied and native owners release automatically.",
+      "noEscape": true,
+      "resultPassing": "rvalue-ref-copy",
+      "resultLifetime": "until-copy"
+    },
+    {
+      "name": "InspectU8",
+      "symbol": "free_ref_results::inspect_u8",
+      "trustReason": "Reviewed synchronous scalar/enum reference copy; referents remain valid until the adapter has copied and native owners release automatically.",
+      "noEscape": true,
+      "resultPassing": "const-rvalue-ref-copy",
+      "resultLifetime": "until-copy"
+    },
+    {
+      "name": "ReadI16",
+      "symbol": "free_ref_results::read_i16",
+      "trustReason": "Reviewed synchronous scalar/enum reference copy; referents remain valid until the adapter has copied and native owners release automatically.",
+      "noEscape": true,
+      "resultPassing": "const-ref-copy",
+      "resultLifetime": "until-copy"
+    },
+    {
+      "name": "RefI16",
+      "symbol": "free_ref_results::ref_i16",
+      "trustReason": "Reviewed synchronous scalar/enum reference copy; referents remain valid until the adapter has copied and native owners release automatically.",
+      "noEscape": true,
+      "resultPassing": "ref-copy",
+      "resultLifetime": "until-copy"
+    },
+    {
+      "name": "TakeI16",
+      "symbol": "free_ref_results::take_i16",
+      "trustReason": "Reviewed synchronous scalar/enum reference copy; referents remain valid until the adapter has copied and native owners release automatically.",
+      "noEscape": true,
+      "resultPassing": "rvalue-ref-copy",
+      "resultLifetime": "until-copy"
+    },
+    {
+      "name": "InspectI16",
+      "symbol": "free_ref_results::inspect_i16",
+      "trustReason": "Reviewed synchronous scalar/enum reference copy; referents remain valid until the adapter has copied and native owners release automatically.",
+      "noEscape": true,
+      "resultPassing": "const-rvalue-ref-copy",
+      "resultLifetime": "until-copy"
+    },
+    {
+      "name": "ReadU16",
+      "symbol": "free_ref_results::read_u16",
+      "trustReason": "Reviewed synchronous scalar/enum reference copy; referents remain valid until the adapter has copied and native owners release automatically.",
+      "noEscape": true,
+      "resultPassing": "const-ref-copy",
+      "resultLifetime": "until-copy"
+    },
+    {
+      "name": "RefU16",
+      "symbol": "free_ref_results::ref_u16",
+      "trustReason": "Reviewed synchronous scalar/enum reference copy; referents remain valid until the adapter has copied and native owners release automatically.",
+      "noEscape": true,
+      "resultPassing": "ref-copy",
+      "resultLifetime": "until-copy"
+    },
+    {
+      "name": "TakeU16",
+      "symbol": "free_ref_results::take_u16",
+      "trustReason": "Reviewed synchronous scalar/enum reference copy; referents remain valid until the adapter has copied and native owners release automatically.",
+      "noEscape": true,
+      "resultPassing": "rvalue-ref-copy",
+      "resultLifetime": "until-copy"
+    },
+    {
+      "name": "InspectU16",
+      "symbol": "free_ref_results::inspect_u16",
+      "trustReason": "Reviewed synchronous scalar/enum reference copy; referents remain valid until the adapter has copied and native owners release automatically.",
+      "noEscape": true,
+      "resultPassing": "const-rvalue-ref-copy",
+      "resultLifetime": "until-copy"
+    },
+    {
+      "name": "ReadI32",
+      "symbol": "free_ref_results::read_i32",
+      "trustReason": "Reviewed synchronous scalar/enum reference copy; referents remain valid until the adapter has copied and native owners release automatically.",
+      "noEscape": true,
+      "resultPassing": "const-ref-copy",
+      "resultLifetime": "until-copy"
+    },
+    {
+      "name": "RefI32",
+      "symbol": "free_ref_results::ref_i32",
+      "trustReason": "Reviewed synchronous scalar/enum reference copy; referents remain valid until the adapter has copied and native owners release automatically.",
+      "noEscape": true,
+      "resultPassing": "ref-copy",
+      "resultLifetime": "until-copy"
+    },
+    {
+      "name": "TakeI32",
+      "symbol": "free_ref_results::take_i32",
+      "trustReason": "Reviewed synchronous scalar/enum reference copy; referents remain valid until the adapter has copied and native owners release automatically.",
+      "noEscape": true,
+      "resultPassing": "rvalue-ref-copy",
+      "resultLifetime": "until-copy"
+    },
+    {
+      "name": "InspectI32",
+      "symbol": "free_ref_results::inspect_i32",
+      "trustReason": "Reviewed synchronous scalar/enum reference copy; referents remain valid until the adapter has copied and native owners release automatically.",
+      "noEscape": true,
+      "resultPassing": "const-rvalue-ref-copy",
+      "resultLifetime": "until-copy"
+    },
+    {
+      "name": "ReadU32",
+      "symbol": "free_ref_results::read_u32",
+      "trustReason": "Reviewed synchronous scalar/enum reference copy; referents remain valid until the adapter has copied and native owners release automatically.",
+      "noEscape": true,
+      "resultPassing": "const-ref-copy",
+      "resultLifetime": "until-copy"
+    },
+    {
+      "name": "RefU32",
+      "symbol": "free_ref_results::ref_u32",
+      "trustReason": "Reviewed synchronous scalar/enum reference copy; referents remain valid until the adapter has copied and native owners release automatically.",
+      "noEscape": true,
+      "resultPassing": "ref-copy",
+      "resultLifetime": "until-copy"
+    },
+    {
+      "name": "TakeU32",
+      "symbol": "free_ref_results::take_u32",
+      "trustReason": "Reviewed synchronous scalar/enum reference copy; referents remain valid until the adapter has copied and native owners release automatically.",
+      "noEscape": true,
+      "resultPassing": "rvalue-ref-copy",
+      "resultLifetime": "until-copy"
+    },
+    {
+      "name": "InspectU32",
+      "symbol": "free_ref_results::inspect_u32",
+      "trustReason": "Reviewed synchronous scalar/enum reference copy; referents remain valid until the adapter has copied and native owners release automatically.",
+      "noEscape": true,
+      "resultPassing": "const-rvalue-ref-copy",
+      "resultLifetime": "until-copy"
+    },
+    {
+      "name": "ReadI64",
+      "symbol": "free_ref_results::read_i64",
+      "trustReason": "Reviewed synchronous scalar/enum reference copy; referents remain valid until the adapter has copied and native owners release automatically.",
+      "noEscape": true,
+      "resultPassing": "const-ref-copy",
+      "resultLifetime": "until-copy"
+    },
+    {
+      "name": "RefI64",
+      "symbol": "free_ref_results::ref_i64",
+      "trustReason": "Reviewed synchronous scalar/enum reference copy; referents remain valid until the adapter has copied and native owners release automatically.",
+      "noEscape": true,
+      "resultPassing": "ref-copy",
+      "resultLifetime": "until-copy"
+    },
+    {
+      "name": "TakeI64",
+      "symbol": "free_ref_results::take_i64",
+      "trustReason": "Reviewed synchronous scalar/enum reference copy; referents remain valid until the adapter has copied and native owners release automatically.",
+      "noEscape": true,
+      "resultPassing": "rvalue-ref-copy",
+      "resultLifetime": "until-copy"
+    },
+    {
+      "name": "InspectI64",
+      "symbol": "free_ref_results::inspect_i64",
+      "trustReason": "Reviewed synchronous scalar/enum reference copy; referents remain valid until the adapter has copied and native owners release automatically.",
+      "noEscape": true,
+      "resultPassing": "const-rvalue-ref-copy",
+      "resultLifetime": "until-copy"
+    },
+    {
+      "name": "ReadU64",
+      "symbol": "free_ref_results::read_u64",
+      "trustReason": "Reviewed synchronous scalar/enum reference copy; referents remain valid until the adapter has copied and native owners release automatically.",
+      "noEscape": true,
+      "resultPassing": "const-ref-copy",
+      "resultLifetime": "until-copy"
+    },
+    {
+      "name": "RefU64",
+      "symbol": "free_ref_results::ref_u64",
+      "trustReason": "Reviewed synchronous scalar/enum reference copy; referents remain valid until the adapter has copied and native owners release automatically.",
+      "noEscape": true,
+      "resultPassing": "ref-copy",
+      "resultLifetime": "until-copy"
+    },
+    {
+      "name": "TakeU64",
+      "symbol": "free_ref_results::take_u64",
+      "trustReason": "Reviewed synchronous scalar/enum reference copy; referents remain valid until the adapter has copied and native owners release automatically.",
+      "noEscape": true,
+      "resultPassing": "rvalue-ref-copy",
+      "resultLifetime": "until-copy"
+    },
+    {
+      "name": "InspectU64",
+      "symbol": "free_ref_results::inspect_u64",
+      "trustReason": "Reviewed synchronous scalar/enum reference copy; referents remain valid until the adapter has copied and native owners release automatically.",
+      "noEscape": true,
+      "resultPassing": "const-rvalue-ref-copy",
+      "resultLifetime": "until-copy"
+    },
+    {
+      "name": "ReadF32",
+      "symbol": "free_ref_results::read_f32",
+      "trustReason": "Reviewed synchronous scalar/enum reference copy; referents remain valid until the adapter has copied and native owners release automatically.",
+      "noEscape": true,
+      "resultPassing": "const-ref-copy",
+      "resultLifetime": "until-copy"
+    },
+    {
+      "name": "RefF32",
+      "symbol": "free_ref_results::ref_f32",
+      "trustReason": "Reviewed synchronous scalar/enum reference copy; referents remain valid until the adapter has copied and native owners release automatically.",
+      "noEscape": true,
+      "resultPassing": "ref-copy",
+      "resultLifetime": "until-copy"
+    },
+    {
+      "name": "TakeF32",
+      "symbol": "free_ref_results::take_f32",
+      "trustReason": "Reviewed synchronous scalar/enum reference copy; referents remain valid until the adapter has copied and native owners release automatically.",
+      "noEscape": true,
+      "resultPassing": "rvalue-ref-copy",
+      "resultLifetime": "until-copy"
+    },
+    {
+      "name": "InspectF32",
+      "symbol": "free_ref_results::inspect_f32",
+      "trustReason": "Reviewed synchronous scalar/enum reference copy; referents remain valid until the adapter has copied and native owners release automatically.",
+      "noEscape": true,
+      "resultPassing": "const-rvalue-ref-copy",
+      "resultLifetime": "until-copy"
+    },
+    {
+      "name": "ReadF64",
+      "symbol": "free_ref_results::read_f64",
+      "trustReason": "Reviewed synchronous scalar/enum reference copy; referents remain valid until the adapter has copied and native owners release automatically.",
+      "noEscape": true,
+      "resultPassing": "const-ref-copy",
+      "resultLifetime": "until-copy"
+    },
+    {
+      "name": "RefF64",
+      "symbol": "free_ref_results::ref_f64",
+      "trustReason": "Reviewed synchronous scalar/enum reference copy; referents remain valid until the adapter has copied and native owners release automatically.",
+      "noEscape": true,
+      "resultPassing": "ref-copy",
+      "resultLifetime": "until-copy"
+    },
+    {
+      "name": "TakeF64",
+      "symbol": "free_ref_results::take_f64",
+      "trustReason": "Reviewed synchronous scalar/enum reference copy; referents remain valid until the adapter has copied and native owners release automatically.",
+      "noEscape": true,
+      "resultPassing": "rvalue-ref-copy",
+      "resultLifetime": "until-copy"
+    },
+    {
+      "name": "InspectF64",
+      "symbol": "free_ref_results::inspect_f64",
+      "trustReason": "Reviewed synchronous scalar/enum reference copy; referents remain valid until the adapter has copied and native owners release automatically.",
+      "noEscape": true,
+      "resultPassing": "const-rvalue-ref-copy",
+      "resultLifetime": "until-copy"
+    },
+    {
+      "name": "ReadMode",
+      "symbol": "free_ref_results::read_mode",
+      "trustReason": "Reviewed synchronous scalar/enum reference copy; referents remain valid until the adapter has copied and native owners release automatically.",
+      "noEscape": true,
+      "resultPassing": "const-ref-copy",
+      "resultLifetime": "until-copy"
+    },
+    {
+      "name": "RefMode",
+      "symbol": "free_ref_results::ref_mode",
+      "trustReason": "Reviewed synchronous scalar/enum reference copy; referents remain valid until the adapter has copied and native owners release automatically.",
+      "noEscape": true,
+      "resultPassing": "ref-copy",
+      "resultLifetime": "until-copy"
+    },
+    {
+      "name": "TakeMode",
+      "symbol": "free_ref_results::take_mode",
+      "trustReason": "Reviewed synchronous scalar/enum reference copy; referents remain valid until the adapter has copied and native owners release automatically.",
+      "noEscape": true,
+      "resultPassing": "rvalue-ref-copy",
+      "resultLifetime": "until-copy"
+    },
+    {
+      "name": "InspectMode",
+      "symbol": "free_ref_results::inspect_mode",
+      "trustReason": "Reviewed synchronous scalar/enum reference copy; referents remain valid until the adapter has copied and native owners release automatically.",
+      "noEscape": true,
+      "resultPassing": "const-rvalue-ref-copy",
+      "resultLifetime": "until-copy"
+    },
+    {
+      "name": "Bump",
+      "symbol": "free_ref_results::bump",
+      "trustReason": "Reviewed synchronous scalar/enum reference copy; referents remain valid until the adapter has copied and native owners release automatically.",
+      "noEscape": true,
+      "resultPassing": "ref-copy",
+      "resultLifetime": "until-copy"
+    },
+    {
+      "name": "Stable",
+      "symbol": "free_ref_results::stable",
+      "trustReason": "Reviewed synchronous scalar/enum reference copy; referents remain valid until the adapter has copied and native owners release automatically.",
+      "noEscape": true,
+      "resultPassing": "const-ref-copy",
+      "resultLifetime": "until-copy"
+    },
+    {
+      "name": "Choose",
+      "symbol": "free_ref_results::choose",
+      "trustReason": "Reviewed synchronous scalar/enum reference copy; referents remain valid until the adapter has copied and native owners release automatically.",
+      "noEscape": true,
+      "resultPassing": "const-ref-copy",
+      "resultLifetime": "until-copy",
+      "signature": {
+        "parameters": [
+          "cpp-owned:{\"header\":\"api.hpp\",\"symbol\":\"free_ref_results::Number\"}",
+          "cpp-owned:{\"header\":\"api.hpp\",\"symbol\":\"free_ref_results::Number\"}",
+          "bool"
+        ],
+        "parameterPassing": [
+          "const-ref",
+          "const-ref",
+          "value"
+        ],
+        "result": "u64"
+      }
+    },
+    {
+      "name": "ChooseMut",
+      "symbol": "free_ref_results::choose",
+      "trustReason": "Reviewed synchronous scalar/enum reference copy; referents remain valid until the adapter has copied and native owners release automatically.",
+      "noEscape": true,
+      "resultPassing": "ref-copy",
+      "resultLifetime": "until-copy",
+      "signature": {
+        "parameters": [
+          "cpp-owned:{\"header\":\"api.hpp\",\"symbol\":\"free_ref_results::Number\"}",
+          "cpp-owned:{\"header\":\"api.hpp\",\"symbol\":\"free_ref_results::Number\"}",
+          "bool"
+        ],
+        "parameterPassing": [
+          "ref",
+          "ref",
+          "value"
+        ],
+        "result": "u64"
+      }
+    },
+    {
+      "name": "Pick",
+      "symbol": "free_ref_results::pick",
+      "trustReason": "Reviewed synchronous scalar/enum reference copy; referents remain valid until the adapter has copied and native owners release automatically.",
+      "noEscape": true,
+      "resultPassing": "rvalue-ref-copy",
+      "resultLifetime": "until-copy"
+    },
+    {
+      "name": "StaticRead",
+      "symbol": "free_ref_results::Operations::read",
+      "trustReason": "Reviewed synchronous scalar/enum reference copy; referents remain valid until the adapter has copied and native owners release automatically.",
+      "noEscape": true,
+      "resultPassing": "const-ref-copy",
+      "resultLifetime": "until-copy"
+    },
+    {
+      "name": "StaticTake",
+      "symbol": "free_ref_results::Operations::take",
+      "trustReason": "Reviewed synchronous scalar/enum reference copy; referents remain valid until the adapter has copied and native owners release automatically.",
+      "noEscape": true,
+      "resultPassing": "rvalue-ref-copy",
+      "resultLifetime": "until-copy"
+    }
+  ]
+}

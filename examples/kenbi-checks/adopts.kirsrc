@@ -1,0 +1,24 @@
+function next(counter: Box<int64>): int64 {
+  const value = boxRead(counter) + 1
+  boxWrite(counter, value)
+  return value
+}
+
+function result(): int64 {
+  let scores: Array<Box<int64>> = []
+  let labels: Array<Box<string>> = []
+  let counter = box(19)
+  // @adopts
+  const inserted = scores.push(box(next(counter)))
+  {
+    // @adopts
+    labels.push(box("a label whose storage exceeds the small-string buffer"))
+    // @adopts
+    scores.push(box(next(counter)))
+  }
+  const plain = scores.push(box(1))
+  const last = scores.pop()
+  return inserted && plain && last.ok && boxRead(counter) == 21
+    && labels.read(0).value == "a label whose storage exceeds the small-string buffer"
+    ? scores.read(0).value + scores.read(1).value + last.value : 0
+}

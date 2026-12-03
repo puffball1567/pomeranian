@@ -1,0 +1,13 @@
+import { clamp, inRange } from "std/numeric"
+
+function lower<T extends ordered>(left: T, right: T = left): T {
+  return left <= right ? left : right
+}
+
+function result(): int64 {
+  const bounded = clamp(float32(50.0), float32(0.0), float32(42.0))
+  const label = lower("safe", "value")
+  return bounded == float32(42.0)
+    && inRange(bounded, float32(0.0), float32(42.0)) && label == "safe"
+    ? 42 : 0
+}

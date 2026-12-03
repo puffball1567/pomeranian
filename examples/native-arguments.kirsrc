@@ -1,0 +1,9 @@
+import cpp { Create, Read, Add } from "counter";
+type Counter = CppObject<"native_counter.hpp", "native_fixture::Counter">;
+function Updated(counter: Counter, amount: int64): int64 {
+  Add(counter, amount);
+  return Read(counter);
+}
+function result(): int64 {
+  return Updated(Create(40), 2);
+}

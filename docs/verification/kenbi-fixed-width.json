@@ -1,0 +1,188 @@
+{
+  "schemaVersion": 1,
+  "sourceFiles": {
+    "examples/kenbi-checks/fixed-width-contracts.kirsrc": "426d88f0da10474f6b44d53b8cb44ddb6f7be3d0f6bcaecc3aa242c6503c995e",
+    "examples/kenbi-checks/fixed-width-contracts-reference.cpp": "ce82fbf97ae62504064f088cfb51ed46db2b54b772cd2ad028a35cad56f6860e",
+    "scripts/verify-kenbi-fixed-width.py": "9bf97ee81d672f96b6e6cdc2b11117c099930ca9ab7cc1cb36408917504bb013",
+    "scripts/verify-kenbi-contracts.py": "733fa523e4a7565dc62a46f17e3fefeb27f416af183379bde07fc3b847153610",
+    "scripts/verify-bootstrap.py": "9a075aa4e77e335b93d84e23d57d25c29b6e9b11cf99ee7abde7024997c399e2"
+  },
+  "toolSHA256": {
+    "pomec": "7a60f98e44c3eb1be558b2fe5a843cad858d8d8a503bddc42ce0d53e2a841b63",
+    "frontend": "b909d5707c73bea9422fa670992d176473a613b367690f4edd37d6624e46287b",
+    "kenbi": "10efaa694749ed17e578e25b9fbc215aef9357bcea85499755dde1fc4d29df3e",
+    "cxx": "31925065812631303cf9af9a30b2f56427d2102667a87a9fb4ba03a306104589"
+  },
+  "kenbiVersion": "kenbi 0.1.3 (Ubuntu clang version 14.0.0-1ubuntu1.1)",
+  "contractTypes": [
+    "i16",
+    "i32",
+    "i8",
+    "u16",
+    "u32",
+    "u8"
+  ],
+  "scope": {
+    "functions": 28,
+    "modeled": 0,
+    "verified": 0,
+    "axes": [
+      "ownership",
+      "bounds",
+      "initialisation"
+    ]
+  },
+  "referenceScope": {
+    "functions": 2,
+    "modeled": 0,
+    "verified": 0,
+    "axes": [
+      "ownership",
+      "bounds",
+      "initialisation"
+    ]
+  },
+  "stdout": "42\n",
+  "memory": [
+    {
+      "mode": "asan-O0",
+      "stdout": "42\n",
+      "exit": 0
+    },
+    {
+      "mode": "asan-O2",
+      "stdout": "42\n",
+      "exit": 0
+    },
+    {
+      "mode": "valgrind-O0",
+      "stdout": "42\n",
+      "exit": 0,
+      "memory": [
+        "in use at exit: 0 bytes in 0 blocks",
+        "total heap usage: 2 allocs, 2 frees, 76,800 bytes allocated",
+        "ERROR SUMMARY: 0 errors from 0 contexts (suppressed: 0 from 0)"
+      ]
+    },
+    {
+      "mode": "valgrind-O2",
+      "stdout": "42\n",
+      "exit": 0,
+      "memory": [
+        "in use at exit: 0 bytes in 0 blocks",
+        "total heap usage: 2 allocs, 2 frees, 76,800 bytes allocated",
+        "ERROR SUMMARY: 0 errors from 0 contexts (suppressed: 0 from 0)"
+      ]
+    },
+    {
+      "mode": "lsan-O2",
+      "status": "skipped",
+      "reason": "LeakSanitizer blocked by ptrace"
+    }
+  ],
+  "frontendMemcheck": {
+    "exit": 0,
+    "memory": [
+      "in use at exit: 0 bytes in 0 blocks",
+      "ERROR SUMMARY: 0 errors from 0 contexts (suppressed: 0 from 0)"
+    ]
+  },
+  "rejections": [
+    {
+      "case": "below-int8-range",
+      "diagnostic": "outside i8",
+      "commands": [
+        "emit",
+        "run"
+      ]
+    },
+    {
+      "case": "negative-unsigned-bound",
+      "diagnostic": "outside u8",
+      "commands": [
+        "emit",
+        "run"
+      ]
+    },
+    {
+      "case": "above-uint32-range",
+      "diagnostic": "outside u32",
+      "commands": [
+        "emit",
+        "run"
+      ]
+    },
+    {
+      "case": "uint64-contract",
+      "diagnostic": "supported by-value fixed-width integer",
+      "commands": [
+        "emit",
+        "run"
+      ]
+    },
+    {
+      "case": "mixed-integer-types",
+      "diagnostic": "same integer type",
+      "commands": [
+        "emit",
+        "run"
+      ]
+    },
+    {
+      "case": "below-int8-minimum",
+      "diagnostic": "INVARIANT_NOT_MAINTAINED",
+      "commands": [
+        "emit",
+        "run"
+      ]
+    },
+    {
+      "case": "below-uint32-minimum",
+      "diagnostic": "INVARIANT_NOT_MAINTAINED",
+      "commands": [
+        "emit",
+        "run"
+      ]
+    },
+    {
+      "case": "strict-uint16-equality",
+      "diagnostic": "INVARIANT_NOT_MAINTAINED",
+      "commands": [
+        "emit",
+        "run"
+      ]
+    },
+    {
+      "case": "bad-int8-assignment",
+      "diagnostic": "INVARIANT_NOT_MAINTAINED",
+      "commands": [
+        "emit",
+        "run"
+      ]
+    },
+    {
+      "case": "stale-parameter",
+      "diagnostic": "INVARIANT_NOT_MAINTAINED",
+      "commands": [
+        "emit",
+        "run"
+      ]
+    },
+    {
+      "case": "stale-local",
+      "diagnostic": "INVARIANT_NOT_MAINTAINED",
+      "commands": [
+        "emit",
+        "run"
+      ]
+    },
+    {
+      "case": "direct-field-proof",
+      "diagnostic": "requires a fitting integer literal or a guarded binding",
+      "commands": [
+        "emit",
+        "run"
+      ]
+    }
+  ]
+}

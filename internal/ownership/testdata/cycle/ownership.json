@@ -1,0 +1,17 @@
+{
+  "version": 1,
+  "profile": "P1",
+  "types": {
+    "Left": {
+      "fields": {
+        "Right": "owned"
+      }
+    },
+    "Right": {
+      "fields": {
+        "Left": "owned"
+      }
+    }
+  },
+  "functions": {}
+}

@@ -1,0 +1,18 @@
+class Counter {
+  owner: Box<int64>
+  writes: int64 = 0
+  Read(): int64 { return boxRead(this.owner); }
+  Add(n: int64): void {
+    boxWrite(this.owner, boxRead(this.owner) + n);
+    this.writes++;
+  }
+  Forward(n: int64): void { this.Add(n); }
+  Reset(n: int64): void { this.owner = box(n); }
+}
+function result(): int64 {
+  let counter = new Counter(box(20));
+  counter.Forward(22);
+  const before = counter.Read();
+  counter.Reset(before);
+  return counter.Read();
+}

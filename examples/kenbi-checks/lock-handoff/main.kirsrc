@@ -1,0 +1,16 @@
+// @counted_by(input: count)
+// @acquires(enter_counter: target->mutex)
+// @requires_lock(read_counter: reader->mutex)
+// @releases(leave_counter: owner->mutex)
+import cpp { Sum } from "checked"
+
+// @counted_by(input: count)
+// @acquires(enter_counter: target->mutex)
+// @requires_lock(read_counter: reader->mutex)
+// @releases(leave_counter: owner->mutex)
+import cpp { Empty } from "checked"
+
+function result(): uint64 {
+  const zero: uint64 = 0
+  return Empty([]) == zero ? Sum([9, 11, 13, 9]) : zero
+}

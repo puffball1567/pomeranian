@@ -1,0 +1,13 @@
+class Counter {
+  state: int64
+
+  get value(): int64 { return this.state; }
+  set value(next: int64) { this.state = next; }
+}
+
+function result(): int64 {
+  let inventory = {rows: [new Counter(20), new Counter(30)]};
+  const original = inventory;
+  inventory.rows[0].value += 22;
+  return original.rows[0].value == 20 ? inventory.rows[0].value : 0;
+}

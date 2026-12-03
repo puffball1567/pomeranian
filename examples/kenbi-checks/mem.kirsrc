@@ -1,0 +1,14 @@
+function result(): int64 {
+  let total = 0
+  {
+    // @mem
+    const count: Box<int64> = box(1)
+    // @mem
+    let message = box("This text moves into a Box and is released at block exit.")
+    // @copy
+    const copy = message
+    message = box("replacement")
+    total = boxRead(count) + (boxRead(copy) == "This text moves into a Box and is released at block exit." ? 41 : 0)
+  }
+  return total
+}

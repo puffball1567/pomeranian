@@ -1,0 +1,46 @@
+import { Base, Limit, Enabled, Mask, I8, I16, I32, I64, U8, U16, U32, U64, Folded, Shift, Inferred, Zero, Negative } from "./settings";
+import { Left } from "./left";
+import { Right } from "./right";
+
+const Twice: int64 = Limit * 2;
+function Id<T>(value: T): T { return value; }
+function Copy(value: int64): int64 { return value; }
+function AddBase(value: int64): int64 { return value + Base; }
+function Factory<T>(value: T): T { const pass = (x: T): T => x; return pass(value); }
+const Card = (value: int64): int64 => min(max(value, int64(0)), Limit) * 2;
+function Evaluate(x: int64, mode: uint32): int64 {
+    switch (mode) {
+        case 0 { return int64(int8(x) + I8); }
+        case 1 { return int64(int16(x) + I16); }
+        case 2 { return int64(int32(x) + I32); }
+        case 3 { return x + I64; }
+        case 4 { return int64(uint8(x) + U8); }
+        case 5 { return int64(uint16(x) + U16); }
+        case 6 { return int64(uint32(x) + U32); }
+        case 7 { return int64(uint64(x) + U64); }
+        case 8 { return Card(x); }
+        case 9 { if (Enabled) { return x + Twice; } return 0; }
+        case 10 { return int64(uint8(x) & Mask); }
+        case 11 { return x + Folded; }
+        case 12 { return int64(uint8(1) << (uint32(x) & Shift)); }
+        case 13 { const Base: int64 = 99; return AddBase(x) + Base; }
+        case 14 { const local = (value: int64): int64 => value + Base; return local(x); }
+        case 15 { return int64(Id(Inferred)) + x; }
+        case 16 { return Left(x) + Right(x); }
+        case 17 { const data: [2]int64 = [Base, Limit]; return data[uint32(x) & 1]; }
+        case 18 { let total: int64 = x; for (let i: int64 = 0; i < Base; i++) { total += i; } return total; }
+        case 19 { switch (x) { case Base { return 1; } case Limit { return 2; } default { return 0; } } }
+        case 20 { return x + Factory(Limit); }
+        case 21 { const view: { value: int64, enabled: boolean } = { value: Limit, enabled: Enabled }; if (view.enabled) { return x + view.value; } return 0; }
+        case 22 { return x + int64(Id(U64)); }
+        default { return x + min(Base, Limit); }
+    }
+}
+function result(): int64 { return Card(50); }
+function Fail(mode: uint32): int64 {
+    if (mode == 0) { return 1 / Copy(Zero); }
+    if (mode == 1) { return int64(1) << Copy(Negative); }
+    const values: [2]int64 = [Base, Limit];
+    if (mode == 2) { return values[Copy(Negative)]; }
+    return values[Copy(Base)];
+}

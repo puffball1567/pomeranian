@@ -1,0 +1,10 @@
+function result(): int64 {
+  let items: Array<Box<int64>> = [box(7), box(42), box(9)];
+  const swapped = arrayBoxSwap(items, 0, 1);
+  const moved = arrayBoxMove(items, 2, 1);
+  const trimmed = arrayBoxTruncate(items, 1);
+  const answer = arrayBoxRead(items, 0);
+  const removed = arrayBoxClear(items);
+  return swapped && moved && trimmed && answer.ok && removed == 1
+    ? answer.value : 0;
+}

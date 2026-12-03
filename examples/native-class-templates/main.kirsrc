@@ -1,0 +1,11 @@
+import cpp { Create, Read, Write } from "registers";
+
+type Bank = CppObject<"registers.hpp", "example::RegisterBank",
+  [uint16, CppValue<uint64, 4>]>;
+
+function result(): int64 {
+  let bank: Bank = Create();
+  Write(bank, uint32(0), uint16(20));
+  Write(bank, uint32(1), uint16(22));
+  return int64(Read(bank, uint32(0))) + int64(Read(bank, uint32(1)));
+}

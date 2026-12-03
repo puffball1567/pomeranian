@@ -1,0 +1,14 @@
+function result(): int64 {
+  let first = { value: box(40) }
+  let second = { value: box(41) }
+  let observed = 0
+  {
+    const chooseFirst = true
+    const view = chooseFirst ? boxRef(first.value) : boxRef(second.value)
+    const optional: Ref<int64> = chooseFirst ? view : null
+    observed = refRead(optional).value
+  }
+  first.value = box(observed + 2)
+  second.value = box(0)
+  return boxRead(first.value)
+}

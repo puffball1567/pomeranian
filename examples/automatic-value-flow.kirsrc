@@ -1,0 +1,30 @@
+function identity<T extends comparable>(value: T): T {
+  return value
+}
+
+function finish<T extends comparable>(
+  table: Map<string, T>, transform: (value: T) => T
+): void {
+  const value = mapGet(table, "answer").value
+  const apply = transform ?? identity<T>
+  apply(value)
+}
+
+function retain<T extends comparable>(
+  table: Map<string, T>, transform: (value: T) => T
+): void {
+  defer finish<T>(table, transform)
+}
+
+function result(): int64 {
+  const left = mapSet(new Map<string, int64>(), "answer", 20)
+  const right = mapSet(new Map<string, int64>(), "answer", 22)
+  let selected = true ? left : right
+  defer finish<int64>(selected, identity<int64>)
+  selected = mapSet(selected, "answer", 99)
+  retain<int64>(selected, null)
+  if (mapGet(left, "answer").value != 20) {
+    return 0
+  }
+  return mapGet(left, "answer").value + mapGet(right, "answer").value
+}

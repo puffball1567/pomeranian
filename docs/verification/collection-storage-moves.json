@@ -1,0 +1,161 @@
+{
+  "schemaVersion": 1,
+  "platform": "linux/amd64",
+  "tools": {
+    "clang": "14.0.0",
+    "gcc": "11.4.0",
+    "go": "1.26.10",
+    "valgrind": "3.18.1"
+  },
+  "kenbi": {
+    "revision": "1686e14292e96c52175e969286cd3b7f88b5fc6e",
+    "version": "kenbi 0.2.0 (Ubuntu clang version 14.0.0-1ubuntu1.1)",
+    "buildSource": "committed archive",
+    "sha256": "7afeae6722221041084c981e5c30c6507f534b4ac55c7921babba4fb0579642b",
+    "generated": {
+      "checkedAxes": {
+        "ownership": {
+          "mode": "file",
+          "checked": 56,
+          "unchecked": []
+        },
+        "bounds": {
+          "mode": "file",
+          "checked": 56,
+          "unchecked": []
+        },
+        "initialisation": {
+          "mode": "file",
+          "checked": 56,
+          "unchecked": []
+        }
+      },
+      "functionNameEntries": 56,
+      "modeledMemoryFunctions": 6,
+      "verifiedMemoryFunctions": 6,
+      "red": 0,
+      "unsafeVouches": 0
+    },
+    "handwritten": {
+      "checkedAxes": {
+        "ownership": {
+          "mode": "file",
+          "checked": 5,
+          "unchecked": []
+        },
+        "bounds": {
+          "mode": "file",
+          "checked": 5,
+          "unchecked": []
+        },
+        "initialisation": {
+          "mode": "file",
+          "checked": 5,
+          "unchecked": []
+        }
+      },
+      "functionNameEntries": 5,
+      "modeledMemoryFunctions": 0,
+      "verifiedMemoryFunctions": 0,
+      "red": 0,
+      "unsafeVouches": 0
+    },
+    "frontend": {
+      "translationUnits": 223,
+      "reportedFunctionNameEntries": 724,
+      "red": 0,
+      "checkedAxes": [
+        "ownership",
+        "bounds",
+        "initialisation"
+      ]
+    }
+  },
+  "artifacts": {
+    "generated.cpp": "8a58654d50708227c96fe470259be3e518f0b79daac84c1b09fa5d856aa9444b",
+    "pomec": "9f3842a34ec9037787c7fc6b869d422d1c7b8c83256bed42f8b6a8ad8496315a",
+    "snapshot/frontend": "921c032b96d01cd6beb83fbf6fbfaaecad6a6940f704c5cf3af82a8df7d28ec4",
+    "snapshot/manifest.json": "a101411f19a0610e37e02ac38b2cdb54745abad4f83151b77d131b517621b44c"
+  },
+  "fixtures": {
+    "collection_storage_move.kirsrc": "d5356d1a2ea1cfc6550f0fbb90a67e355a5e935478a9946b5a268134bd735430",
+    "collection_storage_move_reference.cpp": "203aabee7feb46e0f538668cfd06c772d7b1f736e86802472cdde0ebd5afca5d",
+    "optional_calls.hpp": "f4659fa51bf2cec87deb854563142c77b6b7ac90437b307701b6b42d97a8ffb0"
+  },
+  "differential": {
+    "signedSeedCases": 384,
+    "outputFields": 4993,
+    "referenceOutputSHA256": "9bc634cc6a9b7b3e22573661859d4943bbf43004dcbb8bf98ce57ad2c215dec1",
+    "runs": {
+      "asan-O0": {
+        "outputSHA256": "9bc634cc6a9b7b3e22573661859d4943bbf43004dcbb8bf98ce57ad2c215dec1"
+      },
+      "asan-O2": {
+        "outputSHA256": "9bc634cc6a9b7b3e22573661859d4943bbf43004dcbb8bf98ce57ad2c215dec1"
+      },
+      "memcheck-O0": {
+        "outputSHA256": "9bc634cc6a9b7b3e22573661859d4943bbf43004dcbb8bf98ce57ad2c215dec1",
+        "allocations": 23810,
+        "frees": 23810,
+        "allocatedBytes": 983625,
+        "liveBytes": 0,
+        "errors": 0
+      },
+      "memcheck-O2": {
+        "outputSHA256": "9bc634cc6a9b7b3e22573661859d4943bbf43004dcbb8bf98ce57ad2c215dec1",
+        "allocations": 23810,
+        "frees": 23810,
+        "allocatedBytes": 983625,
+        "liveBytes": 0,
+        "errors": 0
+      },
+      "lsan-verified": {
+        "outputSHA256": "9bc634cc6a9b7b3e22573661859d4943bbf43004dcbb8bf98ce57ad2c215dec1"
+      }
+    }
+  },
+  "allocationProbe": {
+    "sourceSHA256": "bdb23f71acfa469cfbf21e5beb5cca8f24e848c168268a0b03afd13f67c7f29a",
+    "mapEntries": 128,
+    "arrayElements": 128,
+    "iterations": 64,
+    "optimization": "O0",
+    "output": 57024,
+    "copySubstitutions": {
+      "returnFields": 2,
+      "projections": 2
+    },
+    "allocationsRemoved": 16640,
+    "allocationReductionPercent": 64.8,
+    "runs": {
+      "alloc-move": {
+        "generatedSHA256": "2ee6b24a755f8d1d571a556e0887cfb017a66951f8f3d68ca6b6bde1c83e97e5",
+        "allocations": 9026,
+        "frees": 9026,
+        "allocatedBytes": 652288,
+        "liveBytes": 0,
+        "errors": 0
+      },
+      "alloc-copy": {
+        "generatedSHA256": "a1cc54a276181a1b3f2515af043937c0b1cb1b47adce3ebd057c700270694d57",
+        "allocations": 25666,
+        "frees": 25666,
+        "allocatedBytes": 1439744,
+        "liveBytes": 0,
+        "errors": 0
+      }
+    }
+  },
+  "commands": {
+    "check": "passed",
+    "build": "passed",
+    "run": "passed"
+  },
+  "regressions": {
+    "frontend-final.log": "44006dc226311d56fe8ba60e0861faa8bc66b7ef0b19f8d7372cc48547260e3e",
+    "commands.log": "0c2f579205b869ba4ba6b6378753e89c80fc5277e7504624a5daf1d197120368",
+    "kir.log": "d501391374350367a19e3a5a8e3adfa187ea451caf75f58d2edc6d68f0ac6902",
+    "coverage.log": "6ec7370292ffbdce7284adc0ece91b5e6a7e1563476921838ccf4283f72c6cdc"
+  },
+  "inSandboxLSan": "skipped on ptrace diagnostic"
+}

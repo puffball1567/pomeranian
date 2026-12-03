@@ -1,0 +1,5 @@
+function result():int64 {
+ const original={owner:box(1),tag:2};
+ const updated={...original,tag:41};
+ return boxRead(updated.owner)+updated.tag;
+}

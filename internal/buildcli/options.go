@@ -1,0 +1,164 @@
+package buildcli
+
+import (
+	"flag"
+	"fmt"
+	"go-to-nim/internal/cppdefine"
+	"go-to-nim/internal/nativebuild"
+	"go-to-nim/internal/projectconfig"
+	"go-to-nim/internal/sourcecli"
+	"io"
+	"os"
+	"time"
+)
+
+// Options shares source selection and project settings across commands.
+type Options struct {
+	Native       nativebuild.Options
+	BuildTimeout time.Duration
+	RunTimeout   time.Duration
+	ProgramArgs  []string
+	TestSources  []string
+}
+
+func Parse(command string, args []string, diagnostics io.Writer) (Options, error) {
+	var o Options
+	switch command {
+	case "build", "run", "check", "emit", "test", "deps", "doctor":
+	default:
+		return o, fmt.Errorf("unknown command %q", command)
+	}
+	f := flag.NewFlagSet("pomec "+command, flag.ContinueOnError)
+	f.SetOutput(diagnostics)
+	f.Usage = func() {
+		suffix := ""
+		if command == "run" {
+			suffix = " [-- program-arguments...]"
+		}
+		source := " source.kirsrc"
+		if command == "test" {
+			source = " [test.kirsrc ...]"
+		}
+		if command == "doctor" {
+			source = ""
+		}
+		fmt.Fprintf(diagnostics, "Usage: pomec %s [options]%s%s\n", command, source, suffix)
+		f.PrintDefaults()
+	}
+	n := &o.Native
+	if command == "build" || command == "emit" {
+		label := "output executable or object"
+		if command == "emit" {
+			label = "output artifact; defaults to stdout"
+		}
+		f.StringVar(&n.Output, "o", "", label)
+	}
+	if command == "run" {
+		f.DurationVar(&o.RunTimeout, "run-timeout", 0, "program execution deadline; 0 means no limit")
+	}
+	if command == "test" {
+		f.DurationVar(&o.RunTimeout, "run-timeout", 30*time.Second, "deadline per test execution; 0 means no limit")
+	}
+	if command == "emit" {
+		sourcecli.FormatFlags(f, &n.Source, "cpp, kir or asm")
+	}
+	if command == "build" {
+		f.BoolVar(&n.Object, "c", false, "compile a relocatable object without linking; requires explicit -o")
+		f.StringVar(&n.Source.Library, "library", "", "public C++ namespace for a library object; requires -c")
+		sourcecli.FreestandingFlags(f, &n.Source)
+	}
+	if command == "check" {
+		f.StringVar(&n.Source.Library, "library", "", "check an exported library in this C++ namespace")
+	}
+	f.StringVar(&n.Source.Frontend, "frontend", "", "checked frontend; defaults to the sibling pomeranian-frontend")
+	f.StringVar(&n.Source.CPPBindings, "cpp-bindings", "", "reviewed native binding catalog JSON")
+	f.StringVar(&n.Source.ModuleRoot, "module-root", "", "allowed source module root")
+	f.StringVar(&n.Kenbi, "kenbi", os.Getenv("KIR_KENBI"), "Kenbi release executable (required)")
+	if command != "deps" {
+		f.StringVar(&n.CXX, "cxx", "clang++", "host C++20 compiler executable")
+	}
+	if command != "deps" && command != "doctor" {
+		f.IntVar(&n.Optimize, "O", 2, "optimization level: 0, 1, 2 or 3")
+	}
+	boxSlots := -1
+	if command != "doctor" && command != "deps" {
+		sourcecli.KenbiChecksFlag(f, &n.Source)
+		sourcecli.CPPDefinesFlag(f, &n.Source)
+		f.IntVar(&boxSlots, "box-slots", -1, "optional scalar-owner pool capacity: 0..4096")
+	}
+	f.DurationVar(&o.BuildTimeout, "timeout", 2*time.Minute, "complete generation/check/build deadline")
+	var includes, directories, libraries paths
+	f.Var(&includes, "I", "native include directory (repeatable)")
+	if command == "build" || command == "run" || command == "test" {
+		f.Var(&directories, "L", "native library search directory (repeatable)")
+		f.Var(&libraries, "l", "native library name (repeatable)")
+	}
+	project := f.String("project", "", "explicit version-1 project JSON; no automatic discovery")
+	sources, program, err := parseList(f, args, command == "run")
+	if err != nil {
+		return o, err
+	}
+	if command == "doctor" && len(sources) != 0 {
+		return o, fmt.Errorf("doctor accepts no source filenames")
+	}
+	if command != "test" && len(sources) > 1 {
+		return o, fmt.Errorf("accepts one source filename")
+	}
+	selected := map[string]bool{}
+	f.Visit(func(entry *flag.Flag) { selected[entry.Name] = true })
+	if selected["project"] && *project == "" {
+		return o, fmt.Errorf("-project requires a nonempty configuration path")
+	}
+	if len(sources) > 0 {
+		n.Source.SourceFile = sources[0]
+	}
+	n.IncludeDirs, n.LibraryDirs, n.Libraries = includes, directories, libraries
+	o.ProgramArgs = program
+	if *project != "" {
+		config, err := projectconfig.Read(*project)
+		if err != nil {
+			return o, fmt.Errorf("project: %w", err)
+		}
+		applyProject(&o, config, command, selected)
+	}
+	if _, err := cppdefine.Parse(n.Source.CPPDefines); err != nil {
+		return o, err
+	}
+	if command != "doctor" && n.Source.SourceFile == "" {
+		return o, fmt.Errorf("accepts one source filename, from the CLI or project entry")
+	}
+	if command == "test" {
+		o.TestSources = sources
+		if len(o.TestSources) == 0 {
+			o.TestSources = []string{n.Source.SourceFile}
+		}
+	}
+	if n.Object && (!selected["o"] || n.Output == "" || n.Output == "-") {
+		return o, fmt.Errorf("build -c requires an explicit output path with -o")
+	}
+	if n.Object && (selected["L"] || selected["l"]) {
+		return o, fmt.Errorf("build -c does not accept linker flags")
+	}
+	if command == "emit" && n.Source.Emit != "asm" && (selected["O"] || selected["cxx"]) {
+		return o, fmt.Errorf("-O and -cxx require -emit asm")
+	}
+	if command == "emit" && n.Source.Emit == "asm" && (selected["target"] || selected["sysroot"]) {
+		return o, fmt.Errorf("assembly emission currently requires the host target")
+	}
+	if o.BuildTimeout <= 0 || o.RunTimeout < 0 {
+		return o, fmt.Errorf("-timeout must be positive and -run-timeout must be nonnegative")
+	}
+	if selected["box-slots"] {
+		if boxSlots < 0 || boxSlots > 4096 {
+			return o, fmt.Errorf("-box-slots must be 0..4096")
+		}
+		capacity := uint32(boxSlots)
+		n.Source.BoxSlots = &capacity
+	}
+	if n.Source.Frontend == "" {
+		n.Source.Frontend = sourcecli.DefaultFrontend()
+	}
+	n.Source.Kenbi = n.Kenbi
+	n.Source.KenbiIncludeDirs = n.IncludeDirs
+	return o, nil
+}

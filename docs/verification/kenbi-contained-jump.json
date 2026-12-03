@@ -1,0 +1,194 @@
+{
+  "schemaVersion": 1,
+  "kenbiRevision": "79b54d397f414e98f63806784702781e6f31882b",
+  "sourceFiles": {
+    "examples/kenbi-checks/contained-jump/adapter.hpp": "29a6dc0d221529774733c48fe6fb60a2822501f8d50fb228398aa17ae0549223",
+    "examples/kenbi-checks/contained-jump/bindings.json": "2bf6866f37821800ee5e567c79201ec6113f970b48d985bb994abce79174a122",
+    "examples/kenbi-checks/contained-jump/main.kirsrc": "9e2a62515a00111b2928356513b8f504b2c6f35a68e15882299d5ea434152977",
+    "examples/kenbi-checks/contained-jump/reference.cpp": "7a273c5d2d768d860d1534f1b398b2c16cd8d12c500295f3e7c20121142d09cb",
+    "scripts/verify-kenbi-contained-jump.py": "bf1d8ecd3d47c47bbbeeb484921d880dfd4c299c57e41f53aba89a856e9d189a",
+    "scripts/verify-kenbi-native-locks.py": "fd1c3b4c52568a949a3ddf1ee0857ad5646665f364f885a889728b89cea0810a",
+    "scripts/verify-kenbi-contracts.py": "37e5f2119d5528fbdff829a33b9785b24455785a2008417c29009f75a283fb58",
+    "scripts/verify-bootstrap.py": "392ecfd35bbd97e59e71c4b2372bf12a9e3bc3251067fc082ad08ea0191cd9f6"
+  },
+  "toolSHA256": {
+    "pomec": "25ba6e5f381a58ea40e542ecf94333e96c8f2304027529751f909f51e58ad282",
+    "frontend": "92b0afd1ab2ed7408423af09c76aa15009c9bd3bcfc0e3800d4beb97d13af8cd",
+    "kenbi": "4d378e68562386b2f4387e8ecc260e8e3742f04bd8f5521e6ba7c48ccdefb263",
+    "cxx": "31925065812631303cf9af9a30b2f56427d2102667a87a9fb4ba03a306104589"
+  },
+  "kenbiVersion": "kenbi 0.2.0 (Ubuntu clang version 14.0.0-1ubuntu1.1)",
+  "checkedImports": {
+    "Sum": {
+      "helper": "recover",
+      "target": "target"
+    },
+    "Empty": {
+      "helper": "recover",
+      "target": "target"
+    }
+  },
+  "frontendMemcheck": {
+    "exit": 0,
+    "memory": [
+      "in use at exit: 0 bytes in 0 blocks",
+      "ERROR SUMMARY: 0 errors"
+    ]
+  },
+  "generatedSHA256": "dd0b6251c1b27f5d0c8e45b12c6e771c5ab2530c4ec23b9f2013f9aec5f83c72",
+  "scope": {
+    "functions": 36,
+    "modeled": 7,
+    "verified": 7,
+    "axes": [
+      "ownership",
+      "bounds",
+      "initialisation"
+    ]
+  },
+  "rejections": [
+    {
+      "case": "missing-declaration",
+      "diagnostic": "@longjmps and @longjmps_to must name the same helper",
+      "commands": [
+        "emit",
+        "run"
+      ]
+    },
+    {
+      "case": "different-name",
+      "diagnostic": "@longjmps and @longjmps_to must name the same helper",
+      "commands": [
+        "emit",
+        "run"
+      ]
+    },
+    {
+      "case": "wrong-target",
+      "diagnostic": "requires std::jmp_buf& notTarget",
+      "commands": [
+        "emit",
+        "run"
+      ]
+    },
+    {
+      "case": "wrong-buffer",
+      "diagnostic": "requires one local std::jmp_buf",
+      "commands": [
+        "emit",
+        "run"
+      ]
+    },
+    {
+      "case": "jump-before-landing",
+      "diagnostic": "requires a matching setjmp return branch",
+      "commands": [
+        "emit",
+        "run"
+      ]
+    },
+    {
+      "case": "clobbered-state",
+      "diagnostic": "requires a matching setjmp return branch",
+      "commands": [
+        "emit",
+        "run"
+      ]
+    },
+    {
+      "case": "second-call-site",
+      "diagnostic": "requires one private helper call and one setjmp/longjmp pair",
+      "commands": [
+        "emit",
+        "run"
+      ]
+    },
+    {
+      "case": "misplaced-jump-diagnostic",
+      "diagnostic": "lacks UNDECLARED_LONGJMP",
+      "commands": [
+        "emit",
+        "run"
+      ]
+    },
+    {
+      "case": "misplaced-target-diagnostic",
+      "diagnostic": "lacks UNKNOWN_LONGJMP_TARGET",
+      "commands": [
+        "emit",
+        "run"
+      ]
+    }
+  ],
+  "unconditionalStdout": "114\n",
+  "stdout": "104\n",
+  "commands": [
+    "emit",
+    "check",
+    "run"
+  ],
+  "memory": [
+    {
+      "mode": "asan-O0",
+      "stdout": "104\n",
+      "exit": 0
+    },
+    {
+      "mode": "asan-O2",
+      "stdout": "104\n",
+      "exit": 0
+    },
+    {
+      "mode": "valgrind-O0",
+      "stdout": "104\n",
+      "exit": 0,
+      "memory": [
+        "in use at exit: 0 bytes in 0 blocks",
+        "total heap usage: 2 allocs, 2 frees, 76,800 bytes allocated",
+        "ERROR SUMMARY: 0 errors from 0 contexts (suppressed: 0 from 0)"
+      ]
+    },
+    {
+      "mode": "valgrind-O2",
+      "stdout": "104\n",
+      "exit": 0,
+      "memory": [
+        "in use at exit: 0 bytes in 0 blocks",
+        "total heap usage: 2 allocs, 2 frees, 76,800 bytes allocated",
+        "ERROR SUMMARY: 0 errors from 0 contexts (suppressed: 0 from 0)"
+      ]
+    },
+    {
+      "mode": "lsan-O2",
+      "status": "skipped",
+      "reason": "LeakSanitizer blocked by ptrace"
+    }
+  ],
+  "standaloneLSan": {
+    "mode": "lsan-O2",
+    "environment": "outside the ptrace-restricted sandbox",
+    "generatedSHA256": "dd0b6251c1b27f5d0c8e45b12c6e771c5ab2530c4ec23b9f2013f9aec5f83c72",
+    "binarySHA256": "785a061bb5278749d989b3cbf23840f08f35178a368cc68aa744047318f92197",
+    "exit": 0,
+    "stdout": "104\n",
+    "stderr": ""
+  },
+  "frontendGate": {
+    "shards": 6,
+    "translationUnits": 219,
+    "functions": 712,
+    "modeled": 0,
+    "verified": 0,
+    "red": 0,
+    "axes": [
+      "ownership",
+      "bounds",
+      "initialisation"
+    ],
+    "sourceManifestSHA256": "1b64304e89d0ce5084348f28165205504eeed1a91e2f6cd25e48abd82205ef41"
+  },
+  "relatedRegressions": [
+    "lock-handoff",
+    "compiler-commands"
+  ]
+}

@@ -1,0 +1,10 @@
+type Measurement = { value: Box<float64>, backup: Box<float64> };
+function Make(): Measurement {
+  return { value: box(1.5), backup: box(2.5) };
+}
+function result(): int64 {
+  let value = Make().value;
+  { const view = boxRef(value); if (!refHas(view)) { return 0; } }
+  boxWrite(value, 3.5);
+  return bitCast<uint64>(boxRead(value)) == uint64(4615063718147915776) ? 42 : 0;
+}

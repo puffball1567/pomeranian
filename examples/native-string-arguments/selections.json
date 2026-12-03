@@ -1,0 +1,254 @@
+{
+  "version": 1,
+  "library": "arguments",
+  "header": "api.hpp",
+  "functions": [
+    {
+      "name": "CreateMove",
+      "symbol": "string_arguments::Text::Text",
+      "noEscape": true,
+      "trustReason": "Reviewed synchronous snapshot inputs: string rvalues may move only the independent argument, view temporaries never escape, and returned references/views are copied before mutation or owner destruction.",
+      "signature": {
+        "parameters": [
+          "string"
+        ],
+        "parameterPassing": [
+          "string-rvalue-ref"
+        ],
+        "result": "void"
+      }
+    },
+    {
+      "name": "CreateConstMove",
+      "symbol": "string_arguments::Text::Text",
+      "noEscape": true,
+      "trustReason": "Reviewed synchronous snapshot inputs: string rvalues may move only the independent argument, view temporaries never escape, and returned references/views are copied before mutation or owner destruction.",
+      "signature": {
+        "parameters": [
+          "string"
+        ],
+        "parameterPassing": [
+          "string-const-rvalue-ref"
+        ],
+        "result": "void"
+      }
+    },
+    {
+      "name": "CreateView",
+      "symbol": "string_arguments::Text::Text",
+      "noEscape": true,
+      "trustReason": "Reviewed synchronous snapshot inputs: string rvalues may move only the independent argument, view temporaries never escape, and returned references/views are copied before mutation or owner destruction.",
+      "signature": {
+        "parameters": [
+          "string"
+        ],
+        "parameterPassing": [
+          "string-view-const-ref"
+        ],
+        "result": "void"
+      }
+    },
+    {
+      "name": "StaticCreateMove",
+      "symbol": "string_arguments::Text::create",
+      "noEscape": true,
+      "trustReason": "Reviewed synchronous snapshot inputs: string rvalues may move only the independent argument, view temporaries never escape, and returned references/views are copied before mutation or owner destruction.",
+      "signature": {
+        "parameters": [
+          "string"
+        ],
+        "parameterPassing": [
+          "string-rvalue-ref"
+        ],
+        "result": "cpp-owned:{\"header\":\"api.hpp\",\"symbol\":\"string_arguments::Text\"}"
+      }
+    },
+    {
+      "name": "StaticCreateConstMove",
+      "symbol": "string_arguments::Text::create",
+      "noEscape": true,
+      "trustReason": "Reviewed synchronous snapshot inputs: string rvalues may move only the independent argument, view temporaries never escape, and returned references/views are copied before mutation or owner destruction.",
+      "signature": {
+        "parameters": [
+          "string"
+        ],
+        "parameterPassing": [
+          "string-const-rvalue-ref"
+        ],
+        "result": "cpp-owned:{\"header\":\"api.hpp\",\"symbol\":\"string_arguments::Text\"}"
+      }
+    },
+    {
+      "name": "StaticCreateView",
+      "symbol": "string_arguments::Text::create",
+      "noEscape": true,
+      "trustReason": "Reviewed synchronous snapshot inputs: string rvalues may move only the independent argument, view temporaries never escape, and returned references/views are copied before mutation or owner destruction.",
+      "signature": {
+        "parameters": [
+          "string"
+        ],
+        "parameterPassing": [
+          "string-view-const-ref"
+        ],
+        "result": "cpp-owned:{\"header\":\"api.hpp\",\"symbol\":\"string_arguments::Text\"}"
+      }
+    },
+    {
+      "name": "ReplaceMove",
+      "symbol": "string_arguments::Text::replace",
+      "noEscape": true,
+      "trustReason": "Reviewed synchronous snapshot inputs: string rvalues may move only the independent argument, view temporaries never escape, and returned references/views are copied before mutation or owner destruction.",
+      "signature": {
+        "parameters": [
+          "string"
+        ],
+        "parameterPassing": [
+          "string-rvalue-ref"
+        ],
+        "result": "string"
+      },
+      "resultPassing": "const-ref-copy",
+      "resultLifetime": "until-copy"
+    },
+    {
+      "name": "ReplaceConstMove",
+      "symbol": "string_arguments::Text::replace",
+      "noEscape": true,
+      "trustReason": "Reviewed synchronous snapshot inputs: string rvalues may move only the independent argument, view temporaries never escape, and returned references/views are copied before mutation or owner destruction.",
+      "signature": {
+        "parameters": [
+          "string"
+        ],
+        "parameterPassing": [
+          "string-const-rvalue-ref"
+        ],
+        "result": "string"
+      },
+      "resultPassing": "const-ref-copy",
+      "resultLifetime": "until-copy"
+    },
+    {
+      "name": "ReplaceView",
+      "symbol": "string_arguments::Text::replace",
+      "noEscape": true,
+      "trustReason": "Reviewed synchronous snapshot inputs: string rvalues may move only the independent argument, view temporaries never escape, and returned references/views are copied before mutation or owner destruction.",
+      "signature": {
+        "parameters": [
+          "string"
+        ],
+        "parameterPassing": [
+          "string-view-const-ref"
+        ],
+        "result": "string"
+      },
+      "resultPassing": "string-view-copy",
+      "resultLifetime": "until-copy"
+    },
+    {
+      "name": "FreeReplaceMove",
+      "symbol": "string_arguments::replace",
+      "noEscape": true,
+      "trustReason": "Reviewed synchronous snapshot inputs: string rvalues may move only the independent argument, view temporaries never escape, and returned references/views are copied before mutation or owner destruction.",
+      "signature": {
+        "parameters": [
+          "cpp-owned:{\"header\":\"api.hpp\",\"symbol\":\"string_arguments::Text\"}",
+          "string"
+        ],
+        "parameterPassing": [
+          "ref",
+          "string-rvalue-ref"
+        ],
+        "result": "string"
+      },
+      "resultPassing": "const-ref-copy",
+      "resultLifetime": "until-copy"
+    },
+    {
+      "name": "FreeReplaceConstMove",
+      "symbol": "string_arguments::replace",
+      "noEscape": true,
+      "trustReason": "Reviewed synchronous snapshot inputs: string rvalues may move only the independent argument, view temporaries never escape, and returned references/views are copied before mutation or owner destruction.",
+      "signature": {
+        "parameters": [
+          "cpp-owned:{\"header\":\"api.hpp\",\"symbol\":\"string_arguments::Text\"}",
+          "string"
+        ],
+        "parameterPassing": [
+          "ref",
+          "string-const-rvalue-ref"
+        ],
+        "result": "string"
+      },
+      "resultPassing": "const-ref-copy",
+      "resultLifetime": "until-copy"
+    },
+    {
+      "name": "FreeReplaceView",
+      "symbol": "string_arguments::replace",
+      "noEscape": true,
+      "trustReason": "Reviewed synchronous snapshot inputs: string rvalues may move only the independent argument, view temporaries never escape, and returned references/views are copied before mutation or owner destruction.",
+      "signature": {
+        "parameters": [
+          "cpp-owned:{\"header\":\"api.hpp\",\"symbol\":\"string_arguments::Text\"}",
+          "string"
+        ],
+        "parameterPassing": [
+          "ref",
+          "string-view-const-ref"
+        ],
+        "result": "string"
+      },
+      "resultPassing": "string-view-copy",
+      "resultLifetime": "until-copy"
+    },
+    {
+      "name": "ReadText",
+      "symbol": "string_arguments::Text::read",
+      "noEscape": true,
+      "trustReason": "Reviewed synchronous snapshot inputs: string rvalues may move only the independent argument, view temporaries never escape, and returned references/views are copied before mutation or owner destruction.",
+      "resultPassing": "const-ref-copy",
+      "resultLifetime": "until-copy"
+    },
+    {
+      "name": "EqualView",
+      "symbol": "string_arguments::Text::equal",
+      "noEscape": true,
+      "trustReason": "Reviewed synchronous snapshot inputs: string rvalues may move only the independent argument, view temporaries never escape, and returned references/views are copied before mutation or owner destruction."
+    },
+    {
+      "name": "Reset",
+      "symbol": "string_arguments::reset",
+      "trustReason": "Reviewed synchronous snapshot inputs: string rvalues may move only the independent argument, view temporaries never escape, and returned references/views are copied before mutation or owner destruction."
+    },
+    {
+      "name": "Live",
+      "symbol": "string_arguments::live_count",
+      "trustReason": "Reviewed synchronous snapshot inputs: string rvalues may move only the independent argument, view temporaries never escape, and returned references/views are copied before mutation or owner destruction."
+    },
+    {
+      "name": "Created",
+      "symbol": "string_arguments::created_count",
+      "trustReason": "Reviewed synchronous snapshot inputs: string rvalues may move only the independent argument, view temporaries never escape, and returned references/views are copied before mutation or owner destruction."
+    },
+    {
+      "name": "Released",
+      "symbol": "string_arguments::released_count",
+      "trustReason": "Reviewed synchronous snapshot inputs: string rvalues may move only the independent argument, view temporaries never escape, and returned references/views are copied before mutation or owner destruction."
+    },
+    {
+      "name": "Moves",
+      "symbol": "string_arguments::move_count",
+      "trustReason": "Reviewed synchronous snapshot inputs: string rvalues may move only the independent argument, view temporaries never escape, and returned references/views are copied before mutation or owner destruction."
+    },
+    {
+      "name": "ConstMoves",
+      "symbol": "string_arguments::const_move_count",
+      "trustReason": "Reviewed synchronous snapshot inputs: string rvalues may move only the independent argument, view temporaries never escape, and returned references/views are copied before mutation or owner destruction."
+    },
+    {
+      "name": "Views",
+      "symbol": "string_arguments::view_count",
+      "trustReason": "Reviewed synchronous snapshot inputs: string rvalues may move only the independent argument, view temporaries never escape, and returned references/views are copied before mutation or owner destruction."
+    }
+  ]
+}

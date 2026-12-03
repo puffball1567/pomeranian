@@ -1,0 +1,13 @@
+function advance<T extends number>(seed: T): T {
+  let state = { value: seed, history: [seed] }
+  ++state.history[0]
+  state.value++
+  for (let count = 0; count < 1; ++state.value) {
+    count++
+  }
+  return state.value
+}
+
+function result(): int64 {
+  return advance(float32(40.0)) == float32(42.0) ? 42 : 0
+}

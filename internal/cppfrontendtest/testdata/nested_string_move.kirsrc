@@ -1,0 +1,45 @@
+import * as console from "std/console"
+
+function row(value: int64): [2]string {
+  return ["first-012345678901234567890-" + formatInteger(value),
+    "second-012345678901234567890-" + formatInteger(value)]
+}
+
+function tile(value: int64): [1][2]string {
+  console.log("tile", value)
+  return [row(value)]
+}
+
+function emptyTile(value: int64): [0][2]string {
+  console.log("empty", value)
+  return []
+}
+
+function owningRows(value: int64): Array<[2]string> {
+  console.log("owning", value)
+  return [row(value)]
+}
+
+function volume(value: int64): [1][1][2]string {
+  console.log("volume", value)
+  return [[row(value)]]
+}
+
+function main(): void {
+  const base = tile(0)
+  const joined = concat(concat(base, tile(1)), tile(2))
+  console.log(len(joined), joined[0][0], joined[1][1], joined[2][0], base[0][0])
+
+  const flattened = flat(concat(emptyTile(3), tile(4)))
+  console.log(len(flattened), flattened[0], flattened[1])
+
+  const mixed = flat(owningRows(5))
+  console.log(len(mixed), mixed.at(0).value, mixed.at(1).value)
+
+  const deep = flat(volume(6), 2)
+  console.log(len(deep), deep[0], deep[1])
+
+  let copied = flat(base)
+  copied[0] = "replacement"
+  console.log(copied[0], copied[1], base[0][0])
+}

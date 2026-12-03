@@ -1,0 +1,17 @@
+function empty<T = string>(): Array<T> {
+    return [];
+}
+
+function collect<T = string>(...items: Array<T>): Array<T> {
+    return items;
+}
+
+function choose<T = int64, U = T>(value: U): U {
+    return value;
+}
+
+function result(): int64 {
+    const create = empty;
+    const typed: () => Array<int16> = empty;
+    return choose<int64>(42) + len(create()) + len(typed()) + len(collect());
+}

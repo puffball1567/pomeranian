@@ -1,0 +1,33 @@
+{
+  "version": 1,
+  "profile": "P1",
+  "types": {},
+  "functions": {
+    "Fill": {
+      "params": {
+        "data": "borrow"
+      }
+    },
+    "Sum": {
+      "params": {
+        "data": "borrow"
+      }
+    },
+    "Clone": {
+      "params": {
+        "data": "borrow"
+      },
+      "results": ["owned"]
+    },
+    "FirstCopy": {
+      "params": {
+        "data": "copy"
+      }
+    },
+    "Consume": {
+      "params": {
+        "data": "transfer"
+      }
+    }
+  }
+}

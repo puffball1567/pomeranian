@@ -1,0 +1,21 @@
+import * as console from "std/console"
+import { print, println as line } from "std/console"
+import { fromBytes } from "std/text"
+
+function mark(text: string, value: int64): int64 {
+  return console.log(text) ? value : 0
+}
+
+function combine(left: int64, right: int64): int64 {
+  return left * 10 + right
+}
+
+function result(): int64 {
+  if (!print("") || !print("Hello, ") || !line("世界")) { return 1 }
+  if (!console.println("") || !console.print("%s%n")) { return 2 }
+
+  const raw: Array<uint8> = [65, 0, 255, 66]
+  if (!console.log(fromBytes(raw))) { return 3 }
+  if (!console.warn("warning") || !console.error("error")) { return 4 }
+  return combine(mark("first", 4), mark("second", 2))
+}

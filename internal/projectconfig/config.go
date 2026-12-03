@@ -1,0 +1,100 @@
+// Package projectconfig reads explicit, versioned native-project settings.
+package projectconfig
+
+import (
+	"fmt"
+	"go-to-nim/internal/cppdefine"
+	"go-to-nim/internal/kenbichecks"
+	"path/filepath"
+	"strings"
+	"time"
+)
+
+type Tools struct {
+	Frontend *string `json:"frontend,omitempty"`
+	Kenbi    *string `json:"kenbi,omitempty"`
+	CXX      *string `json:"cxx,omitempty"`
+}
+
+type Config struct {
+	Version      int      `json:"version"`
+	Target       *string  `json:"target,omitempty"`
+	Entry        *string  `json:"entry,omitempty"`
+	Output       *string  `json:"output,omitempty"`
+	ModuleRoot   *string  `json:"moduleRoot,omitempty"`
+	CPPBindings  *string  `json:"cppBindings,omitempty"`
+	CPPDefines   []string `json:"cppDefines,omitempty"`
+	KenbiChecks  []string `json:"kenbiChecks,omitempty"`
+	IncludeDirs  []string `json:"includeDirs,omitempty"`
+	LibraryDirs  []string `json:"libraryDirs,omitempty"`
+	Libraries    []string `json:"libraries,omitempty"`
+	Optimization *int     `json:"optimization,omitempty"`
+	BoxSlots     *uint32  `json:"boxSlots,omitempty"`
+	BuildTimeout *string  `json:"buildTimeout,omitempty"`
+	RunTimeout   *string  `json:"runTimeout,omitempty"`
+	Tools        Tools    `json:"tools,omitempty"`
+	Path         string   `json:"-"`
+}
+
+func (c Config) validate() error {
+	if c.Version != 1 {
+		return fmt.Errorf("project version must be 1")
+	}
+	if c.Target != nil && *c.Target != "linux-x86_64" {
+		return fmt.Errorf("unsupported project target %q; native projects currently support linux-x86_64", *c.Target)
+	}
+	if _, err := kenbichecks.Parse(c.KenbiChecks); err != nil {
+		return err
+	}
+	if _, err := cppdefine.Parse(c.CPPDefines); err != nil {
+		return err
+	}
+	for _, value := range []*string{c.Entry, c.Output, c.ModuleRoot, c.CPPBindings, c.Tools.Frontend, c.Tools.Kenbi, c.Tools.CXX} {
+		if value != nil && (strings.TrimSpace(*value) == "" || strings.ContainsRune(*value, 0)) {
+			return fmt.Errorf("project paths/tool names must be nonempty and contain no NUL")
+		}
+	}
+	for _, values := range [][]string{c.IncludeDirs, c.LibraryDirs, c.Libraries} {
+		for _, value := range values {
+			if strings.TrimSpace(value) == "" || strings.ContainsRune(value, 0) {
+				return fmt.Errorf("project search directories/library names must be nonempty and contain no NUL")
+			}
+		}
+	}
+	if c.Optimization != nil && (*c.Optimization < 0 || *c.Optimization > 3) {
+		return fmt.Errorf("project optimization must be 0, 1, 2 or 3")
+	}
+	if c.BoxSlots != nil && *c.BoxSlots > 4096 {
+		return fmt.Errorf("project boxSlots must be 0..4096")
+	}
+	for _, item := range []struct {
+		name  string
+		value *string
+		zero  bool
+	}{{"buildTimeout", c.BuildTimeout, false}, {"runTimeout", c.RunTimeout, true}} {
+		if item.value == nil {
+			continue
+		}
+		duration, err := time.ParseDuration(*item.value)
+		if err != nil || duration < 0 || (!item.zero && duration == 0) {
+			return fmt.Errorf("invalid project %s duration", item.name)
+		}
+	}
+	return nil
+}
+
+// FilePath resolves file/directory values relative to the selected config.
+func (c Config) FilePath(value string) string {
+	if filepath.IsAbs(value) {
+		return filepath.Clean(value)
+	}
+	return filepath.Join(filepath.Dir(c.Path), value)
+}
+
+// ToolPath keeps bare command names on PATH; explicit paths are config-relative.
+func (c Config) ToolPath(value string) string {
+	if strings.ContainsAny(value, `/\`) || filepath.IsAbs(value) {
+		return c.FilePath(value)
+	}
+	return value
+}

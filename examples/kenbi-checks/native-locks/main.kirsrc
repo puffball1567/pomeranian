@@ -1,0 +1,10 @@
+// @counted_by(input: count)
+// @lock_class(before: read_guard)
+// @lock_class(after: write_guard)
+// @lock_order(read_guard < write_guard)
+// @guarded_by(Counter.value: mutex)
+import cpp { Sum } from "checked"
+
+function result(): uint64 {
+  return Sum([9, 11, 13, 9])
+}

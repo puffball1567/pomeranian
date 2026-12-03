@@ -1,0 +1,16 @@
+function transfer(owner: Box<int64>): int64 {
+  // @move
+  const saved = owner
+  let destination = box(-1)
+  // @move
+  destination = saved
+  return boxRead(destination) + 2
+}
+
+function result(): int64 {
+  const text = box("Move this string with independently allocated storage.")
+  let destination = box("Replace this string and release its old storage.")
+  // @move
+  destination = text
+  return boxRead(destination) == "Move this string with independently allocated storage." ? transfer(box(40)) : 0
+}

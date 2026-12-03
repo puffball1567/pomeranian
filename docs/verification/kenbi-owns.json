@@ -1,0 +1,162 @@
+{
+  "schemaVersion": 1,
+  "sourceFiles": {
+    "scripts/verify-kenbi-owns.py": "b3ad4dc4f9444e909a858a419e14af395c3841d20d8105c9d3169bd2ab5e7f3c",
+    "examples/kenbi-checks/owns.kirsrc": "a35bc1e67b2eb938770a2f17370a4d700ec8ef1ca359d8ee6206b8adbac1eddd",
+    "examples/kenbi-checks/owns-reference.cpp": "f99ffd8f5af85d65119ecff4047a63dc2742c3dd103ae4db0564dacf82b84bb9",
+    "scripts/verify-kenbi-contracts.py": "37e5f2119d5528fbdff829a33b9785b24455785a2008417c29009f75a283fb58",
+    "scripts/verify-bootstrap.py": "9a075aa4e77e335b93d84e23d57d25c29b6e9b11cf99ee7abde7024997c399e2"
+  },
+  "toolSHA256": {
+    "pomec": "eedb6c101fe3b6f271518c77c75a90f2865789d36dfa4145fbfa7dda48921c60",
+    "frontend": "388bf642bf9fa717cfadb4ef13d89f7d172d6f2507365ac1d3190612574ef608",
+    "kenbi": "bc4e63492b9f4995f659e954bb4870a4bfe19172a06991ff552c40ab36145d23",
+    "cxx": "31925065812631303cf9af9a30b2f56427d2102667a87a9fb4ba03a306104589"
+  },
+  "kenbiVersion": "kenbi 0.1.3 (Ubuntu clang version 14.0.0-1ubuntu1.1)",
+  "kirOwnedResults": [
+    "makeOwner",
+    "forward"
+  ],
+  "scope": {
+    "functions": 32,
+    "modeled": 9,
+    "verified": 9,
+    "axes": [
+      "ownership",
+      "bounds",
+      "initialisation"
+    ]
+  },
+  "referenceScope": {
+    "functions": 3,
+    "modeled": 2,
+    "verified": 2,
+    "axes": [
+      "ownership",
+      "bounds",
+      "initialisation"
+    ]
+  },
+  "contracts": [
+    {
+      "function": "kir_executable_0",
+      "effect": "@owns",
+      "param": "",
+      "line": 170,
+      "implementationSeen": true,
+      "declaredBy": "inline",
+      "status": "verified"
+    },
+    {
+      "function": "kir_executable_1",
+      "effect": "@moves",
+      "param": "p0",
+      "line": 179,
+      "implementationSeen": true,
+      "declaredBy": "inline",
+      "status": "verified"
+    },
+    {
+      "function": "kir_executable_1",
+      "effect": "@owns",
+      "param": "",
+      "line": 179,
+      "implementationSeen": true,
+      "declaredBy": "inline",
+      "status": "verified"
+    }
+  ],
+  "stdout": "42\n",
+  "memory": [
+    {
+      "mode": "asan-O0",
+      "stdout": "42\n",
+      "exit": 0
+    },
+    {
+      "mode": "asan-O2",
+      "stdout": "42\n",
+      "exit": 0
+    },
+    {
+      "mode": "valgrind-O0",
+      "stdout": "42\n",
+      "exit": 0,
+      "memory": [
+        "in use at exit: 0 bytes in 0 blocks",
+        "total heap usage: 4 allocs, 4 frees, 76,816 bytes allocated",
+        "ERROR SUMMARY: 0 errors from 0 contexts (suppressed: 0 from 0)"
+      ]
+    },
+    {
+      "mode": "valgrind-O2",
+      "stdout": "42\n",
+      "exit": 0,
+      "memory": [
+        "in use at exit: 0 bytes in 0 blocks",
+        "total heap usage: 2 allocs, 2 frees, 76,800 bytes allocated",
+        "ERROR SUMMARY: 0 errors from 0 contexts (suppressed: 0 from 0)"
+      ]
+    },
+    {
+      "mode": "lsan-O2",
+      "status": "skipped",
+      "reason": "LeakSanitizer blocked by ptrace"
+    }
+  ],
+  "rejections": [
+    {
+      "case": "scalar-result",
+      "diagnostic": "@owns requires a Box result"
+    },
+    {
+      "case": "public-entry",
+      "diagnostic": "@owns requires a private nongeneric source function"
+    },
+    {
+      "case": "duplicate-annotation",
+      "diagnostic": "duplicate @owns annotation"
+    },
+    {
+      "case": "unsupported-out-parameter",
+      "diagnostic": "unexpected text after Kenbi comment annotation"
+    },
+    {
+      "case": "return-moved-owner",
+      "diagnostic": "used after consume"
+    },
+    {
+      "case": "missing-returned-owner-finding",
+      "diagnostic": "did not detect USE_AFTER_MOVE (gateReturnedBox)"
+    },
+    {
+      "case": "missing-result-contract",
+      "diagnostic": "omitted 1 verified @owns contracts"
+    },
+    {
+      "case": "parameter-instead-of-result",
+      "diagnostic": "unverified or unexpected @owns contract for p0"
+    },
+    {
+      "case": "unverified-result-contract",
+      "diagnostic": "unverified or unexpected @owns contract"
+    }
+  ],
+  "workingTreeCompatibility": {
+    "kenbiCLIFile": "src/kenbi.nim",
+    "kenbiCLISHA256": "c7fc21f665a5594e21e9e65b52a66eefa18f931a97f6c67ade44272beab3325a",
+    "kenbiSHA256": "79b6e532da041c05436e832be4be7c3e6846312faf980a2fda1ebeeb4d82ab76",
+    "scope": {
+      "functions": 32,
+      "modeled": 9,
+      "verified": 9,
+      "axes": [
+        "ownership",
+        "bounds",
+        "initialisation"
+      ]
+    },
+    "rejections": 9
+  }
+}

@@ -1,0 +1,53 @@
+import cpp { Traceuint64 as Trace, Tracestring as TraceBytes } from "output";
+
+type Table = Map<int64, Array<string>>;
+type Bundle = {table: Table, nums: Array<int64>, flags: Array<boolean>};
+
+function Pack(seed: int64): Bundle {
+  const payload = "payload-01234567890123456789\0\xff" + formatInteger(seed);
+  const table: Table = new Map<int64, Array<string>>().set(seed, [payload]).set(seed + 1, ["tail"]);
+  const nums: Array<int64> = [seed, seed + 2];
+  const flags: Array<boolean> = [seed % 2 == 0, true];
+  return {table: table, nums: nums, flags: flags};
+}
+
+function Both(seed: int64): [2]Bundle {
+  const left = Pack(seed);
+  const right = Pack(seed + 1);
+  return [left, right];
+}
+
+function Repeat<T extends comparable>(item: T): {a: Array<T>, b: Array<T>} {
+  const values: Array<T> = [item];
+  return {a: values, b: values};
+}
+
+function Flag(value: boolean): void { Trace(value ? uint64(1) : uint64(0)); }
+
+function Evaluate(seed: int64): void {
+  const {table, nums, flags} = Pack(seed);
+  const {ok, value, rest} = table.take(seed);
+  Flag(ok);
+  TraceBytes(value.read(0).value);
+  Trace(uint64(rest.size));
+  Trace(uint64(table.size));
+  Trace(uint64(nums.read(0).value));
+  Flag(flags.read(0).value);
+  const both = Both(seed);
+  Trace(uint64(both[1].nums.read(0).value));
+  const duplicate = Repeat(seed);
+  const first = duplicate.a.with(0, 42).value;
+  Trace(uint64(first.read(0).value));
+  Trace(uint64(duplicate.b.read(0).value));
+  const later = Pack(seed);
+  const saved = later.table;
+  Trace(uint64(saved.size));
+  Flag(later.table.has(seed));
+  Trace(uint64(later.table.clear().size));
+  Flag(saved.has(seed));
+}
+
+function result(): int64 {
+  for (let seed: int64 = -192; seed < 192; seed += 1) { Evaluate(seed); }
+  return 42;
+}

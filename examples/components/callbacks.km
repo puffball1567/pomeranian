@@ -1,0 +1,15 @@
+alias Props = { value: int64, offset: int64 };
+alias View = { total: int64, visible: boolean };
+alias Component = (props: Props) => View;
+
+const Card = (props: Props): View => ({ total: props.value * 2 + props.offset, visible: true });
+
+function Render(component: Component, props: Props): View {
+  return component(props);
+}
+
+const App = (): int64 => {
+  const view = Render(Card, { value: 20, offset: 2 });
+  if (view.visible) { return view.total; }
+  return 0;
+};

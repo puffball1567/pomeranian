@@ -1,0 +1,88 @@
+import cpp { Traceuint64 as Trace } from "output";
+
+type Table = Map<int64, int64>;
+type Predicate = (value: int64, key: int64) => boolean;
+
+function bit(value: boolean): uint64 { return value ? 1 : 0; }
+
+function emitEntry(table: Table, key: int64): void {
+  const entry = table.get(key);
+  Trace(bit(entry.ok));
+  Trace(uint64(entry.value));
+}
+
+function keepEven(value: int64, key: int64): boolean {
+  Trace(90);
+  return (value + key) % 2 == 0;
+}
+
+function readTable(tag: uint64): Table {
+  Trace(tag);
+  return new Map<int64, int64>().set(1, 3).set(2, 7).set(3, 1);
+}
+
+function readPredicate(tag: uint64): Predicate {
+  Trace(tag);
+  return keepEven;
+}
+
+function nonempty<K extends integer>(table: Map<K, Array<string>>, target: K): Map<K, Array<string>> {
+  const desired = target;
+  return table.filter((words: Array<string>, key: K): boolean => key === desired && len(words) > 0);
+}
+
+function nonzero(value: int64): boolean { return value != 0; }
+
+function readOld(table: Table): (value: int64) => boolean {
+  Trace(uint64(len(table)));
+  return nonzero;
+}
+
+function result(): int64 {
+  let table = new Map<int64, int64>();
+  for (let key: int64 = 0; key < 8; key += 1) {
+    table = table.set(key, key * 2 + 1);
+  }
+  for (let step: int64 = 0; step < 12; step += 1) {
+    const limit = step * 3;
+    const predicate = (value: int64, key: int64): boolean => value + key >= limit;
+    const kept = mapFilter(table, predicate);
+    const {accepted, rejected} = table.partition(predicate);
+    Trace(uint64(len(kept)));
+    Trace(uint64(len(accepted)));
+    Trace(uint64(len(rejected)));
+    for (let key: int64 = 0; key < 8; key += 1) {
+      emitEntry(kept, key);
+      emitEntry(accepted, key);
+      emitEntry(rejected, key);
+      emitEntry(table, key);
+    }
+  }
+
+  const words = new Map<uint8, Array<string>>()
+    .set(2, ["an owned string that exceeds small-string storage", "second entry"])
+    .set(3, []);
+  const kept = nonempty(words, uint8(2));
+  const parts = mapPartition(words, (values: Array<string>): boolean => len(values) != 0);
+  const changed = parts.accepted.get(uint8(2)).value.write(0, "replacement").value;
+  Trace(uint64(len(kept)));
+  Trace(uint64(len(parts.accepted)));
+  Trace(uint64(len(parts.rejected)));
+  Trace(bit(parts.rejected.has(3)));
+  Trace(bit(kept.get(uint8(2)).value.read(0).value === words.get(uint8(2)).value.read(0).value));
+  Trace(bit(parts.accepted.get(uint8(2)).value.read(0).value !== changed.read(0).value));
+
+  let aliasTest = new Map<int64, int64>().set(1, 7).set(2, 0);
+  aliasTest = aliasTest.filter(readOld(aliasTest) ?? nonzero);
+  Trace(uint64(len(aliasTest)));
+  aliasTest = aliasTest.filter(nonzero);
+  Trace(uint64(aliasTest.get(1).value));
+
+  const filtered = readTable(10).filter(readPredicate(20) ?? keepEven);
+  Trace(uint64(len(filtered)));
+  Trace(bit(filtered.has(2)));
+  const empty = new Map<int64, int64>().partition(readPredicate(30) ?? keepEven);
+  Trace(uint64(len(empty.accepted) + len(empty.rejected)));
+  readTable(40).partition(readPredicate(50) ?? keepEven);
+  return 42;
+}

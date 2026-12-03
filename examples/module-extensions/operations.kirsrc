@@ -1,0 +1,5 @@
+function seed(): int64 { return 3 }
+export function plus(this: int64, step: int64 = seed()): int64 {
+  return this + step
+}
+export default plus

@@ -1,0 +1,16 @@
+class Counter {
+  owner: Box<int64>;
+
+  Before(value: int64): int64 {
+    const old = boxRead(this.owner);
+    boxWrite(this.owner, value);
+    return old;
+  }
+}
+
+function result(): int64 {
+  const before = (new Counter(box(40))).Before;
+  const values: [2]int64 = [1, 2];
+  const previous = values.map((value: int64): int64 => before(value));
+  return previous[0] + previous[1] + 1;
+}

@@ -1,0 +1,11 @@
+type Access = CppEnum<"native-enum-flags.hpp", "flags_example::Access", uint8>;
+
+function result(): int64 {
+  const read = enumFromValue<Access>(uint8(1));
+  const write = enumFromValue<Access>(uint8(2));
+  const execute = enumFromValue<Access>(uint8(4));
+  const permissions = enumOr(read, write);
+  const readonly = enumWithout(permissions, write);
+  return enumHasAll(permissions, read) && enumHasAll(permissions, write)
+    && !enumHasAny(permissions, execute) && readonly == read ? 42 : 0;
+}

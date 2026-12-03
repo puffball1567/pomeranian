@@ -1,0 +1,22 @@
+type Batch = { samples: Array<int64>, label: string }
+
+function result(): int64 {
+  const batches = mapSet(new Map<string, Batch>(), "answer", {
+    samples: [20, 22],
+    label: "measurements"
+  })
+  const updated = mapSet(batches, "answer", { samples: [99], label: "updated" })
+  let sum = 0
+  for (const {key, value} of batches) {
+    for (const sample of value.samples) {
+      sum += sample
+    }
+  }
+  if (mapGet(batches, "answer").value.samples.length != 2) {
+    return 0
+  }
+  if (mapGet(updated, "answer").value.samples.length != 1) {
+    return 0
+  }
+  return sum
+}

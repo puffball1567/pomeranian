@@ -1,0 +1,21 @@
+import * as console from "std/console"
+
+function Equal<T extends comparable>(left: T, right: T): boolean {
+  return left == right
+}
+
+function EqualWrapped<T extends comparable>(left: {value: T}, right: {value: T}): boolean {
+  return Equal(left, right)
+}
+
+function main(): void {
+  const empty: [0]int64 = []
+  const left = [{text: "alpha-01234567890123456789"}, {text: "beta-01234567890123456789"}]
+  let right = left
+  right[1].text = "gamma-01234567890123456789"
+  const a = complex64(float32(1), float32(-2))
+  const b = complex64(float32(1), float32(2))
+
+  console.log(Equal(empty, empty), Equal(left, left), EqualWrapped({value: left}, {value: right}))
+  console.log(Equal(a, a), Equal(a, b), left[1].text, right[1].text)
+}

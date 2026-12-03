@@ -1,0 +1,292 @@
+#include <stddef.h>
+#include <stdint.h>
+#include <stdio.h>
+#include <stdlib.h>
+#include <string.h>
+
+#ifndef GO_TARGET_ARENA_BYTES
+#error "GO_TARGET_ARENA_BYTES must be defined"
+#endif
+#ifndef GO_TARGET_MAX_OBJECTS
+#error "GO_TARGET_MAX_OBJECTS must be defined"
+#endif
+#ifndef GO_TARGET_ALLOW_ALLOCATION_AFTER_INIT
+#error "GO_TARGET_ALLOW_ALLOCATION_AFTER_INIT must be defined"
+#endif
+
+#if GO_TARGET_ARENA_BYTES < 256
+#error "GO_TARGET_ARENA_BYTES must be at least 256"
+#endif
+#if GO_TARGET_MAX_OBJECTS < 1
+#error "GO_TARGET_MAX_OBJECTS must be positive"
+#endif
+
+#ifdef __cplusplus
+extern "C" {
+#define GO_TARGET_ALIGNOF(type) alignof(type)
+#else
+#define GO_TARGET_ALIGNOF(type) _Alignof(type)
+#endif
+
+typedef union GoTargetBlockHeader {
+  struct {
+    size_t capacity;
+    size_t requested;
+    size_t next;
+    unsigned int available;
+  } fields;
+  max_align_t alignment;
+} GoTargetBlockHeader;
+
+typedef union GoTargetArenaStorage {
+  max_align_t alignment;
+  unsigned char bytes[GO_TARGET_ARENA_BYTES];
+} GoTargetArenaStorage;
+
+static GoTargetArenaStorage go_target_storage;
+static int go_target_initialized;
+static int go_target_frozen;
+static size_t go_target_live_bytes;
+static size_t go_target_high_water_bytes;
+static size_t go_target_live_allocations;
+static size_t go_target_high_water_allocations;
+
+#define GO_TARGET_NO_OFFSET ((size_t)-1)
+
+static size_t go_target_align_size(size_t size) {
+  const size_t alignment = GO_TARGET_ALIGNOF(max_align_t);
+  if (size > SIZE_MAX - (alignment - 1)) {
+    return 0;
+  }
+  return (size + alignment - 1) & ~(alignment - 1);
+}
+
+static GoTargetBlockHeader *go_target_header(size_t offset) {
+  return (GoTargetBlockHeader *)(void *)(go_target_storage.bytes + offset);
+}
+
+static void go_target_initialize(void) {
+  GoTargetBlockHeader *first;
+  if (go_target_initialized) {
+    return;
+  }
+  memset(&go_target_storage, 0, sizeof(go_target_storage));
+  first = go_target_header(0);
+  first->fields.capacity = GO_TARGET_ARENA_BYTES - sizeof(GoTargetBlockHeader);
+  first->fields.next = GO_TARGET_NO_OFFSET;
+  first->fields.available = 1;
+  go_target_initialized = 1;
+}
+
+static void go_target_fail(const char *reason) {
+  fputs("go-to-nim fixed arena: ", stderr);
+  fputs(reason, stderr);
+  fputc('\n', stderr);
+  abort();
+}
+
+static void go_target_update_high_water(void) {
+  if (go_target_live_bytes > go_target_high_water_bytes) {
+    go_target_high_water_bytes = go_target_live_bytes;
+  }
+  if (go_target_live_allocations > go_target_high_water_allocations) {
+    go_target_high_water_allocations = go_target_live_allocations;
+  }
+}
+
+static void *go_target_allocate(size_t requested, int count_allocation) {
+  size_t required;
+  size_t offset;
+  go_target_initialize();
+  if (go_target_frozen && !GO_TARGET_ALLOW_ALLOCATION_AFTER_INIT) {
+    go_target_fail("allocation attempted after initialization freeze");
+  }
+  if (requested == 0) {
+    requested = 1;
+  }
+  required = go_target_align_size(requested);
+  if (required == 0) {
+    go_target_fail("allocation size overflow");
+  }
+  if (count_allocation && go_target_live_allocations >= GO_TARGET_MAX_OBJECTS) {
+    go_target_fail("maxObjects exhausted");
+  }
+  offset = 0;
+  for (;;) {
+    GoTargetBlockHeader *block = go_target_header(offset);
+    if (block->fields.available && block->fields.capacity >= required) {
+      const size_t remainder = block->fields.capacity - required;
+      if (remainder >= sizeof(GoTargetBlockHeader) + GO_TARGET_ALIGNOF(max_align_t)) {
+        const size_t next_offset = offset + sizeof(GoTargetBlockHeader) + required;
+        GoTargetBlockHeader *next = go_target_header(next_offset);
+        next->fields.capacity = remainder - sizeof(GoTargetBlockHeader);
+        next->fields.requested = 0;
+        next->fields.next = block->fields.next;
+        next->fields.available = 1;
+        block->fields.capacity = required;
+        block->fields.next = next_offset;
+      }
+      block->fields.requested = requested;
+      block->fields.available = 0;
+      go_target_live_bytes += requested;
+      if (count_allocation) {
+        go_target_live_allocations += 1;
+      }
+      go_target_update_high_water();
+      return (void *)((unsigned char *)block + sizeof(GoTargetBlockHeader));
+    }
+    if (block->fields.next == GO_TARGET_NO_OFFSET) {
+      break;
+    }
+    offset = block->fields.next;
+  }
+  go_target_fail("arenaBytes exhausted");
+  return NULL;
+}
+
+static GoTargetBlockHeader *go_target_checked_block(void *pointer) {
+  unsigned char *raw;
+  GoTargetBlockHeader *block;
+  if (pointer == NULL) {
+    return NULL;
+  }
+  raw = (unsigned char *)pointer;
+  if (raw < go_target_storage.bytes + sizeof(GoTargetBlockHeader) ||
+      raw >= go_target_storage.bytes + GO_TARGET_ARENA_BYTES) {
+    go_target_fail("pointer is outside the arena");
+  }
+  block = (GoTargetBlockHeader *)(void *)(raw - sizeof(GoTargetBlockHeader));
+  if (block->fields.available) {
+    go_target_fail("double free detected");
+  }
+  return block;
+}
+
+static void go_target_release(void *pointer, int count_allocation) {
+  GoTargetBlockHeader *block;
+  size_t block_offset;
+  size_t offset;
+  size_t previous_offset = GO_TARGET_NO_OFFSET;
+  if (pointer == NULL) {
+    return;
+  }
+  block = go_target_checked_block(pointer);
+  if (go_target_live_bytes < block->fields.requested) {
+    go_target_fail("live-byte accounting underflow");
+  }
+  go_target_live_bytes -= block->fields.requested;
+  if (count_allocation) {
+    if (go_target_live_allocations == 0) {
+      go_target_fail("allocation accounting underflow");
+    }
+    go_target_live_allocations -= 1;
+  }
+  block->fields.requested = 0;
+  block->fields.available = 1;
+  if (block->fields.next != GO_TARGET_NO_OFFSET) {
+    GoTargetBlockHeader *next = go_target_header(block->fields.next);
+    if (next->fields.available) {
+      block->fields.capacity += sizeof(GoTargetBlockHeader) + next->fields.capacity;
+      block->fields.next = next->fields.next;
+    }
+  }
+  block_offset = (size_t)((unsigned char *)block - go_target_storage.bytes);
+  offset = 0;
+  while (offset != block_offset) {
+    GoTargetBlockHeader *candidate = go_target_header(offset);
+    previous_offset = offset;
+    if (candidate->fields.next == GO_TARGET_NO_OFFSET ||
+        candidate->fields.next > block_offset) {
+      go_target_fail("arena block list is corrupt");
+    }
+    offset = candidate->fields.next;
+  }
+  if (previous_offset != GO_TARGET_NO_OFFSET) {
+    GoTargetBlockHeader *previous = go_target_header(previous_offset);
+    if (previous->fields.available) {
+      previous->fields.capacity += sizeof(GoTargetBlockHeader) + block->fields.capacity;
+      previous->fields.next = block->fields.next;
+    }
+  }
+}
+
+void *__wrap_malloc(size_t size) {
+  return go_target_allocate(size, 1);
+}
+
+void *__wrap_calloc(size_t count, size_t size) {
+  size_t total;
+  void *result;
+  if (size != 0 && count > SIZE_MAX / size) {
+    go_target_fail("calloc size overflow");
+  }
+  total = count * size;
+  result = go_target_allocate(total, 1);
+  memset(result, 0, total);
+  return result;
+}
+
+void *__wrap_realloc(void *pointer, size_t size) {
+  GoTargetBlockHeader *old_block;
+  void *replacement;
+  size_t copied;
+  if (pointer == NULL) {
+    return __wrap_malloc(size);
+  }
+  if (size == 0) {
+    go_target_release(pointer, 1);
+    return NULL;
+  }
+  old_block = go_target_checked_block(pointer);
+  if (size <= old_block->fields.capacity) {
+    if (go_target_live_bytes < old_block->fields.requested) {
+      go_target_fail("realloc accounting underflow");
+    }
+    go_target_live_bytes -= old_block->fields.requested;
+    go_target_live_bytes += size;
+    old_block->fields.requested = size;
+    go_target_update_high_water();
+    return pointer;
+  }
+  replacement = go_target_allocate(size, 0);
+  copied = old_block->fields.requested < size ? old_block->fields.requested : size;
+  memcpy(replacement, pointer, copied);
+  go_target_release(pointer, 0);
+  return replacement;
+}
+
+void __wrap_free(void *pointer) {
+  go_target_release(pointer, 1);
+}
+
+void go_target_arena_freeze(void) {
+  go_target_frozen = 1;
+}
+
+size_t go_target_arena_capacity(void) {
+  return GO_TARGET_ARENA_BYTES;
+}
+
+size_t go_target_arena_live_bytes(void) {
+  return go_target_live_bytes;
+}
+
+size_t go_target_arena_high_water_bytes(void) {
+  return go_target_high_water_bytes;
+}
+
+size_t go_target_arena_live_allocations(void) {
+  return go_target_live_allocations;
+}
+
+size_t go_target_arena_high_water_allocations(void) {
+  return go_target_high_water_allocations;
+}
+
+int go_target_arena_is_frozen(void) {
+  return go_target_frozen;
+}
+
+#ifdef __cplusplus
+}
+#endif

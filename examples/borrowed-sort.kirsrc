@@ -1,0 +1,21 @@
+class Ranker {
+  owner: Box<int64>;
+
+  Compare(left: int64, right: int64): int64 {
+    boxWrite(this.owner, left);
+    return left == right ? 0 : (left < right ? -1 : 1);
+  }
+
+  Key(value: int64, index: int64): int64 {
+    boxWrite(this.owner, value);
+    return value - index;
+  }
+}
+
+function result(): int64 {
+  let ranker = new Ranker(box(0));
+  const values: [3]int64 = [22, 20, 21];
+  const ordered = values.toSorted(ranker.Compare);
+  const stable = ordered.toSortedBy(ranker.Key);
+  return stable[0] + stable[2];
+}

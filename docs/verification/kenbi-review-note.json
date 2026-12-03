@@ -1,0 +1,146 @@
+{
+  "schemaVersion": 1,
+  "sourceFiles": {
+    "scripts/verify-kenbi-review-note.py": "7c11aee97d55ad987eda8e11277365fed408f6ab860730444e4a69fe6b7fc508",
+    "examples/kenbi-checks/review-note.kirsrc": "24e20151a0a5bf4f29ffc7673be433f9f434a4e3e5a929fbabbf127a3f9fec45",
+    "examples/kenbi-checks/review-note-reference.cpp": "e5f39efd152e9d424f8b587d46b18ecd46498bb7d75431c45a30708b890ee31a",
+    "scripts/verify-kenbi-contracts.py": "37e5f2119d5528fbdff829a33b9785b24455785a2008417c29009f75a283fb58",
+    "scripts/verify-bootstrap.py": "9a075aa4e77e335b93d84e23d57d25c29b6e9b11cf99ee7abde7024997c399e2"
+  },
+  "toolSHA256": {
+    "pomec": "fec7220f28f05c3a22edd3218b802beb386fc6cae47b82a028a7ae495b0b1000",
+    "frontend": "f7c97a8a741d4ba2e339d10249809c30f738898e3af20f34ebc33dd09a613bb0",
+    "kenbi": "1f72c21452b18141018f5182c4065e28c575e4179174f74fe8852437e6c418da",
+    "cxx": "31925065812631303cf9af9a30b2f56427d2102667a87a9fb4ba03a306104589"
+  },
+  "kenbiVersion": "kenbi 0.1.3 (Ubuntu clang version 14.0.0-1ubuntu1.1)",
+  "scope": {
+    "functions": 31,
+    "modeled": 7,
+    "verified": 7,
+    "axes": [
+      "ownership",
+      "bounds",
+      "initialisation"
+    ]
+  },
+  "advisories": [
+    {
+      "line": 168,
+      "code": "LLM_REVIEW",
+      "severity": "advisory",
+      "message": "advisory (author note for AI review): Check the temporary Box's value after reading it."
+    },
+    {
+      "line": 174,
+      "code": "LLM_REVIEW",
+      "severity": "advisory",
+      "message": "advisory (author note for AI review): 呼び出し順を確認。"
+    }
+  ],
+  "referenceScope": {
+    "functions": 2,
+    "modeled": 1,
+    "verified": 1,
+    "axes": [
+      "ownership",
+      "bounds",
+      "initialisation"
+    ]
+  },
+  "stdout": "42\n",
+  "commands": [
+    "emit -emit kir",
+    "emit -executable",
+    "run",
+    "check"
+  ],
+  "memory": [
+    {
+      "mode": "asan-O0",
+      "stdout": "42\n",
+      "exit": 0
+    },
+    {
+      "mode": "asan-O2",
+      "stdout": "42\n",
+      "exit": 0
+    },
+    {
+      "mode": "valgrind-O0",
+      "stdout": "42\n",
+      "exit": 0,
+      "memory": [
+        "in use at exit: 0 bytes in 0 blocks",
+        "total heap usage: 3 allocs, 3 frees, 76,808 bytes allocated",
+        "ERROR SUMMARY: 0 errors from 0 contexts (suppressed: 0 from 0)"
+      ]
+    },
+    {
+      "mode": "valgrind-O2",
+      "stdout": "42\n",
+      "exit": 0,
+      "memory": [
+        "in use at exit: 0 bytes in 0 blocks",
+        "total heap usage: 2 allocs, 2 frees, 76,800 bytes allocated",
+        "ERROR SUMMARY: 0 errors from 0 contexts (suppressed: 0 from 0)"
+      ]
+    },
+    {
+      "mode": "lsan-O2",
+      "status": "skipped",
+      "reason": "LeakSanitizer blocked by ptrace"
+    }
+  ],
+  "optimizedAssemblySHA256": "c7f0484c4e6512d562f160bfb2f91e365fcb08098f0cc5dd247b45e0ce3f2b79",
+  "rejections": [
+    {
+      "case": "empty",
+      "diagnostic": "@llm requires a review note"
+    },
+    {
+      "case": "duplicate",
+      "diagnostic": "duplicate @llm annotation"
+    },
+    {
+      "case": "continuation",
+      "diagnostic": "@llm requires single-line review text"
+    },
+    {
+      "case": "local",
+      "diagnostic": "@llm requires a named source function"
+    },
+    {
+      "case": "checker-omit",
+      "diagnostic": "omitted 1 LLM_REVIEW diagnostics"
+    },
+    {
+      "case": "checker-wrong-line",
+      "diagnostic": "unexpected Kenbi finding LLM_REVIEW"
+    },
+    {
+      "case": "checker-wrong-file",
+      "diagnostic": "unexpected Kenbi finding LLM_REVIEW"
+    },
+    {
+      "case": "checker-wrong-text",
+      "diagnostic": "unexpected Kenbi finding LLM_REVIEW"
+    },
+    {
+      "case": "checker-error",
+      "diagnostic": "unexpected Kenbi finding LLM_REVIEW"
+    },
+    {
+      "case": "checker-other",
+      "diagnostic": "unexpected Kenbi finding UNKNOWN_VAR"
+    },
+    {
+      "case": "checker-red",
+      "diagnostic": "kenbi reported Red"
+    },
+    {
+      "case": "checker-vouch",
+      "diagnostic": "unsafeVouches=1"
+    }
+  ]
+}

@@ -1,0 +1,44 @@
+import * as console from "std/console"
+
+type ByteStep = (value: uint8) => uint8
+type Words = (count: int64) => Array<string>
+type Info = { code: uint16, ready: boolean }
+
+function apply<T extends integer>(value: T, callback: (item: T) => T): T {
+  return callback(value)
+}
+
+function factory(): Words {
+  return (count: int64) => {
+    if (count === 0) { return [] }
+    return ["factory result with independent storage"]
+  }
+}
+
+function fromDefault(callback: Words = (count: int64) => []): int64 {
+  return len(callback(0))
+}
+
+function effect(value: int64): int64 {
+  console.log("effect", value)
+  return value
+}
+
+function main(): void {
+  const next: ByteStep = (value: uint8) => value === 0 ? 42 : 7
+  const paired: [2]ByteStep = [(value: uint8) => 12, (value: uint8) => 13]
+  console.log(next(0), next(1), paired[0](0), paired[1](1), apply(41 as uint8, (value: uint8) => 42))
+
+  const label = "captured string with independent storage"
+  const collect: Words = (count: int64) => count === 0 ? [] : [label]
+  const alias = collect
+  const captured = alias(1)
+  const created = factory()(1)
+  console.log(captured.at(0).value, len(collect(0)))
+  console.log(created.at(0).value, len(factory()(0)), fromDefault(), fromDefault((count: int64) => ["override"]))
+
+  const info: () => Info = () => ({code: 500, ready: true})
+  const report: (value: int64) => void = (value: int64) => effect(value)
+  console.log(info().code, info().ready)
+  report(42)
+}

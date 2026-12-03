@@ -1,0 +1,92 @@
+import cpp { Traceuint64 as Trace, Tracestring as TraceBytes } from "output";
+type Numbers = Array<int64>;
+type Extraction = {ok: boolean, value: Numbers, rest: Numbers};
+
+function Flag(value: boolean): void { Trace(value ? uint64(1) : uint64(0)); }
+
+function EncodeValues(values: Numbers): uint64 {
+  let total: uint64 = 0;
+  for (const n of values) { total = total * uint64(64) + uint64(n); }
+  return total;
+}
+
+function Extract<T extends comparable, S extends integer, C extends integer>
+    (values: Array<T>, start: S, count: C): {ok: boolean, value: Array<T>, rest: Array<T>} {
+  return values.extractRange(start, count);
+}
+
+function Evaluate(start: int64, count: int64): void {
+  const original: Numbers = [10, 20, 30, 40];
+  const extracted = Extract(original, start, count);
+  const erased = original["eraseRange"](start, count);
+  Flag(extracted.ok);
+  Trace(uint64(extracted.value.length));
+  Trace(uint64(extracted.rest.length));
+  Trace(EncodeValues(extracted.value));
+  Trace(EncodeValues(extracted.rest));
+  Flag(erased.ok);
+  Trace(uint64(erased.value.length));
+  Trace(EncodeValues(erased.value));
+  Trace(EncodeValues(original));
+}
+
+function Empty(): Extraction { return arrayExtractRange([], 0, 0); }
+
+function Values(): void {
+  const bits: Array<boolean> = [true, false, true, false];
+  const flags = bits.extractRange(uint8(1), int16(2));
+  Flag(flags.ok);
+  Trace(uint64(flags.value.length));
+  for (const flag of flags.value) { Flag(flag); }
+  Trace(uint64(flags.rest.length));
+  for (const flag of flags.rest) { Flag(flag); }
+
+  const words: Array<Array<string>> = [["old\0\xff-01234567890123456789"], ["tail"]];
+  const part = arrayExtractRange(words, uint16(0), uint32(1));
+  Flag(part.ok);
+  TraceBytes(part.value.read(0).value.atOr(0, ""));
+  TraceBytes(words.read(0).value.atOr(0, ""));
+  TraceBytes(part.rest.read(0).value.atOr(0, ""));
+
+  const empty = Empty();
+  Flag(empty.ok);
+  Trace(uint64(empty.value.length));
+  Trace(uint64(empty.rest.length));
+  Flag(bits.eraseRange(4, 0).ok);
+  Flag(bits.eraseRange(4, uint64(18446744073709551615)).ok);
+  Flag(bits.extractRange(uint64(18446744073709551615), 0).ok);
+
+  let self: Numbers = [10, 20, 30, 40];
+  self = arrayEraseRange(self, 1, 2).value;
+  Trace(uint64(self.length));
+  Trace(EncodeValues(self));
+  self = self.extractRange(0, 1).rest;
+  Trace(EncodeValues(self));
+}
+
+function Source(): Numbers { Trace(70); return [42, 7]; }
+function Start(start: int64): int64 { Trace(80); return start; }
+function Count(count: int64): int64 { Trace(90); return count; }
+
+function Effects(): void {
+  const hit = Source().extractRange(Start(1), Count(1));
+  Flag(hit.ok);
+  Trace(EncodeValues(hit.value));
+  const miss = Source().eraseRange(Start(0), Count(-1));
+  Flag(miss.ok);
+  Trace(uint64(miss.value.length));
+  Source().extractRange(Start(3), Count(0));
+}
+
+function result(): int64 {
+  for (let start: int64 = -8; start <= 8; start += 1) {
+    for (let count: int64 = -8; count <= 8; count += 1) { Evaluate(start, count); }
+  }
+  Evaluate(-9223372036854775808, 0);
+  Evaluate(9223372036854775807, 0);
+  Evaluate(0, -9223372036854775808);
+  Evaluate(0, 9223372036854775807);
+  Values();
+  Effects();
+  return 42;
+}

@@ -1,0 +1,47 @@
+package cppfrontendtest
+
+import (
+	"context"
+	"os"
+	"os/exec"
+	"path/filepath"
+	"strings"
+	"testing"
+	"time"
+
+	"go-to-nim/internal/sourcecompiler"
+	"go-to-nim/kir"
+)
+
+func TestCPPFrontendConcatStorage(t *testing.T) {
+	source, err := os.ReadFile("testdata/concat_storage.kirsrc")
+	if err != nil {
+		t.Fatal(err)
+	}
+	var bindings []outBinding
+	for _, binding := range optionalKnownBindings() {
+		if binding.Name == "Traceuint64" || binding.Name == "Tracestring" {
+			bindings = append(bindings, binding)
+		}
+	}
+	module := standardTextModule(t, map[string]string{"main.kirsrc": string(source)}, "main.kirsrc",
+		sourcecompiler.Options{CPPBindings: writeOutCatalog(t, bindings)})
+	cpp, err := kir.EmitExecutable(module, kir.BackendCPP)
+	if err != nil {
+		t.Fatal(err)
+	}
+	const oracle = "testdata/concat_storage_reference.cpp"
+	checkNativeOwnerKenbi(t, oracle)
+	ctx, cancel := context.WithTimeout(context.Background(), time.Minute)
+	defer cancel()
+	binary := filepath.Join(t.TempDir(), "reference")
+	if out, err := exec.CommandContext(ctx, "clang++", "-std=c++20", "-Wall", "-Wextra", "-Werror", "-O2", oracle, "-o", binary).CombinedOutput(); err != nil {
+		t.Fatalf("build handwritten C++: %v\n%s", err, out)
+	}
+	want, err := exec.CommandContext(ctx, binary).Output()
+	if err != nil || len(strings.Fields(string(want))) != 2689 ||
+		!strings.HasSuffix(string(want), "3 17 42\n") {
+		t.Fatalf("handwritten C++ reference failed: %v (%d fields)", err, len(strings.Fields(string(want))))
+	}
+	checkMapNativeModes(t, cpp, "", string(want), []string{"O2", "gcc", "asan-O0", "asan", "valgrind-O0", "valgrind", "lsan"}, "-Itestdata")
+}

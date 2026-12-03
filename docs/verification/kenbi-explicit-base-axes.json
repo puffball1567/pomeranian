@@ -1,0 +1,214 @@
+{
+  "schemaVersion": 1,
+  "sourceFiles": {
+    "scripts/verify-bootstrap.py": "9a075aa4e77e335b93d84e23d57d25c29b6e9b11cf99ee7abde7024997c399e2",
+    "examples/native-build/reference.cpp": "5125be6fa6d98a52fafd640234f8bce31bd4cf07e2c50e513de64c708a6e6366",
+    "examples/quickstart/main.kirsrc": "a410398f41939220cd9e2070548b0c1d49f5f7b9420861e341972aedc70d6fa1",
+    "examples/quickstart/modules.kirsrc": "172ce1d54161054a59f7db71710d57fa4eb13acfdac9f13aec99f10620016e32",
+    "examples/quickstart/numbers.kirsrc": "6c2ec3b17dc4f869656195fd1dff267a7f72b0009d977a44ef5cdd89ca52b89a",
+    "examples/native-string-arrays/api.hpp": "932aba0dfeab5d8c0a1070cb15aa5f1af63ea24a58a42a3fef826f531293d9f3",
+    "examples/native-string-arrays/main.kirsrc": "cddd08c4649e1ca3de716c163497ab60f529b6271f4240d3868b6e19beeb6479",
+    "examples/native-string-arrays/selections.json": "91ab746cd3542a608ced7cea91a3260e23d0218a7d485ee770cb5049399ce0d0",
+    "scripts/verify-kenbi-axes.py": "725116f0ac5890f1c1017227ccd2769302b1809e9b84dbd4a14a81e13202142a",
+    "examples/owned-array-methods.kirsrc": "a1331ba0a4c160a958705c92a5fe1b29544d910a5d65ba59f036d7dffc77b84a",
+    "examples/kenbi-checks/owning-vector.cpp": "b6c6d3b0e128d91b00a2a3ddec5272510450329a4816b39c393cf4afe6542552",
+    "examples/kenbi-checks/base-axes.kirsrc": "3ebb30956b99c4ba99f6070f964ff99d5aa973cd0db3e0beaf5b85ac204a2352",
+    "examples/kenbi-checks/contracts.kirsrc": "e911b726f97c51f3178816e132bc69422bb08f8cc5775d69b82e3dc9f28a6238",
+    "examples/kenbi-checks/default-contracts.kirsrc": "f843775d466b2d11f6ce910456cd6055fc3bc88669e939e4ccf6f178e1a0d651",
+    "examples/kenbi-checks/equality-contracts.kirsrc": "a2c5ed694b3ce6770188e9591593199f4d31bbc257189ca00587e1fa3bcb2d06",
+    "examples/kenbi-checks/fixed-width-contracts.kirsrc": "566c0eaf2a80b725c1917664aa9ee76939c2551771421f3afca520eaaba28961",
+    "examples/kenbi-checks/main.kirsrc": "1cdc466682530c17783abbb2659638bb095832b5532a113a2eda594f1f9ce9a6",
+    "examples/kenbi-checks/maintains-order.kirsrc": "f6d7f361dabb22467abbd33a1e3c204f8784daaf5ec2f13c14e3809dad15f2d9",
+    "examples/kenbi-checks/maintains.kirsrc": "d234cff84350d85e7ded27823ce6170886e856b8cd35af9f31afb7fd9584a20a",
+    "examples/kenbi-checks/reference-contracts.kirsrc": "ba63a39aee95658f7087d5ce9a6d9b6bb83858faa86d6c16d4515b7574ee650c",
+    "examples/kenbi-checks/references.kirsrc": "4a000f70c6d9469a9f494621dca28a4cc2d2147bb13bcd11ebbe9b61442f4185",
+    "examples/kenbi-checks/relations.kirsrc": "8c27d26f4058fdcd2c2c37bc6ad302a15b8aabcd9c1e5f47c6e334818c8280eb",
+    "examples/kenbi-checks/values.kirsrc": "977b5fa16a5c52305d42afecc6f810f9f10bfadefa6f3be7c379f39e6f7c25c4"
+  },
+  "toolSHA256": {
+    "pomec": "46edde1af220f23cd6e2b41996919de420e6a2ac912aa869c2baea0078792252",
+    "frontend": "680eef62d86eedc1859e86289bdb2632a767fab51258e39e42202654c115a18c",
+    "baselineKenbi": "b210ef7845fff60864b0630f1565551f4d0a96649c298e3ce05db9a6dd58c331",
+    "referenceKenbi": "af5936d01879bb0384c6b7a67b996508fe1690f8c1b373fbe133d9a01fc43819",
+    "cxx": "31925065812631303cf9af9a30b2f56427d2102667a87a9fb4ba03a306104589"
+  },
+  "examples": [
+    {
+      "name": "main",
+      "scope": {
+        "axes": [
+          "ownership",
+          "bounds",
+          "initialisation",
+          "locks",
+          "taggedUnions"
+        ],
+        "functionEntries": 21
+      },
+      "stdout": "42\n",
+      "cppStdout": "42\n",
+      "memory": [
+        {
+          "mode": "asan-O2",
+          "stdout": "42\n",
+          "exit": 0
+        },
+        {
+          "mode": "valgrind-O2",
+          "stdout": "42\n",
+          "exit": 0,
+          "memory": [
+            "in use at exit: 0 bytes in 0 blocks",
+            "total heap usage: 2 allocs, 2 frees, 76,800 bytes allocated",
+            "ERROR SUMMARY: 0 errors from 0 contexts (suppressed: 0 from 0)"
+          ]
+        }
+      ]
+    },
+    {
+      "name": "references",
+      "scope": {
+        "axes": [
+          "ownership",
+          "bounds",
+          "initialisation",
+          "references"
+        ],
+        "functionEntries": 22
+      },
+      "stdout": "42\n",
+      "cppStdout": "42\n",
+      "memory": [
+        {
+          "mode": "asan-O2",
+          "stdout": "42\n",
+          "exit": 0
+        },
+        {
+          "mode": "valgrind-O2",
+          "stdout": "42\n",
+          "exit": 0,
+          "memory": [
+            "in use at exit: 0 bytes in 0 blocks",
+            "total heap usage: 2 allocs, 2 frees, 76,800 bytes allocated",
+            "ERROR SUMMARY: 0 errors from 0 contexts (suppressed: 0 from 0)"
+          ]
+        }
+      ]
+    },
+    {
+      "name": "owning-vector",
+      "scope": {
+        "axes": [
+          "ownership",
+          "bounds",
+          "initialisation",
+          "references"
+        ],
+        "functionEntries": 35
+      },
+      "stdout": "42\n",
+      "cppStdout": "42\n",
+      "memory": [
+        {
+          "mode": "asan-O2",
+          "stdout": "42\n",
+          "exit": 0
+        },
+        {
+          "mode": "valgrind-O2",
+          "stdout": "42\n",
+          "exit": 0,
+          "memory": [
+            "in use at exit: 0 bytes in 0 blocks",
+            "total heap usage: 5 allocs, 5 frees, 76,880 bytes allocated",
+            "ERROR SUMMARY: 0 errors from 0 contexts (suppressed: 0 from 0)"
+          ]
+        }
+      ]
+    },
+    {
+      "name": "base-axes",
+      "scope": {
+        "axes": [
+          "ownership",
+          "bounds",
+          "initialisation"
+        ],
+        "functionEntries": 23
+      },
+      "stdout": "42\n",
+      "cppStdout": "42\n",
+      "memory": [
+        {
+          "mode": "asan-O2",
+          "stdout": "42\n",
+          "exit": 0
+        },
+        {
+          "mode": "valgrind-O2",
+          "stdout": "42\n",
+          "exit": 0,
+          "memory": [
+            "in use at exit: 0 bytes in 0 blocks",
+            "total heap usage: 2 allocs, 2 frees, 76,800 bytes allocated",
+            "ERROR SUMMARY: 0 errors from 0 contexts (suppressed: 0 from 0)"
+          ]
+        }
+      ]
+    }
+  ],
+  "checkerVersions": {
+    "baselineKenbi": "kenbi 0.1.3 (Ubuntu clang version 14.0.0-1ubuntu1.1)",
+    "referenceKenbi": "kenbi 0.1.3 (Ubuntu clang version 14.0.0-1ubuntu1.1)"
+  },
+  "handwrittenScope": {
+    "functions": 5,
+    "modeled": 1,
+    "verified": 1,
+    "axes": [
+      "ownership",
+      "bounds",
+      "initialisation"
+    ]
+  },
+  "explicitBaseAxes": {
+    "selectAnswer": [
+      "bounds"
+    ],
+    "result": [
+      "initialisation"
+    ]
+  },
+  "rejections": [
+    "missing-generated-lock-scope:emit",
+    "missing-generated-lock-scope:run",
+    "reference-axis-missing-from-baseline",
+    "missing-generated-bounds-scope:emit",
+    "missing-generated-bounds-scope:run",
+    "missing-generated-initialisation-scope:emit",
+    "missing-generated-initialisation-scope:run"
+  ],
+  "handwrittenOwningScope": {
+    "functions": 1,
+    "modeled": 1,
+    "verified": 1,
+    "axes": [
+      "ownership",
+      "bounds",
+      "initialisation"
+    ]
+  },
+  "configuredSafety": {
+    "c": {
+      "status": "verified",
+      "accepted": true,
+      "exit": 0
+    },
+    "cpp": {
+      "status": "unverified",
+      "accepted": false,
+      "exit": 1
+    }
+  }
+}

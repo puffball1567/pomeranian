@@ -1,0 +1,24 @@
+import cpp { Record, Trace } from "trace";
+
+function Finish(value: uint64): void {
+  Record(value);
+}
+
+class Reading {
+  value: uint64;
+
+  constructor(input: uint64) {
+    if (input > uint64(0)) {
+      defer Finish(input);
+      this.value = input;
+    } else {
+      defer Finish(2);
+      this.value = 0;
+    }
+  }
+}
+
+function result(): int64 {
+  const reading = new Reading(4);
+  return int64(reading.value + Trace()) + 34;
+}

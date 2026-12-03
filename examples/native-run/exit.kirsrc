@@ -1,0 +1,5 @@
+import cpp { ExitSeven } from "run_io";
+
+function result(): int64 {
+  return ExitSeven();
+}

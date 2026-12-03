@@ -1,0 +1,2 @@
+const Offset: int64 = 11;
+function Left(x: int64): int64 { return x + Offset; }

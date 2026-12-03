@@ -1,0 +1,38 @@
+import * as console from "std/console"
+import { positiveKey as positive } from "./predicates.kirsrc"
+
+type Score = {score: uint8, note: string}
+
+function makeLimits(trace: boolean): Map<string, int64> {
+  if (trace) { console.log("receiver") }
+  return new Map<string, int64>().set("soft", 12).set("hard", 42).set("warn", 30)
+}
+
+function nonzero<T extends integer>(value: T): boolean { return value != T(0) }
+
+function keepKeys<K extends integer, V extends comparable>(table: Map<K, V>): Map<K, V> {
+  return table.filter((value, key) => key > K(0))
+}
+
+function main(): void {
+  const minimum = 20
+  const skip = "soft"
+  const high = mapFilter(makeLimits(true), value => value >= minimum)
+  const parts = makeLimits(false).partition((value, key) => { return key != skip && value > 0 })
+  console.log(high.size, parts.accepted.size, parts.rejected.size, parts.accepted.get("hard").value, parts.rejected.get("soft").value)
+
+  const scores = new Map<string, Score>()
+    .set("allow", {score: 42, note: "record with independent storage"})
+    .set("deny", {score: 12, note: "fallback"})
+  const split = scores.partition(({score}, key) => score >= 40 && key != "deny")
+  const changed = split.accepted.set("allow", {score: 7, note: "replacement"})
+  console.log(split.accepted.get("allow").value.note, changed.get("allow").value.note, split.rejected.get("deny").value.score)
+
+  const flags = new Map<int64, boolean>().set(-1, true).set(1, false).set(2, true)
+  const byKey = flags.filter(positive)
+  const partial = mapPartition(flags, positive<boolean>)
+  console.log(byKey.size, partial.rejected.size, byKey.get(1).value, partial.accepted.get(2).value)
+
+  const values = new Map<string, uint8>().set("zero", 0).set("answer", 42)
+  console.log(values.filter(nonzero).get("answer").value, keepKeys(flags).size)
+}

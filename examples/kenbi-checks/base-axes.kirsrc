@@ -1,0 +1,12 @@
+// @spatial
+function selectAnswer(values: [2]int64): int64 {
+  return values[1]
+}
+
+function result(): int64 {
+  // @initcheck
+  {
+    const values: [2]int64 = [0, 42]
+    return selectAnswer(values)
+  }
+}

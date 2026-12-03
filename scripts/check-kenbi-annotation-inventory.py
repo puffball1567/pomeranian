@@ -1,0 +1,70 @@
+#!/usr/bin/env python3
+"""Compare the Pomeranian directive inventory with the Kenbi registry and binary."""
+import argparse
+from pathlib import Path
+import re
+import subprocess
+import tempfile
+
+
+def registry(source):
+    collectors = source / "src/cfront_annotations.nim"
+    core = re.search(r"^const engineCoreDirectives\* = \[(.*?)\]", collectors.read_text(), re.M | re.S)
+    if core is None:
+        raise ValueError("Kenbi core directive registry not found")
+    keys = set(re.findall(r'"(@\w+)"', core[1]))
+    plugins = source / "src/annotations"
+    registrations = re.findall(r"^import (\w+)\s*$", (plugins / "all.nim").read_text(), re.M)
+    if not keys or not registrations:
+        raise ValueError("Kenbi directive registry is empty")
+    for name in registrations:
+        keys.update(re.findall(r'^\s*register\w+\("(@\w+)"', (plugins / f"{name}.nim").read_text(), re.M))
+    return keys
+
+
+def compare(label, actual, expected):
+    if actual != expected:
+        raise ValueError(f"{label}: missing {sorted(expected - actual)}, extra {sorted(actual - expected)}")
+
+
+def check_binary(tool, keys):
+    with tempfile.TemporaryDirectory(prefix="pomec-kenbi-inventory-") as scratch:
+        path = Path(scratch) / "annotations.cpp"
+        marker = "// @unknown_pomec_inventory_control"
+        path.write_text("void probe() {}\n" + "\n".join(f"// {key}" for key in sorted(keys)) + f"\n{marker}\n")
+        run = subprocess.run([tool, "strip", "--stdout", path], check=True, capture_output=True,
+                             text=True, timeout=30)
+        lines = [line for line in run.stdout.splitlines() if line.strip()]
+        if lines != ["void probe() {}", marker]:
+            raise ValueError(f"selected Kenbi does not strip the expected directives: {lines}")
+
+
+def main():
+    args = argparse.ArgumentParser(description=__doc__)
+    args.add_argument("--kenbi-source", type=Path, required=True)
+    args.add_argument("--kenbi", type=Path, required=True)
+    options = args.parse_args()
+    root = Path(__file__).resolve().parent.parent
+    document = (root / "docs/kenbi-annotation-progress.md").read_text()
+    rows = re.findall(r"^\| `(@\w+)` \| (Source|Pending) \|", document, re.M)
+    listed = {name for name, _ in rows}
+    if len(listed) != len(rows):
+        raise ValueError("duplicate annotation rows in the inventory")
+    keys = registry(options.kenbi_source)
+    compare("Kenbi registry", listed, keys)
+    direct = {name for name, state in rows if state == "Source"}
+    parser = (root / "frontend/cpp/parser.cpp").read_text().split("void read_kenbi_annotation(", 1)[1]
+    parser = parser.split("KenbiAnnotations kenbi_annotations()", 1)[0]
+    axis_mapping = (root / "frontend/cpp/source_kenbi.hpp").read_text()
+    parsed = re.findall(r'(?:take\(|peek\(\) == )"(\w+)"', parser)
+    parsed.extend(re.findall(r'annotation == "(\w+)"', axis_mapping))
+    compare("Pomeranian source parser", direct, {"@" + name for name in parsed})
+    if f"**{len(direct)} of {len(listed)}**" not in document:
+        raise ValueError("inventory summary does not match its source rows")
+    check_binary(options.kenbi.resolve(), keys)
+    print(f"{len(listed)} Kenbi directive names tracked, {len(direct)} direct source forms, "
+          f"{len(listed - direct)} pending")
+
+
+if __name__ == "__main__":
+    main()

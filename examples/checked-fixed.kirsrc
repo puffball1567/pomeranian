@@ -1,0 +1,9 @@
+function result(): int64 {
+  const input: [2]int64 = [20, 22]
+  const missing = arrayRead(input, uint64(-1))
+  const unchanged = arrayWrite(input, -1, 99)
+  if (missing.ok || unchanged.ok) {
+    return 0
+  }
+  return arrayRead(unchanged.value, 0).value + arrayRead(input, 1).value
+}

@@ -1,0 +1,188 @@
+{
+  "schemaVersion": 1,
+  "sourceFiles": {
+    "examples/kenbi-checks/default-contracts.kirsrc": "f843775d466b2d11f6ce910456cd6055fc3bc88669e939e4ccf6f178e1a0d651",
+    "examples/kenbi-checks/default-contracts-reference.cpp": "ef40ce25a7f2c8b7a681dcbdd2200e77ff8d60df2d6f32cb52db147207683efe",
+    "scripts/verify-kenbi-defaults.py": "4be5ea4a61c1dae1ce8ec2a84d86060b61ebd78449c0ab4300d470c831f5cbc0",
+    "scripts/verify-kenbi-contracts.py": "37e5f2119d5528fbdff829a33b9785b24455785a2008417c29009f75a283fb58",
+    "scripts/verify-bootstrap.py": "9a075aa4e77e335b93d84e23d57d25c29b6e9b11cf99ee7abde7024997c399e2"
+  },
+  "toolSHA256": {
+    "pomec": "90ed165ddd28362d481707270b9cfa7501cfc689ade59b84c87ca5d5e6bbdf2b",
+    "frontend": "d20ceec4abf5966fb28bf7090701248b2990ee81cd3d6a949ed97456477ce126",
+    "kenbi": "8405938826d3e8d0956ad88f736fcd4907acff22a4a0c0516e416c33a147ef53",
+    "cxx": "31925065812631303cf9af9a30b2f56427d2102667a87a9fb4ba03a306104589"
+  },
+  "kenbiVersion": "kenbi 0.1.3 (Ubuntu clang version 14.0.0-1ubuntu1.1)",
+  "adapters": {
+    "$default_folded_1": {
+      "parameterMinimums": {
+        "parameter_0": "7"
+      }
+    },
+    "$default_width_2": {
+      "parameterOrders": {
+        "parameter_0": {
+          "upper": "parameter_1"
+        }
+      }
+    },
+    "$default_score_3": {
+      "parameterOrders": {
+        "parameter_1": {
+          "upper": "parameter_2"
+        },
+        "parameter_2": {
+          "upper": "parameter_1"
+        }
+      }
+    }
+  },
+  "scope": {
+    "functions": 46,
+    "modeled": 12,
+    "verified": 12,
+    "axes": [
+      "ownership",
+      "bounds",
+      "initialisation"
+    ]
+  },
+  "referenceScope": {
+    "functions": 5,
+    "modeled": 0,
+    "verified": 0,
+    "axes": [
+      "ownership",
+      "bounds",
+      "initialisation"
+    ]
+  },
+  "stdout": "42\n",
+  "memory": [
+    {
+      "mode": "asan-O0",
+      "stdout": "42\n",
+      "exit": 0
+    },
+    {
+      "mode": "asan-O2",
+      "stdout": "42\n",
+      "exit": 0
+    },
+    {
+      "mode": "valgrind-O0",
+      "stdout": "42\n",
+      "exit": 0,
+      "memory": [
+        "in use at exit: 0 bytes in 0 blocks",
+        "total heap usage: 3 allocs, 3 frees, 76,808 bytes allocated",
+        "ERROR SUMMARY: 0 errors from 0 contexts (suppressed: 0 from 0)"
+      ]
+    },
+    {
+      "mode": "valgrind-O2",
+      "stdout": "42\n",
+      "exit": 0,
+      "memory": [
+        "in use at exit: 0 bytes in 0 blocks",
+        "total heap usage: 2 allocs, 2 frees, 76,800 bytes allocated",
+        "ERROR SUMMARY: 0 errors from 0 contexts (suppressed: 0 from 0)"
+      ]
+    },
+    {
+      "mode": "lsan-O2",
+      "status": "skipped",
+      "reason": "LeakSanitizer blocked by ptrace"
+    }
+  ],
+  "frontendMemcheck": {
+    "exit": 0,
+    "memory": [
+      "in use at exit: 0 bytes in 0 blocks",
+      "ERROR SUMMARY: 0 errors from 0 contexts (suppressed: 0 from 0)"
+    ]
+  },
+  "rejections": [
+    {
+      "case": "bad-literal-default",
+      "diagnostic": "INVARIANT_NOT_MAINTAINED",
+      "commands": [
+        "emit",
+        "run"
+      ]
+    },
+    {
+      "case": "bad-supplied-minimum",
+      "diagnostic": "INVARIANT_NOT_MAINTAINED",
+      "commands": [
+        "emit",
+        "run"
+      ]
+    },
+    {
+      "case": "bad-projected-minimum",
+      "diagnostic": "INVARIANT_NOT_MAINTAINED",
+      "commands": [
+        "emit",
+        "run"
+      ]
+    },
+    {
+      "case": "bad-projected-order",
+      "diagnostic": "INVARIANT_NOT_MAINTAINED",
+      "commands": [
+        "emit",
+        "run"
+      ]
+    },
+    {
+      "case": "bad-supplied-equality",
+      "diagnostic": "INVARIANT_NOT_MAINTAINED",
+      "commands": [
+        "emit",
+        "run"
+      ]
+    },
+    {
+      "case": "collapsed-strict-order",
+      "diagnostic": "INVARIANT_NOT_MAINTAINED",
+      "commands": [
+        "emit",
+        "run"
+      ]
+    },
+    {
+      "case": "opaque-default",
+      "diagnostic": "INVARIANT_NOT_MAINTAINED",
+      "commands": [
+        "emit",
+        "run"
+      ]
+    },
+    {
+      "case": "explicit-overrides-default",
+      "diagnostic": "INVARIANT_NOT_MAINTAINED",
+      "commands": [
+        "emit",
+        "run"
+      ]
+    },
+    {
+      "case": "unknown-parameter",
+      "diagnostic": "unknown parameter",
+      "commands": [
+        "emit",
+        "run"
+      ]
+    },
+    {
+      "case": "variadic-contract",
+      "diagnostic": "requires a private nongeneric function with fixed parameters",
+      "commands": [
+        "emit",
+        "run"
+      ]
+    }
+  ]
+}

@@ -1,0 +1,160 @@
+{
+  "schemaVersion": 1,
+  "platform": "linux/amd64",
+  "tools": {
+    "clang": "14.0.0",
+    "gcc": "11.4.0",
+    "go": "1.26.10",
+    "valgrind": "3.18.1"
+  },
+  "kenbi": {
+    "revision": "1686e14292e96c52175e969286cd3b7f88b5fc6e",
+    "version": "kenbi 0.2.0 (Ubuntu clang version 14.0.0-1ubuntu1.1)",
+    "buildSource": "committed archive",
+    "sha256": "cce84e7acc813cf69cfc7cded897135d67dc1c570fb6fc6a2f8b6ca54d2aad8e",
+    "generated": {
+      "checkedAxes": {
+        "ownership": {
+          "mode": "file",
+          "checked": 55,
+          "unchecked": []
+        },
+        "bounds": {
+          "mode": "file",
+          "checked": 55,
+          "unchecked": []
+        },
+        "initialisation": {
+          "mode": "file",
+          "checked": 55,
+          "unchecked": []
+        }
+      },
+      "functionNameEntries": 55,
+      "modeledMemoryFunctions": 6,
+      "verifiedMemoryFunctions": 6,
+      "red": 0,
+      "unsafeVouches": 0
+    },
+    "handwritten": {
+      "checkedAxes": {
+        "ownership": {
+          "mode": "file",
+          "checked": 7,
+          "unchecked": []
+        },
+        "bounds": {
+          "mode": "file",
+          "checked": 7,
+          "unchecked": []
+        },
+        "initialisation": {
+          "mode": "file",
+          "checked": 7,
+          "unchecked": []
+        }
+      },
+      "functionNameEntries": 7,
+      "modeledMemoryFunctions": 0,
+      "verifiedMemoryFunctions": 0,
+      "red": 0,
+      "unsafeVouches": 0
+    },
+    "frontend": {
+      "translationUnits": 223,
+      "reportedFunctionNameEntries": 724,
+      "red": 0,
+      "checkedAxes": [
+        "ownership",
+        "bounds",
+        "initialisation"
+      ]
+    }
+  },
+  "artifacts": {
+    "generated.cpp": "7dcabc52cf050acd88c3974c383f664715a2d58ec25750710f27b7cefb4ad4f9",
+    "pomec": "34c829d6ddd071d0173d45fa9a4eb5bbd302bb57884c65849f9bd95cd17dba0f",
+    "snapshot/frontend": "921c032b96d01cd6beb83fbf6fbfaaecad6a6940f704c5cf3af82a8df7d28ec4",
+    "snapshot/manifest.json": "a101411f19a0610e37e02ac38b2cdb54745abad4f83151b77d131b517621b44c"
+  },
+  "fixtures": {
+    "checked_self_edit.kirsrc": "a4bc64bf237a4fdb5e8a92185b3700d603259b17d7ca71e83d001caaec836792",
+    "checked_self_edit_reference.cpp": "41b8dd7f2b112b431671d9004fbc46f5753ee9a5ae3636180beb85d46b47f417",
+    "optional_calls.hpp": "f4659fa51bf2cec87deb854563142c77b6b7ac90437b307701b6b42d97a8ffb0"
+  },
+  "differential": {
+    "signedIndexCases": 259,
+    "outputFields": 3631,
+    "referenceOutputSHA256": "5d02ef2e7346aabb30cb648357acfa94b783104d784a27013622e1d0fa61dd13",
+    "runs": {
+      "asan-O0": {
+        "outputSHA256": "5d02ef2e7346aabb30cb648357acfa94b783104d784a27013622e1d0fa61dd13"
+      },
+      "asan-O2": {
+        "outputSHA256": "5d02ef2e7346aabb30cb648357acfa94b783104d784a27013622e1d0fa61dd13"
+      },
+      "memcheck-O0": {
+        "outputSHA256": "5d02ef2e7346aabb30cb648357acfa94b783104d784a27013622e1d0fa61dd13",
+        "allocations": 4678,
+        "frees": 4678,
+        "allocatedBytes": 281436,
+        "liveBytes": 0,
+        "errors": 0
+      },
+      "memcheck-O2": {
+        "outputSHA256": "5d02ef2e7346aabb30cb648357acfa94b783104d784a27013622e1d0fa61dd13",
+        "allocations": 4678,
+        "frees": 4678,
+        "allocatedBytes": 281436,
+        "liveBytes": 0,
+        "errors": 0
+      },
+      "lsan-verified": {
+        "outputSHA256": "5d02ef2e7346aabb30cb648357acfa94b783104d784a27013622e1d0fa61dd13"
+      }
+    }
+  },
+  "allocationProbe": {
+    "sourceSHA256": "03642da59ff274b0f4666dd4f1d34db516d915c56cea21c62d1f64f509b31f57",
+    "mapEntries": 128,
+    "arrayElements": 128,
+    "textBytes": 64,
+    "iterations": 64,
+    "optimization": "O0",
+    "output": 256,
+    "receiverCopySubstitutions": 3,
+    "allocationsRemoved": 14560,
+    "allocationReductionPercent": 98.2,
+    "runs": {
+      "alloc-move": {
+        "generatedSHA256": "83f68541ac5de4a22cc9a1612ca104c9ce6e65b9241aa27ae5ab09b729928383",
+        "allocations": 273,
+        "frees": 273,
+        "allocatedBytes": 100362,
+        "liveBytes": 0,
+        "errors": 0
+      },
+      "alloc-copy": {
+        "generatedSHA256": "f5a01279080acdc962a10d1772221dc0e659145f8c405ef2ca5a907a59e1b6cd",
+        "allocations": 14833,
+        "frees": 14833,
+        "allocatedBytes": 1178954,
+        "liveBytes": 0,
+        "errors": 0
+      }
+    }
+  },
+  "commands": {
+    "check": "passed",
+    "build": "passed",
+    "run": "passed"
+  },
+  "regressions": {
+    "frontend.log": "e08b4a9586a6f18459e969bf50067d0ef429c0ba5b13e4351f4ff7843a46f51e",
+    "extract-asan-retry.log": "8b34752ccebffa53d625baa75c55aaf602ea94496c096a104ea9e03e3f1c3952",
+    "commands.log": "07d9ddb7b5ee36c9e0c997318aba3b8f58b28ccc7e9ba5156fae753fd36a13f6",
+    "kir-current.log": "09ddeb31006fa36ca1aeed860e486a63e3cbd6e9148134b23510ea56717d207c"
+  },
+  "extractCompilerASanRetry": "passed after separating compile and link flags in the local parallel build",
+  "inSandboxLSan": "skipped on ptrace diagnostic"
+}

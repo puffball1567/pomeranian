@@ -1,0 +1,3 @@
+import { State, Props, Next } from "./state";
+const Card = (props: Props): State => props.advance(props.state);
+const App = (): int64 => int64(Card({ state: State.Ready, advance: Next }));

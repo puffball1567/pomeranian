@@ -1,0 +1,15 @@
+import cpp { TextMove, TextView, Store, GlobalMove, GlobalRead, Clear } from "free_values";
+
+function result(): int64 {
+  const original = "answer";
+  const copied = TextMove(original);
+  const viewed = TextView(original);
+  Store(original);
+  const saved = GlobalMove();
+  assert(GlobalRead() == original);
+  Clear();
+  assert(original == copied);
+  assert(viewed == copied);
+  assert(saved == copied);
+  return 42;
+}

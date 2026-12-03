@@ -1,0 +1,104 @@
+{
+  "schemaVersion": 1,
+  "sourceFiles": {
+    "scripts/verify-bootstrap.py": "9a075aa4e77e335b93d84e23d57d25c29b6e9b11cf99ee7abde7024997c399e2",
+    "examples/native-build/reference.cpp": "5125be6fa6d98a52fafd640234f8bce31bd4cf07e2c50e513de64c708a6e6366",
+    "examples/quickstart/main.kirsrc": "a410398f41939220cd9e2070548b0c1d49f5f7b9420861e341972aedc70d6fa1",
+    "examples/quickstart/modules.kirsrc": "172ce1d54161054a59f7db71710d57fa4eb13acfdac9f13aec99f10620016e32",
+    "examples/quickstart/numbers.kirsrc": "6c2ec3b17dc4f869656195fd1dff267a7f72b0009d977a44ef5cdd89ca52b89a",
+    "examples/native-string-arrays/api.hpp": "932aba0dfeab5d8c0a1070cb15aa5f1af63ea24a58a42a3fef826f531293d9f3",
+    "examples/native-string-arrays/main.kirsrc": "cddd08c4649e1ca3de716c163497ab60f529b6271f4240d3868b6e19beeb6479",
+    "examples/native-string-arrays/selections.json": "91ab746cd3542a608ced7cea91a3260e23d0218a7d485ee770cb5049399ce0d0",
+    "scripts/verify-workflow-commands.py": "47ac2c2abda22cb74ae7eebc56f898198a5f61a0a4e8bc565eeae9cc68e7ce4a",
+    "examples/compiler-commands/annotations.kirsrc": "c7a6e2e3ec982ad7c4ae31849c27d629ab14b538c5964c44e11a539b972d39bb"
+  },
+  "toolSHA256": {
+    "pomec": "258b749fd9b8dab0a79f66637204aca77cd9fd4f55ae230fb087d347b975f87f",
+    "frontend": "ce73a6232c53d002fa1f3558d266cde1c525d6b9fe59d21f7281e87393bb930c",
+    "kenbi": "1ed1a77b518d6a9fffc6fde896ce4d88b62c2170a63c91624ecd7819f52a7567",
+    "cxx": "31925065812631303cf9af9a30b2f56427d2102667a87a9fb4ba03a306104589"
+  },
+  "referenceKenbi": {
+    "functions": 5,
+    "modeled": 1,
+    "verified": 1,
+    "axes": [
+      "ownership",
+      "bounds",
+      "initialisation"
+    ]
+  },
+  "bindingLibraries": 1,
+  "artifactRuns": [
+    {
+      "optimization": 0,
+      "kind": ".o",
+      "stdout": "42\n",
+      "cppStdout": "42\n",
+      "exit": 0
+    },
+    {
+      "optimization": 0,
+      "kind": ".s",
+      "stdout": "42\n",
+      "cppStdout": "42\n",
+      "exit": 0
+    },
+    {
+      "optimization": 2,
+      "kind": ".o",
+      "stdout": "42\n",
+      "cppStdout": "42\n",
+      "exit": 0
+    },
+    {
+      "optimization": 2,
+      "kind": ".s",
+      "stdout": "42\n",
+      "cppStdout": "42\n",
+      "exit": 0
+    }
+  ],
+  "sourceAnnotations": {
+    "obligations": 3,
+    "cppStdout": "42\n",
+    "kenbi": {
+      "functions": 35,
+      "modeled": 8,
+      "verified": 8,
+      "axes": [
+        "ownership",
+        "bounds",
+        "initialisation"
+      ]
+    },
+    "memory": [
+      {
+        "mode": "asan-O2",
+        "stdout": "42\n",
+        "exit": 0
+      },
+      {
+        "mode": "valgrind-O2",
+        "stdout": "42\n",
+        "exit": 0,
+        "memory": [
+          "in use at exit: 0 bytes in 0 blocks",
+          "total heap usage: 6 allocs, 6 frees, 77,240 bytes allocated",
+          "ERROR SUMMARY: 0 errors from 0 contexts (suppressed: 0 from 0)"
+        ]
+      }
+    ]
+  },
+  "workflows": [
+    "doctor",
+    "init",
+    "test",
+    "fmt",
+    "bindings",
+    "deps",
+    "build-object",
+    "emit-assembly",
+    "freestanding-core"
+  ]
+}

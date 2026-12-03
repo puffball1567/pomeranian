@@ -1,0 +1,18 @@
+import {join, splitNUtf8} from "std/text";
+
+function result(): int64 {
+  let text = "A🐱B🐱";
+  const fields = text.splitUtf8("🐱");
+  const bounded = splitNUtf8(text, "", 2);
+  text = "updated";
+  if (!fields.ok || !bounded.ok || join(fields.value, ":") != "A:B:" ||
+      join(bounded.value, ":") != "A:🐱B🐱") {
+    return -1;
+  }
+  const empty = splitNUtf8("", "", 0);
+  const invalid = splitNUtf8("A\xff", "", 0);
+  if (!empty.ok || empty.value.length != 0 || invalid.ok || invalid.value.length != 0) {
+    return -2;
+  }
+  return 42;
+}

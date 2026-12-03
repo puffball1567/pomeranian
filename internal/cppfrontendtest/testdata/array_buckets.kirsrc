@@ -1,0 +1,123 @@
+import cpp { Traceuint64 as Trace, Tracestring as TraceBytes } from "output";
+type Numbers = Array<int64>;
+type Split = {accepted: Numbers, rejected: Numbers};
+
+function Encode(values: Numbers): uint64 {
+  let code: uint64 = 1;
+  for (const v of values) { code = code * uint64(64) + uint64(v); }
+  return code;
+}
+
+function Key(value: int64, index: int64): int64 { return (value + index) % 3; }
+function IsEven(value: int64): boolean { return value % 2 == 0; }
+
+function GenericGroup<K extends integer>(values: Array<K>): Map<K, Array<K>> {
+  return values.groupBy((value: K): K => value);
+}
+
+function Report(split: Split, groups: Map<int64, Numbers>): void {
+  Trace(Encode(split.accepted));
+  Trace(Encode(split.rejected));
+  Trace(uint64(groups.size));
+  for (let key: int64 = 0; key < 3; key += 1) {
+    const values = groups.get(key);
+    Trace(values.ok ? uint64(1) : uint64(0));
+    Trace(Encode(values.value));
+  }
+}
+
+function Evaluate(a: int64, b: int64): void {
+  const dynamic: Numbers = [a, b, b + 2, a + 1];
+  const fixed: [4]int64 = [a, b, b + 2, a + 1];
+  const offset = (a + b) % 3;
+  Report(dynamic.partition((v: int64, i: int64): boolean => Key(v, i) == offset), dynamic["groupBy"](Key));
+  Report(partition(fixed, (v: int64, i: int64): boolean => Key(v, i) == offset), groupBy(fixed, Key));
+  Trace(Encode(dynamic));
+}
+
+function BoolValues(values: Array<boolean>): uint64 {
+  let code: uint64 = 1;
+  for (const value of values) { code = code * uint64(2) + (value ? uint64(1) : uint64(0)); }
+  return code;
+}
+
+function SpecialValues(): void {
+  const flags: Array<boolean> = [true, false, false, true];
+  const slots = flags.groupBy((v: boolean): boolean => v);
+  Trace(BoolValues(slots.get(true).value));
+  Trace(BoolValues(slots.get(false).value));
+  const none: [0]int64 = [];
+  Report(none.partition(IsEven), none.groupBy(Key));
+  const generic: Array<uint8> = [uint8(3), uint8(2), uint8(3)];
+  const grouped = GenericGroup(generic);
+  Trace(uint64(grouped.get(uint8(3)).value.length));
+  Trace(uint64(grouped.get(uint8(2)).value.length));
+
+  const binary = "a\0\xff-01234567890123456789";
+  const text: Array<string> = [binary, "tail", binary];
+  const byName = text.groupBy((v: string): string => v);
+  Trace(uint64(byName.size));
+  Trace(uint64(byName.get(binary).value.length));
+  TraceBytes(byName.get(binary).value.atOr(1, ""));
+  const nested: Array<Array<string>> = [[binary], ["one", "two"], [], ["tail"]];
+  const {accepted, rejected} = nested.partition((items: Array<string>): boolean => items.length == 1);
+  TraceBytes(accepted.atOr(0, []).atOr(0, ""));
+  TraceBytes(accepted.atOr(1, []).atOr(0, ""));
+  TraceBytes(rejected.atOr(0, []).atOr(1, ""));
+  Trace(uint64(rejected.atOr(1, []).length));
+  TraceBytes(nested.atOr(0, []).atOr(0, ""));
+}
+
+class Classifier {
+  previous: Box<int64>;
+
+  Previous(value: int64): int64 {
+    const old = boxRead(this.previous);
+    boxWrite(this.previous, value);
+    return old;
+  }
+  Current(): int64 { return boxRead(this.previous); }
+}
+
+function Borrowed(): void {
+  let classifier = new Classifier(box(1));
+  const values: [4]int64 = [2, 3, 2, 3];
+  const groups = values.groupBy(classifier.Previous);
+  Trace(Encode(groups.get(1).value));
+  Trace(Encode(groups.get(2).value));
+  Trace(Encode(groups.get(3).value));
+  Trace(uint64(classifier.Current()));
+}
+
+function ObserveInput(): Numbers {
+  Trace(70);
+  return [4, 2, 7];
+}
+function ObserveChoice(): (value: int64, index: int64) => boolean {
+  Trace(80);
+  return null;
+}
+function ObservePredicate(value: int64, index: int64): boolean {
+  Trace(uint64(100 + index * 10 + value));
+  return IsEven(value);
+}
+function ObserveKey(value: int64, index: int64): int64 {
+  Trace(uint64(200 + index * 10 + value));
+  return Key(value, index);
+}
+function Effects(): void {
+  const split = ObserveInput().partition(ObserveChoice() ?? ObservePredicate);
+  Trace(Encode(split.accepted));
+  Trace(Encode(split.rejected));
+  ObserveInput().groupBy(ObserveKey);
+}
+
+function result(): int64 {
+  for (let a: int64 = 0; a < 8; a += 1) {
+    for (let b: int64 = 0; b < 8; b += 1) { Evaluate(a, b); }
+  }
+  SpecialValues();
+  Borrowed();
+  Effects();
+  return 42;
+}

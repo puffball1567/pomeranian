@@ -1,0 +1,5 @@
+function result(): int64 {
+  const ready = boxHas(tryBox(1))
+  const answer = ready ? boxReadChecked(tryBox(42)) : { ok: false, value: 0 }
+  return answer.value
+}

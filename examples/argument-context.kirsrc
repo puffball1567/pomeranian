@@ -1,0 +1,18 @@
+function identity<T>(value: T): T { return value }
+
+function values<T>(seed: T, items: Array<T>): Array<T> {
+  return items
+}
+
+function apply<T extends comparable>(value: T, callback: (value: T) => T): T {
+  return callback(value)
+}
+
+function result(): int64 {
+  const numbers = values(int8(0), [20, 22])
+  const label = "owned\0🐱-long-string-012345678901234567890123456789"
+  const words = values(label, [label, ""])
+  return len(words) == 2
+    ? int64(apply(arrayRead(numbers, 0).value, identity)) + int64(arrayRead(numbers, 1).value)
+    : 0
+}

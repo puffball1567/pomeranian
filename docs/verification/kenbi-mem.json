@@ -1,0 +1,141 @@
+{
+  "schemaVersion": 1,
+  "sourceFiles": {
+    "scripts/verify-kenbi-mem.py": "70750422c3ccd7319351469101d8b094f09de37aaf49f91a02cf49adda8781ce",
+    "examples/kenbi-checks/mem.kirsrc": "2909a4839427bbb1012b1ae0c4eecf86c7d0c7582806403b4a26b3d3c2f08727",
+    "examples/kenbi-checks/mem-reference.cpp": "cb2c23ee65fb2c7a1e087a087509c09ad4ff75b667e501954aeb567b9caddf5a",
+    "scripts/verify-kenbi-contracts.py": "37e5f2119d5528fbdff829a33b9785b24455785a2008417c29009f75a283fb58",
+    "scripts/verify-bootstrap.py": "9a075aa4e77e335b93d84e23d57d25c29b6e9b11cf99ee7abde7024997c399e2"
+  },
+  "toolSHA256": {
+    "pomec": "e0e1ef758200e3d2462de944248e6691d0ca4021c8acaee76b6a0746a0e3e676",
+    "frontend": "04574b842a09b831c2d199b15ec94353cda330812024e692c5a0d1e85dbe9f88",
+    "kenbi": "4450e6ec766f5974b0e3ee7971f7280849d68e6eed333f398e8a3b7490b3194f",
+    "cxx": "31925065812631303cf9af9a30b2f56427d2102667a87a9fb4ba03a306104589"
+  },
+  "kenbiVersion": "kenbi 0.1.3 (Ubuntu clang version 14.0.0-1ubuntu1.1)",
+  "markedDeclarations": 2,
+  "scope": {
+    "functions": 42,
+    "modeled": 12,
+    "verified": 12,
+    "axes": [
+      "ownership",
+      "bounds",
+      "initialisation"
+    ]
+  },
+  "referenceScope": {
+    "functions": 1,
+    "modeled": 1,
+    "verified": 1,
+    "axes": [
+      "ownership",
+      "bounds",
+      "initialisation"
+    ]
+  },
+  "allocationFlows": [
+    {
+      "entry": "kir_allocate_box_payload",
+      "verified": true,
+      "blockers": []
+    },
+    {
+      "entry": "kir_checked_box_allocate",
+      "verified": true,
+      "blockers": []
+    }
+  ],
+  "generatedAllocationRejection": "LEAK",
+  "undeclaredAllocationRejection": "UNKNOWN_RESOURCE",
+  "stdout": "42\n",
+  "memory": [
+    {
+      "mode": "asan-O0",
+      "stdout": "42\n",
+      "exit": 0
+    },
+    {
+      "mode": "asan-O2",
+      "stdout": "42\n",
+      "exit": 0
+    },
+    {
+      "mode": "valgrind-O0",
+      "stdout": "42\n",
+      "exit": 0,
+      "memory": [
+        "in use at exit: 0 bytes in 0 blocks",
+        "total heap usage: 10 allocs, 10 frees, 77,136 bytes allocated",
+        "ERROR SUMMARY: 0 errors from 0 contexts (suppressed: 0 from 0)"
+      ]
+    },
+    {
+      "mode": "valgrind-O2",
+      "stdout": "42\n",
+      "exit": 0,
+      "memory": [
+        "in use at exit: 0 bytes in 0 blocks",
+        "total heap usage: 10 allocs, 10 frees, 77,136 bytes allocated",
+        "ERROR SUMMARY: 0 errors from 0 contexts (suppressed: 0 from 0)"
+      ]
+    },
+    {
+      "mode": "lsan-O2",
+      "status": "skipped",
+      "reason": "LeakSanitizer blocked by ptrace"
+    }
+  ],
+  "frontendMemory": {
+    "exit": 0,
+    "memory": [
+      "in use at exit: 0 bytes in 0 blocks",
+      "ERROR SUMMARY: 0 errors from 0 contexts (suppressed: 0 from 0)"
+    ]
+  },
+  "unmarkedMemory": {
+    "mode": "valgrind-O2",
+    "stdout": "42\n",
+    "exit": 0,
+    "memory": [
+      "in use at exit: 0 bytes in 0 blocks",
+      "total heap usage: 10 allocs, 10 frees, 77,136 bytes allocated",
+      "ERROR SUMMARY: 0 errors from 0 contexts (suppressed: 0 from 0)"
+    ]
+  },
+  "rejections": [
+    {
+      "case": "scalar",
+      "diagnostic": "@mem requires a declaration initialized with box(...)"
+    },
+    {
+      "case": "existing-owner",
+      "diagnostic": "@mem requires a declaration initialized with box(...)"
+    },
+    {
+      "case": "assignment",
+      "diagnostic": "@mem requires a single named declaration initialized with box(...)"
+    },
+    {
+      "case": "function-placement",
+      "diagnostic": "@mem requires a single named declaration initialized with box(...)"
+    },
+    {
+      "case": "duplicate",
+      "diagnostic": "duplicate @mem annotation"
+    },
+    {
+      "case": "conflicting-annotation",
+      "diagnostic": "@mem requires a single named declaration initialized with box(...)"
+    },
+    {
+      "case": "missing-leak-finding",
+      "diagnostic": "did not detect LEAK (gate_box_allocation)"
+    },
+    {
+      "case": "missing-allocation-flow",
+      "diagnostic": "omitted a verified @mem flow for kir_allocate_box_payload"
+    }
+  ]
+}

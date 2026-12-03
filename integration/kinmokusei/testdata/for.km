@@ -1,0 +1,101 @@
+function I8(value:int64):int64 {
+  let x:int8=int8(value);
+  for(let i:uint32=0;i<5;i++){x*=3;x^=int8(i);if(i==2){continue;}x+=int8(i+1);}
+  return int64(x);
+}
+function I16(value:int64):int64 {
+  let x:int16=int16(value);
+  for(let i:uint32=0;i<5;i++){x*=3;x^=int16(i);if(i==2){continue;}x+=int16(i+1);}
+  return int64(x);
+}
+function I32(value:int64):int64 {
+  let x:int32=int32(value);
+  for(let i:uint32=0;i<5;i++){x*=3;x^=int32(i);if(i==2){continue;}x+=int32(i+1);}
+  return int64(x);
+}
+function I64(value:int64):int64 {
+  let x:int64=value;
+  for(let i:uint32=0;i<5;i++){x*=3;x^=int64(i);if(i==2){continue;}x+=int64(i+1);}
+  return x;
+}
+function U8(value:int64):int64 {
+  let x:uint8=uint8(value);
+  for(let i:uint32=0;i<5;i++){x*=3;x^=uint8(i);if(i==2){continue;}x+=uint8(i+1);}
+  return int64(x);
+}
+function U16(value:int64):int64 {
+  let x:uint16=uint16(value);
+  for(let i:uint32=0;i<5;i++){x*=3;x^=uint16(i);if(i==2){continue;}x+=uint16(i+1);}
+  return int64(x);
+}
+function U32(value:int64):int64 {
+  let x:uint32=uint32(value);
+  for(let i:uint32=0;i<5;i++){x*=3;x^=uint32(i);if(i==2){continue;}x+=uint32(i+1);}
+  return int64(x);
+}
+function U64(value:int64):int64 {
+  let x:uint64=uint64(value);
+  for(let i:uint32=0;i<5;i++){x*=3;x^=uint64(i);if(i==2){continue;}x+=uint64(i+1);}
+  return int64(x);
+}
+function Next(i:uint32):uint32{return i+1;}
+function TrapPost(zero:uint32):uint32{return 1/zero;}
+function Less(i:uint32,limit:uint32):boolean{return i<limit;}
+function Shadow(value:int64):int64 {
+  let i:uint32=uint32(value);let sum:int64=0;
+  for(let i:uint32=0;i<5;i=Next(i)){
+    const saved:uint32=i;let i:uint32=uint32(value);
+    sum+=int64(saved)^int64(i);if(saved==2){continue;}
+    sum+=int64(saved);
+  }
+  return sum+int64(i);
+}
+function Evaluate(value:int64,mode:uint32):int64 {
+  if(mode==0){return I8(value);}
+  if(mode==1){return I16(value);}
+  if(mode==2){return I32(value);}
+  if(mode==3){return I64(value);}
+  if(mode==4){return U8(value);}
+  if(mode==5){return U16(value);}
+  if(mode==6){return U32(value);}
+  if(mode==7){return U64(value);}
+  if(mode==8){return Shadow(value);}
+  const limit:uint32=uint32(value)&15;let i:uint32=0;let sum:int64=0;
+  if(mode==9){for(i=Next(3);false;i=Next(i)){sum+=value;}return int64(i)^sum;}
+  if(mode==10){for(;i<limit;i++){if((i&1)==0){continue;}sum+=value^int64(i);}return sum^int64(i);}
+  if(mode==11){for(i=0;;i++){if(i==limit){break;}sum+=value;}return sum^int64(i);}
+  if(mode==12){for(;i<limit;){i++;if((i&1)==1){continue;}sum+=int64(i);}return sum+value;}
+  if(mode==13){for(;;){if(i>=limit){break;}i++;if(i==2){continue;}sum+=value;}return sum^int64(i);}
+  if(mode==14){
+    for(i=0;i<limit;i++){
+      for(let j:uint32=0;j<5;j++){if(j==1){continue;}if(j==4){break;}sum+=value^int64(i+j);}
+      let k:uint32=0;while(k<3){k++;if(k==2){continue;}sum+=int64(k);}
+      if(i==2){continue;}sum+=int64(i);
+    }
+    return sum^int64(i);
+  }
+  if(mode==15){
+    while(i<limit){i++;for(let j:uint32=0;j<4;j++){if(j==1){continue;}sum+=value^int64(i+j);}if(i==3){continue;}sum+=int64(i);}
+    return sum;
+  }
+  if(mode==16){for(i=0;i<limit;i++){if(i<3){continue;}else{break;}}return value^int64(i);}
+  if(mode==17){for(i=0;i<limit;i++){if(i==3){return value+int64(i);}else{continue;}}return value-1;}
+  if(mode==18){for(i=1;i<64;i<<=1){if(i==4){continue;}sum^=value+int64(i);}return sum^int64(i);}
+  if(mode==19){for(let j:int32=5;j>0;j--){if(j==4){continue;}if(j==2){break;}sum+=value^int64(j);}return sum;}
+  if(mode==20){for(const cap:uint32=3;i<cap;i++){sum+=value+int64(i);}return sum;}
+  if(mode==21){
+    for(i=0;i<limit;i++){
+      if((i&1)==0){let i:uint32=99;sum+=int64(i);continue;}
+      else{{if(i==3){continue;}}}
+      sum+=value;
+    }
+    return sum^int64(i);
+  }
+  if(mode==22){for(i+=2;Less(i,limit);i+=2){if(i==4){continue;}sum+=value^int64(i);}return sum^int64(i);}
+  if(mode==24){for(i=0;i<limit;i=TrapPost(0)){break;}return value^int64(i);}
+  if(mode==25){for(i=0;i<limit;i=TrapPost(0)){return value;}return value-1;}
+  if(mode==26){for(i=Next(3);false;i=TrapPost(0)){sum+=value;}return value^int64(i);}
+  for(let active:boolean=true;active&&i<limit;active=i<3){i++;if(i==2){continue;}sum+=value;}
+  return sum^int64(i);
+}
+function result():int64{return Evaluate(7,14)+Evaluate(7,21);}

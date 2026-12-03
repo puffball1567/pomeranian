@@ -1,0 +1,86 @@
+{
+  "schemaVersion": 1,
+  "sourceFiles": {
+    "scripts/verify-kenbi-comments.py": "77b9ff0d311269b5ffa3564af57d61f1cf3e77e7afcb2e026b9fde3e6905ca76",
+    "examples/kenbi-checks/default-contracts.kirsrc": "f843775d466b2d11f6ce910456cd6055fc3bc88669e939e4ccf6f178e1a0d651",
+    "scripts/verify-kenbi-contracts.py": "37e5f2119d5528fbdff829a33b9785b24455785a2008417c29009f75a283fb58",
+    "internal/cppfrontendtest/testdata/verified_borrow.hpp": "a92d41aeae724abbe6e402c545d5b631ca484a9e235716e037a25c0e80264755",
+    "scripts/verify-bootstrap.py": "9a075aa4e77e335b93d84e23d57d25c29b6e9b11cf99ee7abde7024997c399e2"
+  },
+  "toolSHA256": {
+    "pomec": "90ed165ddd28362d481707270b9cfa7501cfc689ade59b84c87ca5d5e6bbdf2b",
+    "frontend": "d20ceec4abf5966fb28bf7090701248b2990ee81cd3d6a949ed97456477ce126",
+    "kenbi": "8405938826d3e8d0956ad88f736fcd4907acff22a4a0c0516e416c33a147ef53"
+  },
+  "kenbiVersion": "kenbi 0.1.3 (Ubuntu clang version 14.0.0-1ubuntu1.1)",
+  "formattingPreservedCPPAndKIR": true,
+  "ordinaryCommentsIgnored": true,
+  "verifiedImport": "required verification reached Kenbi; a missing borrow contract was rejected",
+  "rejections": [
+    {
+      "case": "bare-annotation",
+      "diagnostic": "expected 'function'",
+      "commands": [
+        "emit",
+        "run"
+      ]
+    },
+    {
+      "case": "unknown-annotation",
+      "diagnostic": "unknown Kenbi annotation",
+      "commands": [
+        "emit",
+        "run"
+      ]
+    },
+    {
+      "case": "embedded-code",
+      "diagnostic": "unexpected text after Kenbi comment annotation",
+      "commands": [
+        "emit",
+        "run"
+      ]
+    },
+    {
+      "case": "duplicate",
+      "diagnostic": "duplicate @must_use annotation",
+      "commands": [
+        "emit",
+        "run"
+      ]
+    },
+    {
+      "case": "detached-type",
+      "diagnostic": "Kenbi comment requires a supported",
+      "commands": [
+        "emit",
+        "run"
+      ]
+    },
+    {
+      "case": "detached-export",
+      "diagnostic": "Kenbi comment requires a supported",
+      "commands": [
+        "emit",
+        "run"
+      ]
+    },
+    {
+      "case": "trailing",
+      "diagnostic": "Kenbi comment requires a supported",
+      "commands": [
+        "emit",
+        "run"
+      ]
+    },
+    {
+      "case": "invalid-call",
+      "diagnostic": "INVARIANT_NOT_MAINTAINED",
+      "commands": [
+        "emit",
+        "run"
+      ]
+    }
+  ],
+  "moduleAttachment": "comment after semicolonless declarations stayed on the imported default function"
+}

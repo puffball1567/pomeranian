@@ -1,0 +1,41 @@
+{
+  "version": 1,
+  "libraries": [
+    {
+      "name": "trace",
+      "functions": [
+        {
+          "name": "Record",
+          "parameters": [
+            {
+              "name": "value",
+              "type": "u64"
+            }
+          ],
+          "result": "void",
+          "contract": {
+            "header": "trace.hpp",
+            "symbol": "constructor_defer_example::record",
+            "effects": "stateful",
+            "noThrow": true,
+            "safety": "trusted",
+            "trustReason": "Reviewed synchronous scalar-only trace example; no allocation, references, retention or native exceptions."
+          }
+        },
+        {
+          "name": "Trace",
+          "parameters": [],
+          "result": "u64",
+          "contract": {
+            "header": "trace.hpp",
+            "symbol": "constructor_defer_example::read",
+            "effects": "stateful",
+            "noThrow": true,
+            "safety": "trusted",
+            "trustReason": "Reviewed synchronous scalar-only trace example; no allocation, references, retention or native exceptions."
+          }
+        }
+      ]
+    }
+  ]
+}

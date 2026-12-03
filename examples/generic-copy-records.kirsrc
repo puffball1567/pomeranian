@@ -1,0 +1,22 @@
+function identity<T>(value: T): T { return value }
+
+function packet<T extends comparable>(value: T, items: Array<T>): {
+  items: Array<T>, run: (value: T) => T, value: T
+} {
+  return { items: items, run: identity<T>, value: value }
+}
+
+function replace<T extends comparable>(input: {
+  items: Array<T>, run: (value: T) => T, value: T
+}, value: T): { items: Array<T>, run: (value: T) => T, value: T } {
+  let copy = input
+  copy.items = arrayWrite(copy.items, 0, value).value
+  copy.value = value
+  return copy
+}
+
+function result(): int64 {
+  const original = packet(20, [20])
+  const copy = replace(original, 22)
+  return (original.run ?? identity<int64>)(arrayRead(original.items, 0).value) + copy.value
+}

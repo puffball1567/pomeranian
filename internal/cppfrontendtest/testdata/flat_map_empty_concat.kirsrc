@@ -1,0 +1,35 @@
+import * as console from "std/console"
+
+function choose(value: int64): boolean {
+  console.log("choose", value)
+  return value === 0
+}
+
+function finish(value: int64): [1]string {
+  console.log("finish", value)
+  return ["done"]
+}
+
+function main(): void {
+  const input: Array<int64> = [0, 1]
+  const digits = flatMap([0, 1], value => [].concat(choose(value) ? concat([], []) : []).concat([4]))
+  console.log(len(digits), digits[0], digits[1])
+
+  const words = input.flatMap(value => concat(concat([], []), ["ready"]).concat(["!"]))
+  console.log(len(words), words.at(0).value, words.at(1).value, words.at(3).value)
+
+  const wrapped = input.flatMap(value => [...concat([], []), ...[7]])
+  console.log(len(wrapped), wrapped.at(0).value, wrapped.at(1).value)
+
+  const boxes: Array<Box<int64>> = [box(0), box(1)]
+  const flags: [1]boolean = [true]
+  const boxed = boxes.flatMap(value => choose(value) ? concat([], []) : flags)
+  const total = arrayBoxReduce(boxes, (sum: int64, value: int64) => sum + value, 0)
+  console.log(len(boxed), boxed.at(0).value, total)
+
+  const texts = input.flatMap(value => {
+    if (value === 0) { return concat([], []).concat([]) }
+    return finish(value)
+  })
+  console.log(len(texts), texts.at(0).value)
+}

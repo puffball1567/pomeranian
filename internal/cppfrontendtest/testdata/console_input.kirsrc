@@ -1,0 +1,33 @@
+import * as console from "std/console"
+import { readByte, readLine } from "std/console"
+
+type Byte = {ok: boolean, eof: boolean, value: uint8}
+type Line = {ok: boolean, eof: boolean, tooLong: boolean, value: string}
+
+function showByte(item: Byte): void {
+  console.println((item.ok ? "1" : "0") + (item.eof ? "1" : "0") + " " + formatInteger(item.value))
+}
+
+function showPair(first: Byte, second: Byte): void {
+  showByte(first)
+  showByte(second)
+}
+
+function showLine(item: Line): void {
+  console.println((item.ok ? "1" : "0") + (item.eof ? "1" : "0") +
+    (item.tooLong ? "1" : "0") + " " + item.value.encodeHex().value)
+}
+
+function main(): void {
+  showLine(readLine(-1))
+  showPair(readByte(), console.readByte())
+  showByte(console.readByte())
+  showLine(readLine(0))
+  showLine(console.readLine(3))
+  showLine(readLine(2))
+  showLine(readLine())
+  showLine(readLine(64))
+  showLine(console.readLine())
+  showLine(readLine(0))
+  showByte(readByte())
+}

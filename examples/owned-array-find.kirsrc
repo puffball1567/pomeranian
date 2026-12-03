@@ -1,0 +1,14 @@
+function result(): int64 {
+  const owners: Array<Box<string>> = [box("first"), box("last")];
+  const first = find(owners, (value: string): boolean => true);
+  let last = findLast(owners, (value: string): boolean => true);
+  const saved = last;
+  last.value = "independent";
+  const absent = find(owners, (value: string): boolean => false);
+  const fallback = findOr(owners, (value: string): boolean => false, "missing");
+  const found = findLastOr(owners, (value: string): boolean => true, "missing");
+  return first.ok && first.value == "first" && saved.ok && saved.value == "last" &&
+    last.value == "independent" && !absent.ok && absent.value == "" &&
+    fallback == "missing" && found == "last" &&
+    arrayBoxRead(owners, 1).value == "last" ? 42 : 0;
+}

@@ -1,0 +1,131 @@
+{
+  "schemaVersion": 1,
+  "profile": "linux/amd64-check-emit",
+  "sourceFiles": {
+    "scripts/verify-compiler-commands.py": "f1720bd0d628792b7c4b155a10a528ca86b1cd69d9aa5d49745204320460ead1",
+    "scripts/verify-bootstrap.py": "170e8136500f0344f628c90aac61b711dc5fbb38585914e1071202ff8f8e39b8",
+    "examples/compiler-commands/library.kirsrc": "cc66a8839917cb7cca43780596e27d82178ec7585562a2f1f9080291b3e05b6e",
+    "examples/native-build/reference.go": "bdc4d697dd986db78a4a3d31c7855f6e53d700092f97c48892f3a3d628b998ab",
+    "examples/quickstart/main.kirsrc": "a410398f41939220cd9e2070548b0c1d49f5f7b9420861e341972aedc70d6fa1",
+    "examples/quickstart/modules.kirsrc": "172ce1d54161054a59f7db71710d57fa4eb13acfdac9f13aec99f10620016e32",
+    "examples/quickstart/numbers.kirsrc": "6c2ec3b17dc4f869656195fd1dff267a7f72b0009d977a44ef5cdd89ca52b89a",
+    "examples/native-string-arrays/api.hpp": "932aba0dfeab5d8c0a1070cb15aa5f1af63ea24a58a42a3fef826f531293d9f3",
+    "examples/native-string-arrays/main.kirsrc": "cddd08c4649e1ca3de716c163497ab60f529b6271f4240d3868b6e19beeb6479",
+    "examples/native-string-arrays/selections.json": "91ab746cd3542a608ced7cea91a3260e23d0218a7d485ee770cb5049399ce0d0"
+  },
+  "toolSHA256": {
+    "pomec": "2ca66bb5ece63a51d7ca40dd84c9f188ce9d69c5166c3a07c91b67d513774e97",
+    "frontend": "48d2804c37d127318dbbe122718befb5185a5a50154bee47109b65b34a008d78",
+    "kenbi": "fc16a6fd63d2b59ba67dacdef80b983b39092a05b7bcd36b0b34f4edd40dfbe6",
+    "bindings": "2d380c83189177b0cdba8b0c035116ed50e5f43af195af966aff305873a2374a",
+    "go": "21350e85bd5155dbfc55f3156a92c7e7101839ee8ac66df4416fa029dcce5abc",
+    "cxx": "31925065812631303cf9af9a30b2f56427d2102667a87a9fb4ba03a306104589"
+  },
+  "examples": [
+    {
+      "name": "quickstart",
+      "source": "examples/quickstart/main.kirsrc",
+      "check": "passed-no-output",
+      "emissions": [
+        {
+          "format": "cpp",
+          "sha256": "f1953c9e9992460a719e3b7ac6be0dd9a9529df90c4d1f9d4e0bd42da1888e74",
+          "legacyMatch": true,
+          "stdoutMatch": true
+        },
+        {
+          "format": "kir",
+          "sha256": "dcfa2bcb96c1297e91bc365dd5bd37895d5baf84dc501ef2edcfb31a8526279d",
+          "legacyMatch": true,
+          "stdoutMatch": true
+        }
+      ]
+    },
+    {
+      "name": "modules",
+      "source": "examples/quickstart/modules.kirsrc",
+      "check": "passed-no-output",
+      "emissions": [
+        {
+          "format": "cpp",
+          "sha256": "95891e1ef750f4ead9c68ae93b1636b6f30dd0cff05ff0d877351520d5c458bb",
+          "legacyMatch": true,
+          "stdoutMatch": true
+        },
+        {
+          "format": "kir",
+          "sha256": "e77ef4eb2c65d9797f6d9a3bce136da7d19519792e58302f2887cd9d74a598eb",
+          "legacyMatch": true,
+          "stdoutMatch": true
+        }
+      ]
+    },
+    {
+      "name": "native-strings",
+      "source": "examples/native-string-arrays/main.kirsrc",
+      "check": "passed-no-output",
+      "emissions": [
+        {
+          "format": "cpp",
+          "sha256": "3dafae4578e382be3004bb0df5b72212e3d455d3b8a18d8de7c8ea8c663ad133",
+          "legacyMatch": true,
+          "stdoutMatch": true
+        },
+        {
+          "format": "kir",
+          "sha256": "9bd5f57d654c83df5d9a41bb4760d6361bcca22237c7fc8eca73362d425057c3",
+          "legacyMatch": true,
+          "stdoutMatch": true
+        }
+      ]
+    }
+  ],
+  "rejections": [
+    "source",
+    "project",
+    "catalog",
+    "native-header",
+    "invalid-check",
+    "invalid-emit"
+  ],
+  "nativeHeader": {
+    "functions": 37,
+    "modeled": 23,
+    "verified": 23,
+    "axes": [
+      "ownership",
+      "bounds",
+      "initialisation"
+    ]
+  },
+  "libraryScopes": [
+    {
+      "functions": 22,
+      "modeled": 0,
+      "verified": 0,
+      "axes": [
+        "ownership",
+        "bounds",
+        "initialisation"
+      ]
+    },
+    {
+      "functions": 1,
+      "modeled": 0,
+      "verified": 0,
+      "axes": [
+        "ownership",
+        "bounds",
+        "initialisation"
+      ]
+    }
+  ],
+  "library": {
+    "stdout": "42\n",
+    "goStdout": "42\n",
+    "exit": 0,
+    "cppHeader": "usable",
+    "cabiHeader": "usable"
+  },
+  "help": "passed-empty-PATH"
+}

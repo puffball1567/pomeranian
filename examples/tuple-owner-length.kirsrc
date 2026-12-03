@@ -1,0 +1,5 @@
+function result(): int64 {
+  let pair: [Box<int64>, boolean] = [box(40), true];
+  const count = len(pair);
+  return boxRead(pair[0]) + count;
+}

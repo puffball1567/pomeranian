@@ -1,0 +1,18 @@
+alias Count = int64;
+const Base: Count = 7;
+const Limit: Count = Base * 3;
+const Enabled: boolean = Limit == 21 && true;
+const Mask: uint8 = ^uint8(15);
+const I8: int8 = -7;
+const I16: int16 = -300;
+const I32: int32 = -70000;
+const I64: int64 = -9223372036854775808;
+const U8: uint8 = 240;
+const U16: uint16 = 60000;
+const U32: uint32 = 4000000000;
+const U64: uint64 = 18446744073709551615;
+const Folded: int64 = min(1 << 100, 5);
+const Shift: uint32 = 8;
+const Inferred = uint16(1234);
+const Zero: int64 = 0;
+const Negative: int64 = -1;

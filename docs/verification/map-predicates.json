@@ -1,0 +1,104 @@
+{
+  "schemaVersion": 1,
+  "profile": "linux/amd64 hosted C++20",
+  "environment": {
+    "go": "1.26.10",
+    "clang": "14.0.0",
+    "gcc": "11.4.0",
+    "valgrind": "3.18.1"
+  },
+  "kenbi": {
+    "version": "0.2.0",
+    "commit": "3c168d25d2c67392883c91e215f1eb905cb1f3fe",
+    "binarySHA256": "4f12a144d72adcf02fb189e1ddc94e5486e666cb7d38d059ef673781d2b2b934",
+    "fileAxes": [
+      "ownership",
+      "bounds",
+      "initialisation"
+    ],
+    "frontendTranslationUnits": 232,
+    "frontendReportedFunctionNames": 759,
+    "referenceReportedFunctionNames": 6,
+    "generatedReportedFunctionNames": 58,
+    "generatedVerifiedMemoryFunctions": 6,
+    "red": 0,
+    "unsafeVouches": 0
+  },
+  "differential": {
+    "source": "internal/cppfrontendtest/testdata/map_predicates.kirsrc",
+    "sourceSHA256": "68d9f09448c19d5bc917b38046af31abd244fff71bb62440e0bcf5378895b2f9",
+    "reference": "internal/cppfrontendtest/testdata/map_predicates_reference.cpp",
+    "referenceSHA256": "4d5e03264090dc33d4f28ac08cf790f06e015a236a32c719198c6a70c118b43b",
+    "generatedCPPSHA256": "b6c0ab28d529a95dc006543c00442ffb352fc7d51ffa655654df548eeb9dc880",
+    "stdoutSHA256": "4b30f7ef935bacb1f2db8735d185178f66a4f6a17f4e7946512a056482107be8",
+    "thresholds": 12,
+    "keysPerThreshold": 8,
+    "matchingFields": 828,
+    "invalidSourceForms": 8
+  },
+  "memory": {
+    "valgrind": {
+      "O0": {
+        "allocations": 2492,
+        "frees": 2492,
+        "bytesAllocated": 171266,
+        "liveBytes": 0,
+        "errors": 0
+      },
+      "O2": {
+        "allocations": 2492,
+        "frees": 2492,
+        "bytesAllocated": 171266,
+        "liveBytes": 0,
+        "errors": 0
+      }
+    },
+    "clangAsanUBSan": [
+      "O0",
+      "O2"
+    ],
+    "ubsanO2": [
+      "clang",
+      "gcc"
+    ],
+    "lsan": {
+      "optimization": "O2",
+      "sandbox": "skipped-ptrace",
+      "standalone": "passed-exit-0"
+    }
+  },
+  "frontendRegressionGroups": [
+    "TestCPPFrontendArrayBuckets",
+    "TestCPPFrontendArraySetOperations",
+    "TestCPPFrontendArraySetOperationRejections",
+    "TestCPPFrontendCheckedSelfEdits",
+    "TestCPPFrontendPipeline",
+    "TestCPPFrontendIntegerMapGenerics",
+    "TestCPPFrontendMapCheckedWrites",
+    "TestCPPFrontendMapCheckedWriteRejections",
+    "TestCPPFrontendMapEdit",
+    "TestCPPFrontendMapEditRejections",
+    "TestCPPFrontendMapPredicates",
+    "TestCPPFrontendMapPredicateRejections",
+    "TestCPPFrontendMapSelection",
+    "TestCPPFrontendMapSelectionRejections"
+  ],
+  "commands": [
+    "emit",
+    "check",
+    "build",
+    "run"
+  ],
+  "redRejectedCommandPaths": [
+    "legacy-stdout",
+    "cpp-stdout",
+    "kir-file",
+    "cpp-header",
+    "cabi-header",
+    "assembly",
+    "build",
+    "check",
+    "run",
+    "test"
+  ]
+}

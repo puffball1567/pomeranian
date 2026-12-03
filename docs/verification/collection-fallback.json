@@ -1,0 +1,104 @@
+{
+  "schemaVersion": 1,
+  "kenbi": {
+    "version": "kenbi 0.2.0 (Ubuntu clang version 14.0.0-1ubuntu1.1)",
+    "revision": "1686e14292e96c52175e969286cd3b7f88b5fc6e",
+    "binarySHA256": "844cf1e1ef11038f878556dfe8a3f9fb2956f52d121db498ee62c8076f33c668",
+    "baseline": {
+      "revision": "bd1ad94dd04fb36040f0a51c336e8973f1047858",
+      "comparisonBinarySHA256": "8eacef80b738a97d5726fe596732f5679bccdbb58d74e5bc7d017fc6d646b548"
+    },
+    "cursorCheck": {
+      "findings": [
+        [
+          "REF_INVALIDATED",
+          38
+        ],
+        [
+          "REF_INVALIDATED",
+          46
+        ],
+        [
+          "REF_UNPROVEN",
+          61
+        ]
+      ],
+      "unsafeVouches": []
+    },
+    "owningStringOptionalReferenceCheck": {
+      "diagnostic": "REF_RETURN_UNDECLARED",
+      "currentAndBaseline": "false positive",
+      "source": "#include <string>\n\n// @refcheck\nstd::string copy_suffix(const std::string& text) {\n  return text.substr(1);\n}\n",
+      "independentRuntimeControl": "ASan and UBSan passed"
+    }
+  },
+  "toolSHA256": {
+    "pomec": "e72d77aef4b35470a8a2cff8da1fcc683e4497ceb9d8634372dce9e58436b8da",
+    "frontend": "91d75252dcb7055e17aafc00b10d696c36853c5e5428740a1eadd1006acba143",
+    "cxx": "31925065812631303cf9af9a30b2f56427d2102667a87a9fb4ba03a306104589"
+  },
+  "sourceSHA256": {
+    "internal/cppfrontendtest/collection_fallback_test.go": "01128ec005e15b99885f7d4538f0691b2f9411a576e9dd95797be48fc1099de3",
+    "internal/cppfrontendtest/testdata/collection_fallback.kirsrc": "7bfe0f71b2ffb5de2f1aa8c8c0b1a152492f0fc9da4ece514847c2dd36525441",
+    "internal/cppfrontendtest/testdata/collection_fallback_reference.cpp": "f9fd88fdbaa5c4811f391322f3e6e27dba03bd4570ae9df1d1292f5f1f5abcb4",
+    "internal/cppfrontendtest/testdata/optional_calls.hpp": "f4659fa51bf2cec87deb854563142c77b6b7ac90437b307701b6b42d97a8ffb0",
+    "internal/sourcecompiler/freestanding_sequence_test.go": "e98887172232d757098967e6f0c150b38d4f52c405591b2edc23ad2313566fd0",
+    "kir/collection_fallback_test.go": "f6629f0f2a937c52b877aae32f962f76cd5a7df93438da1e29577fb51abcef5c"
+  },
+  "frontend": {
+    "translationUnits": 219,
+    "reportedFunctionNames": 714,
+    "modeledMemoryFunctions": 0,
+    "red": 0,
+    "inputManifestSHA256": "70c2ed32fba179e02b7680585cd6fd89d839c43ea2964d12c4060085f24e86bc",
+    "memcheck": {
+      "errors": 0,
+      "liveBytes": 0,
+      "sameKIR": true
+    }
+  },
+  "comparison": {
+    "signedIndices": 1026,
+    "outputValues": 7200,
+    "referenceStdoutSHA256": "9e43e5c4e225721b9765ae5b0b3adbe9a8a0f61699d361db668352ef421497dc",
+    "modes": [
+      "O2",
+      "ASan/UBSan O0",
+      "ASan/UBSan O2",
+      "Valgrind O0",
+      "Valgrind O2"
+    ],
+    "standaloneLSan": {
+      "status": "passed outside ptrace-restricted sandbox",
+      "optimization": "O2",
+      "generatedSourceSHA256": "0b30d7eeac6973471ca19512fee0415cead7c877a070d1ba2de6c5fc5f34d948",
+      "binarySHA256": "338d2850a8b739b86ca230bc99cd9a072e26d353bbe1665d265530643da090e5",
+      "stdoutSHA256": "9e43e5c4e225721b9765ae5b0b3adbe9a8a0f61699d361db668352ef421497dc"
+    },
+    "sourceRejections": 9
+  },
+  "freestanding": {
+    "objectSHA256": "2b0c9b4061b17afc029277f32bf471cf374aa5c094b148f135f7ae975b221323",
+    "undefinedSymbols": [],
+    "harnessResult": 42
+  },
+  "regressionReportSHA256": {
+    "commands": "27b4004b6a50129dc2262503101098b478e38c8518e0bfc417dc739db2433a89",
+    "references": "5a7e67bd597f40b3d90b73455d586f7b2973e1e6d6d63f4decede4d61e4ae60d",
+    "returns-into": "213777e9090ca43308c34e74646bec82c617b67dddfdaa657d7f2b7976ada91c"
+  },
+  "frontendRegression": {
+    "checkedValueMethods": [
+      "effects",
+      "example"
+    ],
+    "sequenceAccess": [
+      "effects",
+      "example",
+      "freestanding"
+    ],
+    "status": "passed",
+    "inSandboxLSan": "skipped on ptrace diagnostic",
+    "logSHA256": "b1cfd08ffd15457128dac9ee1edca563e6358fce9e9129288f868777af21bbb3"
+  }
+}

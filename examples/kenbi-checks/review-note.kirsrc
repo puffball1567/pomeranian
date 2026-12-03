@@ -1,0 +1,10 @@
+// @llm Check the temporary Box's value after reading it.
+function adjust(value: uint64): uint64 {
+  const owned = box(value)
+  return boxRead(owned) + 2
+}
+
+// @llm 呼び出し順を確認。
+function result(): uint64 {
+  return adjust(40)
+}

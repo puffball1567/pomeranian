@@ -1,0 +1,9 @@
+function result(): int64 {
+  let counter = box(2)
+  for (let i = 0; i < 4; i++) {
+    const previous = counter
+    counter = box(boxRead(previous) + 10)
+    if (i % 2 == 0) { continue }
+  }
+  return boxRead(counter)
+}

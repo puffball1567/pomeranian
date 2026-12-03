@@ -1,0 +1,103 @@
+import cpp { Traceuint64 as Trace, Tracestring as TraceBytes } from "output";
+type Numbers = Array<int64>;
+type Segments = {ok: boolean, value: Array<Numbers>};
+
+function Flag(value: boolean): void { Trace(value ? uint64(1) : uint64(0)); }
+
+function Encode(values: Numbers): uint64 {
+  let encoded: uint64 = 1;
+  for (const value of values) { encoded = encoded * uint64(64) + uint64(value); }
+  return encoded;
+}
+
+function Report(segments: Segments): void {
+  Flag(segments.ok);
+  Trace(uint64(segments.value.length));
+  for (const row of segments.value) { Trace(Encode(row)); }
+}
+
+function GenericWindows<T extends comparable, W extends integer, S extends integer>
+    (input: Array<T>, width: W, step: S): {ok: boolean, value: Array<Array<T>>} {
+  return input.windows(width, step);
+}
+
+function Matrix(): void {
+  let values: Numbers = [];
+  for (let size: int64 = 0; size <= 5; size += 1) {
+    for (let width: int64 = -2; width <= 8; width += 1) {
+      for (let step: int64 = -2; step <= 8; step += 1) {
+        Report(values.chunks(width));
+        Report(GenericWindows(values, width, step));
+      }
+    }
+    values = values.append(10 + size);
+  }
+}
+
+function Values(): void {
+  const fixed: [5]int64 = [1, 2, 3, 5, 8];
+  Report(fixed["chunks"](uint8(2)));
+  Report(arrayWindows(fixed, int16(3)));
+  Report(fixed.windows(uint16(2), int32(3)));
+  Report(fixed.chunks(uint64(18446744073709551615)));
+  Report(fixed.windows(uint64(18446744073709551615), uint8(1)));
+  Report(fixed.windows(2, uint64(18446744073709551615)));
+  Report(fixed.chunks(-9223372036854775808));
+  Report(fixed.windows(1, -9223372036854775808));
+  Report(fixed.windows(9223372036854775807));
+  Report(fixed.windows(1, 9223372036854775807));
+  const empty: Segments = arrayChunks([], uint32(2));
+  Report(empty);
+}
+
+function Bits(): Array<boolean> { return [true, false, false, true, true]; }
+
+function Booleans(): void {
+  const bits = Bits().chunks(2);
+  Flag(bits.ok);
+  for (const row of bits.value) {
+    Trace(uint64(row.length));
+    for (const bit of row) { Flag(bit); }
+  }
+  const windows = Bits().windows(3, 2);
+  Flag(windows.ok);
+  for (const row of windows.value) {
+    for (const bit of row) { Flag(bit); }
+  }
+}
+
+function Strings(): void {
+  const binary = "raw\0\xff-01234567890123456789";
+  const words: Array<string> = [binary, "middle", "tail"];
+  const rows = words.windows(2).value;
+  const altered = rows.atOr(0, []).write(1, "new").value;
+  TraceBytes(altered.atOr(1, ""));
+  TraceBytes(rows.atOr(0, []).atOr(1, ""));
+  TraceBytes(rows.atOr(1, []).atOr(0, ""));
+  TraceBytes(words.atOr(0, ""));
+  const nested: [3]Array<string> = [[binary], [], ["last"]];
+  const parts = arrayChunks(nested, uint8(2));
+  Flag(parts.ok);
+  TraceBytes(parts.value.atOr(0, []).atOr(0, []).atOr(0, ""));
+  Trace(uint64(parts.value.atOr(0, []).atOr(1, []).length));
+  TraceBytes(parts.value.atOr(1, []).atOr(0, []).atOr(0, ""));
+}
+
+function Input(): Numbers { Trace(70); return [42, 1, 2]; }
+function Width(value: int64): int64 { Trace(80); return value; }
+function Step(value: uint32): uint32 { Trace(90); return value; }
+
+function Effects(): void {
+  Report(Input().windows(Width(-1), Step(0)));
+  Report(Input().chunks(Width(2)));
+  Input().windows(Width(2), Step(2));
+}
+
+function result(): int64 {
+  Matrix();
+  Values();
+  Booleans();
+  Strings();
+  Effects();
+  return 42;
+}

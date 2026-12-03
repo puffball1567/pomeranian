@@ -1,0 +1,326 @@
+{
+  "version": 1,
+  "library": "views",
+  "header": "api.hpp",
+  "functions": [
+    {
+      "name": "CreateBorrow",
+      "symbol": "view_refs::Holder::Holder",
+      "trustReason": "Reviewed descriptor references and nonescaping temporary views; bytes are copied before temporary descriptors, snapshots or native owners are destroyed.",
+      "noEscape": true,
+      "signature": {
+        "parameters": [
+          "string"
+        ],
+        "result": "void",
+        "parameterPassing": [
+          "string-view-const-ref"
+        ]
+      }
+    },
+    {
+      "name": "CreateMove",
+      "symbol": "view_refs::Holder::Holder",
+      "trustReason": "Reviewed descriptor references and nonescaping temporary views; bytes are copied before temporary descriptors, snapshots or native owners are destroyed.",
+      "noEscape": true,
+      "signature": {
+        "parameters": [
+          "string"
+        ],
+        "result": "void",
+        "parameterPassing": [
+          "string-view-rvalue-ref"
+        ]
+      }
+    },
+    {
+      "name": "CreateConst",
+      "symbol": "view_refs::Holder::Holder",
+      "trustReason": "Reviewed descriptor references and nonescaping temporary views; bytes are copied before temporary descriptors, snapshots or native owners are destroyed.",
+      "noEscape": true,
+      "signature": {
+        "parameters": [
+          "string"
+        ],
+        "result": "void",
+        "parameterPassing": [
+          "string-view-const-rvalue-ref"
+        ]
+      }
+    },
+    {
+      "name": "Read",
+      "symbol": "view_refs::Holder::read",
+      "trustReason": "Reviewed descriptor references and nonescaping temporary views; bytes are copied before temporary descriptors, snapshots or native owners are destroyed.",
+      "noEscape": true,
+      "resultPassing": "string-view-const-ref-copy",
+      "resultLifetime": "until-copy"
+    },
+    {
+      "name": "Reference",
+      "symbol": "view_refs::Holder::reference",
+      "trustReason": "Reviewed descriptor references and nonescaping temporary views; bytes are copied before temporary descriptors, snapshots or native owners are destroyed.",
+      "noEscape": true,
+      "resultPassing": "string-view-ref-copy",
+      "resultLifetime": "until-copy"
+    },
+    {
+      "name": "Rvalue",
+      "symbol": "view_refs::Holder::rvalue",
+      "trustReason": "Reviewed descriptor references and nonescaping temporary views; bytes are copied before temporary descriptors, snapshots or native owners are destroyed.",
+      "noEscape": true,
+      "resultPassing": "string-view-rvalue-ref-copy",
+      "resultLifetime": "until-copy"
+    },
+    {
+      "name": "ConstRvalue",
+      "symbol": "view_refs::Holder::const_rvalue",
+      "trustReason": "Reviewed descriptor references and nonescaping temporary views; bytes are copied before temporary descriptors, snapshots or native owners are destroyed.",
+      "noEscape": true,
+      "resultPassing": "string-view-const-rvalue-ref-copy",
+      "resultLifetime": "until-copy"
+    },
+    {
+      "name": "Finish",
+      "symbol": "view_refs::Holder::finish",
+      "trustReason": "Reviewed descriptor references and nonescaping temporary views; bytes are copied before temporary descriptors, snapshots or native owners are destroyed.",
+      "noEscape": true,
+      "resultPassing": "string-view-const-ref-copy",
+      "resultLifetime": "until-copy"
+    },
+    {
+      "name": "FinishMutable",
+      "symbol": "view_refs::Holder::finish_mutable",
+      "trustReason": "Reviewed descriptor references and nonescaping temporary views; bytes are copied before temporary descriptors, snapshots or native owners are destroyed.",
+      "noEscape": true,
+      "resultPassing": "string-view-rvalue-ref-copy",
+      "resultLifetime": "until-copy"
+    },
+    {
+      "name": "FinishConst",
+      "symbol": "view_refs::Holder::finish_const",
+      "trustReason": "Reviewed descriptor references and nonescaping temporary views; bytes are copied before temporary descriptors, snapshots or native owners are destroyed.",
+      "noEscape": true,
+      "resultPassing": "string-view-const-rvalue-ref-copy",
+      "resultLifetime": "until-copy"
+    },
+    {
+      "name": "Write",
+      "symbol": "view_refs::Holder::write",
+      "trustReason": "Reviewed descriptor references and nonescaping temporary views; bytes are copied before temporary descriptors, snapshots or native owners are destroyed.",
+      "noEscape": true
+    },
+    {
+      "name": "FreeRead",
+      "symbol": "view_refs::read",
+      "trustReason": "Reviewed descriptor references and nonescaping temporary views; bytes are copied before temporary descriptors, snapshots or native owners are destroyed.",
+      "noEscape": true,
+      "resultPassing": "string-view-const-ref-copy",
+      "resultLifetime": "until-copy"
+    },
+    {
+      "name": "FreeTake",
+      "symbol": "view_refs::take",
+      "trustReason": "Reviewed descriptor references and nonescaping temporary views; bytes are copied before temporary descriptors, snapshots or native owners are destroyed.",
+      "noEscape": true,
+      "resultPassing": "string-view-rvalue-ref-copy",
+      "resultLifetime": "until-copy"
+    },
+    {
+      "name": "EchoBorrow",
+      "symbol": "view_refs::echo",
+      "trustReason": "Reviewed descriptor references and nonescaping temporary views; bytes are copied before temporary descriptors, snapshots or native owners are destroyed.",
+      "noEscape": true,
+      "resultPassing": "string-view-const-ref-copy",
+      "resultLifetime": "until-copy",
+      "signature": {
+        "parameters": [
+          "string"
+        ],
+        "result": "string",
+        "parameterPassing": [
+          "string-view-const-ref"
+        ]
+      }
+    },
+    {
+      "name": "EchoMove",
+      "symbol": "view_refs::echo",
+      "trustReason": "Reviewed descriptor references and nonescaping temporary views; bytes are copied before temporary descriptors, snapshots or native owners are destroyed.",
+      "noEscape": true,
+      "resultPassing": "string-view-rvalue-ref-copy",
+      "resultLifetime": "until-copy",
+      "signature": {
+        "parameters": [
+          "string"
+        ],
+        "result": "string",
+        "parameterPassing": [
+          "string-view-rvalue-ref"
+        ]
+      }
+    },
+    {
+      "name": "EchoConst",
+      "symbol": "view_refs::echo",
+      "trustReason": "Reviewed descriptor references and nonescaping temporary views; bytes are copied before temporary descriptors, snapshots or native owners are destroyed.",
+      "noEscape": true,
+      "resultPassing": "string-view-const-rvalue-ref-copy",
+      "resultLifetime": "until-copy",
+      "signature": {
+        "parameters": [
+          "string"
+        ],
+        "result": "string",
+        "parameterPassing": [
+          "string-view-const-rvalue-ref"
+        ]
+      }
+    },
+    {
+      "name": "EchoLvalue",
+      "symbol": "view_refs::lvalue",
+      "trustReason": "Reviewed descriptor references and nonescaping temporary views; bytes are copied before temporary descriptors, snapshots or native owners are destroyed.",
+      "noEscape": true,
+      "resultPassing": "string-view-ref-copy",
+      "resultLifetime": "until-copy",
+      "signature": {
+        "parameters": [
+          "string"
+        ],
+        "result": "string",
+        "parameterPassing": [
+          "string-view-rvalue-ref"
+        ]
+      }
+    },
+    {
+      "name": "Shift",
+      "symbol": "view_refs::shift",
+      "trustReason": "Reviewed descriptor references and nonescaping temporary views; bytes are copied before temporary descriptors, snapshots or native owners are destroyed.",
+      "noEscape": true,
+      "resultPassing": "string-view-copy",
+      "resultLifetime": "until-copy",
+      "signature": {
+        "parameters": [
+          "string"
+        ],
+        "result": "string",
+        "parameterPassing": [
+          "string-view-rvalue-ref"
+        ]
+      }
+    },
+    {
+      "name": "Store",
+      "symbol": "view_refs::store",
+      "trustReason": "Reviewed descriptor references and nonescaping temporary views; bytes are copied before temporary descriptors, snapshots or native owners are destroyed.",
+      "noEscape": true,
+      "signature": {
+        "parameters": [
+          "string"
+        ],
+        "result": "void",
+        "parameterPassing": [
+          "string-rvalue-ref"
+        ]
+      }
+    },
+    {
+      "name": "GlobalReference",
+      "symbol": "view_refs::global_reference",
+      "trustReason": "Reviewed descriptor references and nonescaping temporary views; bytes are copied before temporary descriptors, snapshots or native owners are destroyed.",
+      "resultPassing": "string-view-ref-copy",
+      "resultLifetime": "until-copy"
+    },
+    {
+      "name": "GlobalRead",
+      "symbol": "view_refs::global_read",
+      "trustReason": "Reviewed descriptor references and nonescaping temporary views; bytes are copied before temporary descriptors, snapshots or native owners are destroyed.",
+      "resultPassing": "string-view-const-ref-copy",
+      "resultLifetime": "until-copy"
+    },
+    {
+      "name": "GlobalMove",
+      "symbol": "view_refs::global_move",
+      "trustReason": "Reviewed descriptor references and nonescaping temporary views; bytes are copied before temporary descriptors, snapshots or native owners are destroyed.",
+      "resultPassing": "string-view-rvalue-ref-copy",
+      "resultLifetime": "until-copy"
+    },
+    {
+      "name": "GlobalConst",
+      "symbol": "view_refs::Bridge::global_const",
+      "trustReason": "Reviewed descriptor references and nonescaping temporary views; bytes are copied before temporary descriptors, snapshots or native owners are destroyed.",
+      "resultPassing": "string-view-const-rvalue-ref-copy",
+      "resultLifetime": "until-copy"
+    },
+    {
+      "name": "EmptyReference",
+      "symbol": "view_refs::empty_reference",
+      "trustReason": "Reviewed descriptor references and nonescaping temporary views; bytes are copied before temporary descriptors, snapshots or native owners are destroyed.",
+      "resultPassing": "string-view-ref-copy",
+      "resultLifetime": "until-copy"
+    },
+    {
+      "name": "EmptyRead",
+      "symbol": "view_refs::empty_read",
+      "trustReason": "Reviewed descriptor references and nonescaping temporary views; bytes are copied before temporary descriptors, snapshots or native owners are destroyed.",
+      "resultPassing": "string-view-const-ref-copy",
+      "resultLifetime": "until-copy"
+    },
+    {
+      "name": "EmptyMove",
+      "symbol": "view_refs::empty_move",
+      "trustReason": "Reviewed descriptor references and nonescaping temporary views; bytes are copied before temporary descriptors, snapshots or native owners are destroyed.",
+      "resultPassing": "string-view-rvalue-ref-copy",
+      "resultLifetime": "until-copy"
+    },
+    {
+      "name": "EmptyConst",
+      "symbol": "view_refs::empty_const",
+      "trustReason": "Reviewed descriptor references and nonescaping temporary views; bytes are copied before temporary descriptors, snapshots or native owners are destroyed.",
+      "resultPassing": "string-view-const-rvalue-ref-copy",
+      "resultLifetime": "until-copy"
+    },
+    {
+      "name": "Clear",
+      "symbol": "view_refs::clear",
+      "trustReason": "Reviewed descriptor references and nonescaping temporary views; bytes are copied before temporary descriptors, snapshots or native owners are destroyed."
+    },
+    {
+      "name": "Reset",
+      "symbol": "view_refs::reset",
+      "trustReason": "Reviewed descriptor references and nonescaping temporary views; bytes are copied before temporary descriptors, snapshots or native owners are destroyed."
+    },
+    {
+      "name": "Live",
+      "symbol": "view_refs::live_count",
+      "trustReason": "Reviewed descriptor references and nonescaping temporary views; bytes are copied before temporary descriptors, snapshots or native owners are destroyed."
+    },
+    {
+      "name": "Created",
+      "symbol": "view_refs::created_count",
+      "trustReason": "Reviewed descriptor references and nonescaping temporary views; bytes are copied before temporary descriptors, snapshots or native owners are destroyed."
+    },
+    {
+      "name": "Released",
+      "symbol": "view_refs::released_count",
+      "trustReason": "Reviewed descriptor references and nonescaping temporary views; bytes are copied before temporary descriptors, snapshots or native owners are destroyed."
+    },
+    {
+      "name": "Borrowed",
+      "symbol": "view_refs::borrowed_count",
+      "trustReason": "Reviewed descriptor references and nonescaping temporary views; bytes are copied before temporary descriptors, snapshots or native owners are destroyed."
+    },
+    {
+      "name": "Moved",
+      "symbol": "view_refs::moved_count",
+      "trustReason": "Reviewed descriptor references and nonescaping temporary views; bytes are copied before temporary descriptors, snapshots or native owners are destroyed."
+    },
+    {
+      "name": "ConstMoved",
+      "symbol": "view_refs::const_moved_count",
+      "trustReason": "Reviewed descriptor references and nonescaping temporary views; bytes are copied before temporary descriptors, snapshots or native owners are destroyed."
+    }
+  ]
+}

@@ -1,0 +1,187 @@
+{
+  "schemaVersion": 1,
+  "sourceFiles": {
+    "scripts/verify-kenbi-variant.py": "cc5f4291f57f544ea7d5cecf4a2f4013825dfdd4d7551e9e5341b6652a2963ee",
+    "examples/kenbi-checks/variant.kirsrc": "02efc9a32b3b035d9ead1312cd6a031500a58b6bf6e6ea3957113397e1b01b3c",
+    "examples/kenbi-checks/variant-reference.cpp": "5198c55092b37c01f631ac644a1b15cc3fba7ec5399a6698bd447afc39f5c02b",
+    "scripts/verify-kenbi-contracts.py": "37e5f2119d5528fbdff829a33b9785b24455785a2008417c29009f75a283fb58",
+    "scripts/verify-bootstrap.py": "392ecfd35bbd97e59e71c4b2372bf12a9e3bc3251067fc082ad08ea0191cd9f6"
+  },
+  "toolSHA256": {
+    "pomec": "ffe319059bb15f248ff9f88bf4382f7c862f8b0ed0d0e0f98088376df2792f9f",
+    "frontend": "365918f948a9ba6b2b5a1dd95efd58dec91d3be54c2e6418a93b9d5071401fd3",
+    "kenbi": "aba9b994925fb3587b8bf01667ea2d338d676d9dc63cf856e3520e5966db5992",
+    "cxx": "31925065812631303cf9af9a30b2f56427d2102667a87a9fb4ba03a306104589"
+  },
+  "kenbiRevision": "29e528c02689a9feee249f835fbdf32ea389dbe2",
+  "kenbiVersion": "kenbi 0.2.0 (Ubuntu clang version 14.0.0-1ubuntu1.1)",
+  "markedReads": 9,
+  "scope": {
+    "functions": 52,
+    "modeled": 6,
+    "verified": 6,
+    "axes": [
+      "ownership",
+      "bounds",
+      "initialisation"
+    ]
+  },
+  "referenceScope": {
+    "functions": 2,
+    "modeled": 0,
+    "verified": 0,
+    "axes": [
+      "ownership",
+      "bounds",
+      "initialisation"
+    ]
+  },
+  "staticControl": {
+    "payloadTypes": [
+      "bool",
+      "f64",
+      "i64"
+    ],
+    "taggedUnionScope": {
+      "mode": "file",
+      "checked": 52,
+      "unchecked": []
+    },
+    "findings": [
+      {
+        "line": 331,
+        "diagnostic": "TYPE_CONFUSION"
+      },
+      {
+        "line": 340,
+        "diagnostic": "TYPE_CONFUSION"
+      },
+      {
+        "line": 349,
+        "diagnostic": "TYPE_CONFUSION"
+      }
+    ]
+  },
+  "stdout": "42\n",
+  "memory": [
+    {
+      "mode": "asan-O0",
+      "stdout": "42\n",
+      "exit": 0
+    },
+    {
+      "mode": "asan-O2",
+      "stdout": "42\n",
+      "exit": 0
+    },
+    {
+      "mode": "valgrind-O0",
+      "stdout": "42\n",
+      "exit": 0,
+      "memory": [
+        "in use at exit: 0 bytes in 0 blocks",
+        "total heap usage: 5 allocs, 5 frees, 76,840 bytes allocated",
+        "ERROR SUMMARY: 0 errors from 0 contexts (suppressed: 0 from 0)"
+      ]
+    },
+    {
+      "mode": "valgrind-O2",
+      "stdout": "42\n",
+      "exit": 0,
+      "memory": [
+        "in use at exit: 0 bytes in 0 blocks",
+        "total heap usage: 5 allocs, 5 frees, 76,840 bytes allocated",
+        "ERROR SUMMARY: 0 errors from 0 contexts (suppressed: 0 from 0)"
+      ]
+    },
+    {
+      "mode": "lsan-O2",
+      "status": "skipped",
+      "reason": "LeakSanitizer blocked by ptrace"
+    }
+  ],
+  "frontendMemory": {
+    "exit": 0,
+    "memory": [
+      "in use at exit: 0 bytes in 0 blocks",
+      "ERROR SUMMARY: 0 errors from 0 contexts (suppressed: 0 from 0)"
+    ]
+  },
+  "ordinaryReadMemory": {
+    "mode": "valgrind-O2",
+    "stdout": "42\n",
+    "exit": 0,
+    "memory": [
+      "in use at exit: 0 bytes in 0 blocks",
+      "total heap usage: 5 allocs, 5 frees, 76,840 bytes allocated",
+      "ERROR SUMMARY: 0 errors from 0 contexts (suppressed: 0 from 0)"
+    ]
+  },
+  "rejections": [
+    {
+      "case": "function",
+      "diagnostic": "@variant requires a single local declaration initialized by a scalar Array read"
+    },
+    {
+      "case": "value",
+      "diagnostic": "@variant requires a single local declaration initialized by a scalar Array read"
+    },
+    {
+      "case": "strings",
+      "diagnostic": "@variant requires a single local declaration initialized by a scalar Array read"
+    },
+    {
+      "case": "discard",
+      "diagnostic": "@variant requires a single local declaration initialized by a scalar Array read"
+    },
+    {
+      "case": "duplicate",
+      "diagnostic": "duplicate @variant"
+    },
+    {
+      "case": "wrong-control-line",
+      "diagnostic": "Kenbi omitted an unguarded variant projection finding"
+    },
+    {
+      "case": "missing-tagged-axis",
+      "diagnostic": "kenbi taggedUnions scope is incomplete"
+    }
+  ],
+  "frontendPreBuild": {
+    "sourceFiles": 219,
+    "functionNameEntries": 711,
+    "red": 0
+  },
+  "standaloneLeakSanitizer": {
+    "mode": "lsan-O2",
+    "stdout": "42\n",
+    "stderr": "",
+    "exit": 0,
+    "generatedSHA256": "ac315fba84afd9c5e1f2bdc1db340f4e61b19bee08617fe668f1cb6405ab02fc",
+    "binarySHA256": "cf2fc8cacd4c67df8caf740876f3e75a8da6e98e9cd37aa2e59f9ed25df88245"
+  },
+  "regressions": {
+    "scriptsPassed": [
+      "compiler",
+      "workflow",
+      "noreturn",
+      "returns-into"
+    ],
+    "redRejections": [
+      "legacy-stdout",
+      "cpp-stdout",
+      "kir-file",
+      "cpp-header",
+      "cabi-header",
+      "assembly",
+      "build",
+      "check",
+      "run",
+      "test"
+    ]
+  },
+  "indexOnce": {
+    "stdout": "42\n",
+    "gate": "kenbi positive control passed; 1 translation units: memoryFunctions=8 verified=8 red=0; ownership,bounds,initialisation,taggedUnions scope=file for 1 units/37 reported function-name entries"
+  }
+}

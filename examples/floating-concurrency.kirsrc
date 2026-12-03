@@ -1,0 +1,17 @@
+function Echo(pipe: Channel<float64>): float64 {
+  const received = channelReceive(pipe)
+  return received.value
+}
+
+function result(): int64 {
+  const pipe = new Channel<float64>(1)
+  const job = startTask(Echo, pipe)
+  if (!channelHas(pipe) || !taskHas(job)) {
+    channelClose(pipe)
+    return 0
+  }
+  channelSend(pipe, 3.5)
+  channelClose(pipe)
+  const received = taskJoin(job)
+  return received.ok && received.value == 3.5 ? 42 : 0
+}

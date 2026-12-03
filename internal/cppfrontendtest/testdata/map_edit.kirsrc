@@ -1,0 +1,74 @@
+import cpp { Traceuint64 as Trace, Tracestring as TraceBytes } from "output";
+
+function Flag(value: boolean): void { Trace(value ? uint64(1) : uint64(0)); }
+
+function Take<K extends integer>(table: Map<K, uint64>, key: K)
+    : {ok: boolean, value: uint64, rest: Map<K, uint64>} {
+  return mapTake(table, key);
+}
+
+function Evaluate(key: int64): void {
+  const table = new Map<int64, uint64>().set(-3, 42).set(0, 0).set(17, 5);
+  const {ok, value, rest} = Take(table, key);
+  Flag(ok);
+  Trace(value);
+  Trace(uint64(rest.size));
+  Flag(rest.has(key));
+  Trace(rest.getOr(-3, 99));
+  Trace(rest.getOr(0, 99));
+  Trace(rest.getOr(17, 99));
+  Trace(uint64(table.size));
+  Trace(uint64(rest.clear().size));
+}
+
+function Ownership(): void {
+  const key = "key\0\xff-01234567890123456789";
+  const payload: Array<string> = ["data\0\xff-01234567890123456789", "tail"];
+  const table = new Map<string, Array<string>>().set(key, payload).set("", []);
+  const hit = table["take"](key);
+  const empty = table.take("");
+  const miss = hit.rest.take(key);
+  const edited = hit.value.with(0, "modified").value;
+  Flag(hit.ok);
+  TraceBytes(hit.value.read(0).value);
+  TraceBytes(edited.read(0).value);
+  TraceBytes(table.get(key).value.read(0).value);
+  Flag(empty.ok);
+  Trace(uint64(empty.value.length));
+  Flag(miss.ok);
+  Trace(uint64(miss.value.length));
+  Trace(uint64(miss.rest.size));
+  Flag(miss.rest.has(""));
+  Trace(uint64(mapClear(table).set("fresh", payload).size));
+  Trace(uint64(table.size));
+}
+
+function Receiver(): Map<boolean, uint64> {
+  Trace(70);
+  return new Map<boolean, uint64>().set(true, 42);
+}
+
+function Key(present: boolean): boolean { Trace(80); return present; }
+
+function result(): int64 {
+  for (let key: int64 = -256; key <= 256; key += 1) { Evaluate(key); }
+  Evaluate(-9223372036854775808);
+  Evaluate(9223372036854775807);
+  Ownership();
+  const n = new Map<uint8, uint64>().set(255, 42).take(255);
+  Flag(n.ok);
+  Trace(n.value);
+  const u = new Map<uint64, uint64>().set(18446744073709551615, 42);
+  Flag(Take(u, uint64(18446744073709551615)).ok);
+  const hit = Receiver().take(Key(true));
+  Flag(hit.ok);
+  Trace(hit.value);
+  Receiver().take(Key(false));
+  Receiver().clear();
+  Trace(uint64(mapClear(Receiver()).size));
+  const empty = new Map<boolean, uint64>().take(true);
+  Flag(empty.ok);
+  Trace(empty.value);
+  Trace(uint64(empty.rest.size));
+  return 42;
+}

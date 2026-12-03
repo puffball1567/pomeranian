@@ -1,0 +1,133 @@
+package cppbindings
+
+import (
+	"encoding/json"
+	"fmt"
+	"go-to-nim/kir"
+	"sort"
+	"strings"
+)
+
+// Prelude is a private frontend transport, not user source syntax. Contracts
+// are quoted data; the driver validates the returned KIR again before emission.
+func (c *Catalog) Prelude() ([]byte, error) {
+	if c == nil {
+		return nil, fmt.Errorf("missing C++ binding catalog")
+	}
+	var libraries []string
+	for name := range c.libraries {
+		libraries = append(libraries, name)
+	}
+	sort.Strings(libraries)
+	var out strings.Builder
+	for _, lib := range libraries {
+		var names []string
+		for name := range c.libraries[lib] {
+			names = append(names, name)
+		}
+		sort.Strings(names)
+		for _, name := range names {
+			f := c.libraries[lib][name]
+			contract, err := json.Marshal(f.ForeignCPP)
+			if err != nil {
+				return nil, err
+			}
+			if len(contract) > 65536 {
+				return nil, fmt.Errorf("C++ binding contract exceeds frontend string limit")
+			}
+			fmt.Fprintf(&out, "declare cpp %s %s %s function %s(", sourceQuote(lib), sourceQuote(name), sourceQuote(string(contract)), name)
+			for i, p := range f.Parameters {
+				typ, err := sourceType(p.Type)
+				if err != nil {
+					return nil, err
+				}
+				if i != 0 {
+					out.WriteByte(',')
+				}
+				fmt.Fprintf(&out, "p%d:%s", i, typ)
+			}
+			result, err := sourceType(f.Result)
+			if err != nil {
+				return nil, err
+			}
+			fmt.Fprintf(&out, "):%s;\n", result)
+		}
+	}
+	if out.Len() > 8*1024*1024 {
+		return nil, fmt.Errorf("C++ binding prelude exceeds 8 MiB")
+	}
+	return []byte(out.String()), nil
+}
+func sourceType(typ kir.Type) (string, error) {
+	if header, symbol, underlying, ok := kir.NativeEnumInfo(typ); ok {
+		inner, err := sourceType(underlying)
+		return "CppEnum<" + sourceQuote(header) + "," + sourceQuote(symbol) + "," + inner + ">", err
+	}
+	if header, symbol, ok := kir.NativeObjectInfo(typ); ok {
+		base := "CppObject<" + sourceQuote(header) + "," + sourceQuote(symbol)
+		if args, specialized := kir.NativeObjectTemplateInfo(typ); specialized {
+			var parts []string
+			for _, arg := range args {
+				inner, err := sourceType(arg.Type)
+				if err != nil {
+					return "", err
+				}
+				if arg.Kind == "constant" {
+					inner = "CppValue<" + inner + "," + arg.Value + ">"
+				}
+				parts = append(parts, inner)
+			}
+			base += ",[" + strings.Join(parts, ",") + "]"
+		}
+		return base + ">", nil
+	}
+	if fields, ok := kir.RecordInfo(typ); ok {
+		var parts []string
+		for _, field := range fields {
+			if !sourceName(field.Name) {
+				return "", fmt.Errorf("unsupported binding record field %q", field.Name)
+			}
+			inner, err := sourceType(field.Type)
+			if err != nil {
+				return "", err
+			}
+			parts = append(parts, field.Name+":"+inner)
+		}
+		return "{" + strings.Join(parts, ";") + "}", nil
+	}
+	if n, element, ok := kir.ArrayInfo(typ); ok {
+		inner, err := sourceType(element)
+		return fmt.Sprintf("[%d]%s", n, inner), err
+	}
+	switch typ {
+	case kir.TypeVoid:
+		return "void", nil
+	case kir.TypeString:
+		return "string", nil
+	case kir.TypeBool:
+		return "boolean", nil
+	case kir.TypeF32:
+		return "float32", nil
+	case kir.TypeF64:
+		return "float64", nil
+	case kir.TypeI8, kir.TypeI16, kir.TypeI32, kir.TypeI64:
+		return "int" + string(typ)[1:], nil
+	case kir.TypeU8, kir.TypeU16, kir.TypeU32, kir.TypeU64:
+		return "uint" + string(typ)[1:], nil
+	default:
+		return "", fmt.Errorf("unsupported C++ binding source type %s", typ)
+	}
+}
+func sourceQuote(text string) string {
+	var out strings.Builder
+	out.WriteByte('"')
+	for _, b := range []byte(text) {
+		if b >= 32 && b < 127 && b != '"' && b != '\\' {
+			out.WriteByte(b)
+		} else {
+			fmt.Fprintf(&out, "\\x%02x", b)
+		}
+	}
+	out.WriteByte('"')
+	return out.String()
+}

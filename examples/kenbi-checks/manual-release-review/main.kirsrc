@@ -1,0 +1,7 @@
+// @counted_by(input: count)
+// @unsafe(free(storage))
+import cpp { Sum } from "checked"
+
+function result(): uint64 {
+  return Sum([7, 8, 9, 18])
+}

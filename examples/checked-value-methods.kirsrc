@@ -1,0 +1,14 @@
+function remember<T extends comparable>(table: Map<string, T>, key: string, value: T): Map<string, T> {
+  return table.set(key, value)
+}
+
+function result(): int64 {
+  const original = new Map<string, int64>()
+  const updated = remember(original, "answer", 40)
+  const values = updated.values().append(2)
+  const first = values.shift()
+  assert(first.ok && !original.has("answer"))
+  let total: int64 = 0
+  for (const {key, value} of updated.entries()) { total += value }
+  return total + first.rest.pop().value
+}

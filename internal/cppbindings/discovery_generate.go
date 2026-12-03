@@ -1,0 +1,226 @@
+package cppbindings
+
+import (
+	"bytes"
+	"encoding/json"
+	"fmt"
+	"go-to-nim/kir"
+	"io"
+	"strings"
+)
+
+// GenerateDiscoveredCatalog consumes the AST of discoveryTranslationUnit.
+// All selected declarations must resolve; unsupported selections never disappear.
+func GenerateDiscoveredCatalog(ast io.Reader, p DiscoveryPlan) ([]byte, error) {
+	if err := validateDiscoveryPlan(p); err != nil {
+		return nil, err
+	}
+	x, err := readDiscoveryAST(ast)
+	if err != nil {
+		return nil, err
+	}
+	types, err := x.scalarTypes()
+	if err != nil {
+		return nil, err
+	}
+	var defs []definition
+	for _, s := range p.Functions {
+		f, err := x.selectFunction(p, s, types)
+		if err != nil {
+			return nil, fmt.Errorf("discover %s (%s): %w", s.Name, s.Symbol, err)
+		}
+		defs = append(defs, f)
+	}
+	b, err := json.MarshalIndent(document{Version: 1, Libraries: []library{{Name: p.Library, Functions: defs}}}, "", "  ")
+	if err != nil {
+		return nil, err
+	}
+	catalog, err := Decode(bytes.NewReader(b))
+	if err != nil {
+		return nil, err
+	}
+	if _, err = catalog.Prelude(); err != nil {
+		return nil, err
+	}
+	return append(b, '\n'), nil
+}
+
+func (x discoveryIndex) selectFunction(p DiscoveryPlan, s DiscoverySelection, types map[string]kir.Type) (definition, error) {
+	if s.Kind == "enum-member" {
+		return x.enumMemberDefinition(p, s, types)
+	}
+	candidates, err := x.memberCandidates(s.Symbol)
+	if err != nil {
+		return definition{}, err
+	}
+	if len(candidates) == 0 {
+		return definition{}, fmt.Errorf("native declaration not found")
+	}
+	seen := map[string]bool{}
+	var unique []discoveryFunction
+	for _, c := range candidates {
+		if c.node.Kind == "CXXConstructorDecl" && x.specialMemberConstructor(c) {
+			continue
+		}
+		key := c.node.Mangled
+		if key == "" {
+			key = c.node.Type.Qual + "|" + c.node.Kind
+		}
+		if !seen[key] {
+			unique = append(unique, c)
+			seen[key] = true
+		}
+	}
+	if s.Signature == nil && len(unique) != 1 {
+		return definition{}, fmt.Errorf("overloaded declaration requires an explicit signature selection")
+	}
+	var matches []definition
+	var failures []string
+	for _, c := range unique {
+		f, err := x.functionDefinition(p, s, c, types)
+		if err != nil {
+			failures = append(failures, err.Error())
+			continue
+		}
+		if s.Signature == nil || matchesDiscoverySignature(f, *s.Signature) {
+			matches = append(matches, f)
+		}
+	}
+	if len(matches) == 1 {
+		borrowed := matches[0].Contract.NoEscape
+		if borrowed && !s.NoEscape {
+			return definition{}, fmt.Errorf("borrowed/object operations require an explicit noEscape promise")
+		}
+		if !borrowed && s.NoEscape {
+			return definition{}, fmt.Errorf("noEscape selection requires a borrowed parameter")
+		}
+		return matches[0], nil
+	}
+	if len(matches) > 1 {
+		return definition{}, fmt.Errorf("signature is ambiguous; specify parameterPassing or receiver")
+	}
+	if len(failures) > 0 {
+		return definition{}, fmt.Errorf("no supported matching declaration: %s", strings.Join(failures, "; "))
+	}
+	return definition{}, fmt.Errorf("no declaration matches the selected signature")
+}
+
+func (x discoveryIndex) functionDefinition(p DiscoveryPlan, s DiscoverySelection, c discoveryFunction, types map[string]kir.Type) (definition, error) {
+	n := c.node
+	if s.ResultPassing != "" && n.Kind == "CXXConstructorDecl" {
+		return definition{}, fmt.Errorf("native reference projections cannot select constructors")
+	}
+	if n.Deleted {
+		return definition{}, fmt.Errorf("native declaration is deleted")
+	}
+	if c.owner != "" {
+		if c.access != "public" {
+			return definition{}, fmt.Errorf("native member is not public")
+		}
+		if n.Kind == "CXXConstructorDecl" || n.Storage != "static" {
+			return x.objectDefinition(p, s, c, types)
+		}
+	}
+	if c.template {
+		return definition{}, fmt.Errorf("function templates require explicit specialization bindings")
+	}
+	if n.Storage == "static" && c.owner == "" || n.Variadic {
+		return definition{}, fmt.Errorf("internal-linkage or variadic native functions are unsupported")
+	}
+	result, noThrow, err := discoveryFunctionType(n.Type.Qual)
+	if err != nil {
+		return definition{}, err
+	}
+	if c.linkage != "c" && !noThrow {
+		return definition{}, fmt.Errorf("C++ declaration must have a resolved nonthrowing exception specification")
+	}
+	f := definition{Name: s.Name, Parameters: []kir.Value{}, Contract: discoveryContract(p, s)}
+	f.Contract.LanguageLinkage = c.linkage
+	if c.owner != "" {
+		f.Contract.Symbol = discoveryQualified(c.owner, n.Name)
+	}
+	if s.ResultPassing != "" && !discoveryStringResultMode(s.ResultPassing) {
+		projection, _ := kir.NativeReferenceResultProjection(s.ResultPassing)
+		if projection.Discard || c.linkage == "c" {
+			return f, fmt.Errorf("free reference projections require C++ scalar/enum copies")
+		}
+		f.Result, err = x.projectedReferenceResult(result, c.scope, "", p.Header, types, s.ResultPassing)
+		f.Contract.ResultPassing, f.Contract.ResultLifetime = s.ResultPassing, s.ResultLifetime
+	} else {
+		err = x.stringResultType(&f, s, result, c.scope, types, p.Header)
+	}
+	if err != nil {
+		return f, err
+	}
+	ownerResult := discoveryNativeOwner(f.Result)
+	if ownerResult {
+		f.Contract.ObjectOperation = "factory"
+	}
+	borrowed := false
+	nativeArguments := false
+	for _, child := range n.Inner {
+		if child.Kind == "TemplateArgument" {
+			return f, fmt.Errorf("template specializations require explicit bindings")
+		}
+		if child.Kind != "ParmVarDecl" {
+			continue
+		}
+		spelling := discoveryDeclaredType(child.Type)
+		typ, mode, err := x.objectArgumentType(spelling, c.scope, types, p.Header)
+		if err != nil {
+			return f, err
+		}
+		f.Parameters = append(f.Parameters, discoveryArgument(fmt.Sprintf("p%d", len(f.Parameters)), typ, mode))
+		f.Contract.ParameterPassing = append(f.Contract.ParameterPassing, mode)
+		borrowed = borrowed || mode == "const-ref" || mode == "ref" || mode == "rvalue-ref" || mode == "const-rvalue-ref" || typ == kir.TypeString && mode != "string-value"
+		nativeArguments = nativeArguments || discoveryNativeOwner(typ)
+	}
+	if len(f.Parameters) > 64 {
+		return f, fmt.Errorf("native declaration exceeds 64 parameters")
+	}
+	f.Contract.NoEscape = borrowed || ownerResult || nativeArguments
+	if nativeArguments && !ownerResult {
+		f.Contract.ObjectOperation = "function"
+	}
+	return f, nil
+}
+
+func matchesDiscoverySignature(f definition, s DiscoverySignature) bool {
+	if s.ReceiverQualifier != "" && s.ReceiverQualifier != f.Contract.ReceiverQualifier {
+		return false
+	}
+	if s.Receiver != "" {
+		if s.Receiver == "const" && f.Contract.ObjectOperation != "const-method" || s.Receiver == "mutable" && f.Contract.ObjectOperation != "method" {
+			return false
+		}
+	}
+	parameters, result := f.Parameters, f.Result
+	if f.Contract.ObjectOperation == "constructor" {
+		result = kir.TypeVoid
+	}
+	if f.Contract.ObjectOperation == "method" || f.Contract.ObjectOperation == "const-method" {
+		parameters = parameters[1:]
+	}
+	if result != s.Result || len(parameters) != len(s.Parameters) {
+		return false
+	}
+	for i, p := range parameters {
+		if p.Type != s.Parameters[i] {
+			return false
+		}
+		if len(s.ParameterPassing) != 0 {
+			mode := "value"
+			if len(f.Contract.ParameterPassing) != 0 {
+				index := i
+				if f.Contract.ObjectOperation == "method" || f.Contract.ObjectOperation == "const-method" {
+					index++
+				}
+				mode = f.Contract.ParameterPassing[index]
+			}
+			if mode != s.ParameterPassing[i] {
+				return false
+			}
+		}
+	}
+	return true
+}

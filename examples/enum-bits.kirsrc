@@ -1,0 +1,15 @@
+type Access = CppEnum<"native-enum-flags.hpp", "flags_example::Access", uint8>;
+
+function result(): int64 {
+  const top = enumFromValue<Access>(uint8(128));
+  const next = rotateLeft(top, 1);
+  const reversed = reverseBits(top);
+  const ceiling = tryBitCeil(enumFromValue<Access>(uint8(129)));
+
+  return popcount(top) == 1 && countLeadingZeros(top) == 0
+    && countTrailingZeros(top) == 7 && bitWidth(top) == 8
+    && enumValue(next) == uint8(1) && enumValue(reversed) == uint8(1)
+    && !ceiling.ok && enumValue(ceiling.value) == uint8(0)
+    && rotateLeft(uint8(128), 1) == uint8(1) && !tryBitCeil(uint8(129)).ok
+    ? 42 : 0;
+}

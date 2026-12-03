@@ -1,0 +1,51 @@
+import cpp { Traceuint64 as Trace, Tracestring as TraceBytes } from "output";
+
+function Piece(mark: uint64, value: string): Array<string> {
+  Trace(mark);
+  return [value];
+}
+
+function Bits(seed: int64): Array<boolean> {
+  return [seed % 2 == 0, seed % 3 == 0];
+}
+
+function AddLast<T extends comparable>(values: Array<T>, last: T): Array<T> {
+  const suffix: [1]T = [last];
+  return concat(values, suffix);
+}
+
+function Evaluate(seed: int64): void {
+  const payload = "owned-01234567890123456789\0\xff" + formatInteger(seed);
+  const words: Array<string> = [payload, "A\0\xff"];
+  const fixed: [1]string = ["fixed"];
+  const empty: Array<string> = [];
+  const combined = concat(words, Piece(1, "computed"), fixed, empty, Piece(2, "tail"));
+  Trace(uint64(combined.length));
+  for (const word of combined) { TraceBytes(word); }
+
+  const spread: Array<string> = [...words, ...fixed, ...words];
+  const changed = spread.with(0, "changed").value;
+  TraceBytes(changed.atOr(0, ""));
+  TraceBytes(spread.atOr(0, ""));
+  TraceBytes(words.atOr(0, ""));
+
+  const flags = concat(Bits(seed), [true], Bits(seed + 1));
+  Trace(uint64(flags.length));
+  for (const flag of flags) { Trace(flag ? uint64(1) : uint64(0)); }
+
+  const sections: Array<Array<string>> = [["tail"], []];
+  const last: [1]Array<string> = [words];
+  const nested = concat(sections, last);
+  Trace(uint64(nested.length));
+  TraceBytes(nested.read(2).value.atOr(0, ""));
+
+  const input: Array<int64> = [seed, 42];
+  const generic = AddLast(input, int64(17));
+  Trace(uint64(generic.length));
+  Trace(uint64(generic.atOr(-1, 0)));
+}
+
+function result(): int64 {
+  for (let seed: int64 = -64; seed < 64; seed += 1) { Evaluate(seed); }
+  return 42;
+}

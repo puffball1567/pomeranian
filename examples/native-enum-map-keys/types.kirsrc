@@ -1,0 +1,2 @@
+export type Mode = CppEnum<"modes.hpp", "app::Mode", uint16>
+export type Labels = Map<Mode, string>

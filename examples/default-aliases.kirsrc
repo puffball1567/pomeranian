@@ -1,0 +1,12 @@
+function total(first: int64 = 20, second: int64 = first + 2): int64 {
+  return first + second
+}
+
+function result(): int64 {
+  const original = total
+  const alias = original
+  {
+    const total = 0
+    return (alias)()
+  }
+}

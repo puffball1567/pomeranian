@@ -1,0 +1,142 @@
+{
+  "schemaVersion": 1,
+  "sourceFiles": {
+    "examples/kenbi-checks/reference-contracts.kirsrc": "ba63a39aee95658f7087d5ce9a6d9b6bb83858faa86d6c16d4515b7574ee650c",
+    "examples/kenbi-checks/reference-contracts-reference.cpp": "ddeb432d7f06d894c68ccc9dc3646ff88145f3892375bdef18829f5b6f106c7b",
+    "scripts/verify-kenbi-reference-contracts.py": "4fdd8ae34802045a565681bbc4a5f38f636d9b8c31dfd35c1e966d0e90385e9c",
+    "scripts/verify-kenbi-contracts.py": "37e5f2119d5528fbdff829a33b9785b24455785a2008417c29009f75a283fb58",
+    "scripts/verify-kenbi-axes.py": "c50e35741ece0c7d0acb36ff8eca9d63d6efb92164d6d4c2e7044a56eb169286",
+    "scripts/verify-bootstrap.py": "9a075aa4e77e335b93d84e23d57d25c29b6e9b11cf99ee7abde7024997c399e2"
+  },
+  "toolSHA256": {
+    "pomec": "c58a5b66871b7730c4f846d9062fc4632686c9e2a525262f908bd2fa1e097901",
+    "frontend": "c52c55e68cfa820861e6dbd9cc68a41e61c46d239ae03b9dbf733ea718854794",
+    "kenbi": "9e4dfef15496e70944d7366bcfc4820b90d65f4c09f3dcaa97b2b016b155197f",
+    "cxx": "31925065812631303cf9af9a30b2f56427d2102667a87a9fb4ba03a306104589"
+  },
+  "kenbiVersion": "kenbi 0.1.3 (Ubuntu clang version 14.0.0-1ubuntu1.1)",
+  "referenceEffects": {
+    "count": {
+      "parameter_0": "preserves",
+      "parameter_1": "preserves"
+    },
+    "grow": {
+      "parameter_0": "invalidates"
+    },
+    "writeFirst": {
+      "parameter_0": "preserves"
+    },
+    "advance": {
+      "parameter_0": "preserves",
+      "parameter_1": "invalidates"
+    },
+    "$default_count_2": {
+      "parameter_0": "preserves",
+      "parameter_1": "preserves"
+    },
+    "$default_grow_1": {
+      "parameter_0": "invalidates"
+    }
+  },
+  "scope": {
+    "axes": [
+      "ownership",
+      "bounds",
+      "initialisation",
+      "references"
+    ],
+    "functionEntries": 41
+  },
+  "referenceScope": {
+    "axes": [
+      "ownership",
+      "bounds",
+      "initialisation",
+      "references"
+    ],
+    "functionEntries": 5
+  },
+  "stdout": "42\n",
+  "memory": [
+    {
+      "mode": "asan-O0",
+      "stdout": "42\n",
+      "exit": 0
+    },
+    {
+      "mode": "asan-O2",
+      "stdout": "42\n",
+      "exit": 0
+    },
+    {
+      "mode": "valgrind-O0",
+      "stdout": "42\n",
+      "exit": 0,
+      "memory": [
+        "in use at exit: 0 bytes in 0 blocks",
+        "total heap usage: 10 allocs, 10 frees, 76,888 bytes allocated",
+        "ERROR SUMMARY: 0 errors from 0 contexts (suppressed: 0 from 0)"
+      ]
+    },
+    {
+      "mode": "valgrind-O2",
+      "stdout": "42\n",
+      "exit": 0,
+      "memory": [
+        "in use at exit: 0 bytes in 0 blocks",
+        "total heap usage: 10 allocs, 10 frees, 76,888 bytes allocated",
+        "ERROR SUMMARY: 0 errors from 0 contexts (suppressed: 0 from 0)"
+      ]
+    },
+    {
+      "mode": "lsan-O2",
+      "status": "skipped",
+      "reason": "LeakSanitizer blocked by ptrace"
+    }
+  ],
+  "frontendMemcheck": {
+    "exit": 0,
+    "memory": [
+      "in use at exit: 0 bytes in 0 blocks",
+      "ERROR SUMMARY: 0 errors from 0 contexts (suppressed: 0 from 0)"
+    ]
+  },
+  "rejections": [
+    {
+      "case": "false-preservation",
+      "diagnostic": "REF_NOT_PRESERVED"
+    },
+    {
+      "case": "owner-replacement",
+      "diagnostic": "REF_NOT_PRESERVED"
+    },
+    {
+      "case": "false-forwarding",
+      "diagnostic": "REF_NOT_PRESERVED"
+    },
+    {
+      "case": "unknown-parameter",
+      "diagnostic": "names an unknown parameter"
+    },
+    {
+      "case": "conflicting-contracts",
+      "diagnostic": "duplicate reference contract"
+    },
+    {
+      "case": "wrong-type",
+      "diagnostic": "@preserves requires a nonconsumed Array"
+    },
+    {
+      "case": "invalidates-copy",
+      "diagnostic": "@invalidates requires an Array parameter borrowed mutably"
+    },
+    {
+      "case": "consumption",
+      "diagnostic": "@preserves requires a nonconsumed Array"
+    },
+    {
+      "case": "checker-missed-preservation-control",
+      "diagnostic": "did not detect REF_NOT_PRESERVED (gatePreserved)"
+    }
+  ]
+}

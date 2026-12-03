@@ -1,0 +1,43 @@
+{
+  "version": 1,
+  "profile": "P1",
+  "types": {
+    "Counter": {
+      "fields": {},
+      "export": {
+        "release": "gtn_counter_release"
+      }
+    }
+  },
+  "functions": {
+    "NewCounter": {
+      "results": ["owned"],
+      "export": {
+        "name": "gtn_new_counter"
+      }
+    },
+    "Counter.Add": {
+      "receiver": "borrow",
+      "export": {
+        "name": "gtn_counter_add"
+      }
+    },
+    "Counter.Reset": {
+      "receiver": "borrow",
+      "export": {
+        "name": "gtn_counter_reset"
+      }
+    },
+    "SameReference": {
+      "params": {
+        "actual": "borrow",
+        "expected": "borrow"
+      }
+    },
+    "NilPointer": {
+      "params": {
+        "value": "borrow"
+      }
+    }
+  }
+}

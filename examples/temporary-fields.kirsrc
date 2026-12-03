@@ -1,0 +1,14 @@
+type Item = { value: Box<int64>, other: Box<int64> };
+
+function Make(value: int64): Item {
+  return { value: box(value), other: box(value + 1) };
+}
+
+function Increment(value: Box<int64>, amount: int64): int64 {
+  boxWrite(value, boxRead(value) + amount);
+  return boxRead(value);
+}
+
+function result(): int64 {
+  return Increment(Make(40).value, 2);
+}

@@ -1,0 +1,14 @@
+class Counter {
+  owner: Box<int64>;
+  Update(value: int64): int64 {
+    boxWrite(this.owner, value);
+    return boxRead(this.owner);
+  }
+}
+function result(): int64 {
+  const counter = new Counter(box(0));
+  const update = counter.Update;
+  const alias = update;
+  alias(20);
+  return update(42);
+}

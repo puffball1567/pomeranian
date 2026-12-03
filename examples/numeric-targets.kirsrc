@@ -1,0 +1,17 @@
+function floating<F extends floating, S extends number>(value: S, shape: F): F {
+  return F(value)
+}
+
+function numeric<N extends number, I extends integer>(value: I, shape: N): N {
+  return N(value)
+}
+
+function offset<F extends floating>(value: F, unit: F = F(1)): F {
+  return value + unit
+}
+
+function result(): int64 {
+  const value = floating(41, float32(0.0))
+  const byte = numeric(258, uint8(0))
+  return offset(value) == float32(42.0) && byte == uint8(2) ? 42 : 0
+}

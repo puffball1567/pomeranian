@@ -1,0 +1,152 @@
+{
+  "schemaVersion": 1,
+  "sourceFiles": {
+    "scripts/verify-kenbi-frees.py": "9790259014c270b567d5a2f9c9f613de377c77b6b137446abdee10ff606ea65d",
+    "examples/kenbi-checks/frees.kirsrc": "60feb40b4849225816f295e2fedc9717fc5963ea4638f6459832f45c8722b2bf",
+    "examples/kenbi-checks/frees-reference.cpp": "9241447606c354a7c26c6a30c8ce1cc4d126b23606a0e5485f55f01515183361",
+    "scripts/verify-kenbi-contracts.py": "37e5f2119d5528fbdff829a33b9785b24455785a2008417c29009f75a283fb58",
+    "scripts/verify-bootstrap.py": "9a075aa4e77e335b93d84e23d57d25c29b6e9b11cf99ee7abde7024997c399e2"
+  },
+  "toolSHA256": {
+    "pomec": "4e602eeb5eb8d4d97565690be1ea24c04c673fb454d88d842004de5b1eab9b4f",
+    "frontend": "47088ad916182c25ba2328f5e478d82f0185da2cfa19e2c0184694a9de26c0b8",
+    "kenbi": "6ac5463e1bf89f7c24d955d8bb2399ed8952015dcef09b1bfa55e9fb17050ed6",
+    "cxx": "31925065812631303cf9af9a30b2f56427d2102667a87a9fb4ba03a306104589"
+  },
+  "kenbiVersion": "kenbi 0.1.3 (Ubuntu clang version 14.0.0-1ubuntu1.1)",
+  "scope": {
+    "functions": 43,
+    "modeled": 12,
+    "verified": 12,
+    "axes": [
+      "ownership",
+      "bounds",
+      "initialisation"
+    ]
+  },
+  "referenceScope": {
+    "functions": 3,
+    "modeled": 2,
+    "verified": 2,
+    "axes": [
+      "ownership",
+      "bounds",
+      "initialisation"
+    ]
+  },
+  "contract": {
+    "function": "kir_release_box_payload",
+    "effect": "@frees",
+    "param": "payload",
+    "line": 195,
+    "implementationSeen": true,
+    "declaredBy": "inline",
+    "status": "verified"
+  },
+  "missingReleaseDiagnostic": "CONTRACT_NOT_HONORED",
+  "stdout": "42\n",
+  "memory": [
+    {
+      "mode": "asan-O0",
+      "stdout": "42\n",
+      "exit": 0
+    },
+    {
+      "mode": "asan-O2",
+      "stdout": "42\n",
+      "exit": 0
+    },
+    {
+      "mode": "valgrind-O0",
+      "stdout": "42\n",
+      "exit": 0,
+      "memory": [
+        "in use at exit: 0 bytes in 0 blocks",
+        "total heap usage: 13 allocs, 13 frees, 77,319 bytes allocated",
+        "ERROR SUMMARY: 0 errors from 0 contexts (suppressed: 0 from 0)"
+      ]
+    },
+    {
+      "mode": "valgrind-O2",
+      "stdout": "42\n",
+      "exit": 0,
+      "memory": [
+        "in use at exit: 0 bytes in 0 blocks",
+        "total heap usage: 10 allocs, 10 frees, 77,295 bytes allocated",
+        "ERROR SUMMARY: 0 errors from 0 contexts (suppressed: 0 from 0)"
+      ]
+    },
+    {
+      "mode": "lsan-O2",
+      "status": "skipped",
+      "reason": "LeakSanitizer blocked by ptrace"
+    }
+  ],
+  "frontendMemory": {
+    "exit": 0,
+    "memory": [
+      "in use at exit: 0 bytes in 0 blocks",
+      "ERROR SUMMARY: 0 errors from 0 contexts (suppressed: 0 from 0)"
+    ]
+  },
+  "moveOnlyMemory": {
+    "mode": "valgrind-O2",
+    "stdout": "42\n",
+    "exit": 0,
+    "memory": [
+      "in use at exit: 0 bytes in 0 blocks",
+      "total heap usage: 10 allocs, 10 frees, 77,295 bytes allocated",
+      "ERROR SUMMARY: 0 errors from 0 contexts (suppressed: 0 from 0)"
+    ]
+  },
+  "rejections": [
+    {
+      "case": "unknown-parameter",
+      "diagnostic": "@frees names an unknown parameter"
+    },
+    {
+      "case": "scalar-parameter",
+      "diagnostic": "@frees requires a consuming Box parameter"
+    },
+    {
+      "case": "duplicate",
+      "diagnostic": "duplicate @frees parameter"
+    },
+    {
+      "case": "conflicting-transfer",
+      "diagnostic": "@frees and @moves name the same parameter"
+    },
+    {
+      "case": "unguarded-throwing-parameter",
+      "diagnostic": "throwing function parameters require copied scalars or @frees Box parameters"
+    },
+    {
+      "case": "escape-to-local",
+      "diagnostic": "cannot be consumed"
+    },
+    {
+      "case": "rebind-parameter",
+      "diagnostic": "cannot rebind borrowed parameter"
+    },
+    {
+      "case": "use-after-call",
+      "diagnostic": "used after consume"
+    },
+    {
+      "case": "missing-release-contract",
+      "diagnostic": "Kenbi omitted the generated Box @frees contract"
+    },
+    {
+      "case": "unverified-release-contract",
+      "diagnostic": "Kenbi reported an unverified generated Box @frees contract"
+    },
+    {
+      "case": "missing-release-finding",
+      "diagnostic": "Kenbi missed the unfulfilled Box @frees contract"
+    },
+    {
+      "case": "wrong-release-line",
+      "diagnostic": "Kenbi missed the unfulfilled Box @frees contract"
+    }
+  ]
+}

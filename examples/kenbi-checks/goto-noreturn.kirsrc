@@ -1,0 +1,22 @@
+function checked(input: int64): int64 {
+  // @mem
+  const owner = box(input)
+  // @goto_noreturn
+  assert(input >= 0)
+  if (input > 100) {
+    // @goto_noreturn
+    trap()
+  }
+  {
+    // @goto_noreturn
+    assert(boxRead(owner) == input)
+  }
+  return boxRead(owner) + 2
+}
+
+function result(): int64 {
+  const answer = checked(0) + checked(38)
+  // @goto_noreturn
+  assert(answer == 42)
+  return answer
+}

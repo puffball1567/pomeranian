@@ -1,0 +1,227 @@
+{
+  "schemaVersion": 1,
+  "kenbiRevision": "79b54d397f414e98f63806784702781e6f31882b",
+  "sourceFiles": {
+    "examples/kenbi-checks/lock-handoff/adapter.hpp": "c327bbe8029e3a0e7f6413df767574e8d1387d48b2b2ece2592bcc8bfd0613b2",
+    "examples/kenbi-checks/lock-handoff/bindings.json": "466efdc5488490d470346a856cd0190e5945465767e97f8844b7d15a5bda5afc",
+    "examples/kenbi-checks/lock-handoff/main.kirsrc": "647a7277aa3335bb823f020616a7a810b7cfb8e3e0f16b8b4a006f543a8f14fb",
+    "examples/kenbi-checks/lock-handoff/reference.cpp": "5b4b031f1ef1f7633015b7dc0fce9d67ca483d1b618111046721412961c625aa",
+    "scripts/verify-kenbi-lock-handoff.py": "58199a08a8abae093ac88f4aecb9e92167c21dbbe50c4ba401c9eaf07994e162",
+    "scripts/verify-kenbi-native-locks.py": "fd1c3b4c52568a949a3ddf1ee0857ad5646665f364f885a889728b89cea0810a",
+    "scripts/verify-kenbi-contracts.py": "37e5f2119d5528fbdff829a33b9785b24455785a2008417c29009f75a283fb58",
+    "scripts/verify-bootstrap.py": "392ecfd35bbd97e59e71c4b2372bf12a9e3bc3251067fc082ad08ea0191cd9f6"
+  },
+  "toolSHA256": {
+    "pomec": "dc19cfb9bfee75ecabb3ab86659583bd69e789524e51f504b5ae3807690a8527",
+    "frontend": "f819b73b18d4969f22d6094a9914f546c9c37a7cce64f38d4c5d9253dce008c7",
+    "kenbi": "ec901a56c6bf4564b2bceceb7db446513b7f85f993af2d697d3469272048b6ee",
+    "cxx": "31925065812631303cf9af9a30b2f56427d2102667a87a9fb4ba03a306104589"
+  },
+  "kenbiVersion": "kenbi 0.2.0 (Ubuntu clang version 14.0.0-1ubuntu1.1)",
+  "checkedImports": [
+    "Empty",
+    "Sum"
+  ],
+  "handoff": {
+    "acquires": {
+      "helper": "enter_counter",
+      "lock": "target->mutex"
+    },
+    "requires_lock": {
+      "helper": "read_counter",
+      "lock": "reader->mutex"
+    },
+    "releases": {
+      "helper": "leave_counter",
+      "lock": "owner->mutex"
+    }
+  },
+  "frontendMemcheck": {
+    "exit": 0,
+    "memory": [
+      "in use at exit: 0 bytes in 0 blocks",
+      "ERROR SUMMARY: 0 errors"
+    ]
+  },
+  "generatedSHA256": "872a59c5f8db7de6a6b393c4ca6445252d189b50a7eedef65c31b821445c88e7",
+  "scope": {
+    "axes": [
+      "ownership",
+      "bounds",
+      "initialisation",
+      "locks"
+    ],
+    "functions": 38,
+    "modeled": 7,
+    "verified": 7,
+    "preconditionAdvisoryLine": 210
+  },
+  "rejections": [
+    {
+      "case": "incomplete",
+      "diagnostic": "lock hand-off requires @acquires, @requires_lock and @releases",
+      "commands": [
+        "emit",
+        "run"
+      ]
+    },
+    {
+      "case": "wrong-member",
+      "diagnostic": "on the same mutex field",
+      "commands": [
+        "emit",
+        "run"
+      ]
+    },
+    {
+      "case": "wrong-parameter",
+      "diagnostic": "requires one CounterState pointer parameter named wrong",
+      "commands": [
+        "emit",
+        "run"
+      ]
+    },
+    {
+      "case": "mutable-pointer",
+      "diagnostic": "requires one const native pointer",
+      "commands": [
+        "emit",
+        "run"
+      ]
+    },
+    {
+      "case": "global-storage",
+      "diagnostic": "contain only inline function definitions",
+      "commands": [
+        "emit",
+        "run"
+      ]
+    },
+    {
+      "case": "early-return-before-acquire",
+      "diagnostic": "LOCK_NOT_ACQUIRED",
+      "commands": [
+        "emit",
+        "run"
+      ]
+    },
+    {
+      "case": "early-return-before-release",
+      "diagnostic": "LOCK_LEAKED",
+      "commands": [
+        "emit",
+        "run"
+      ]
+    },
+    {
+      "case": "unheld-call",
+      "diagnostic": "REQUIRED_LOCK_NOT_HELD",
+      "commands": [
+        "emit",
+        "run"
+      ]
+    },
+    {
+      "case": "missing-precondition-advisory",
+      "diagnostic": "Kenbi omitted 1 REQUIRES_LOCK advisories",
+      "commands": [
+        "emit",
+        "run"
+      ]
+    },
+    {
+      "case": "missing-acquire-control",
+      "diagnostic": "lacks LOCK_NOT_ACQUIRED",
+      "commands": [
+        "emit",
+        "run"
+      ]
+    },
+    {
+      "case": "missing-release-control",
+      "diagnostic": "lacks LOCK_LEAKED",
+      "commands": [
+        "emit",
+        "run"
+      ]
+    },
+    {
+      "case": "missing-call-control",
+      "diagnostic": "lacks REQUIRED_LOCK_NOT_HELD",
+      "commands": [
+        "emit",
+        "run"
+      ]
+    }
+  ],
+  "commands": [
+    "emit",
+    "check",
+    "run"
+  ],
+  "stdout": "42\n",
+  "memory": [
+    {
+      "mode": "asan-O0",
+      "stdout": "42\n",
+      "exit": 0
+    },
+    {
+      "mode": "asan-O2",
+      "stdout": "42\n",
+      "exit": 0
+    },
+    {
+      "mode": "valgrind-O0",
+      "stdout": "42\n",
+      "exit": 0,
+      "memory": [
+        "in use at exit: 0 bytes in 0 blocks",
+        "total heap usage: 2 allocs, 2 frees, 76,800 bytes allocated",
+        "ERROR SUMMARY: 0 errors from 0 contexts (suppressed: 0 from 0)"
+      ]
+    },
+    {
+      "mode": "valgrind-O2",
+      "stdout": "42\n",
+      "exit": 0,
+      "memory": [
+        "in use at exit: 0 bytes in 0 blocks",
+        "total heap usage: 2 allocs, 2 frees, 76,800 bytes allocated",
+        "ERROR SUMMARY: 0 errors from 0 contexts (suppressed: 0 from 0)"
+      ]
+    },
+    {
+      "mode": "lsan-O2",
+      "status": "skipped",
+      "reason": "LeakSanitizer blocked by ptrace"
+    }
+  ],
+  "standaloneLSan": {
+    "mode": "lsan-O2",
+    "environment": "outside the ptrace-restricted sandbox",
+    "generatedSHA256": "872a59c5f8db7de6a6b393c4ca6445252d189b50a7eedef65c31b821445c88e7",
+    "binarySHA256": "eaf335beac8c2cc86ef561e01b5c2e3fae724835e78bf1bc088d39ec4127f05f",
+    "exit": 0,
+    "stdout": "42\n",
+    "stderr": ""
+  },
+  "frontendGate": {
+    "shards": 6,
+    "translationUnits": 219,
+    "functions": 712,
+    "modeled": 0,
+    "verified": 0,
+    "red": 0,
+    "axes": [
+      "ownership",
+      "bounds",
+      "initialisation"
+    ],
+    "sourceManifestSHA256": "04a66474cdc290b397f19f8bd632d0a0485006e17204d4bf4e6bf6bbb84b48a9"
+  },
+  "relatedRegressions": [
+    "native-locks",
+    "compiler-commands"
+  ]
+}

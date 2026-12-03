@@ -1,0 +1,14 @@
+type Item = { value: Box<int64>, other: Box<int64> };
+
+function Make(): Item {
+  return { value: box(40), other: box(41) };
+}
+
+function Pick(): Box<int64> {
+  return Make().value;
+}
+
+function result(): int64 {
+  const value = Pick();
+  return boxRead(value) + 2;
+}

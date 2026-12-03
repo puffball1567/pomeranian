@@ -1,0 +1,148 @@
+{
+  "schemaVersion": 1,
+  "profile": "linux/amd64 hosted C++20",
+  "environment": {
+    "go": "1.26.10",
+    "clang": "14.0.0",
+    "gcc": "11.4.0",
+    "valgrind": "3.18.1"
+  },
+  "kenbi": {
+    "version": "0.2.0",
+    "commit": "3c168d25d2c67392883c91e215f1eb905cb1f3fe",
+    "binarySHA256": "1a1bbff03feb19242103d60810bbf831cba6d39a8b70bdd018bab0fe75663c6a",
+    "fileAxes": [
+      "ownership",
+      "bounds",
+      "initialisation"
+    ],
+    "frontendTranslationUnits": 233,
+    "frontendReportedFunctionNames": 762,
+    "generatedReportedFunctionNames": 56,
+    "generatedVerifiedMemoryFunctions": 6,
+    "referenceReportedFunctionNames": 6,
+    "red": 0,
+    "unsafeVouches": 0
+  },
+  "differential": {
+    "source": "internal/cppfrontendtest/testdata/console_input.kirsrc",
+    "sourceSHA256": "82544d8aa0a546fc072b49343016dfe09e4a229c24ed9dd65d91389e88c7e181",
+    "reference": "internal/cppfrontendtest/testdata/console_input_reference.cpp",
+    "referenceSHA256": "6b7c93ddf5afcdaa0d65d342043e6e381c18d651fefb9ee4b74ef870aaf5397a",
+    "generatedCPPSHA256": "c94abae8133b2908e92f69c0fbd9a524b5bf493fd86d0689d22048d5d50c2468",
+    "matchingLines": 36,
+    "ordinaryInputSHA256": "f109962d010b2ae0993d6ebe573bba1da94c9d642ab2bebe6b2f983158c8aaa5",
+    "overlongInputSHA256": "673603f2f38b58ed26d5d07735f37561e85d859a3d09752aa06721868950d981",
+    "transcripts": {
+      "input": {
+        "bytes": 243,
+        "lines": 12,
+        "stdoutSHA256": "1a44362a686c78e506220d7251c652351ef93dd869752376ded15ea2f631a187",
+        "stderrBytes": 0,
+        "status": 0
+      },
+      "overlong": {
+        "bytes": 235,
+        "lines": 12,
+        "stdoutSHA256": "33221f2ac455a84311ac8e166bde4fe4bca5f8fb28f1514a328b4835067666b5",
+        "stderrBytes": 0,
+        "status": 0
+      },
+      "error": {
+        "bytes": 60,
+        "lines": 12,
+        "stdoutSHA256": "653fbf419aec2aa744deb3c766592a68cc24f051f48eb229e73f35901759dccb",
+        "stderrBytes": 0,
+        "status": 0
+      }
+    }
+  },
+  "memory": {
+    "valgrind": {
+      "O0-input": {
+        "allocations": 17,
+        "frees": 17,
+        "bytesAllocated": 81830,
+        "liveBytes": 0,
+        "errors": 0
+      },
+      "O2-input": {
+        "allocations": 17,
+        "frees": 17,
+        "bytesAllocated": 81830,
+        "liveBytes": 0,
+        "errors": 0
+      },
+      "O0-overlong": {
+        "allocations": 26,
+        "frees": 26,
+        "bytesAllocated": 97169,
+        "liveBytes": 0,
+        "errors": 0
+      },
+      "O2-overlong": {
+        "allocations": 26,
+        "frees": 26,
+        "bytesAllocated": 97169,
+        "liveBytes": 0,
+        "errors": 0
+      },
+      "O0-error": {
+        "allocations": 3,
+        "frees": 3,
+        "bytesAllocated": 80896,
+        "liveBytes": 0,
+        "errors": 0
+      },
+      "O2-error": {
+        "allocations": 3,
+        "frees": 3,
+        "bytesAllocated": 80896,
+        "liveBytes": 0,
+        "errors": 0
+      }
+    },
+    "clangAsanUBSan": [
+      "O0",
+      "O2"
+    ],
+    "ubsanO2Primary": [
+      "clang",
+      "gcc"
+    ],
+    "lsan": {
+      "optimization": "O2",
+      "sandbox": "skipped-ptrace",
+      "standalone": "all-input-transcripts-matched"
+    }
+  },
+  "frontendRegressionGroups": [
+    "TestCPPFrontendConsoleInput",
+    "TestCPPFrontendConsoleInputRejections",
+    "TestCPPFrontendConsoleMain",
+    "TestCPPFrontendConsoleMainEntrySelection",
+    "TestCPPFrontendConsoleMainRejections",
+    "TestCPPFrontendPipeline",
+    "TestCPPFrontendKenbi",
+    "TestCPPFrontendStandardConsole",
+    "TestCPPFrontendStandardConsoleRejections"
+  ],
+  "commands": [
+    "emit",
+    "check",
+    "build",
+    "run"
+  ],
+  "redRejectedCommandPaths": [
+    "legacy-stdout",
+    "cpp-stdout",
+    "kir-file",
+    "cpp-header",
+    "cabi-header",
+    "assembly",
+    "build",
+    "check",
+    "run",
+    "test"
+  ]
+}

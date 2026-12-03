@@ -1,0 +1,22 @@
+function choose<T extends comparable>(first: T, second: T): T {
+  type Element = T
+  type Packet = { values: Array<Element>, lookup: Map<string, Element> }
+  type Callback = (value: Element) => Element
+
+  const packet: Packet = {
+    values: [first], lookup: mapSet(new Map<string, Element>(), "item", first)
+  }
+  const visit: Callback = (value: Element): Element => value
+  let selected = visit(arrayRead(packet.values, 0).value)
+  {
+    type Element = boolean
+    const replace: Element = true
+    if (replace) { selected = second }
+  }
+  const restored: Element = selected
+  return restored
+}
+
+function result(): int64 {
+  return choose(20, 42)
+}

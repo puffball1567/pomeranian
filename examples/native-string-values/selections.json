@@ -1,0 +1,183 @@
+{
+  "version": 1,
+  "library": "text",
+  "header": "api.hpp",
+  "functions": [
+    {
+      "name": "Create",
+      "symbol": "native_strings::Text::Text",
+      "trustReason": "Reviewed synchronous owning-string or view copy; byte lengths are preserved, views remain valid until copied, and native owners release automatically.",
+      "noEscape": true,
+      "signature": {
+        "parameters": [
+          "string"
+        ],
+        "parameterPassing": [
+          "string-value"
+        ],
+        "result": "void"
+      }
+    },
+    {
+      "name": "FromView",
+      "symbol": "native_strings::Text::Text",
+      "trustReason": "Reviewed synchronous owning-string or view copy; byte lengths are preserved, views remain valid until copied, and native owners release automatically.",
+      "noEscape": true,
+      "signature": {
+        "parameters": [
+          "string"
+        ],
+        "parameterPassing": [
+          "string-view"
+        ],
+        "result": "void"
+      }
+    },
+    {
+      "name": "CopyText",
+      "symbol": "native_strings::Alias::copy",
+      "trustReason": "Reviewed synchronous owning-string or view copy; byte lengths are preserved, views remain valid until copied, and native owners release automatically.",
+      "noEscape": true
+    },
+    {
+      "name": "ReadText",
+      "symbol": "native_strings::Alias::read",
+      "trustReason": "Reviewed synchronous owning-string or view copy; byte lengths are preserved, views remain valid until copied, and native owners release automatically.",
+      "noEscape": true,
+      "resultPassing": "const-ref-copy",
+      "resultLifetime": "until-copy"
+    },
+    {
+      "name": "MutableText",
+      "symbol": "native_strings::Alias::reference",
+      "trustReason": "Reviewed synchronous owning-string or view copy; byte lengths are preserved, views remain valid until copied, and native owners release automatically.",
+      "noEscape": true,
+      "resultPassing": "ref-copy",
+      "resultLifetime": "until-copy"
+    },
+    {
+      "name": "RvalueText",
+      "symbol": "native_strings::Alias::rvalue",
+      "trustReason": "Reviewed synchronous owning-string or view copy; byte lengths are preserved, views remain valid until copied, and native owners release automatically.",
+      "noEscape": true,
+      "resultPassing": "rvalue-ref-copy",
+      "resultLifetime": "until-copy"
+    },
+    {
+      "name": "ConstRvalueText",
+      "symbol": "native_strings::Alias::const_rvalue",
+      "trustReason": "Reviewed synchronous owning-string or view copy; byte lengths are preserved, views remain valid until copied, and native owners release automatically.",
+      "noEscape": true,
+      "resultPassing": "const-rvalue-ref-copy",
+      "resultLifetime": "until-copy"
+    },
+    {
+      "name": "TextView",
+      "symbol": "native_strings::Alias::view",
+      "trustReason": "Reviewed synchronous owning-string or view copy; byte lengths are preserved, views remain valid until copied, and native owners release automatically.",
+      "noEscape": true,
+      "resultPassing": "string-view-copy",
+      "resultLifetime": "until-copy"
+    },
+    {
+      "name": "EmptyView",
+      "symbol": "native_strings::Alias::empty_view",
+      "trustReason": "Reviewed synchronous owning-string or view copy; byte lengths are preserved, views remain valid until copied, and native owners release automatically.",
+      "noEscape": true,
+      "resultPassing": "string-view-copy",
+      "resultLifetime": "until-copy"
+    },
+    {
+      "name": "WriteValue",
+      "symbol": "native_strings::Alias::write",
+      "trustReason": "Reviewed synchronous owning-string or view copy; byte lengths are preserved, views remain valid until copied, and native owners release automatically.",
+      "noEscape": true
+    },
+    {
+      "name": "WriteView",
+      "symbol": "native_strings::Alias::write_view",
+      "trustReason": "Reviewed synchronous owning-string or view copy; byte lengths are preserved, views remain valid until copied, and native owners release automatically.",
+      "noEscape": true
+    },
+    {
+      "name": "EqualText",
+      "symbol": "native_strings::Alias::equal",
+      "trustReason": "Reviewed synchronous owning-string or view copy; byte lengths are preserved, views remain valid until copied, and native owners release automatically.",
+      "noEscape": true
+    },
+    {
+      "name": "FinishText",
+      "symbol": "native_strings::Alias::finish",
+      "trustReason": "Reviewed synchronous owning-string or view copy; byte lengths are preserved, views remain valid until copied, and native owners release automatically.",
+      "noEscape": true,
+      "resultPassing": "const-ref-copy",
+      "resultLifetime": "until-copy"
+    },
+    {
+      "name": "FinishMutable",
+      "symbol": "native_strings::Alias::finish_mutable",
+      "trustReason": "Reviewed synchronous owning-string or view copy; byte lengths are preserved, views remain valid until copied, and native owners release automatically.",
+      "noEscape": true,
+      "resultPassing": "rvalue-ref-copy",
+      "resultLifetime": "until-copy"
+    },
+    {
+      "name": "FinishConst",
+      "symbol": "native_strings::Alias::finish_const",
+      "trustReason": "Reviewed synchronous owning-string or view copy; byte lengths are preserved, views remain valid until copied, and native owners release automatically.",
+      "noEscape": true,
+      "resultPassing": "const-rvalue-ref-copy",
+      "resultLifetime": "until-copy"
+    },
+    {
+      "name": "StaticCreate",
+      "symbol": "native_strings::Alias::create",
+      "trustReason": "Reviewed synchronous owning-string or view copy; byte lengths are preserved, views remain valid until copied, and native owners release automatically.",
+      "noEscape": true
+    },
+    {
+      "name": "FreeRead",
+      "symbol": "native_strings::read",
+      "trustReason": "Reviewed synchronous owning-string or view copy; byte lengths are preserved, views remain valid until copied, and native owners release automatically.",
+      "noEscape": true,
+      "resultPassing": "const-ref-copy",
+      "resultLifetime": "until-copy"
+    },
+    {
+      "name": "FreeTake",
+      "symbol": "native_strings::take",
+      "trustReason": "Reviewed synchronous owning-string or view copy; byte lengths are preserved, views remain valid until copied, and native owners release automatically.",
+      "noEscape": true,
+      "resultPassing": "const-ref-copy",
+      "resultLifetime": "until-copy"
+    },
+    {
+      "name": "AppendView",
+      "symbol": "native_strings::append",
+      "trustReason": "Reviewed synchronous owning-string or view copy; byte lengths are preserved, views remain valid until copied, and native owners release automatically.",
+      "noEscape": true,
+      "resultPassing": "string-view-copy",
+      "resultLifetime": "until-copy"
+    },
+    {
+      "name": "Reset",
+      "symbol": "native_strings::reset",
+      "trustReason": "Reviewed synchronous owning-string or view copy; byte lengths are preserved, views remain valid until copied, and native owners release automatically."
+    },
+    {
+      "name": "Live",
+      "symbol": "native_strings::live_count",
+      "trustReason": "Reviewed synchronous owning-string or view copy; byte lengths are preserved, views remain valid until copied, and native owners release automatically."
+    },
+    {
+      "name": "Created",
+      "symbol": "native_strings::created_count",
+      "trustReason": "Reviewed synchronous owning-string or view copy; byte lengths are preserved, views remain valid until copied, and native owners release automatically."
+    },
+    {
+      "name": "Released",
+      "symbol": "native_strings::released_count",
+      "trustReason": "Reviewed synchronous owning-string or view copy; byte lengths are preserved, views remain valid until copied, and native owners release automatically."
+    }
+  ]
+}

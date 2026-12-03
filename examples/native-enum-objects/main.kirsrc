@@ -1,0 +1,8 @@
+import type * as Types from "./api.kirsrc"
+import { create, ready, status } from "./api.kirsrc"
+
+function result(): int64 {
+  let device: Types.Device = create()
+  ready(device)
+  return status(device)
+}

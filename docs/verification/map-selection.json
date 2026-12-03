@@ -1,0 +1,109 @@
+{
+  "schemaVersion": 1,
+  "kenbi": {
+    "revision": "1686e14292e96c52175e969286cd3b7f88b5fc6e",
+    "buildSource": "committed archive",
+    "version": "kenbi 0.2.0 (Ubuntu clang version 14.0.0-1ubuntu1.1)",
+    "sha256": "7eb1841ad1a4a17708ce3f58623ce7fdae2075c2e66695f4827b8facd9ad15dc",
+    "generated": {
+      "checkedAxes": {
+        "ownership": {
+          "mode": "file",
+          "checked": 57,
+          "unchecked": []
+        },
+        "bounds": {
+          "mode": "file",
+          "checked": 57,
+          "unchecked": []
+        },
+        "initialisation": {
+          "mode": "file",
+          "checked": 57,
+          "unchecked": []
+        }
+      },
+      "functionNameEntries": 57,
+      "modeledMemoryFunctions": 6,
+      "verifiedMemoryFunctions": 6,
+      "red": 0,
+      "unsafeVouches": []
+    }
+  },
+  "toolSHA256": {
+    "pomec": "df8c296fa1171d72f5e634514c9e4d370403c38f39cd2d4ecc6a3d86b94bdf94",
+    "frontend": "306b17a3c13f8b0e7a06e5e33ff96eaa747b9c646ec1ca6b9d52dab9a2690bb5",
+    "kenbi": "7eb1841ad1a4a17708ce3f58623ce7fdae2075c2e66695f4827b8facd9ad15dc",
+    "bindings": "204aa798ab8c581bcaf4836dc013eb47022704e4a32847e1f35fd76e638c8325",
+    "go": "8f3933b800849aee6562618e1cc4326cc2d690585d6409abdf7702cc4f874308",
+    "cxx": "31925065812631303cf9af9a30b2f56427d2102667a87a9fb4ba03a306104589"
+  },
+  "sourceSHA256": {
+    "frontend/cpp/map_selection.cpp": "e3f438c1a523f7749d5c0207127e759bb617dce464cb5be317d27974f1c6db42",
+    "frontend/cpp/map_selection.hpp": "f2c681f82df6dddd834f1b0a2daea44c1aa57c3184647b2f9bb452a185ce5357",
+    "internal/cppfrontendtest/map_selection_test.go": "357469ebb9706ff2c0ea1744ece6ffa862949017d5393bf1a46d920e1a6d0d6b",
+    "internal/cppfrontendtest/testdata/map_selection.kirsrc": "0355beabc2c52631f58131a6c5ff16c947cee91b3fb48e10b3e0706f38579374",
+    "internal/cppfrontendtest/testdata/map_selection_reference.cpp": "129343fe949af26d95a25955559cb73317ea6430bbda112430444f55eb521fe6",
+    "internal/cppfrontendtest/testdata/native_enum_key_policy.hpp": "104599e68e5f50a6881d2978db5b166738ff8106be191d06489adf5379a8ea8d",
+    "internal/cppfrontendtest/testdata/optional_calls.hpp": "f4659fa51bf2cec87deb854563142c77b6b7ac90437b307701b6b42d97a8ffb0",
+    "kir/map_selection.go": "5c4e2d14001c5cb0d848b8b9ab16c56868eb322d16007d22d1aa4a8bb96a897c",
+    "kir/map_selection_test.go": "7042279b78148ead0d365dc356ce636bb9fb3838c4cd2f92b2290c13851dcd3e",
+    "kir/map_move.go": "d6556a34c7080b0b8e41774d32722482886ad656871d435e2e316bb001c3d263"
+  },
+  "frontend": {
+    "translationUnits": 221,
+    "functionNameEntries": 721,
+    "modeledMemoryFunctions": 0,
+    "red": 0,
+    "snapshotSHA256": "0dc8a57a894c96060b9b3a82f69b3a0ebc954ec95397b3cdbd09df76e96ce956",
+    "memcheck": {
+      "errors": 0,
+      "liveBytes": 0,
+      "sameKIR": true
+    }
+  },
+  "comparison": {
+    "numericKeyPairs": 169,
+    "outputValues": 5596,
+    "stdoutSHA256": "f7c05e06f5c6c2c00f71d9f7d9c5ce054580362d660039b96757b2e4e2cf5aa5",
+    "sourceRejections": 9,
+    "modes": [
+      "O2",
+      "ASan/UBSan O0",
+      "ASan/UBSan O2",
+      "Valgrind O0",
+      "Valgrind O2"
+    ],
+    "standaloneLSan": {
+      "status": "passed outside ptrace-restricted sandbox",
+      "generatedSourceSHA256": "df5a5dd6b18a6588ec43a985b4538c0db9217a0b8454ad2ba2fda4e0dd8bb243",
+      "binarySHA256": "aa1579380c6dc402942958a8847e8c8f85da04ee8435f0ac000716c486ecf4f8",
+      "stdoutSHA256": "f7c05e06f5c6c2c00f71d9f7d9c5ce054580362d660039b96757b2e4e2cf5aa5"
+    }
+  },
+  "allocationProbe": {
+    "source": "function result(): int64 {\n  let table = new Map<int64,int64>();\n  for (let i: int64 = 0; i < 512; i += 1) {\n    table = table.set(i,i);\n  }\n  const requested: [3]int64 = [2,2,40];\n  let sum: int64 = 0;\n  for (let i: int64 = 0; i < 128; i += 1) {\n    const selected = table.pick(requested);\n    sum += selected.getOr(2,0) + selected.getOr(40,0);\n  }\n  return sum;\n}\n",
+    "comparisonChange": "replace const auto& with auto on the generated pick receiver binding",
+    "stdout": "5376\n",
+    "borrowed": {
+      "allocations": 904,
+      "frees": 904,
+      "allocatedBytes": 116752,
+      "errors": 0,
+      "liveBytes": 0,
+      "checkedUnitSHA256": "b0eb63a624a163d606b545e28b3d5165f6102068836a3c96ab654613a8fc2bfd"
+    },
+    "copied": {
+      "allocations": 66568,
+      "frees": 66568,
+      "allocatedBytes": 2243600,
+      "errors": 0,
+      "liveBytes": 0,
+      "checkedUnitSHA256": "17f6b8930352783df9b6d9d24680ef096d79c38a4528a5764a15f8c771ebf64d"
+    }
+  },
+  "regressions": {
+    "frontendNativeMatrixSHA256": "eb258af73ae4607b311793ae5d5201cde33c012ed0e46008c83720d7dd236090",
+    "compilerCommandsSHA256": "4025d9d04d6d8eefc88ee42d155aab3bcff593ae3eba47656c8bbca2b24bee53"
+  }
+}

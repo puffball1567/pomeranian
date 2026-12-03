@@ -1,0 +1,24 @@
+// Package checkcli exposes the checked hosted syntax/type verification path.
+package checkcli
+
+import (
+	"context"
+	"fmt"
+	"go-to-nim/internal/buildcli"
+	"go-to-nim/internal/nativebuild"
+	"io"
+)
+
+func Run(parent context.Context, args []string, diagnostics io.Writer) error {
+	o, err := buildcli.Parse("check", args, diagnostics)
+	if err != nil {
+		return err
+	}
+	ctx, cancel := context.WithTimeout(parent, o.BuildTimeout)
+	defer cancel()
+	if err = nativebuild.Check(ctx, o.Native, diagnostics); err != nil {
+		return err
+	}
+	_, err = fmt.Fprintln(diagnostics, "Checked", o.Native.Source.SourceFile)
+	return err
+}

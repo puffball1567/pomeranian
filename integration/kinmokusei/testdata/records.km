@@ -1,0 +1,53 @@
+alias Props = { value: int64, offset: int64 };
+alias AliasProps = Props;
+alias View = { visible: boolean, total: int64 };
+alias Nested = { props: AliasProps, items: [2]int64 };
+
+const Card = (props: Props): View => ({ total: props.value * 2 + props.offset, visible: props.value != 0 });
+function change(data: Nested): Nested {
+  data.props.value += 3;
+  data.props.offset--;
+  data.items = [data.items[1], data.items[0]];
+  return data;
+}
+function make(value: int64): Nested { return { items: [value, value + 1], props: { offset: 7, value: value } }; }
+
+function Evaluate(x: int64, mode: uint32): int64 {
+  switch (mode) {
+    case 0 { return Card({ offset: 3, value: x }).total; }
+    case 1 { const a = make(x); const b = change(a); return a.props.value ^ b.props.value ^ b.items[0]; }
+    case 2 { const local = (p: Props): int64 => p.offset - p.value; return local({ value: x, offset: 5 }); }
+    case 3 { let p: Props = { value: x, offset: 0 }; for (let i: int64 = 0; i < 4; i++) { p.value += i; p.offset++; } return p.value ^ p.offset; }
+    case 4 { let view = Card({ value: x, offset: 2 }); view.visible = !view.visible; if (view.visible) { return view.total; } return -view.total; }
+    case 5 { let rows: [2]Props = [{ value: x, offset: 1 }, { value: x + 1, offset: 2 }]; const saved = rows; rows[0] = rows[1]; return rows[0].value ^ saved[0].value; }
+    case 6 { const data = make(x); return int64(len(data.items)) + data.items[1]; }
+    case 7 { return change(make(x)).props.value ^ change(make(x)).items[1]; }
+    case 8 { let a: Props = { value: x, offset: 8 }; const b: { offset: int64, value: int64 } = { offset: 3, value: x + 1 }; a = b; return a.value ^ a.offset; }
+    case 9 { const a = make(x); const b = change(make(x)); if (a.props.value != b.props.value && a.items[0] == b.items[1]) { return 1; } return 0; }
+    case 10 { let p: { n: int8 } = { n: int8(x) }; p.n *= 3; p.n++; p.n >>= 2; return int64(p.n); }
+    case 11 { let p: { n: int16 } = { n: int16(x) }; p.n *= 3; p.n++; p.n >>= 2; return int64(p.n); }
+    case 12 { let p: { n: int32 } = { n: int32(x) }; p.n *= 3; p.n++; p.n >>= 2; return int64(p.n); }
+    case 13 { let p: { n: int64 } = { n: x }; p.n *= 3; p.n++; p.n >>= 2; return p.n; }
+    case 14 { let p: { n: uint8 } = { n: uint8(x) }; p.n *= 3; p.n++; p.n >>= 2; return int64(p.n); }
+    case 15 { let p: { n: uint16 } = { n: uint16(x) }; p.n *= 3; p.n++; p.n >>= 2; return int64(p.n); }
+    case 16 { let p: { n: uint32 } = { n: uint32(x) }; p.n *= 3; p.n++; p.n >>= 2; return int64(p.n); }
+    case 17 { let p: { n: uint64 } = { n: uint64(x) }; p.n *= 3; p.n++; p.n >>= 63; return int64(p.n); }
+    case 18 { let a = make(x); a.props = { offset: 11, value: x + 2 }; return a.props.value ^ a.props.offset; }
+    case 19 { const unused: Props = { value: x, offset: 1 }; const empty: {} = {}; return x; }
+    case 20 { const rows: [2]Props = [{ offset: 1, value: x }, { offset: 2, value: x + 1 }]; let total: int64 = 0; for (let row of rows) { row.value++; total += row.value + row.offset; } return total ^ rows[0].value; }
+    case 21 { let p: { n: int64 } = { n: x }; p.n += 3; p.n -= 2; p.n *= 5; p.n /= 3; p.n %= 17; p.n &= 63; p.n |= 64; p.n ^= 12; p.n &^= 3; p.n <<= 2; p.n >>= 1; p.n--; return p.n; }
+    case 22 { const p: Props = { value: x, offset: 1 }; p.value++; return p.value; }
+    default { let a = make(x); { let a: Props = { value: x + 1, offset: 2 }; a.value++; } return a.props.value; }
+  }
+}
+const result = (): int64 => Evaluate(20, 0);
+
+function Zero(): int64 { return 0; }
+function Negative(): int64 { return -1; }
+function Fail(mode: uint32): int64 {
+  if (mode == 0) { let p: Props = { value: 7, offset: 1 }; p.value /= Zero(); return p.value; }
+  if (mode == 1) { let p: Props = { value: 7, offset: 1 }; p.value <<= Negative(); return p.value; }
+  if (mode == 2) { return make(1).items[Negative()]; }
+  const p: Props = { value: 1 / Zero(), offset: 1 << Negative() };
+  return p.value;
+}

@@ -1,0 +1,35 @@
+{
+  "version": 1,
+  "profile": "P1",
+  "types": {},
+  "functions": {
+    "CopyTwo": {
+      "params": {"values": "borrow"}
+    },
+    "CopyNamed": {
+      "params": {"values": "borrow"}
+    },
+    "ViewTwo": {
+      "params": {"values": "borrow"},
+      "results": ["owned"]
+    },
+    "ViewNamed": {
+      "params": {"values": "borrow"},
+      "results": ["owned"]
+    },
+    "Zero": {
+      "params": {"values": "borrow"}
+    },
+    "ZeroView": {
+      "params": {"values": "borrow"},
+      "results": ["owned"]
+    },
+    "ShortCopy": {
+      "params": {"values": "borrow"}
+    },
+    "ShortView": {
+      "params": {"values": "borrow"},
+      "results": ["owned"]
+    }
+  }
+}

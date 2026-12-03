@@ -1,0 +1,16 @@
+class Counter {
+  owner: Box<int64>;
+  Before(value: int64): int64 {
+    const previous = boxRead(this.owner);
+    boxWrite(this.owner, value);
+    return previous;
+  }
+}
+
+function result(): int64 {
+  const before = (new Counter(box(0))).Before;
+  const update = (value: int64): int64 => before(value);
+  const nested = (value: int64): int64 => update(value);
+  nested?.(42);
+  return update(0);
+}

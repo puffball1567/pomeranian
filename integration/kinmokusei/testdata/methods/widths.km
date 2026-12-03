@@ -1,0 +1,16 @@
+type I8 = distinct int8;
+type I16 = distinct int16;
+type I32 = distinct int32;
+type I64 = distinct int64;
+type U8 = distinct uint8;
+type U16 = distinct uint16;
+type U32 = distinct uint32;
+type U64 = distinct uint64;
+public function add(this: I8, value: I8): I8 { return this + value; }
+public function add(this: I16, value: I16): I16 { return this + value; }
+public function add(this: I32, value: I32): I32 { return this + value; }
+public function add(this: I64, value: I64): I64 { return this + value; }
+public function add(this: U8, value: U8): U8 { return this + value; }
+public function add(this: U16, value: U16): U16 { return this + value; }
+public function add(this: U32, value: U32): U32 { return this + value; }
+public function add(this: U64, value: U64): U64 { return this + value; }

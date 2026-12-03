@@ -1,0 +1,114 @@
+{
+  "schemaVersion": 1,
+  "kenbi": {
+    "revision": "1686e14292e96c52175e969286cd3b7f88b5fc6e",
+    "buildSource": "committed archive",
+    "version": "kenbi 0.2.0 (Ubuntu clang version 14.0.0-1ubuntu1.1)",
+    "sha256": "54481b89ea208ead0185498cc2c16b815df7d3bede40366942dca849b18db05c",
+    "generated": {
+      "checkedAxes": {
+        "ownership": {
+          "mode": "file",
+          "checked": 59,
+          "unchecked": []
+        },
+        "bounds": {
+          "mode": "file",
+          "checked": 59,
+          "unchecked": []
+        },
+        "initialisation": {
+          "mode": "file",
+          "checked": 59,
+          "unchecked": []
+        }
+      },
+      "functionNameEntries": 59,
+      "modeledMemoryFunctions": 6,
+      "verifiedMemoryFunctions": 6,
+      "red": 0,
+      "unsafeVouches": []
+    }
+  },
+  "toolSHA256": {
+    "pomec": "3a3f44f2530247d2624062c0123e44c5e8ae835e38bd2360c0cf278c6bbb31e3",
+    "frontend": "afce3a824a91a69df7b7259600f2ac3ddb36ec9c6294040209f714c0e0e5e045",
+    "kenbi": "54481b89ea208ead0185498cc2c16b815df7d3bede40366942dca849b18db05c",
+    "bindings": "800e9c5cb98592d34c73461c43035e649663a832566c9cdd676fdb9677ac8ca0",
+    "go": "8f3933b800849aee6562618e1cc4326cc2d690585d6409abdf7702cc4f874308",
+    "cxx": "31925065812631303cf9af9a30b2f56427d2102667a87a9fb4ba03a306104589"
+  },
+  "sourceSHA256": {
+    "frontend/cpp/collection_access.cpp": "29afc35cb16b8788e51f5fa44603803a5f328338bf4851e439a4ae69cc2df4ec",
+    "frontend/cpp/collection_access.hpp": "3b3b9c6f8273ce679785950a0a9c22be4dfa7ad6eb1d8c82c166fe00ad8e79ae",
+    "kir/sequence_access.go": "cffc90af474d3352bb39526a95d50f088d5a16b31a9f1a4c0c033f34fb69fa18",
+    "kir/sequence_write.go": "f3c674fd41d525ce913ac89a4911f4ffda3090fd731de1843362710d51918a5e",
+    "kir/sequence_write_test.go": "8cc71b9f0a0124cfb8477cfb7babfd021ff7472cfe6bef3b63733713c58a7bce",
+    "internal/cppfrontendtest/sequence_write_test.go": "6d4ecb4e5516b51daa2ba36b2fbe1aac9f22ebf7be396e5ea21fa3ba05cc7ca4",
+    "internal/cppfrontendtest/testdata/sequence_write.kirsrc": "0dcd38ba2c123c057172d1c50808d2eb5579c294934d0cd832f8e53ca2da9a4b",
+    "internal/cppfrontendtest/testdata/sequence_write_reference.cpp": "c6c54768fa715f3b708c160866156344e302bc70cf6730fa836fe9715332580b",
+    "internal/cppfrontendtest/testdata/optional_calls.hpp": "f4659fa51bf2cec87deb854563142c77b6b7ac90437b307701b6b42d97a8ffb0"
+  },
+  "frontend": {
+    "translationUnits": 223,
+    "functionNameEntries": 724,
+    "modeledMemoryFunctions": 0,
+    "red": 0,
+    "snapshotSHA256": "6c469db5ef21b33328784909ce1e69229f6b4fec472d0afa45731016f59f97c4",
+    "memcheck": {
+      "errors": 0,
+      "liveBytes": 0,
+      "sameKIR": true
+    }
+  },
+  "comparison": {
+    "signedIndexCases": 514,
+    "fixedWidthIndexTypes": 8,
+    "outputFields": 6222,
+    "stdoutSHA256": "e0b34a0ad4a63eb4713415b2a801a314ca8e6163152b092f01567dea6ef80f6d",
+    "sourceRejections": 9,
+    "modes": [
+      "O2",
+      "ASan/UBSan O0",
+      "ASan/UBSan O2",
+      "Valgrind O0",
+      "Valgrind O2"
+    ],
+    "standaloneLSan": {
+      "status": "passed outside ptrace-restricted sandbox",
+      "generatedSourceSHA256": "ab869cb84250ce1312e77cd2be7c4023e3d31f7d3b32d992f52239b1ce5fedec",
+      "binarySHA256": "0a0deced1f96fd3380f6817d6d95df72ff370927e2e906fe96f681185f880a36",
+      "stdoutSHA256": "e0b34a0ad4a63eb4713415b2a801a314ca8e6163152b092f01567dea6ef80f6d"
+    }
+  },
+  "freestanding": {
+    "arrayBudget": 3,
+    "resultScalarLeafBudget": 4,
+    "rejectedResultScalarLeafBudget": 3,
+    "objectSHA256": "bcfb217fe528da4bacee00d70e06ba1f60543345903c785ba3a87cbc40440cc6",
+    "undefinedSymbols": [],
+    "runtimeCases": [
+      {
+        "index": -1,
+        "value": 64
+      },
+      {
+        "index": -3,
+        "value": 76
+      },
+      {
+        "index": 3,
+        "value": -42
+      },
+      {
+        "index": -9223372036854775808,
+        "value": -42
+      }
+    ]
+  },
+  "regressions": {
+    "frontendNativeMatrixSHA256": "71ee79cbe41bbb807c73efb4170ef056666a8f0ae29e8fa0a9897e628c72b026",
+    "compilerCommandsSHA256": "1544141e390835a82c94a0442c438dbd92e3c07991e29f8503e30617dce4ca15",
+    "inSandboxLSan": "skipped on ptrace diagnostic"
+  }
+}

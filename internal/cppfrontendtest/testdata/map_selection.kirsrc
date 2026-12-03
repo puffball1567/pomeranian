@@ -1,0 +1,83 @@
+import cpp { Traceuint64 as Trace } from "output";
+type Mode = CppEnum<"native_enum_key_policy.hpp","key_policy_fixture::Key",uint16>
+
+function Select<K extends integer, V extends comparable>(table: Map<K,V>, keys: Array<K>): Map<K,V> {
+  return mapPick(table, keys);
+}
+
+function Report(table: Map<int8,int64>): void {
+  Trace(uint64(table.size));
+  const probes: [5]int8 = [-128, -3, 0, 3, 127];
+  for (const key of probes) {
+    const found = table.get(key);
+    Trace(found.ok ? uint64(1) : uint64(0));
+    Trace(uint64(found.value));
+  }
+}
+
+function Evaluate(a: int8, b: int8): void {
+  const table = new Map<int8,int64>().set(-128, 10).set(-3, 20).set(0, 0).set(3, 30).set(127, 40);
+  const fixed: [4]int8 = [a, b, a, 127];
+  const owning: Array<int8> = [b, a, b];
+  let removed = table;
+  removed = removed.omit(owning);
+  Report(table["pick"](fixed));
+  Report(removed);
+  Report(table);
+}
+
+function Ownership(): void {
+  const binary = "row\0\xff";
+  const longKey = "second key 01234567890123456789";
+  const original: Array<string> = ["owner data 01234567890123456789"];
+  const table = new Map<string,Array<string>>().set(binary, original).set(longKey, ["another"]);
+  const keys: Array<string> = [binary, "absent", binary];
+  const picked = table.pick([...keys, longKey]);
+  const omitted = mapOmit(table, [longKey]);
+  const updated = picked.set(binary, picked.get(binary).value.write(0, "new").value);
+  Trace(uint64(picked.size));
+  Trace(uint64(omitted.size));
+  Trace(uint64(updated.get(binary).value.atOr(0, "").length));
+  Trace(uint64(picked.get(binary).value.atOr(0, "").length));
+  Trace(uint64(omitted.get(binary).value.atOr(0, "").length));
+  Trace(uint64(table.get(binary).value.atOr(0, "").length));
+  Trace(uint64(table.pick([]).size));
+  Trace(uint64(table.omit([]).size));
+}
+
+function Receiver(): Map<uint64,int64> {
+  Trace(1);
+  return new Map<uint64,int64>().set(0, 10).set(18446744073709551615, 42);
+}
+
+function EnumKeys(): void {
+  const zero = enumFromValue<Mode>(uint16(0));
+  const unnamed = enumFromValue<Mode>(uint16(65535));
+  const table = new Map<Mode,int64>().set(zero, 7).set(unnamed, 42);
+  Trace(uint64(table.pick([unnamed, unnamed]).getOr(unnamed, 0)));
+  Trace(uint64(table.omit([unnamed]).getOr(zero, 0)));
+}
+
+function Keys(): Array<uint64> {
+  Trace(2);
+  return [18446744073709551615, 18446744073709551615];
+}
+
+function result(): int64 {
+  const positions: [13]int8 = [-128, -16, -8, -3, -2, -1, 0, 1, 2, 3, 8, 16, 127];
+  for (const a of positions) {
+    for (const b of positions) { Evaluate(a, b); }
+  }
+  Ownership();
+  EnumKeys();
+  const flags = new Map<boolean,int64>().set(true, 10).set(false, 20);
+  const flagKeys: Array<boolean> = [false, false];
+  Trace(uint64(flags.pick(flagKeys).getOr(false, 0)));
+  Trace(uint64(flags.omit(flagKeys).getOr(true, 0)));
+  let cleared = flags;
+  cleared = cleared.omit(cleared.keys());
+  Trace(uint64(cleared.size));
+  Trace(uint64(Select(Receiver(), Keys()).getOr(18446744073709551615, 0)));
+  Receiver().omit(Keys());
+  return 42;
+}

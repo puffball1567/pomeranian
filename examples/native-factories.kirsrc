@@ -1,0 +1,12 @@
+import cpp {Create, Read} from "counter";
+type Counter = CppObject<"native_counter.hpp", "native_fixture::Counter">;
+function FromNative(counter: Counter): BoundedBox<int64> {
+  return tryBox(Read(counter));
+}
+function Observe(counter: Counter, value: int64): int64 {
+  return Read(counter) + value;
+}
+function result(): int64 {
+  let counter = Create(21);
+  return Observe(counter, boxReadChecked(FromNative(counter)).value);
+}

@@ -1,0 +1,46 @@
+import * as console from "std/console"
+
+function choose(value: int64): boolean {
+  console.log("choose", value)
+  return value === 1
+}
+
+function fixedBytes(value: int64): [2]uint8 {
+  console.log("fixed", value)
+  return [17, 18]
+}
+
+function main(): void {
+  const input: Array<int64> = [1, 2]
+  const saved: [2]uint8 = [7, 8]
+  const extra: Array<uint8> = [9, 10]
+  const fixed: Array<uint8> = input.flatMap(value =>
+    choose(value) ? [42, ...fixedBytes(value)] : [43, ...saved])
+  console.log(len(fixed), fixed.at(0).value, fixed.at(2).value, fixed.at(3).value, fixed.at(5).value)
+
+  const mixed: Array<uint8> = input.flatMap(value => {
+    if (value === 1) { return concat([81, ...saved], [82]) }
+    return [83, ...extra, 84]
+  })
+  console.log(len(mixed), mixed.at(0).value, mixed.at(3).value, mixed.at(4).value, mixed.at(7).value)
+
+  const boxes: Array<Box<int64>> = [box(1), box(2)]
+  const boxed: Array<uint8> = boxes.flatMap(value => value === 1 ? [91, ...saved] : concat([92], saved))
+  console.log(len(boxed), boxed.at(0).value, boxed.at(3).value, boxed.at(5).value)
+
+  const once: Array<int64> = [1]
+  const left = repeat(uint8(5), 2049)
+  const right = repeat(uint8(6), 2049)
+  const large: Array<uint8> = once.flatMap(value => {
+    if (value === 1) { return [...left, ...right] }
+    return []
+  })
+  console.log(len(large), large.at(2048).value, large.at(2049).value, large.at(4097).value)
+
+  const leftRow: [1][2049]uint8 = [left]
+  const rightRow: [1][2049]uint8 = [right]
+  const nested: Array<[2049]uint8> = flatMap(once, value => concat(leftRow, rightRow))
+  const first = nested.at(0).value
+  const last = nested.at(1).value
+  console.log(len(nested), first[2048], last[2048])
+}

@@ -1,0 +1,11 @@
+type Counter = { value: Box<int64>, total: int64 }
+
+function add(counter: Counter, amount: int64): void {
+ counter.total += amount
+}
+
+function result(): int64 {
+ let counter: Counter = { value: box(2), total: 38 }
+ add(counter, 2)
+ return counter.total + boxRead(counter.value)
+}

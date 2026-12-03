@@ -1,0 +1,25 @@
+// @invariant(value >= -2)
+function adjust(value: int64, candidate: int64): int64 {
+  // @maintains
+  value = 18;
+  if (candidate >= -2) {
+    // @maintains
+    value = candidate;
+  }
+  return value;
+}
+
+// @invariant(value >= -2)
+function translated(value: int64, offset: int64): int64 {
+  const candidate = offset + 1;
+  if (candidate >= -2) {
+    // @maintains
+    value = candidate;
+  }
+  return value;
+}
+
+function result(): int64 {
+  return adjust(-2, 24) + adjust(0, -3) + translated(0, -3) +
+    translated(0, 9223372036854775807) + 2;
+}

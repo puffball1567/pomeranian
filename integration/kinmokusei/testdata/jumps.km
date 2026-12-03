@@ -1,0 +1,69 @@
+function I8(value:int64):int64 {
+  let x:int8=int8(value);let i:uint32=0;const limit:uint32=uint32(value)&15;
+  while(i<limit){i++;if((i&1)==0){continue;}const old:int8=x;x*=3;x+=int8(i);if(i>=7){break;}x^=old;}
+  return int64(x);
+}
+function I16(value:int64):int64 {
+  let x:int16=int16(value);let i:uint32=0;const limit:uint32=uint32(value)&15;
+  while(i<limit){i++;if((i&1)==0){continue;}const old:int16=x;x*=3;x+=int16(i);if(i>=7){break;}x^=old;}
+  return int64(x);
+}
+function I32(value:int64):int64 {
+  let x:int32=int32(value);let i:uint32=0;const limit:uint32=uint32(value)&15;
+  while(i<limit){i++;if((i&1)==0){continue;}const old:int32=x;x*=3;x+=int32(i);if(i>=7){break;}x^=old;}
+  return int64(x);
+}
+function I64(value:int64):int64 {
+  let x:int64=value;let i:uint32=0;const limit:uint32=uint32(value)&15;
+  while(i<limit){i++;if((i&1)==0){continue;}const old:int64=x;x*=3;x+=int64(i);if(i>=7){break;}x^=old;}
+  return x;
+}
+function U8(value:int64):int64 {
+  let x:uint8=uint8(value);let i:uint32=0;const limit:uint32=uint32(value)&15;
+  while(i<limit){i++;if((i&1)==0){continue;}const old:uint8=x;x*=3;x+=uint8(i);if(i>=7){break;}x^=old;}
+  return int64(x);
+}
+function U16(value:int64):int64 {
+  let x:uint16=uint16(value);let i:uint32=0;const limit:uint32=uint32(value)&15;
+  while(i<limit){i++;if((i&1)==0){continue;}const old:uint16=x;x*=3;x+=uint16(i);if(i>=7){break;}x^=old;}
+  return int64(x);
+}
+function U32(value:int64):int64 {
+  let x:uint32=uint32(value);let i:uint32=0;const limit:uint32=uint32(value)&15;
+  while(i<limit){i++;if((i&1)==0){continue;}const old:uint32=x;x*=3;x+=uint32(i);if(i>=7){break;}x^=old;}
+  return int64(x);
+}
+function U64(value:int64):int64 {
+  let x:uint64=uint64(value);let i:uint32=0;const limit:uint32=uint32(value)&15;
+  while(i<limit){i++;if((i&1)==0){continue;}const old:uint64=x;x*=3;x+=uint64(i);if(i>=7){break;}x^=old;}
+  return int64(x);
+}
+function Less(a:uint32,b:uint32):boolean{return a<b;}
+function Evaluate(value:int64,mode:uint32):int64 {
+  if(mode==0){return I8(value);}
+  if(mode==1){return I16(value);}
+  if(mode==2){return I32(value);}
+  if(mode==3){return I64(value);}
+  if(mode==4){return U8(value);}
+  if(mode==5){return U16(value);}
+  if(mode==6){return U32(value);}
+  if(mode==7){return U64(value);}
+  const limit:uint32=uint32(value)&7;let i:uint32=0;let sum:int64=0;
+  if(mode==8){while(true){if(i>=limit){break;}sum+=value;i++;}return sum;}
+  if(mode==9){
+    while(i<limit){i++;let j:uint32=0;
+      while(j<5){j++;if(j==2){continue;}if(j==4){break;}sum+=value^int64(i+j);}
+      sum+=int64(i);
+    }
+    return sum;
+  }
+  if(mode==10){while(i<limit){i++;{const local:int64=int64(i);if((i&1)==0){continue;}else{sum+=local;break;}}}return value^sum;}
+  if(mode==11){while(i<limit){i++;if(i==3){return value+int64(i);}else{continue;}}return value;}
+  if(mode==12){while(i<limit){if(value>0){return value;}else{break;}}return value-1;}
+  if(mode==13){while(i<limit){i++;let j:uint32=0;while(j<3){j++;{continue;}}sum+=int64(j);continue;}return value^sum;}
+  if(mode==14){while(Less(i,limit)){i++;if((i&1)==0){continue;}sum+=value;}return sum;}
+  let last:int64=value;
+  while(i<4){const base:int64=last;i++;{let value:int64=base+int64(i);if(i==2){last=value;continue;}last=value^base;}}
+  return last^value;
+}
+function result():int64{return Evaluate(7,9);}

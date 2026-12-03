@@ -1,0 +1,144 @@
+alias Props = { value: int64 };
+alias Transform = (value: int64) => int64;
+alias Maybe = Transform | null;
+constraint Integer = ~int8 | ~int16 | ~int32 | ~int64 | ~uint8 | ~uint16 | ~uint32 | ~uint64;
+
+function Mix<T extends Integer>(left: T, right: T): T {
+  let value: T = left + right;
+  value *= 3;
+  value ^= right;
+  return value;
+}
+function Shift<T extends Integer>(value: T, amount: uint32): T { return value << amount; }
+function Divide<T extends Integer>(value: T, divisor: T): T { return value / divisor; }
+function Factory<T>(): (value: T) => T { return (value: T): T => value; }
+
+function Identity<T>(value: T): T { return value; }
+function Second<T, U>(left: T, right: U): U { return right; }
+function Choose<T>(left: T, right: T, first: boolean): T {
+  if (first) { return left; }
+  return right;
+}
+function First<T>(values: [2]T): T { return values[0]; }
+function ReadAt<T>(values: [2]T, index: int64): T { return values[index]; }
+function Wrap<T>(value: T): { value: T } { return { value: value }; }
+function Unwrap<T>(props: { value: T }): T { return props.value; }
+function Replace<T>(props: { value: T }, value: T): { value: T } {
+  props.value = value;
+  return props;
+}
+function Apply<T, U>(value: T, transform: (item: T) => U): U {
+  return transform(value);
+}
+function MapPair<T, U>(values: [2]T, transform: (item: T) => U): [2]U {
+  return [transform(values[0]), transform(values[1])];
+}
+function Relay<T>(value: T): T { return Identity(value); }
+function Repeat<T>(value: T, count: int64): T {
+  if (count == 0) { return value; }
+  return Repeat<T>(value, count - 1);
+}
+function Equal<T extends comparable>(left: T, right: T): boolean {
+  return left === right;
+}
+function MakeIdentity<T>(ignored: T): (value: T) => T {
+  const Local = (value: T): T => value;
+  return Local;
+}
+function LocalRelay<T>(value: T): T {
+  const Local = (item: T): T => Identity(item);
+  return Local(value);
+}
+function Ignore<T>(value: T): void { return; }
+function CountPair<T>(values: [2]T): int64 {
+  let count: int64 = 0;
+  for (const value of values) { Ignore(value); count++; }
+  return count;
+}
+function Double(value: int64): int64 { return value * 2; }
+function Positive(value: int64): boolean { return value > 0; }
+function Optional(value: int64): Maybe {
+  if ((value & 1) == 0) { return null; }
+  return Double;
+}
+function Evaluate(x: int64, mode: uint32): int64 {
+  switch (mode) {
+    case 0 { return Identity<int64>(x); }
+    case 1 { return Identity(x); }
+    case 2 { return Second<boolean, int64>(true, x); }
+    case 3 { return Second<boolean>(true, x); }
+    case 4 { return Choose(1, x, (x & 1) == 0); }
+    case 5 { return Choose(x, 2, (x & 1) != 0); }
+    case 6 { const values: [2]int64 = [x, x + 1]; return First(values); }
+    case 7 { return Unwrap(Wrap(x)); }
+    case 8 {
+      const props: Props = { value: x };
+      const changed = Replace(props, x + 2);
+      return props.value ^ changed.value;
+    }
+    case 9 { return Apply(x, Double); }
+    case 10 {
+      const values: [2]int64 = [x, x + 1];
+      const mapped = MapPair(values, Double);
+      return mapped[0] ^ mapped[1];
+    }
+    case 11 { return Relay(Repeat(x, 4)); }
+    case 12 { if (Equal(x, x)) { return x; } return 0; }
+    case 13 { if (Equal(true, false)) { return 0; } return x; }
+    case 14 {
+      const values: [2]int64 = [x, x + 1];
+      if (Equal(values, Identity(values))) { return x; }
+      return 0;
+    }
+    case 15 { return MakeIdentity(x)(x + 1); }
+    case 16 { return int64(MakeIdentity(uint32(x))(uint32(x) + 1)); }
+    case 17 { return LocalRelay(x) ^ int64(LocalRelay(uint32(x))); }
+    case 18 {
+      const f: Maybe = Identity<Maybe>(Optional(x));
+      if (f === null) { return x; }
+      return f(x);
+    }
+    case 19 {
+      const values: [2]Props = [Wrap(x), Wrap(x + 1)];
+      return First(values).value + CountPair(values);
+    }
+    case 20 { if (Apply(x, Positive)) { return x; } return 7; }
+    case 21 {
+      const values: [2]int64 = [x, x + 1];
+      const flags = MapPair(values, Positive);
+      if (flags[0] && flags[1]) { return x; }
+      return 7;
+    }
+    case 22 { Ignore(x); Ignore<uint8>(7); return Identity<int64>(42); }
+    case 23 { return int64(Identity(int8(x))) ^ int64(Identity(uint8(x))); }
+    case 24 { return int64(Identity(int16(x))) ^ int64(Identity(uint16(x))); }
+    case 25 { return int64(Identity(int32(x))) ^ int64(Identity(uint32(x))); }
+    case 26 { return int64(Identity(uint64(x))); }
+    case 27 {
+      const nested: [2][2]int64 = [[x, x + 1], [x + 2, x + 3]];
+      return First(First(Identity(nested)));
+    }
+    case 28 { return Factory<int64>()(x); }
+    case 29 { if (true !== false && 1 === 1) { return x; } return 0; }
+    case 30 { return int64(Mix(int8(x), int8(x + 1))); }
+    case 31 { return int64(Mix(int16(x), int16(x + 1))); }
+    case 32 { return int64(Mix(int32(x), int32(x + 1))); }
+    case 33 { return Mix(x, x + 1); }
+    case 34 { return int64(Mix(uint8(x), uint8(x + 1))); }
+    case 35 { return int64(Mix(uint16(x), uint16(x + 1))); }
+    case 36 { return int64(Mix(uint32(x), uint32(x + 1))); }
+    case 37 { return int64(Mix(uint64(x), uint64(x + 1))); }
+    case 38 { return Shift(x, uint32(x) & 127); }
+    default { return Divide(x, int64(-1)); }
+  }
+}
+function result(): int64 { return Apply<int64, int64>(21, Double); }
+function Zero(): int64 { return 0; }
+function Negative(): int64 { return -1; }
+function Fail(mode: uint32): int64 {
+  if (mode == 0) { return Divide<int64>(1, Zero()); }
+  if (mode == 1) { return Identity<int64>(int64(1) << Negative()); }
+  const values: [2]int64 = [1, 2];
+  if (mode == 2) { return ReadAt(values, Negative()); }
+  return ReadAt(values, 2);
+}

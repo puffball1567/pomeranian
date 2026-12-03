@@ -1,0 +1,18 @@
+export type TitleView = Ref<string>;
+export type CounterView = Ref<int64>;
+
+function result(): int64 {
+  let title: Box<string> = box("draft");
+  let snapshot = "";
+  {
+    const view: TitleView = boxRef(title);
+    snapshot = refRead(view).value;
+  }
+  boxWrite(title, "ready");
+  let items: Array<Box<string>> = [title, box("skip")];
+  const suffix = "!";
+  const updated = arrayBoxTransform(items, (value: string): string => value + suffix);
+  const removed = arrayBoxRetain(items, (value: string): boolean => value == "ready!");
+  return snapshot == "draft" && updated == 2 && removed == 1
+    && arrayBoxRead(items, 0).value == "ready!" ? 42 : 0;
+}

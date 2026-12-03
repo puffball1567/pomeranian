@@ -1,0 +1,18 @@
+function checked<I extends integer, F extends floating>(value: F, fallback: I): I {
+  const converted = tryInteger<I>(value)
+  return converted.ok ? converted.value : fallback
+}
+
+function wrap<I extends integer, J extends integer>(value: J): I {
+  return I(value)
+}
+
+function asFloat<S extends number>(value: S): float32 {
+  return float32(value)
+}
+
+function result(): int64 {
+  const a = checked(42.75, int8(77))
+  const b = wrap<uint8, int64>(258)
+  return a == int8(42) && b == uint8(2) && asFloat(b) == float32(2.0) ? 42 : 0
+}

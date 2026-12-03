@@ -1,0 +1,172 @@
+package cppbindings
+
+import (
+	"bytes"
+	"context"
+	"encoding/json"
+	"fmt"
+	"io"
+	"os/exec"
+	"strings"
+)
+
+// Filter before dumping JSON so unrelated standard-library definitions do not
+// consume the AST budget. All queries share one deadline and byte budget.
+func queryDiscoveryDeclarations(ctx context.Context, p DiscoveryPlan, o DiscoveryOptions, args []string, cancel context.CancelFunc) ([]byte, error) {
+	root := discoveryNode{Kind: "TranslationUnitDecl"}
+	used := 0
+	query := func(filter string) ([]discoveryNode, error) {
+		flags := append([]string(nil), args[:len(args)-1]...)
+		flags = append(flags, "-Xclang", "-ast-dump-filter", "-Xclang", filter, "-")
+		command := exec.CommandContext(ctx, o.Clang, flags...)
+		command.Stdin = strings.NewReader(discoveryTranslationUnit(p.Header))
+		ast := discoveryBuffer{limit: MaxDiscoveryASTBytes - used, cancel: cancel}
+		diagnostic := discoveryBuffer{limit: 64 << 10}
+		command.Stdout = &ast
+		command.Stderr = &diagnostic
+		err := command.Run()
+		if ast.exceeded {
+			return nil, fmt.Errorf("Clang AST exceeds shared 64 MiB budget")
+		}
+		if err != nil {
+			return nil, fmt.Errorf("Clang declaration discovery failed: %w: %s", err, diagnostic.String())
+		}
+		used += ast.Len()
+		return discoveryJSONStream(ast.Bytes())
+	}
+	probes, err := query(discoveryProbe)
+	if err != nil {
+		return nil, err
+	}
+	for _, n := range probes {
+		if n.Kind == "NamespaceDecl" && n.Name == discoveryProbe {
+			root.Inner = append(root.Inner, n)
+		}
+	}
+	seen := map[string]bool{}
+	for _, s := range p.Functions {
+		top := strings.Split(s.Symbol, "::")[0]
+		if seen[top] {
+			continue
+		}
+		seen[top] = true
+		nodes, err := query(top)
+		if err != nil {
+			return nil, err
+		}
+		selected, err := discoveryTopLevel(nodes, top)
+		if err != nil {
+			return nil, err
+		}
+		global := false
+		for _, n := range selected {
+			global = global || n.Kind == "FunctionDecl"
+		}
+		if global {
+			c, err := queryDiscoveryCLinkage(ctx, p, o, args, top)
+			if err != nil {
+				return nil, err
+			}
+			if c {
+				for i := range selected {
+					if selected[i].Kind == "FunctionDecl" {
+						selected[i].Language = "C"
+					}
+				}
+			}
+		}
+		root.Inner = append(root.Inner, selected...)
+	}
+	for round := 0; round < 4; round++ {
+		data, err := json.Marshal(root)
+		if err != nil {
+			return nil, err
+		}
+		x, err := readDiscoveryAST(bytes.NewReader(data))
+		if err != nil {
+			return nil, err
+		}
+		aliases := x.missingDiscoveryAliases(p, seen)
+		if len(aliases) == 0 {
+			return data, nil
+		}
+		if len(seen)+len(aliases) > 2*MaxFunctions+1 {
+			return nil, fmt.Errorf("discovery alias query inventory exceeds limits")
+		}
+		for _, name := range aliases {
+			seen[name] = true
+			// Capture the enclosing declaration tree, not a nested record
+			// wrapped in synthetic namespaces. Class access is meaningful.
+			top := strings.Split(name, "::")[0]
+			if seen[top] && top != name {
+				continue
+			}
+			seen[top] = true
+			nodes, err := query(top)
+			if err != nil {
+				return nil, err
+			}
+			selected, err := discoveryTopLevel(nodes, top)
+			if err != nil {
+				return nil, err
+			}
+			root.Inner = append(root.Inner, selected...)
+		}
+	}
+	return json.Marshal(root)
+}
+
+// Clang's filtered dump can contain several consecutive JSON declarations.
+// The public structural decoder still requires one translation-unit document.
+func discoveryJSONStream(data []byte) ([]discoveryNode, error) {
+	d := json.NewDecoder(bytes.NewReader(data))
+	var out []discoveryNode
+	for {
+		var n discoveryNode
+		err := d.Decode(&n)
+		if err == io.EOF {
+			return out, nil
+		}
+		if err != nil {
+			return nil, fmt.Errorf("filtered Clang AST: %w", err)
+		}
+		out = append(out, n)
+	}
+}
+
+func discoveryTopLevel(nodes []discoveryNode, name string) ([]discoveryNode, error) {
+	var namespaces, records, functions, values []discoveryNode
+	for _, n := range nodes {
+		if n.Name != name {
+			continue
+		}
+		switch n.Kind {
+		case "NamespaceDecl":
+			namespaces = append(namespaces, n)
+		case "CXXRecordDecl":
+			if n.Complete && !n.Implicit {
+				records = append(records, n)
+			}
+		case "FunctionDecl", "FunctionTemplateDecl":
+			functions = append(functions, n)
+		case "EnumDecl":
+			// A substring filter can return a nested enum with this short name.
+			// Its enumerators retain the qualified declaration identity.
+			if identity := discoveryEnumIdentity(n); identity != "" && identity != name {
+				continue
+			}
+			values = append(values, n)
+		case "TypedefDecl", "TypeAliasDecl":
+			values = append(values, n)
+		}
+	}
+	if len(namespaces) > 0 {
+		return namespaces, nil
+	}
+	if len(records) > 1 {
+		return nil, fmt.Errorf("ambiguous top-level record %s; use a qualified namespace", name)
+	}
+	return append(append(records, functions...), values...), nil
+}
+
+func discoveryShortName(name string) string { p := strings.Split(name, "::"); return p[len(p)-1] }

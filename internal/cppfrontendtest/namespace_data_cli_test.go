@@ -1,0 +1,44 @@
+package cppfrontendtest
+
+import (
+	"bytes"
+	"context"
+	"go-to-nim/internal/sourcecli"
+	"go-to-nim/internal/sourcecompiler"
+	"go-to-nim/kir"
+	"strings"
+	"testing"
+)
+
+func TestCPPFrontendNamespaceDataCLI(t *testing.T) {
+	var out, diagnostic bytes.Buffer
+	if err := sourcecli.Run("pomeranian", []string{"-frontend", buildFrontend(t), "-executable", "../../examples/namespace-data/main.kirsrc"}, nil, &out, &diagnostic); err != nil {
+		t.Fatal(err, diagnostic.String())
+	}
+	checkMapNativeModes(t, enumMapKeyChecked(out.Bytes()), "", "42\n", []string{"O0", "O2", "gcc", "asan", "valgrind"})
+}
+func TestCPPFrontendNamespaceDataFreestanding(t *testing.T) {
+	source := `namespace Alias=Math.Arithmetic;namespace Math{namespace Arithmetic{type Word=int64;const Divisor:Word=31;const Bias:Word=7;function adjust(x:Word):Word{return x%Divisor+Bias;}function work(x:Word):Word{return adjust(x)*2;}}}function Evaluate(x:int64):int64{return Alias.work(x);}function result():int64{return Evaluate(14);}`
+	raw, err := sourcecompiler.Generate(context.Background(), sourcecompiler.Options{Frontend: buildFrontend(t), Emit: "kir", Freestanding: true}, strings.NewReader(source))
+	if err != nil {
+		t.Fatal(err)
+	}
+	m, err := kir.Decode(raw)
+	if err != nil || m.Memory != "" {
+		t.Fatal("namespace introduced hosted storage", err)
+	}
+	cpp, err := kir.EmitCPP(m)
+	if err != nil {
+		t.Fatal(err)
+	}
+	var symbol string
+	for _, f := range m.Functions {
+		if f.Name == "Evaluate" {
+			symbol = f.Symbol
+		}
+	}
+	if symbol == "" {
+		t.Fatal("missing evaluator")
+	}
+	checkFreestandingDifferential(t, cpp, symbol, func(x int64) int64 { return (x%31 + 7) * 2 })
+}

@@ -1,0 +1,77 @@
+{
+  "version": 1,
+  "libraries": [
+    {
+      "name": "registers",
+      "functions": [
+        {
+          "name": "Create",
+          "parameters": [],
+          "result": "cpp-owned:{\"header\":\"registers.hpp\",\"symbol\":\"example::RegisterBank\",\"templateSpecialization\":[{\"kind\":\"type\",\"type\":\"u16\"},{\"kind\":\"constant\",\"type\":\"u64\",\"value\":\"4\"}]}",
+          "contract": {
+            "header": "registers.hpp",
+            "symbol": "example::RegisterBank",
+            "objectOperation": "constructor",
+            "effects": "stateful",
+            "noThrow": true,
+            "noEscape": true,
+            "safety": "trusted",
+            "trustReason": "Reviewed fixed-capacity native register storage; checked accesses and no retained caller arguments."
+          }
+        },
+        {
+          "name": "Read",
+          "parameters": [
+            {
+              "name": "bank",
+              "type": "cpp-owned:{\"header\":\"registers.hpp\",\"symbol\":\"example::RegisterBank\",\"templateSpecialization\":[{\"kind\":\"type\",\"type\":\"u16\"},{\"kind\":\"constant\",\"type\":\"u64\",\"value\":\"4\"}]}"
+            },
+            {
+              "name": "index",
+              "type": "u32"
+            }
+          ],
+          "result": "u16",
+          "contract": {
+            "header": "registers.hpp",
+            "symbol": "read",
+            "objectOperation": "const-method",
+            "effects": "stateful",
+            "noThrow": true,
+            "noEscape": true,
+            "safety": "trusted",
+            "trustReason": "Reviewed fixed-capacity native register storage; checked accesses and no retained caller arguments."
+          }
+        },
+        {
+          "name": "Write",
+          "parameters": [
+            {
+              "name": "bank",
+              "type": "cpp-owned:{\"header\":\"registers.hpp\",\"symbol\":\"example::RegisterBank\",\"templateSpecialization\":[{\"kind\":\"type\",\"type\":\"u16\"},{\"kind\":\"constant\",\"type\":\"u64\",\"value\":\"4\"}]}"
+            },
+            {
+              "name": "index",
+              "type": "u32"
+            },
+            {
+              "name": "value",
+              "type": "u16"
+            }
+          ],
+          "result": "void",
+          "contract": {
+            "header": "registers.hpp",
+            "symbol": "write",
+            "objectOperation": "method",
+            "effects": "stateful",
+            "noThrow": true,
+            "noEscape": true,
+            "safety": "trusted",
+            "trustReason": "Reviewed fixed-capacity native register storage; checked accesses and no retained caller arguments."
+          }
+        }
+      ]
+    }
+  ]
+}

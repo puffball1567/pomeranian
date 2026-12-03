@@ -1,0 +1,29 @@
+function makeOwner(counter: Box<int64>): Box<int64> {
+  boxWrite(counter, boxRead(counter) + 1)
+  return box(42)
+}
+
+function result(): int64 {
+  let original = box(40)
+  // @copy
+  let duplicate: Box<int64> = original
+  boxWrite(duplicate, 42)
+  boxWrite(original, 41)
+
+  const text = box("A long original string with independent storage.")
+  {
+    // @copy
+    let otherText = text
+    boxWrite(otherText, "A separate string stored only in the duplicate.")
+  }
+
+  let counter = box(0)
+  // @copy
+  const fromTemporary = makeOwner(counter)
+  if (boxRead(original) == 41 && boxRead(duplicate) == 42 &&
+      boxRead(text) == "A long original string with independent storage." &&
+      boxRead(counter) == 1) {
+    return boxRead(fromTemporary)
+  }
+  return 0
+}

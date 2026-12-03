@@ -1,0 +1,213 @@
+alias Child = { value: int64, bits: [2]int64 };
+alias Props = { rows: [2]Child, enabled: boolean };
+
+function Update0(x:int8, op:uint32):int64 {
+  let data:{rows:[2]{items:[2]int8}}={rows:[{items:[x,x]},{items:[x,x]}]};
+  const row:uint32=1; const col:uint32=0;
+  switch(op){
+    case 0 { data.rows[row].items[col]+=3; }
+    case 1 { data.rows[row].items[col]-=3; }
+    case 2 { data.rows[row].items[col]*=3; }
+    case 3 { data.rows[row].items[col]/=3; }
+    case 4 { data.rows[row].items[col]%=3; }
+    case 5 { data.rows[row].items[col]&=3; }
+    case 6 { data.rows[row].items[col]|=3; }
+    case 7 { data.rows[row].items[col]^=3; }
+    case 8 { data.rows[row].items[col]&^=3; }
+    case 9 { data.rows[row].items[col]<<=3; }
+    case 10 { data.rows[row].items[col]>>=3; }
+    case 11 { data.rows[row].items[col]++; }
+    case 12 { data.rows[row].items[col]--; }
+  }
+  return int64(data.rows[row].items[col]);
+}
+
+function Update1(x:uint8, op:uint32):int64 {
+  let data:{rows:[2]{items:[2]uint8}}={rows:[{items:[x,x]},{items:[x,x]}]};
+  const row:uint32=1; const col:uint32=0;
+  switch(op){
+    case 0 { data.rows[row].items[col]+=3; }
+    case 1 { data.rows[row].items[col]-=3; }
+    case 2 { data.rows[row].items[col]*=3; }
+    case 3 { data.rows[row].items[col]/=3; }
+    case 4 { data.rows[row].items[col]%=3; }
+    case 5 { data.rows[row].items[col]&=3; }
+    case 6 { data.rows[row].items[col]|=3; }
+    case 7 { data.rows[row].items[col]^=3; }
+    case 8 { data.rows[row].items[col]&^=3; }
+    case 9 { data.rows[row].items[col]<<=3; }
+    case 10 { data.rows[row].items[col]>>=3; }
+    case 11 { data.rows[row].items[col]++; }
+    case 12 { data.rows[row].items[col]--; }
+  }
+  return int64(data.rows[row].items[col]);
+}
+
+function Update2(x:int16, op:uint32):int64 {
+  let data:{rows:[2]{items:[2]int16}}={rows:[{items:[x,x]},{items:[x,x]}]};
+  const row:uint32=1; const col:uint32=0;
+  switch(op){
+    case 0 { data.rows[row].items[col]+=3; }
+    case 1 { data.rows[row].items[col]-=3; }
+    case 2 { data.rows[row].items[col]*=3; }
+    case 3 { data.rows[row].items[col]/=3; }
+    case 4 { data.rows[row].items[col]%=3; }
+    case 5 { data.rows[row].items[col]&=3; }
+    case 6 { data.rows[row].items[col]|=3; }
+    case 7 { data.rows[row].items[col]^=3; }
+    case 8 { data.rows[row].items[col]&^=3; }
+    case 9 { data.rows[row].items[col]<<=3; }
+    case 10 { data.rows[row].items[col]>>=3; }
+    case 11 { data.rows[row].items[col]++; }
+    case 12 { data.rows[row].items[col]--; }
+  }
+  return int64(data.rows[row].items[col]);
+}
+
+function Update3(x:uint16, op:uint32):int64 {
+  let data:{rows:[2]{items:[2]uint16}}={rows:[{items:[x,x]},{items:[x,x]}]};
+  const row:uint32=1; const col:uint32=0;
+  switch(op){
+    case 0 { data.rows[row].items[col]+=3; }
+    case 1 { data.rows[row].items[col]-=3; }
+    case 2 { data.rows[row].items[col]*=3; }
+    case 3 { data.rows[row].items[col]/=3; }
+    case 4 { data.rows[row].items[col]%=3; }
+    case 5 { data.rows[row].items[col]&=3; }
+    case 6 { data.rows[row].items[col]|=3; }
+    case 7 { data.rows[row].items[col]^=3; }
+    case 8 { data.rows[row].items[col]&^=3; }
+    case 9 { data.rows[row].items[col]<<=3; }
+    case 10 { data.rows[row].items[col]>>=3; }
+    case 11 { data.rows[row].items[col]++; }
+    case 12 { data.rows[row].items[col]--; }
+  }
+  return int64(data.rows[row].items[col]);
+}
+
+function Update4(x:int32, op:uint32):int64 {
+  let data:{rows:[2]{items:[2]int32}}={rows:[{items:[x,x]},{items:[x,x]}]};
+  const row:uint32=1; const col:uint32=0;
+  switch(op){
+    case 0 { data.rows[row].items[col]+=3; }
+    case 1 { data.rows[row].items[col]-=3; }
+    case 2 { data.rows[row].items[col]*=3; }
+    case 3 { data.rows[row].items[col]/=3; }
+    case 4 { data.rows[row].items[col]%=3; }
+    case 5 { data.rows[row].items[col]&=3; }
+    case 6 { data.rows[row].items[col]|=3; }
+    case 7 { data.rows[row].items[col]^=3; }
+    case 8 { data.rows[row].items[col]&^=3; }
+    case 9 { data.rows[row].items[col]<<=3; }
+    case 10 { data.rows[row].items[col]>>=3; }
+    case 11 { data.rows[row].items[col]++; }
+    case 12 { data.rows[row].items[col]--; }
+  }
+  return int64(data.rows[row].items[col]);
+}
+
+function Update5(x:uint32, op:uint32):int64 {
+  let data:{rows:[2]{items:[2]uint32}}={rows:[{items:[x,x]},{items:[x,x]}]};
+  const row:uint32=1; const col:uint32=0;
+  switch(op){
+    case 0 { data.rows[row].items[col]+=3; }
+    case 1 { data.rows[row].items[col]-=3; }
+    case 2 { data.rows[row].items[col]*=3; }
+    case 3 { data.rows[row].items[col]/=3; }
+    case 4 { data.rows[row].items[col]%=3; }
+    case 5 { data.rows[row].items[col]&=3; }
+    case 6 { data.rows[row].items[col]|=3; }
+    case 7 { data.rows[row].items[col]^=3; }
+    case 8 { data.rows[row].items[col]&^=3; }
+    case 9 { data.rows[row].items[col]<<=3; }
+    case 10 { data.rows[row].items[col]>>=3; }
+    case 11 { data.rows[row].items[col]++; }
+    case 12 { data.rows[row].items[col]--; }
+  }
+  return int64(data.rows[row].items[col]);
+}
+
+function Update6(x:int64, op:uint32):int64 {
+  let data:{rows:[2]{items:[2]int64}}={rows:[{items:[x,x]},{items:[x,x]}]};
+  const row:uint32=1; const col:uint32=0;
+  switch(op){
+    case 0 { data.rows[row].items[col]+=3; }
+    case 1 { data.rows[row].items[col]-=3; }
+    case 2 { data.rows[row].items[col]*=3; }
+    case 3 { data.rows[row].items[col]/=3; }
+    case 4 { data.rows[row].items[col]%=3; }
+    case 5 { data.rows[row].items[col]&=3; }
+    case 6 { data.rows[row].items[col]|=3; }
+    case 7 { data.rows[row].items[col]^=3; }
+    case 8 { data.rows[row].items[col]&^=3; }
+    case 9 { data.rows[row].items[col]<<=3; }
+    case 10 { data.rows[row].items[col]>>=3; }
+    case 11 { data.rows[row].items[col]++; }
+    case 12 { data.rows[row].items[col]--; }
+  }
+  return int64(data.rows[row].items[col]);
+}
+
+function Update7(x:uint64, op:uint32):int64 {
+  let data:{rows:[2]{items:[2]uint64}}={rows:[{items:[x,x]},{items:[x,x]}]};
+  const row:uint32=1; const col:uint32=0;
+  switch(op){
+    case 0 { data.rows[row].items[col]+=3; }
+    case 1 { data.rows[row].items[col]-=3; }
+    case 2 { data.rows[row].items[col]*=3; }
+    case 3 { data.rows[row].items[col]/=3; }
+    case 4 { data.rows[row].items[col]%=3; }
+    case 5 { data.rows[row].items[col]&=3; }
+    case 6 { data.rows[row].items[col]|=3; }
+    case 7 { data.rows[row].items[col]^=3; }
+    case 8 { data.rows[row].items[col]&^=3; }
+    case 9 { data.rows[row].items[col]<<=3; }
+    case 10 { data.rows[row].items[col]>>=3; }
+    case 11 { data.rows[row].items[col]++; }
+    case 12 { data.rows[row].items[col]--; }
+  }
+  return int64(data.rows[row].items[col]);
+}
+
+function Make(x:int64):Props { return { enabled:true, rows:[{value:x,bits:[x,2]},{value:x+1,bits:[3,x]}] }; }
+function Change(p:Props):Props { p.rows[1].value++; p.rows[0].bits[1]+=p.rows[0].value; return p; }
+function Index(x:int64):uint32 {return uint32(uint64(x)&1);}
+function Evaluate(x:int64, mode:uint32):int64 {
+  if(mode<13){return Update0(int8(x),mode%13);}
+  if(mode<26){return Update1(uint8(x),mode%13);}
+  if(mode<39){return Update2(int16(x),mode%13);}
+  if(mode<52){return Update3(uint16(x),mode%13);}
+  if(mode<65){return Update4(int32(x),mode%13);}
+  if(mode<78){return Update5(uint32(x),mode%13);}
+  if(mode<91){return Update6(int64(x),mode%13);}
+  if(mode<104){return Update7(uint64(x),mode%13);}
+  let p=Make(x); const saved=p; const i=Index(x);
+  switch(mode){
+    case 104 {p.rows[i].value=x^7;return p.rows[i].value;}
+    case 105 {p.rows[i].bits[Index(x+1)]+=x;return p.rows[i].bits[Index(x+1)];}
+    case 106 {p.rows[i]={bits:[x+5,x+6],value:x+7};return p.rows[i].value^p.rows[i].bits[1];}
+    case 107 {p.rows[i].bits=[x+3,x+4];return p.rows[i].bits[0]^saved.rows[i].bits[0];}
+    case 108 {let q=Change(p);return q.rows[1].value^q.rows[0].bits[1]^p.rows[1].value;}
+    case 109 {for(let n:int64=0;n<4;p.rows[i].value++){n++;if(n==2){continue;}p.rows[i].bits[0]+=n;}return p.rows[i].value^p.rows[i].bits[0];}
+    case 110 {const q=Make(x);q.rows[i].bits[0]++;return q.rows[i].bits[0];}
+    case 111 {let rows:[2]Props=[p,p];rows[i].rows[Index(x+1)].bits[i]--;return rows[i].rows[Index(x+1)].bits[i]^p.rows[Index(x+1)].bits[i];}
+    case 112 {return Change(Make(x)).rows[Index(x)].bits[Index(x+1)];}
+    case 113 {let q=p;for(let row of q.rows){row.bits[0]++;p.rows[i].value+=row.bits[0];}return p.rows[i].value^q.rows[i].value;}
+    case 114 {{let p=Make(x+7);p.rows[i].value++;}return p.rows[i].value;}
+    default {let flags:{rows:[2]{on:boolean}}={rows:[{on:true},{on:false}]};flags.rows[i].on=x!=0;if(flags.rows[i].on){return 1;}return 0;}
+  }
+}
+function Zero():int64{return 0;}
+function Negative():int64{return -1;}
+function Fail(mode:uint32):int64{
+  let p=Make(7);
+  if(mode==0){p.rows[Negative()].value=1/Zero();return 0;}
+  if(mode==1){p.rows[Negative()].bits[1]+=1;return 0;}
+  if(mode==2){p.rows[1].bits[Negative()]++;return 0;}
+  if(mode==3){p.rows[1].bits[0]/=Zero();return 0;}
+  if(mode==4){p.rows[1].value<<=Negative();return 0;}
+  if(mode==5){return Make(1).rows[Negative()].bits[Zero()];}
+  if(mode==6){p.rows[Negative()].bits[Zero()]=1<<Negative();return 0;}
+  p.rows[0].bits[1]/=1/Zero();return 0;
+}
+const result=():int64=>Evaluate(7,104);

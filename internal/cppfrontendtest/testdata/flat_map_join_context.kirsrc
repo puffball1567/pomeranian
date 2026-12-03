@@ -1,0 +1,51 @@
+import * as console from "std/console"
+
+function take(value: int64): [2]uint8 {
+  console.log("take", value)
+  return [41, 42]
+}
+
+function main(): void {
+  const input: Array<int64> = [0, 1, 2]
+  const small: [1]uint8 = [9]
+  const large: Array<uint8> = [7, 8]
+  const mixed: Array<uint8> = input.flatMap(value => {
+    if (value === 0) { return [] }
+    if (value === 1) { return small }
+    return large
+  })
+  console.log(len(mixed), mixed.at(0).value, mixed.at(1).value, mixed.at(2).value)
+
+  const same: Array<uint8> = flatMap(input, value => {
+    if (value === 0) { return small }
+    return [42]
+  })
+  console.log(len(same), same.at(0).value, same.at(2).value)
+
+  const called: Array<uint8> = input.flatMap(value => {
+    if (value !== 1) { return [] }
+    return value === 1 ? take(value) : take(value + 100)
+  })
+  console.log(len(called), called.at(0).value, called.at(1).value)
+
+  const spread: Array<uint8> = flatMap(input, value => {
+    switch (value) {
+      case 0: return []
+      case 1: return [...small, 43]
+      default: return [8]
+    }
+  })
+  console.log(len(spread), spread.at(0).value, spread.at(1).value, spread.at(2).value)
+
+  const owners: Array<Box<int64>> = [box(0), box(1), box(2)]
+  const label = "captured string with independent storage"
+  const fixedWords: [1]string = [label]
+  const owningWords: Array<string> = [label, "tail"]
+  const words: Array<string> = owners.flatMap((value: int64) => {
+    if (value === 0) { return fixedWords }
+    if (value === 1) { return [] }
+    return owningWords
+  })
+  const total = arrayBoxReduce(owners, (sum: int64, value: int64) => sum + value, 0)
+  console.log(words.at(0).value, len(words), words.at(2).value, total)
+}

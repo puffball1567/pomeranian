@@ -1,0 +1,20 @@
+function identity<T>(value: T): T { return value }
+
+function last<T extends comparable>(accumulator: T, value: T): T {
+  return value
+}
+
+function latest<T extends comparable>(values: Array<T>, fallback: T): T {
+  return reduce(values, last<T>, fallback)
+}
+
+function ordered<T extends integer>(values: Array<T>): Array<T> {
+  return toSortedBy(values, identity<T>)
+}
+
+function result(): int64 {
+  const label = "owned\0🐱-long-string-012345678901234567890123456789"
+  const labels: Array<string> = [label, label]
+  const numbers: Array<int64> = [22, 20]
+  return latest(labels, "") == label ? arrayRead(ordered(numbers), 0).value + 22 : 0
+}

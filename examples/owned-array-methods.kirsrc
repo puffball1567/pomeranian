@@ -1,0 +1,12 @@
+// Mutating methods borrow the array; incoming Boxes transfer automatically.
+function result(): int64 {
+  let items: Array<Box<int64>> = [];
+  const reserved = items.reserve(8);
+  const pushed = items.push(box(20));
+  const inserted = items.insert(0, box(22));
+  const changed = items.write(0, items.read(0).value);
+  const first = items.pop();
+  const second = items.shift();
+  return reserved && pushed && inserted && changed && first.ok && second.ok
+    ? first.value + second.value : 0;
+}

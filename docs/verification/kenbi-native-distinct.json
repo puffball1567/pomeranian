@@ -1,0 +1,210 @@
+{
+  "schemaVersion": 1,
+  "kenbiRevision": "bd1ad94dd04fb36040f0a51c336e8973f1047858",
+  "sourceFiles": {
+    "examples/kenbi-checks/native-distinct/adapter.hpp": "9108da7a2a7436d7113b5386307b888d61a3a18b5697638f0ed0f42f9f4bbbbc",
+    "examples/kenbi-checks/native-distinct/bindings.json": "7f4de6421c4bdf6c47756521d20081a1c46867899d2985e0cd8bc11aeae85976",
+    "examples/kenbi-checks/native-distinct/main.kirsrc": "bdf372b23dccb72afedc9dfca54d975590f62c33ea3a425e2ee1d231ec081a0a",
+    "examples/kenbi-checks/native-distinct/reference.cpp": "1ba2047592c08b28c20b2f5699b82cca81ac4829b55692f91d09fb1f1014957a",
+    "scripts/verify-kenbi-native-distinct.py": "f82ce5cafe9975c50be33a6af6f4ef41ca9e90a0df805b736b0a13f0eb613805",
+    "scripts/verify-kenbi-native-locks.py": "fd1c3b4c52568a949a3ddf1ee0857ad5646665f364f885a889728b89cea0810a",
+    "scripts/verify-kenbi-contracts.py": "37e5f2119d5528fbdff829a33b9785b24455785a2008417c29009f75a283fb58",
+    "scripts/verify-bootstrap.py": "392ecfd35bbd97e59e71c4b2372bf12a9e3bc3251067fc082ad08ea0191cd9f6"
+  },
+  "toolSHA256": {
+    "pomec": "0c973ac5a6f0bb227dbc9f0f8b8fc74576cb1678027e6cf64829617229f7220f",
+    "frontend": "e0398353689582b75f26c8235226404d3f1e94dfdc8e5b3ad8bda136859193f3",
+    "kenbi": "1e8e9eba93a1adb7e616eb1fb6ab5cf40443a07919f5b6c27097cb3175b5ee17",
+    "cxx": "31925065812631303cf9af9a30b2f56427d2102667a87a9fb4ba03a306104589"
+  },
+  "kenbiVersion": "kenbi 0.2.0 (Ubuntu clang version 14.0.0-1ubuntu1.1)",
+  "checkedImports": {
+    "Sum": {
+      "helper": "combine",
+      "first": "left",
+      "second": "right"
+    },
+    "Empty": {
+      "helper": "combine",
+      "first": "left",
+      "second": "right"
+    }
+  },
+  "frontendMemcheck": {
+    "exit": 0,
+    "memory": [
+      "in use at exit: 0 bytes in 0 blocks",
+      "ERROR SUMMARY: 0 errors"
+    ]
+  },
+  "generatedSHA256": "cc5cd8ff8ea708c51836ea6e52319cba6ae16a336719ff1ddb2ab01f13ca2f23",
+  "scope": {
+    "functions": 36,
+    "modeled": 8,
+    "verified": 8,
+    "axes": [
+      "ownership",
+      "bounds",
+      "initialisation"
+    ]
+  },
+  "verifiedFlows": [
+    "combine",
+    "sum_distinct"
+  ],
+  "rejections": [
+    {
+      "case": "duplicate-parameter",
+      "diagnostic": "requires two distinct native parameter names",
+      "commands": [
+        "emit",
+        "run"
+      ]
+    },
+    {
+      "case": "unknown-helper",
+      "diagnostic": "requires an inline noexcept definition of unavailable",
+      "commands": [
+        "emit",
+        "run"
+      ]
+    },
+    {
+      "case": "unknown-parameter",
+      "diagnostic": "const scalar pointers named left, missing",
+      "commands": [
+        "emit",
+        "run"
+      ]
+    },
+    {
+      "case": "uninitialized-local",
+      "diagnostic": "requires one initialized local std::uint64_t named bonus",
+      "commands": [
+        "emit",
+        "run"
+      ]
+    },
+    {
+      "case": "same-object",
+      "diagnostic": "DISTINCT_ALIASED",
+      "commands": [
+        "emit",
+        "run"
+      ]
+    },
+    {
+      "case": "missing-helper-borrow",
+      "diagnostic": "lacks one verified implementation borrow contract for right",
+      "commands": [
+        "emit",
+        "run"
+      ]
+    },
+    {
+      "case": "extra-call",
+      "diagnostic": "requires one private call to combine",
+      "commands": [
+        "emit",
+        "run"
+      ]
+    },
+    {
+      "case": "duplicate-native-directive",
+      "diagnostic": "declare @distinct at the Pomeranian import",
+      "commands": [
+        "emit",
+        "run"
+      ]
+    },
+    {
+      "case": "misplaced-alias",
+      "diagnostic": "lacks DISTINCT_ALIASED on line",
+      "commands": [
+        "emit",
+        "run"
+      ]
+    },
+    {
+      "case": "misplaced-unproven",
+      "diagnostic": "lacks DISTINCT_UNPROVEN on line",
+      "commands": [
+        "emit",
+        "run"
+      ]
+    }
+  ],
+  "stdout": "42\n",
+  "commands": [
+    "emit",
+    "check",
+    "run"
+  ],
+  "memory": [
+    {
+      "mode": "asan-O0",
+      "stdout": "42\n",
+      "exit": 0
+    },
+    {
+      "mode": "asan-O2",
+      "stdout": "42\n",
+      "exit": 0
+    },
+    {
+      "mode": "valgrind-O0",
+      "stdout": "42\n",
+      "exit": 0,
+      "memory": [
+        "in use at exit: 0 bytes in 0 blocks",
+        "total heap usage: 2 allocs, 2 frees, 76,800 bytes allocated",
+        "ERROR SUMMARY: 0 errors from 0 contexts (suppressed: 0 from 0)"
+      ]
+    },
+    {
+      "mode": "valgrind-O2",
+      "stdout": "42\n",
+      "exit": 0,
+      "memory": [
+        "in use at exit: 0 bytes in 0 blocks",
+        "total heap usage: 2 allocs, 2 frees, 76,800 bytes allocated",
+        "ERROR SUMMARY: 0 errors from 0 contexts (suppressed: 0 from 0)"
+      ]
+    },
+    {
+      "mode": "lsan-O2",
+      "status": "skipped",
+      "reason": "LeakSanitizer blocked by ptrace"
+    }
+  ],
+  "standaloneLSan": {
+    "mode": "lsan-O2",
+    "environment": "outside the ptrace-restricted sandbox",
+    "generatedSHA256": "cc5cd8ff8ea708c51836ea6e52319cba6ae16a336719ff1ddb2ab01f13ca2f23",
+    "binarySHA256": "9b8a5d5220c3a415826d63da80a4a9a926f8f4a2cb9081a7036b9927dbccd78a",
+    "exit": 0,
+    "stdout": "42\n",
+    "stderr": ""
+  },
+  "frontendGate": {
+    "shards": 6,
+    "translationUnits": 219,
+    "functions": 712,
+    "modeled": 0,
+    "verified": 0,
+    "red": 0,
+    "axes": [
+      "ownership",
+      "bounds",
+      "initialisation"
+    ],
+    "sourceManifestSHA256": "2a1968eab266fd895c007f45fcd3290c83dc85e65b38525dc8b5886d60a822a4"
+  },
+  "relatedRegressions": {
+    "commands": "853904705e730eef5c57ddebb2349cbf8decb8b9180004e3de50b381378862f6",
+    "realloc": "96249a88ec7fb00e26639e333b83869c630baf0b38c5c0fb1593c82674689c1b",
+    "reference": "18fe6bcdd7e295452ae6051504d11615f313a111d13770a9a6c91fea7754733f",
+    "returns": "9c64aad56381d8704d6a4befe2d3dcbfbedde46f6f9cec6b95e2a45c09ee81c7",
+    "terminal": "b3ec8dbf5ede6e0cbb9df0364dc64a34de272d9b7b8973c6d40de591ec4c4b1f"
+  }
+}

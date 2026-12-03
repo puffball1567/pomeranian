@@ -1,0 +1,21 @@
+class Algorithms {
+  static pair<T>(head: T, tail: T = head): Array<T> {
+    return [head, tail]
+  }
+  static visit<T extends comparable>(value: T, copy: T = value): void {
+    assert(value == copy)
+  }
+  static empty<T = string>(values: Array<T> = []): Array<T> {
+    return values
+  }
+}
+
+function result(): int64 {
+  type Local = Algorithms
+  const pair = Local.pair<int64>(20, 22)
+  const saved = Local["visit"]<uint8>
+  saved?.(255)
+  Local.visit?.(42)
+  Local.empty?.()
+  return arrayRead(pair, 0).value + arrayRead(pair, 1).value
+}

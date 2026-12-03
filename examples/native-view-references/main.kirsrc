@@ -1,0 +1,13 @@
+import cpp { CreateBorrow, Read, Rvalue, Write, FreeTake, EchoMove } from "views";
+
+function result(): int64 {
+  const input = "answer";
+  let value = CreateBorrow(input);
+  const saved = Rvalue(value);
+  Write(value, "changed");
+  const changed = FreeTake(value);
+  assert(saved == input);
+  assert(changed == "changed");
+  assert(EchoMove(input) == input);
+  return 42;
+}

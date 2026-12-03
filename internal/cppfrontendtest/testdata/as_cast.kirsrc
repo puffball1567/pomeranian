@@ -1,0 +1,53 @@
+import * as console from "std/console"
+import { println as line } from "std/console"
+import { Byte as Small } from "./types.kirsrc"
+import * as types from "./types.kirsrc"
+
+type Byte = uint8
+const wrapped: Byte = 250 + 10 as Byte
+
+function convert<To extends integer, From extends integer>(value: From): To {
+  return value as To
+}
+
+function as(): void {
+  line("identifier")
+}
+
+function step(): int64 {
+  console.println("step")
+  return 130
+}
+
+function defaulted(value: int8 = 255 as int8): int8 {
+  return value
+}
+
+function result(): int64 {
+  const regular = 130
+  line(formatInteger(regular as int8))
+  line(formatInteger(65535 as int16))
+  line(formatInteger(0xffff_ffff as int32))
+  line(formatInteger(0xffff_ffff_ffff_ffff as int64))
+  line(formatInteger(-1 as uint8))
+  line(formatInteger(-1 as uint16))
+  line(formatInteger(-1 as uint32))
+  line(formatInteger(-1 as uint64))
+
+  line(formatInteger(wrapped))
+  line(formatInteger(regular as Byte + 1))
+  line(formatInteger(regular as Byte & 15))
+  line(formatInteger(255 as int8 as int64))
+  line(formatInteger(regular as Small))
+  line(formatInteger(regular as types.Byte))
+  line(formatInteger(defaulted()))
+  line(formatInteger(convert<uint8, int64>(258)))
+  line(formatInteger(true ? regular as int8 : 0 as int8))
+  line(formatInteger(bitCast<uint32>(16777217 as float32)))
+  line(formatInteger(bitCast<uint64>(42.875 as float32 as float64)))
+  const narrow = step() as int8
+  as()
+  regular as int8
+  step() as int8
+  return narrow as int64
+}

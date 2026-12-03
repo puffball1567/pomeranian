@@ -1,0 +1,12 @@
+function swap<T extends comparable>(a: T, b: T): [T, T] {
+  let pair: [T, T] = [a, b];
+  [pair[0], pair[1]] = [pair[1], pair[0]];
+  return pair;
+}
+function result(): int64 {
+  let row: [int64, boolean] = [40, false];
+  row[0] += 2;
+  row[1] ||= true;
+  const pair = swap(row[0], 0);
+  return row[1] ? pair[1] : 0;
+}

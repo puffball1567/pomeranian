@@ -1,0 +1,8 @@
+import cpp { Ready, Echo } from "modes"
+type Mode = CppEnum<"modes.hpp", "app::Mode", uint8>
+
+function result(): int64 {
+  const mode = enumFromValue<Mode>(uint8(42))
+  if (mode != Ready()) { return -1 }
+  return int64(enumValue(Echo(mode)))
+}

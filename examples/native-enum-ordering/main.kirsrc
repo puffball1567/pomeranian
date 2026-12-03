@@ -1,0 +1,23 @@
+import type { Mode } from "./types.kirsrc"
+import { clamp } from "std/numeric"
+
+function lower<T extends ordered>(a: T, b: T): T {
+  return a <= b ? a : b
+}
+
+function result(): int64 {
+  const idle = enumFromValue<Mode>(uint16(0))
+  const ready = enumFromValue<Mode>(uint16(42))
+  const fixed: [3]Mode = [ready, idle, ready]
+  const dynamic: Array<Mode> = [...fixed]
+  const first = toSorted(fixed)
+  const second = toSorted(dynamic)
+  const rows = [{ mode: ready, id: 0 }, { mode: idle, id: 1 }, { mode: ready, id: 2 }]
+  const ordered = toSortedBy(rows, (row: { mode: Mode, id: int64 }): Mode => row.mode)
+  if (first[0] != idle || arrayRead(second, 0).value != idle) { return -1 }
+  if (fixed[0] != ready || arrayRead(dynamic, 0).value != ready) { return -2 }
+  if (ordered[0].id != 1 || ordered[1].id != 0 || ordered[2].id != 2) { return -3 }
+  if (lower(ready, idle) != idle) { return -4 }
+  const limit: (value: Mode, low: Mode, high: Mode) => Mode = clamp
+  return int64(enumValue(limit(ready, idle, ready)))
+}

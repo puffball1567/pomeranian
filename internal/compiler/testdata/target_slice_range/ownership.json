@@ -1,0 +1,10 @@
+{
+  "version": 1,
+  "profile": "P1",
+  "types": {},
+  "functions": {
+    "Sum": {
+      "params": {"values": "borrow"}
+    }
+  }
+}

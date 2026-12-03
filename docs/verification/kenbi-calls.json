@@ -1,0 +1,127 @@
+{
+  "schemaVersion": 1,
+  "sourceFiles": {
+    "scripts/verify-kenbi-calls.py": "7c7c58974d40fba183811dc4d61eb34a325d93d283ddcb0ed7f1e8efc1223717",
+    "examples/kenbi-checks/calls.kirsrc": "56a725aa6a7e08bad6af6bce7983421f233ce723276bac7f42458b610e974095",
+    "examples/kenbi-checks/calls-reference.cpp": "53863f2f898b880cbee016e14604a539172500230562851942275362409f92f8",
+    "scripts/verify-kenbi-contracts.py": "37e5f2119d5528fbdff829a33b9785b24455785a2008417c29009f75a283fb58",
+    "scripts/verify-bootstrap.py": "9a075aa4e77e335b93d84e23d57d25c29b6e9b11cf99ee7abde7024997c399e2"
+  },
+  "toolSHA256": {
+    "pomec": "e47938d7802ae4330c9563d931588a4eb0a41b42e6027575e0f6e8151b321f16",
+    "frontend": "64e4885a77c5bb2de5894144d946eb5b649c7bafaf42562b5f2860dd9a2a6adc",
+    "kenbi": "a8de17f8b4e777b2a0f0d8555a307eee760f2018742b49b1ef6b31b724e6d87c",
+    "cxx": "31925065812631303cf9af9a30b2f56427d2102667a87a9fb4ba03a306104589"
+  },
+  "kenbiVersion": "kenbi 0.1.3 (Ubuntu clang version 14.0.0-1ubuntu1.1)",
+  "nativeTargets": [
+    "kir_executable_0",
+    "kir_executable_1"
+  ],
+  "scope": {
+    "functions": 42,
+    "modeled": 6,
+    "verified": 6,
+    "axes": [
+      "ownership",
+      "bounds",
+      "initialisation",
+      "locks"
+    ]
+  },
+  "referenceScope": {
+    "functions": 4,
+    "modeled": 0,
+    "verified": 0,
+    "axes": [
+      "ownership",
+      "bounds",
+      "initialisation"
+    ]
+  },
+  "generatedAssignmentRejection": "UNDECLARED_FN_TARGET",
+  "stdout": "42\n",
+  "memory": [
+    {
+      "mode": "asan-O0",
+      "stdout": "42\n",
+      "exit": 0
+    },
+    {
+      "mode": "asan-O2",
+      "stdout": "42\n",
+      "exit": 0
+    },
+    {
+      "mode": "valgrind-O0",
+      "stdout": "42\n",
+      "exit": 0,
+      "memory": [
+        "in use at exit: 0 bytes in 0 blocks",
+        "total heap usage: 9 allocs, 9 frees, 77,178 bytes allocated",
+        "ERROR SUMMARY: 0 errors from 0 contexts (suppressed: 0 from 0)"
+      ]
+    },
+    {
+      "mode": "valgrind-O2",
+      "stdout": "42\n",
+      "exit": 0,
+      "memory": [
+        "in use at exit: 0 bytes in 0 blocks",
+        "total heap usage: 9 allocs, 9 frees, 77,178 bytes allocated",
+        "ERROR SUMMARY: 0 errors from 0 contexts (suppressed: 0 from 0)"
+      ]
+    },
+    {
+      "mode": "lsan-O2",
+      "status": "skipped",
+      "reason": "LeakSanitizer blocked by ptrace"
+    }
+  ],
+  "frontendMemory": {
+    "exit": 0,
+    "memory": [
+      "in use at exit: 0 bytes in 0 blocks",
+      "ERROR SUMMARY: 0 errors from 0 contexts (suppressed: 0 from 0)"
+    ]
+  },
+  "optimizedAssemblySHA256": "51423dba4582352f605547a7f5a21bc69effcc6195eafc4f387b655b3ed683e3",
+  "rejections": [
+    {
+      "case": "initializer-outside-set",
+      "diagnostic": "outside the declared @calls set"
+    },
+    {
+      "case": "assignment-outside-set",
+      "diagnostic": "outside the declared @calls set"
+    },
+    {
+      "case": "unproven-rebind",
+      "diagnostic": "@calls requires a direct named function on every write"
+    },
+    {
+      "case": "duplicate-target",
+      "diagnostic": "duplicate @calls target"
+    },
+    {
+      "case": "wrong-signature",
+      "diagnostic": "@calls requires named functions with the declared callback signature"
+    },
+    {
+      "case": "bad-placement",
+      "diagnostic": "@calls requires a single local callback declaration"
+    },
+    {
+      "case": "missing-lock-scope",
+      "diagnostic": "kenbi locks scope is incomplete"
+    },
+    {
+      "case": "missing-initializer-finding",
+      "diagnostic": "Kenbi missed 1 disallowed initializers"
+    },
+    {
+      "case": "wrong-initializer-line",
+      "diagnostic": "Kenbi missed 1 disallowed initializers"
+    }
+  ]
+}

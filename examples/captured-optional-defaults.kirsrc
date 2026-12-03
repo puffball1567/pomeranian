@@ -1,0 +1,21 @@
+class Counter {
+  value: int64
+  visit(amount: int64 = this.value): void {
+    assert(amount == this.value)
+  }
+}
+
+function result(): int64 {
+  const base = 21
+  const visit = (value: int64 = base, copy: int64 = value): void => {
+    assert(value == copy)
+  }
+  const alias = visit
+  alias?.();
+  ((value: int64 = base): void => { assert(value == base) })?.();
+  let original = new Counter(base)
+  const saved = original.visit
+  original.value = 99
+  saved?.()
+  return 42
+}

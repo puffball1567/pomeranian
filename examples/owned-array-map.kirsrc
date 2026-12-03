@@ -1,0 +1,15 @@
+type Entry = { position: int64; value: int64 };
+
+function result(): int64 {
+  const owners: Array<Box<int64>> = [box(4), box(2)];
+  const entry = (value: int64, index: int64): Entry =>
+    ({ position: index, value: value });
+  let values = arrayBoxMap(owners, entry);
+  const changed = arrayWrite(values, 0, { position: 9, value: 99 });
+  values = changed.value;
+  const pairs = arrayBoxFlatMap(owners,
+    (value: int64): [2]int64 => [value, value + 1]);
+  const sum = reduce(pairs, (acc: int64, value: int64): int64 => acc + value, 0);
+  return changed.ok && arrayRead(values, 0).value.value == 99 &&
+    arrayBoxRead(owners, 0).value == 4 && sum == 14 ? 42 : 0;
+}

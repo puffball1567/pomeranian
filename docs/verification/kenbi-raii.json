@@ -1,0 +1,130 @@
+{
+  "schemaVersion": 1,
+  "sourceFiles": {
+    "scripts/verify-kenbi-raii.py": "a173b6bc9567a548d81230b187f1bd8e0f9efa65002bfb720fcdf6de1e2f2078",
+    "examples/kenbi-checks/raii.kirsrc": "f355442e0cc161691a265859a4dde477d9fac244eea87fc63e528a29bb99e6d7",
+    "examples/kenbi-checks/raii-reference.cpp": "ddd2bd2e1960d6ceeca064f99f6d63e245f92247387de8a7d909aced213bb3a9",
+    "scripts/verify-kenbi-contracts.py": "37e5f2119d5528fbdff829a33b9785b24455785a2008417c29009f75a283fb58",
+    "scripts/verify-bootstrap.py": "9a075aa4e77e335b93d84e23d57d25c29b6e9b11cf99ee7abde7024997c399e2"
+  },
+  "toolSHA256": {
+    "pomec": "565d8a4e7e6e2a45451af7ccb1692229dd8ca081057bf704bcc9d130da7a6421",
+    "frontend": "3d529cf2b1f3e6fff8a5df7c7c024339b14d52f828e65a7e0ccc572c48a051f4",
+    "kenbi": "b1a3772a6abf3de763bc2f00f1adcf2eb93a9ec6769039dfc0f7de261e165338",
+    "cxx": "31925065812631303cf9af9a30b2f56427d2102667a87a9fb4ba03a306104589"
+  },
+  "kenbiVersion": "kenbi 0.1.3 (Ubuntu clang version 14.0.0-1ubuntu1.1)",
+  "kirCheckedFunctions": [
+    "consume",
+    "result"
+  ],
+  "scope": {
+    "functions": 39,
+    "modeled": 8,
+    "verified": 8,
+    "axes": [
+      "ownership",
+      "bounds",
+      "initialisation"
+    ]
+  },
+  "referenceScope": {
+    "functions": 2,
+    "modeled": 2,
+    "verified": 2,
+    "axes": [
+      "ownership",
+      "bounds",
+      "initialisation"
+    ]
+  },
+  "ownerFlows": [
+    {
+      "entry": "kir_owned_scalar<T>",
+      "verified": true,
+      "blockers": []
+    }
+  ],
+  "nativeMoveRejection": "USE_AFTER_MOVE",
+  "stdout": "42\n",
+  "memory": [
+    {
+      "mode": "asan-O0",
+      "stdout": "42\n",
+      "exit": 0
+    },
+    {
+      "mode": "asan-O2",
+      "stdout": "42\n",
+      "exit": 0
+    },
+    {
+      "mode": "valgrind-O0",
+      "stdout": "42\n",
+      "exit": 0,
+      "memory": [
+        "in use at exit: 0 bytes in 0 blocks",
+        "total heap usage: 7 allocs, 7 frees, 76,999 bytes allocated",
+        "ERROR SUMMARY: 0 errors from 0 contexts (suppressed: 0 from 0)"
+      ]
+    },
+    {
+      "mode": "valgrind-O2",
+      "stdout": "42\n",
+      "exit": 0,
+      "memory": [
+        "in use at exit: 0 bytes in 0 blocks",
+        "total heap usage: 6 allocs, 6 frees, 76,991 bytes allocated",
+        "ERROR SUMMARY: 0 errors from 0 contexts (suppressed: 0 from 0)"
+      ]
+    },
+    {
+      "mode": "lsan-O2",
+      "status": "skipped",
+      "reason": "LeakSanitizer blocked by ptrace"
+    }
+  ],
+  "optimizedAssemblySHA256": "901917675a0ba7456b5625a0dab8aaeb49a7dd47daf959f0cc189a728497fd04",
+  "rejections": [
+    {
+      "case": "unknown-owner",
+      "diagnostic": "@raii requires Box or a Box type alias"
+    },
+    {
+      "case": "scalar-alias",
+      "diagnostic": "@raii requires Box or a Box type alias"
+    },
+    {
+      "case": "box-unused",
+      "diagnostic": "@raii requires Box use in the generated C++ unit"
+    },
+    {
+      "case": "local-variable-placement",
+      "diagnostic": "@raii applies to a named source function or block"
+    },
+    {
+      "case": "duplicate",
+      "diagnostic": "duplicate @raii annotation"
+    },
+    {
+      "case": "moved-source",
+      "diagnostic": "used after consume"
+    },
+    {
+      "case": "missing-destructor-finding",
+      "diagnostic": "did not detect LEAK (gate_raii_payload)"
+    },
+    {
+      "case": "missing-owner-move-finding",
+      "diagnostic": "did not detect USE_AFTER_MOVE (gateMovedBox)"
+    },
+    {
+      "case": "missing-owner-flow",
+      "diagnostic": "omitted a verified @raii flow for kir_owned_scalar<T>"
+    },
+    {
+      "case": "unverified-owner-flow",
+      "diagnostic": "unverified @raii flow for kir_owned_scalar<T>"
+    }
+  ]
+}

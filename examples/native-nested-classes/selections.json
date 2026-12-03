@@ -1,0 +1,67 @@
+{
+  "version": 1,
+  "library": "vault",
+  "header": "vault.hpp",
+  "functions": [
+    {
+      "name": "Create",
+      "symbol": "vault_api::Item::Item",
+      "noEscape": true,
+      "trustReason": "Reviewed synchronous nothrow native ownership operations with no retained references."
+    },
+    {
+      "name": "Read",
+      "symbol": "vault_api::Item::read",
+      "noEscape": true,
+      "trustReason": "Reviewed synchronous nothrow native ownership operations with no retained references."
+    },
+    {
+      "name": "Set",
+      "symbol": "native_vault::Vault::PublicEntry::set",
+      "noEscape": true,
+      "trustReason": "Reviewed synchronous nothrow native ownership operations with no retained references."
+    },
+    {
+      "name": "Make",
+      "symbol": "vault_api::Item::make",
+      "noEscape": true,
+      "trustReason": "Reviewed synchronous nothrow native ownership operations with no retained references."
+    },
+    {
+      "name": "Clone",
+      "symbol": "vault_alias::Legacy::clone",
+      "noEscape": true,
+      "trustReason": "Reviewed synchronous nothrow native ownership operations with no retained references."
+    },
+    {
+      "name": "Take",
+      "symbol": "vault_api::Item::take",
+      "noEscape": true,
+      "trustReason": "Reviewed synchronous nothrow native ownership operations with no retained references."
+    },
+    {
+      "name": "Same",
+      "symbol": "vault_api::Item::same",
+      "noEscape": true,
+      "trustReason": "Reviewed synchronous nothrow native ownership operations with no retained references."
+    },
+    {
+      "name": "Token",
+      "symbol": "vault_api::Token::Token",
+      "noEscape": true,
+      "trustReason": "Reviewed synchronous nothrow native ownership operations with no retained references."
+    },
+    {
+      "name": "ReadToken",
+      "symbol": "vault_api::Store::Entry::Token::read",
+      "noEscape": true,
+      "trustReason": "Reviewed synchronous nothrow native ownership operations with no retained references."
+    },
+    {
+      "kind": "enum-member",
+      "name": "Ready",
+      "symbol": "vault_api::Item::State::Ready",
+      "trustReason": "Reviewed public nested scoped enum member."
+    }
+  ]
+}

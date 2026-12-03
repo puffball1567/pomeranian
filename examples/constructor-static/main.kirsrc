@@ -1,0 +1,24 @@
+class Counter {
+  static set increment(value: Box<int64>) {
+    boxWrite(value, boxRead(value) + 1);
+  }
+}
+
+class Reading {
+  value: int64;
+
+  constructor(input: int64) {
+    if (input >= 0) {
+      let pending = box(input);
+      Counter.increment = pending;
+      this.value = boxRead(pending);
+    } else {
+      Counter.increment = box(0);
+      this.value = 0;
+    }
+  }
+}
+
+function result(): int64 {
+  return new Reading(41).value;
+}

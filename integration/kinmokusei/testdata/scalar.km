@@ -1,0 +1,27 @@
+function Folded(): int32 { return (17 / 3) * -2 + (1 << 4); }
+function Adjust(value: int32): int32 { return value * 3 + 7; }
+function Evaluate(value: int32, mode: uint32): int32 {
+  let unused: int32 = Adjust(value);
+  unused = value;
+  let saved: int32 = value;
+  if (mode == 0) { return Adjust(value); }
+  if (mode == 1) { return value >> 3; }
+  if (mode == 2) { return value &^ 15; }
+  if (mode == 3) {
+    let value: int32 = saved + 1;
+    return value ^ saved;
+  }
+  if (mode == 4) {
+    let small: int8 = int8(value);
+    return int32(small);
+  }
+  if (mode == 5) {
+    let positive: boolean = value > 0;
+    if (positive && value != 1) { return value / 2; }
+    else { return Folded(); }
+  }
+  if (mode == 6) { saved = value - 1; }
+  else { saved = value + 1; }
+  return saved;
+}
+function result(): int32 { return Evaluate(3, 0); }

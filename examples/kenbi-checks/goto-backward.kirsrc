@@ -1,0 +1,29 @@
+function measure(limit: int64, early: boolean): int64 {
+  let index = 0
+  let total = 0
+  // @goto_backward
+  while (index < limit) {
+    // @mem
+    const value = box(20 + index)
+    if (early) {
+      return boxRead(value)
+    }
+    total += boxRead(value)
+    index++
+  }
+  return index == limit ? total : -1
+}
+
+function single(limit: int64): int64 {
+  let value = 0
+  // @goto_backward
+  while (value < limit) {
+    value++
+  }
+  return value
+}
+
+function result(): int64 {
+  return measure(0, true) == 0 && measure(3, true) == 20
+    ? measure(2, false) + single(1) : 0
+}

@@ -1,0 +1,7 @@
+export c function add(left: int64, right: int64): int64 {
+  return left + right;
+}
+
+export function twice(value: int64): int64 {
+  return value * 2;
+}

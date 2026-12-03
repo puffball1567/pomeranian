@@ -1,0 +1,36 @@
+import * as console from "std/console"
+import { log as line, print } from "std/console"
+
+function mark(label: string, value: int64): int64 {
+  print(label)
+  return value
+}
+
+function logNumber<T extends number>(value: T): boolean {
+  return console.println("generic", value)
+}
+
+function shadow(): void {
+  const line = (value: int64): int64 => value + 1
+  console.log("local", line(41))
+}
+
+function main(): void {
+  line(42)
+  line(true, false)
+  line(-128 as int8, -32768 as int16, -2147483648 as int32, -9223372036854775808 as int64)
+  line(-1 as uint8, -1 as uint16, -1 as uint32, -1 as uint64)
+  const zero: float64 = 0.0
+  line("float", 0.1 as float32, 1.2345678901234567, -0.0, 1.0 / zero, -1.0 / zero, -(zero / zero))
+  logNumber(255 as uint8)
+  logNumber(1.25 as float32)
+  print("raw\x00\xff%", 9, "")
+  console.println(";")
+  line("order", mark("A", 1), mark("B", 2))
+  const saved: (text: string) => boolean = line
+  saved("saved string writer")
+  shadow()
+  console.warn("warning %s", true)
+  const written = console.error("status", mark("C", 7), mark("D", 8))
+  line("written:", written)
+}

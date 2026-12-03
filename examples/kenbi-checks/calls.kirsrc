@@ -1,0 +1,27 @@
+type Score = (text: string) => int64
+
+function first(text: string): int64 {
+  return text == "Each indirect call keeps an independent string value." ? 20 : 0
+}
+
+function second(text: string): int64 {
+  return text == "Each indirect call keeps an independent string value." ? 22 : 0
+}
+
+function other(text: string): int64 {
+  return text == "Each indirect call keeps an independent string value." ? 99 : 0
+}
+
+function select(useSecond: boolean, text: string): int64 {
+  // @calls(first, second)
+  let score: Score = first
+  if (useSecond) {
+    score = second
+  }
+  return score(text)
+}
+
+function result(): int64 {
+  const text = "Each indirect call keeps an independent string value."
+  return select(false, text) + select(true, text)
+}

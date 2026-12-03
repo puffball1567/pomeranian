@@ -1,0 +1,39 @@
+package cppfrontendtest
+
+import (
+	"bytes"
+	"context"
+	"go-to-nim/internal/bindingcli"
+	"go-to-nim/internal/sourcecli"
+	"os"
+	"path/filepath"
+	"strings"
+	"testing"
+)
+
+func TestCPPFrontendHeaderDiscoveryExample(t *testing.T) {
+	d := t.TempDir()
+	example := "../../examples/native-discovery"
+	header, err := os.ReadFile(filepath.Join(example, "api.hpp"))
+	if err != nil {
+		t.Fatal(err)
+	}
+	unit := filepath.Join(d, "header.cpp")
+	if err = os.WriteFile(unit, []byte(strings.ReplaceAll(string(header), "#pragma once\n", "")), 0600); err != nil {
+		t.Fatal(err)
+	}
+	checkNativeOwnerKenbi(t, unit)
+	var catalog, diagnostic bytes.Buffer
+	if err = bindingcli.Run(context.Background(), []string{"-plan", filepath.Join(example, "selections.json"), "-I", example}, &catalog, &diagnostic); err != nil {
+		t.Fatal(err, diagnostic.String())
+	}
+	path := filepath.Join(d, "bindings.json")
+	if err = os.WriteFile(path, catalog.Bytes(), 0600); err != nil {
+		t.Fatal(err)
+	}
+	var output bytes.Buffer
+	if err = sourcecli.Run("pomeranian", []string{"-I", example, "-frontend", buildFrontend(t), "-cpp-bindings", path, "-executable", filepath.Join(example, "main.kirsrc")}, nil, &output, &diagnostic); err != nil {
+		t.Fatal(err, diagnostic.String())
+	}
+	checkMapNativeModes(t, output.Bytes(), "", "42\n", []string{"O2", "asan", "valgrind"}, "-I"+example)
+}

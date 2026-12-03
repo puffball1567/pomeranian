@@ -1,0 +1,94 @@
+// @kenbi
+#include "syntax.hpp"
+#include "source_modules.hpp"
+#include <algorithm>
+#include <iostream>
+#include <fstream>
+#include <stdexcept>
+
+namespace {
+std::string executable_entry(const std::vector<source_frontend::Function>& functions) {
+  const auto has_function = [&](const std::string& name) {
+    return std::ranges::any_of(functions, [&](const auto& fn) {
+      return fn.name == name && !fn.global_constant;
+    });
+  };
+  if (!has_function("result") && has_function("main")) return "main";
+  return "result";
+}
+}
+
+// @counted_by(argv: argc)
+int main(int argc, char** argv) {
+  try {
+    bool library = false;
+    bool dependencies = false;
+    unsigned pointer_bits = 0;
+    std::string data_model;
+    std::string prelude_path;
+    std::string source_path, module_root;
+    for (int i = 1; i >= 1 && i < argc; ++i) {
+      const std::string arg = argv[i];
+      if (arg == "--version" && argc == 2) {
+        std::cout << "pomeranian-frontend protocol 1\n";
+        return std::cout ? 0 : 1;
+      }
+      if (arg == "--library" && !library) library = true;
+      else if (arg == "--dependencies" && !dependencies) dependencies = true;
+      else if (arg == "--source-file" && source_path.empty() && argc >= 2 && i < argc - 1) source_path = argv[++i];
+      else if (arg == "--module-root" && module_root.empty() && argc >= 2 && i < argc - 1) module_root = argv[++i];
+      else if (arg == "--cpp-prelude" && prelude_path.empty() && argc >= 2 && i < argc - 1) prelude_path = argv[++i];
+      else if (arg == "--pointer-bits" && pointer_bits == 0 && argc >= 2 && i < argc - 1) {
+        const std::string width = argv[++i];
+        if (width != "32" && width != "64") throw std::runtime_error("pointer width must be 32 or 64");
+        pointer_bits = width == "32" ? 32 : 64;
+      } else if (arg == "--data-model" && data_model.empty() && argc >= 2 && i < argc - 1) {
+        data_model = argv[++i];
+        if (data_model != "ilp32" && data_model != "lp64" && data_model != "llp64") throw std::runtime_error("unsupported C++ data model");
+      } else throw std::runtime_error("usage: kir-source [--source-file path] [--module-root directory] [--library] [--pointer-bits 32|64] [--data-model ilp32|lp64|llp64]");
+    }
+    if (!data_model.empty()) {
+      const unsigned expected = data_model == "ilp32" ? 32 : 64;
+      if (pointer_bits != 0 && pointer_bits != expected) throw std::runtime_error("data model and pointer width disagree");
+      pointer_bits = expected;
+    }
+    if (!module_root.empty() && source_path.empty()) throw std::runtime_error("module root requires --source-file");
+    if (dependencies && (source_path.empty() || library || pointer_bits != 0 || !data_model.empty()))
+      throw std::runtime_error("--dependencies requires a source file and the default data model");
+    std::string source, line;
+    while (source_path.empty() && std::getline(std::cin, line)) {
+      if (source.size() + line.size() + 1 > 1024 * 1024) throw std::runtime_error("source exceeds 1 MiB limit");
+      source += line; source += '\n';
+    }
+    if (std::cin.bad()) throw std::runtime_error("source read failed");
+    std::vector<source_frontend::Function> bindings;
+    if (!prelude_path.empty()) {
+      std::ifstream file(prelude_path);
+      if (!file) throw std::runtime_error("cannot open C++ binding prelude");
+      std::string prelude;
+      while (std::getline(file, line)) {
+        if (prelude.size() + line.size() + 1 > 8 * 1024 * 1024) throw std::runtime_error("C++ binding prelude exceeds 8 MiB");
+        prelude += line; prelude += '\n';
+      }
+      if (file.bad()) throw std::runtime_error("C++ binding prelude read failed");
+      bindings = source_frontend::parse(source_frontend::lex(prelude), pointer_bits, data_model, {}, true);
+    }
+    if (dependencies) {
+      std::cout << source_frontend::source_dependencies(source_path, module_root, bindings);
+      return std::cout ? 0 : 1;
+    }
+    auto functions = source_path.empty() ? source_frontend::parse(source_frontend::lex(source), pointer_bits, data_model, bindings) :
+        source_frontend::load_source_modules(source_path, module_root, pointer_bits, data_model, bindings);
+    const auto entry = library ? "" : executable_entry(functions);
+    const auto output = source_frontend::lower(std::move(functions), entry, pointer_bits, data_model);
+    std::cout << output;
+    return std::cout ? 0 : 1;
+  } catch (const std::exception& error) {
+    std::cerr << error.what() << '\n';
+    return 1;
+  }
+}
+
+// @kenbi
+// @spatial
+// @initcheck

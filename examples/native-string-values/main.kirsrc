@@ -1,0 +1,11 @@
+import cpp { Create, ReadText, WriteValue, FreeTake } from "text";
+
+function result(): int64 {
+  let value = Create("answer");
+  const saved = ReadText(value);
+  WriteValue(value, "changed");
+  const copied = FreeTake(value);
+  assert(saved == "answer");
+  assert(copied == "changed");
+  return 42;
+}

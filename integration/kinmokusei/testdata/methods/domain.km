@@ -1,0 +1,28 @@
+type Count = distinct int64;
+type Chain = distinct Count;
+type Flag = distinct boolean;
+type Wire = distinct uint16;
+enum State: Wire { Empty, Ready = 41, Complete }
+alias Counter = Count;
+alias Props = { count: Count, state: State };
+const Limit: Count = 42;
+function Identity(value: Count): Count { return value; }
+function Id<T>(value: T): T { return value; }
+public function add(this: Count, value: Count): Count { return this + value; }
+public function add(this: Chain, value: Chain): Chain { return this + value + 1; }
+public function toggle(this: Flag): Flag { return Flag(!boolean(this)); }
+public function next(this: State): State { return this + 1; }
+public function clamp(this: State): State { return min(this, State.Complete); }
+public function score(this: State): int64 { return int64(this); }
+public function copied(this: Count): Count { let copy = this; copy++; return copy; }
+public function pair(this: Count): [2]Count { return [this, this + 1]; }
+public function props(this: Count): Props { return { count: this, state: State.Ready }; }
+public function callback(this: Count): (value: Count) => Count { return Identity; }
+public function apply(this: Count, fn: (value: Count) => Count): Count { return fn(this); }
+public function sum(this: Count): Count { if (this <= 0) { return 0; } return this + Count(this - 1).sum(); }
+public function generic(this: Count): Count { return Id(this); }
+public function arrow(this: Count): Count { const inc = (v: Count): Count => v + 1; return inc(this); }
+public function ignore(this: Count, value: Count): void { value.add(this); }
+public function limit(this: Count): Count { return min(max(this, Count(0)), Limit); }
+public function matches(this: Count, value: Count): boolean { return this == value; }
+public function choose(this: Count, value: [2]Count): Count { return value[uint32(this) & 1]; }

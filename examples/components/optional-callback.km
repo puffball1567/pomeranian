@@ -1,0 +1,19 @@
+alias Transform = (value: int64) => int64;
+alias Props = { value: int64, transform: Transform | null };
+
+const Double = (value: int64): int64 => value * 2;
+const Card = (props: Props): int64 => {
+  const transform = props.transform;
+  if (transform === null) { return props.value; }
+  return transform(props.value);
+};
+
+const App = (): int64 => {
+  let props: Props = { value: 21, transform: null };
+  if (Card(props) != 21) { return 0; }
+  props.transform = Double;
+  const active = props;
+  props.transform = null;
+  if (Card(props) == 21) { return Card(active); }
+  return 0;
+};

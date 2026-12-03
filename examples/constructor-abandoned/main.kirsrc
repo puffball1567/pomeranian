@@ -1,0 +1,35 @@
+class Reading {
+  attempts: int64 = 0;
+  value: int64;
+  label: string;
+
+  constructor(input: int64) {
+    try {
+      if (input < 0) {
+        const scoped = box(input);
+        this.value = boxRead(scoped);
+        this.label = "partial-abcdefghijklmnopqrstuvwxyzABCDEFGHIJKLMNOPQRSTUVWXYZ0123456789";
+        this.attempts += 1;
+        throw input;
+      } else {
+        this.value = input;
+        this.label = "accepted-abcdefghijklmnopqrstuvwxyzABCDEFGHIJKLMNOPQRSTUVWXYZ0123456789";
+      }
+    } catch (code) {
+      this.value = 42;
+      this.label = "recovered-abcdefghijklmnopqrstuvwxyzABCDEFGHIJKLMNOPQRSTUVWXYZ0123456789" + formatInteger(code);
+    }
+  }
+}
+
+function result(): int64 {
+  let value = new Reading(-7);
+  const saved = value;
+  const original = value.label;
+  value.label += "!";
+  assert(value.attempts == 1);
+  assert(saved.label == original);
+  assert(value.label == original + "!");
+  assert(new Reading(42).value == 42);
+  return saved.value;
+}

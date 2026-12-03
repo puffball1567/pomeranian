@@ -1,0 +1,64 @@
+package cppfrontendtest
+
+import (
+	"context"
+	"go-to-nim/internal/sourcecompiler"
+	"strings"
+	"testing"
+)
+
+func TestCPPFrontendTemplateLiteralRejections(t *testing.T) {
+	frontend := buildFrontend(t)
+	for _, expression := range []string{
+		"§unterminated", "§${1", "§${}§", "§${/*empty*/}§", "§${1 2}§", "§${1;2}§",
+		"§\\q§", "§\\xGG§", "§\\x0§", "§\\", "§${1/*unclosed}§",
+		"§${[1,2]}§", "§${{value:1}}§", "§${(x:int64):int64=>x}§", "§${null}§", "§${Missing}§",
+		"§${Ignore()}§", "§${18446744073709551615}§", "Tag§hello§",
+		"\"\\$\"", "\"\\§\"",
+	} {
+		source := templateSource("function Ignore():void{}function result():int64{const s=" + expression + ";return len(s);}")
+		out, diagnostic, err := invoke(t, frontend, source)
+		if err == nil || len(out) != 0 || diagnostic == "" {
+			t.Fatalf("invalid template accepted: %q (%v %s)", expression, err, diagnostic)
+		}
+	}
+	for _, source := range []string{
+		"const SIZE:int64=§1§;function result():int64{return 0;}",
+		"function result():string{return §text§;}",
+		"function result():int64{const s=§${x}§;const x=1;return len(s);}",
+	} {
+		if out, diagnostic, err := invoke(t, frontend, templateSource(source)); err == nil || len(out) != 0 || diagnostic == "" {
+			t.Fatal("invalid template context accepted")
+		}
+	}
+	options := sourcecompiler.Options{Frontend: frontend, Emit: "cpp", Freestanding: true}
+	if _, err := sourcecompiler.Generate(context.Background(), options, strings.NewReader(templateSource("function result():int64{return len(§text§);}"))); err == nil {
+		t.Fatal("hosted template accepted in freestanding profile")
+	}
+}
+
+func TestCPPFrontendTemplateLiteralLimits(t *testing.T) {
+	frontend := buildFrontend(t)
+	for _, count := range []int{32, 33} {
+		expression := strings.Repeat("§${", count) + "1" + strings.Repeat("}§", count)
+		out, _, err := invoke(t, frontend, templateSource("function result():int64{return len("+expression+");}"))
+		if (err == nil) != (count == 32) || (err != nil && len(out) != 0) {
+			t.Fatalf("template nesting %d: %v", count, err)
+		}
+	}
+	for _, text := range []string{strings.Repeat("a", 65537), strings.Repeat("${1}", 128)} {
+		out, diagnostic, err := invoke(t, frontend, "function result():int64{return len(`"+text+"`);}")
+		if err == nil || len(out) != 0 || diagnostic == "" {
+			t.Fatal("oversized template accepted")
+		}
+	}
+}
+
+func TestCPPFrontendTemplateLiteralCompilerMemory(t *testing.T) {
+	checkFrontendCompilerMemoryCases(t, []compilerMemoryCase{
+		{templateSource(templateLiteralFixture), false},
+		{templateSource("function result():int64{return len(§${§unfinished§);}"), true},
+		{templateSource("function result():int64{return len(§large ${[1,2,3]}§);}"), true},
+		{templateSource("function result():int64{return len(§${Unknown()}§);}"), true},
+	})
+}

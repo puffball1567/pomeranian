@@ -1,0 +1,5 @@
+import cpp { Mix } from "demo"
+
+function result(): int64 {
+  return int64(Mix(20, 13))
+}

@@ -1,0 +1,29 @@
+function visit<T extends comparable>(value: T, copy: T = value): void {
+  assert(value == copy)
+}
+
+function empty<T = string>(values: Array<T> = []): Array<T> {
+  return values
+}
+
+function notify<Unused extends integer, T extends comparable>(value: T): void {
+  const saved = value
+  const visit = (v: T = saved): void => {
+    const width = sizeOf<Unused>()
+    assert(v == saved)
+  }
+  const alias = visit
+  alias?.();
+  ((v: T = saved): void => { assert(v == saved) })?.()
+}
+
+function result(): int64 {
+  visit?.(42)
+  visit<uint8>?.(255)
+  empty?.()
+  const saved = visit<int64>
+  const alias = saved
+  alias?.(42)
+  notify<int16, string>("owned-value-01234567890123456789")
+  return 42
+}

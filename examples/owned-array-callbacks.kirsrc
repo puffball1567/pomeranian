@@ -1,0 +1,9 @@
+function result(): int64 {
+  let values: Array<Box<int64>> = [box(40), box(7), box(9)];
+  const offset = 2;
+  const updated = arrayBoxTransform(values, (value: int64): int64 => value + offset);
+  const matches = arrayBoxCountIf(values, (value: int64): boolean => value == 42);
+  const removed = arrayBoxRetain(values, (value: int64): boolean => value == 42);
+  return updated == 3 && matches == 1 && removed == 2
+    ? arrayBoxRead(values, 0).value : 0;
+}

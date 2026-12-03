@@ -1,0 +1,11 @@
+import { toBytes, fromBytes } from "std/text"
+
+function result(): int64 {
+  const values: Array<string> = ["Hello\0🐱", ""]
+  const bytes = map(values, toBytes)
+  const restored = map(bytes, fromBytes)
+  if (arrayRead(restored, 0).value != arrayRead(values, 0).value || arrayRead(restored, 1).value != "") { return -1 }
+  const changed = arrayWrite(arrayRead(bytes, 0).value, 0, uint8(42)).value
+  if (changed.toByteString() == "Hello\0🐱" || "Hello\0🐱".toBytes().length != 10) { return -2 }
+  return int64(arrayRead(changed, 0).value)
+}
