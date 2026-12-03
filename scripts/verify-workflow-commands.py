@@ -153,7 +153,7 @@ def verify(root, driver, checker, cxx):
             command("help", name, env=env, success="tool-independent help")
         project_dir = work / "new project"
         command("init", project_dir, env=env, success="project creation")
-        config, main = project_dir / "pomec.json", project_dir / "main.kirsrc"
+        config, main = project_dir / "pomec.json", project_dir / "main.pome"
         created = [path.read_bytes() for path in (config, main)]
         if (command("init", project_dir, env=env).returncode != 1
                 or [path.read_bytes() for path in (config, main)] != created):
@@ -186,6 +186,13 @@ def verify(root, driver, checker, cxx):
         standard = json.loads(command("deps", std, success="standard module dependencies").stdout)
         if standard["standardModules"] != ["std/numeric"]:
             raise RuntimeError("deps lost a standard module")
+        (project_dir / "value.pome").write_text("export const value: int64 = 42;\n")
+        (project_dir / "bridge.kirsrc").write_text('export { value } from "./value.pome";\n')
+        main.write_text('import { value } from "./bridge.kirsrc";\nfunction result(): int64 { return value; }\n')
+        source_graph = json.loads(command("deps", main, success="mixed source extensions").stdout)
+        if source_graph["sources"] != sorted(str(project_dir / name)
+                                             for name in ("main.pome", "bridge.kirsrc", "value.pome")):
+            raise RuntimeError("deps lost a .pome or .kirsrc source file")
         invalid = work / "invalid.kirsrc"
         invalid.write_text("function result(): int64 { return true; }\n")
         run_temp = work / "test scratch"
@@ -204,6 +211,7 @@ def verify(root, driver, checker, cxx):
             raise RuntimeError("temporary build or output staging remains")
         result["workflows"] = ["doctor", "init", "test", "fmt", "bindings", "deps",
                                "build-object", "emit-assembly", "freestanding-core"]
+        result["sourceExtensions"] = {".pome": "default", ".kirsrc": "accepted"}
     if (inputs != checks.smoke_inputs(root) | {path: checks.digest(root / path) for path in extra}
             or hashes != {name: checks.digest(path) for name, path in tools.items()}):
         raise RuntimeError("verification inputs changed")

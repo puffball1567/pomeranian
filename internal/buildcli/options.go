@@ -35,9 +35,9 @@ func Parse(command string, args []string, diagnostics io.Writer) (Options, error
 		if command == "run" {
 			suffix = " [-- program-arguments...]"
 		}
-		source := " source.kirsrc"
+		source := " source.pome"
 		if command == "test" {
-			source = " [test.kirsrc ...]"
+			source = " [test.pome ...]"
 		}
 		if command == "doctor" {
 			source = ""

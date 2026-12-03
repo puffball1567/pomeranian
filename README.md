@@ -48,19 +48,19 @@ The initial documented environment is Linux x86_64 with libstdc++.
 
 ```sh
 GOTOOLCHAIN=local go run -buildvcs=false \
-  -ldflags='-X=go-to-nim/internal/buildinfo.Version=0.1.0' \
+  -ldflags='-X=go-to-nim/internal/buildinfo.Version=0.1.1' \
   ./tools/pomeranian-bootstrap \
   -kenbi "<path-to-kenbi>" -out build/pomeranian
 build/pomeranian/pomec -version
 build/pomeranian/pomec build -kenbi "<path-to-kenbi>" \
-  -o build/main examples/quickstart/main.kirsrc
+  -o build/main examples/quickstart/main.pome
 ./build/main
 ```
 
 For a temporary checked build followed by execution:
 
 ```sh
-build/pomeranian/pomec run -kenbi "<path-to-kenbi>" examples/quickstart/main.kirsrc
+build/pomeranian/pomec run -kenbi "<path-to-kenbi>" examples/quickstart/main.pome
 ```
 
 `run` forwards standard streams and program arguments, preserves the program's
@@ -87,7 +87,7 @@ atomically. The source-generation interface also supports custom native
 workflows. See the
 [native build guide](docs/native-build.md) for options and initial host limits.
 
-The first experimental source release is **0.1.0**. See the
+The current experimental source release is **0.1.1**. See the
 [v0.1 release scope](docs/release-v0.1.md) for supported platforms and language features.
 
 ## Usable scope
@@ -102,8 +102,8 @@ The first experimental source release is **0.1.0**. See the
 Each family retains limits on types, signatures and composition. General C++
 inheritance, raw pointers/references, unions, atomics, MMIO and unrestricted
 header/template discovery are not implemented. This is not TypeScript, npm or
-whole-C++ compatibility. Current source examples use the provisional `.kirsrc`
-extension, which may change before a stable release.
+whole-C++ compatibility. New source files use `.pome`. Existing `.kirsrc`
+files and imports remain supported.
 
 The [source capability checklist](docs/cpp-source-progress.md) and
 [C++/Pomeranian correspondence](docs/cpp-pomeranian-correspondence.md) record

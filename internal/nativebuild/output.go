@@ -33,6 +33,11 @@ func validateArtifact(path string, object bool) error {
 // An existing executable can be replaced only after a successful complete
 // build. Inputs, symlinks, nonexecutables and special files are never replaced.
 func (o Options) checkOutput() error {
+	// Protect source paths, including modules other than the entry file.
+	switch strings.ToLower(filepath.Ext(o.Output)) {
+	case ".pome", ".kirsrc", ".km", ".cpp", ".c", ".hpp", ".h", ".go", ".json":
+		return fmt.Errorf("native output cannot replace a source/catalog file")
+	}
 	info, err := os.Lstat(o.Output)
 	if os.IsNotExist(err) {
 		return nil
@@ -57,12 +62,6 @@ func (o Options) checkOutput() error {
 		if err == nil && os.SameFile(info, input) {
 			return fmt.Errorf("native output aliases a build input/tool")
 		}
-	}
-	// Imported source modules also remain protected when they are not the
-	// entry file; build outputs must not replace their source representation.
-	switch strings.ToLower(filepath.Ext(o.Output)) {
-	case ".kirsrc", ".km", ".cpp", ".c", ".hpp", ".h", ".go", ".json":
-		return fmt.Errorf("native output cannot replace a source/catalog file")
 	}
 	return nil
 }

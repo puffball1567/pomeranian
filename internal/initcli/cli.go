@@ -11,7 +11,8 @@ import (
 )
 
 const mainSource = "function result(): int64 {\n  return 42;\n}\n"
-const projectFile = "{\n  \"version\": 1,\n  \"entry\": \"main.kirsrc\",\n  \"output\": \"build/main\"\n}\n"
+const mainFilename = "main.pome"
+const projectFile = "{\n  \"version\": 1,\n  \"entry\": \"" + mainFilename + "\",\n  \"output\": \"build/main\"\n}\n"
 
 func Run(ctx context.Context, args []string, output, diagnostics io.Writer) error {
 	f := flag.NewFlagSet("pomec init", flag.ContinueOnError)
@@ -29,7 +30,7 @@ func Run(ctx context.Context, args []string, output, diagnostics io.Writer) erro
 	if err := createProject(ctx, dir); err != nil {
 		return err
 	}
-	_, err := fmt.Fprintf(output, "Created %s and %s\n", filepath.Join(dir, "pomec.json"), filepath.Join(dir, "main.kirsrc"))
+	_, err := fmt.Fprintf(output, "Created %s and %s\n", filepath.Join(dir, "pomec.json"), filepath.Join(dir, mainFilename))
 	return err
 }
 
@@ -37,7 +38,7 @@ func createProject(ctx context.Context, dir string) error {
 	if err := ctx.Err(); err != nil {
 		return err
 	}
-	files := []struct{ name, contents string }{{"main.kirsrc", mainSource}, {"pomec.json", projectFile}}
+	files := []struct{ name, contents string }{{mainFilename, mainSource}, {"pomec.json", projectFile}}
 	for _, file := range files {
 		path := filepath.Join(dir, file.name)
 		if _, err := os.Lstat(path); err == nil {

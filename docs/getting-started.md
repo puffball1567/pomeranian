@@ -1,6 +1,6 @@
 # Getting started with Pomeranian
 
-Pomeranian 0.1.0 is an experimental source release. The
+Pomeranian 0.1.1 is an experimental source release. The
 [release scope](release-v0.1.md) lists the supported platform and features.
 
 ## Requirements
@@ -28,7 +28,7 @@ From the repository root:
 
 ```sh
 GOTOOLCHAIN=local go run -buildvcs=false \
-  -ldflags='-X=go-to-nim/internal/buildinfo.Version=0.1.0' \
+  -ldflags='-X=go-to-nim/internal/buildinfo.Version=0.1.1' \
   ./tools/pomeranian-bootstrap \
   -kenbi "<path-to-kenbi>" -out build/pomeranian
 ```
@@ -64,8 +64,8 @@ build/pomeranian/pomec -version
 build/pomeranian/pomeranian-bindings -version
 ```
 
-Expected version lines are `pomec 0.1.0` and
-`pomeranian-bindings 0.1.0`. The development build reports `0.1.0-dev` when
+Expected version lines are `pomec 0.1.1` and
+`pomeranian-bindings 0.1.1`. The development build reports `0.1.0-dev` when
 the linker override is omitted. Version queries do not require a frontend,
 source file, binding plan or Clang execution.
 
@@ -78,12 +78,12 @@ compatibility entrypoint with the same options and compilation behavior.
 The [command verification record](verification/pomec-command.md) includes the
 new bundle identity and native smoke results.
 
-[The first example](../examples/quickstart/main.kirsrc) sums a fixed array.
+[The first example](../examples/quickstart/main.pome) sums a fixed array.
 Use the same checked Kenbi executable selected for the compiler build:
 
 ```sh
 build/pomeranian/pomec build -kenbi "<path-to-kenbi>" \
-  -o build/main examples/quickstart/main.kirsrc
+  -o build/main examples/quickstart/main.pome
 ./build/main
 ```
 
@@ -96,7 +96,7 @@ for search/link options, deadlines and the initial Linux x86_64 host profile.
 To build and execute with automatic temporary-file cleanup:
 
 ```sh
-build/pomeranian/pomec run -kenbi "<path-to-kenbi>" examples/quickstart/main.kirsrc
+build/pomeranian/pomec run -kenbi "<path-to-kenbi>" examples/quickstart/main.pome
 ```
 
 This also prints `42`. The same mandatory generated-code checks run before
@@ -107,7 +107,7 @@ For C++ source output and a manually controlled native pipeline:
 
 ```sh
 build/pomeranian/pomec emit -kenbi "<path-to-kenbi>" -executable \
-  -o build/main.cpp examples/quickstart/main.kirsrc
+  -o build/main.cpp examples/quickstart/main.pome
 ```
 
 The public driver emits file-wide Kenbi opt-in comments for ownership, bounds
@@ -132,12 +132,13 @@ For validated KIR JSON instead of C++:
 
 ```sh
 build/pomeranian/pomec emit -kenbi "<path-to-kenbi>" -emit kir \
-  -o build/main.kir.json examples/quickstart/main.kirsrc
+  -o build/main.kir.json examples/quickstart/main.pome
 ```
 
 Without `-executable`, C++ output has no generated `main`. Library mode and
 selected C ABI exports are documented in [the source driver](cpp-source-driver.md).
-The `.kirsrc` source extension is provisional.
+New projects use `.pome`. Relative imports can refer to either `.pome` or
+existing `.kirsrc` files using their full filenames.
 
 ## C++ libraries
 

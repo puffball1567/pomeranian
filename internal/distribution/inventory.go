@@ -19,7 +19,7 @@ const maxSourceBytes = 256 << 20
 
 var sourceRoots = []string{"frontend", "internal", "kir", "tools", "testsupport", "integration", "examples", "docs", "scripts", ".github"}
 var rootFiles = []string{"README.md", "CONTRIBUTING.md", "CHANGELOG.md", "go.mod", "go.sum", ".gitignore", "LICENSE", "LICENSE.md", "NOTICE", "THIRD_PARTY_NOTICES.md"}
-var extensions = map[string]bool{".go": true, ".md": true, ".cpp": true, ".hpp": true, ".h": true, ".c": true, ".nim": true, ".json": true, ".kirsrc": true, ".km": true, ".mod": true, ".sum": true, ".py": true, ".yml": true, ".yaml": true, ".txt": true, ".cmake": true, ".toml": true, ".sh": true, ".ld": true, ".s": true}
+var extensions = map[string]bool{".go": true, ".md": true, ".cpp": true, ".hpp": true, ".h": true, ".c": true, ".nim": true, ".json": true, ".pome": true, ".kirsrc": true, ".km": true, ".mod": true, ".sum": true, ".py": true, ".yml": true, ".yaml": true, ".txt": true, ".cmake": true, ".toml": true, ".sh": true, ".ld": true, ".s": true}
 
 type File struct {
 	Path   string `json:"path"`

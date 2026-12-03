@@ -1,5 +1,11 @@
 # Changelog
 
+## 0.1.1
+
+- Use `.pome` for new projects, command help and the quickstart example.
+  Existing `.kirsrc` files can import and be imported by `.pome` files.
+- Reject native or emitted artifact destinations reserved for Pomeranian source.
+
 ## 0.1.0
 
 Initial experimental Pomeranian source-language release. The release build

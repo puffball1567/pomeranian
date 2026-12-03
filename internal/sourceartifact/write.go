@@ -19,7 +19,7 @@ func Write(ctx context.Context, path string, parts [][]byte, protected []string)
 	}
 	check := func() error {
 		switch strings.ToLower(filepath.Ext(absolute)) {
-		case ".kirsrc", ".km":
+		case ".pome", ".kirsrc", ".km":
 			return fmt.Errorf("emission output cannot replace a Pomeranian source filename")
 		}
 		info, err := os.Lstat(absolute)

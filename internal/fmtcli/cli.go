@@ -16,7 +16,7 @@ func Run(ctx context.Context, args []string, output, diagnostics io.Writer) erro
 	check := f.Bool("check", false, "fail if any file needs formatting")
 	write := f.Bool("w", false, "replace files with their formatted source")
 	f.Usage = func() {
-		fmt.Fprintln(diagnostics, "Usage: pomec fmt [-check|-w] source.kirsrc [...]")
+		fmt.Fprintln(diagnostics, "Usage: pomec fmt [-check|-w] source.pome [...]")
 		f.PrintDefaults()
 	}
 	if err := f.Parse(args); err != nil {

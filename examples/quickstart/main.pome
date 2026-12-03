@@ -1,0 +1,11 @@
+function sum(values: [4]int64): int64 {
+  let total: int64 = 0;
+  for (const value of values) {
+    total += value;
+  }
+  return total;
+}
+
+function result(): int64 {
+  return sum([3, 7, 11, 21]);
+}

@@ -14,7 +14,7 @@ C++ compiler. It also checks configured include and library directories. The
 frontend version line identifies its driver protocol. Use `check` to validate
 an actual program and `build` to validate linking.
 
-`init [directory]` creates `pomec.json` and `main.kirsrc`. The sample prints
+`init [directory]` creates `pomec.json` and `main.pome`. The sample prints
 42 and its build output is `build/main`. The default directory is the current
 directory. Each destination must be absent.
 

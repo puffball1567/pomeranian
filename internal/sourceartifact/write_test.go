@@ -20,7 +20,7 @@ func TestAtomicReplacementAndProtectedFiles(t *testing.T) {
 	if string(got) != "prefixbody" {
 		t.Fatal("segmented output was not preserved")
 	}
-	for _, mode := range []string{"protected", "link", "hardlink", "executable", "directory", "source-extension", "cancel"} {
+	for _, mode := range []string{"protected", "link", "hardlink", "executable", "directory", "source-extension", "pome-extension", "cancel"} {
 		t.Run(mode, func(t *testing.T) {
 			root := t.TempDir()
 			input := filepath.Join(root, "input")
@@ -42,6 +42,8 @@ func TestAtomicReplacementAndProtectedFiles(t *testing.T) {
 				os.Mkdir(output, 0700)
 			case "source-extension":
 				output = filepath.Join(root, "another.kirsrc")
+			case "pome-extension":
+				output = filepath.Join(root, "another.pome")
 			case "cancel":
 				var cancel context.CancelFunc
 				ctx, cancel = context.WithCancel(ctx)

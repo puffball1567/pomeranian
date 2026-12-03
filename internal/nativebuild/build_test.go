@@ -125,13 +125,15 @@ func TestFailuresPreservePreviousOutputAndCleanStage(t *testing.T) {
 }
 
 func TestRefusesUnsafeOutputAndMissingCheckerBeforeChildren(t *testing.T) {
-	for _, mode := range []string{"source", "frontend", "symlink", "directory", "nonexecutable", "missing-checker", "canceled", "protected-input"} {
+	for _, mode := range []string{"source", "source-extension", "frontend", "symlink", "directory", "nonexecutable", "missing-checker", "canceled", "protected-input"} {
 		t.Run(mode, func(t *testing.T) {
 			o, calls := fixture(t)
 			ctx := context.Background()
 			switch mode {
 			case "source":
 				o.Output = o.Source.SourceFile
+			case "source-extension":
+				o.Output = filepath.Join(filepath.Dir(o.Output), "module.pome")
 			case "frontend":
 				o.Output = o.Source.Frontend
 			case "symlink":

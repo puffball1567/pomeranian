@@ -1,8 +1,8 @@
 # Pomeranian v0.1 scope and readiness
 
-Release: **0.1.0**, experimental. The
-[release build command](getting-started.md#build-the-compiler-bundle) sets the
-version to **0.1.0**. Development builds report **0.1.0-dev**.
+Release series: **0.1**, experimental. See the
+[release build command](getting-started.md#build-the-compiler-bundle) for the
+current patch version. Development builds report **0.1.0-dev**.
 
 ## Initial distribution profile
 
@@ -42,7 +42,7 @@ contracts and target-specific ABI requirements remain explicit.
 
 ## Compatibility and safety policy
 
-Before 1.0, syntax, provisional `.kirsrc` extensions, CLI flags and managed/native
+Before 1.0, syntax, source extensions, CLI flags and managed/native
 API profiles may change. Record user-visible changes in the changelog rather
 than implying stable C++ or TypeScript compatibility. Version queries identify
 the compiler distribution; KIR has a separate serialized version contract.
@@ -95,4 +95,6 @@ Use [getting started](getting-started.md) and
 The [source-candidate tool](source-distribution.md) ties local archives to
 their checked build and smoke report. The
 [v0.1.0 release](https://github.com/puffball1567/pomeranian/releases/tag/v0.1.0)
-provides the source and verification reports.
+provides the initial source and verification reports.
+[v0.1.1](https://github.com/puffball1567/pomeranian/releases/tag/v0.1.1) adds
+[`.pome` as the default source extension](verification/pome-source-extension.md).
