@@ -8,6 +8,7 @@ import (
 	"os"
 	"path/filepath"
 	"sort"
+	"strconv"
 	"strings"
 )
 
@@ -68,20 +69,39 @@ func countASTStatementCoverage(root string, blocks map[string]profileBlock) (cov
 }
 
 func resolveProfileFile(root, name string) (string, error) {
-	candidates := []string{
-		filepath.Join(root, filepath.FromSlash(name)),
-		filepath.Join(filepath.Dir(root), filepath.FromSlash(name)),
+	candidates := []string{name}
+	if module := profileModulePath(root); module != "" {
+		if relative, ok := strings.CutPrefix(name, module+"/"); ok {
+			candidates = append(candidates, relative)
+		}
 	}
-	prefix := filepath.Base(root) + "/"
-	if strings.HasPrefix(name, prefix) {
-		candidates = append(candidates, filepath.Join(root, filepath.FromSlash(strings.TrimPrefix(name, prefix))))
-	}
-	for _, candidate := range candidates {
-		if info, err := os.Stat(candidate); err == nil && !info.IsDir() {
-			return candidate, nil
+	for _, relative := range candidates {
+		relative = filepath.FromSlash(relative)
+		if filepath.IsLocal(relative) {
+			path := filepath.Join(root, relative)
+			if info, err := os.Stat(path); err == nil && info.Mode().IsRegular() {
+				return path, nil
+			}
 		}
 	}
 	return "", fmt.Errorf("coverage profile source %q is outside the project root", name)
+}
+
+func profileModulePath(root string) string {
+	data, err := os.ReadFile(filepath.Join(root, "go.mod"))
+	if err != nil {
+		return ""
+	}
+	for _, line := range strings.Split(string(data), "\n") {
+		fields := strings.Fields(line)
+		if len(fields) >= 2 && fields[0] == "module" {
+			if module, err := strconv.Unquote(fields[1]); err == nil {
+				return module
+			}
+			return fields[1]
+		}
+	}
+	return ""
 }
 
 func (block profileBlock) contains(line, column int) bool {
