@@ -34,9 +34,8 @@ func locateReviewNotes(files, notes []string) (map[reviewLocation]string, error)
 		remaining[note]++
 	}
 	expected := make(map[reviewLocation]string, len(notes))
-	line := 0
-	for text := range bytes.SplitSeq(code, []byte{'\n'}) {
-		line++
+	for index, text := range bytes.Split(code, []byte{'\n'}) {
+		line := index + 1
 		note, ok := bytes.CutPrefix(text, []byte("// @llm "))
 		if !ok {
 			continue

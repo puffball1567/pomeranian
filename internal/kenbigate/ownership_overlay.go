@@ -34,7 +34,7 @@ func ownershipOverlayMarkers(content string, definition int, markers map[ownersh
 	if name == "" || !found || !closed {
 		return fmt.Errorf("invalid generated @contract at line %d", definition-1)
 	}
-	for clause := range strings.SplitSeq(clauses, ", ") {
+	for _, clause := range strings.Split(clauses, ", ") {
 		if clause == "owns" {
 			markers[ownershipMarker{line: definition, effect: "@owns", function: name}] = true
 			continue
