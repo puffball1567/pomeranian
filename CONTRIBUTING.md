@@ -9,6 +9,23 @@ Contributions to Pomeranian are licensed under [Apache-2.0](LICENSE) with
 the [additional permission for generated output](docs/generated-output-permission.md).
 Identify separately licensed material and preserve its notices.
 
+## Branch and release workflow
+
+- Start feature, fix, documentation and CI branches from `devel`. Open their
+  pull requests against `devel`. The branch requires the `go-checks` job and
+  one approval. Merge commits and squash merges are allowed.
+- Prepare a regular release on `release/vX.Y.Z` and merge that branch into
+  `devel` through a pull request. Open a promotion pull request from
+  `devel` to `main`. Use a merge commit and tag the resulting `main` commit
+  when publishing the release.
+- Use a same-repository `hotfix/*` branch based on `main` for an urgent fix.
+  After the fix lands, synchronize it through a pull request from `main` to
+  `devel`.
+- The `main` Ruleset requires the `go-checks` and
+  `Require approved main source` jobs. Only `devel` and `hotfix/*` from this
+  repository are allowed as pull request sources for `main`. Changes to
+  `main` go through a pull request, with deletion and force pushes blocked.
+
 ## Structure
 
 - `frontend/cpp`: lexer, parser, source modules, type checking and KIR lowering.
