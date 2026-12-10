@@ -1,4 +1,4 @@
-// @kenbi
+// @koichiro
 #include "syntax.hpp"
 #include "native_enums.hpp"
 #include "native_enum_flags.hpp"
@@ -99,6 +99,13 @@
 #include "class_static_getters.hpp"
 #include "class_static_setters.hpp"
 #include "checked_arithmetic.hpp"
+#include "atomic_operations.hpp"
+#include "mmio.hpp"
+#include "tagged_unions.hpp"
+#include "native_unions.hpp"
+#include "native_structs.hpp"
+#include "aggregate_bit_cast.hpp"
+#include "shared_atomics.hpp"
 #include "integer_safe.hpp"
 #include "integer_conversion.hpp"
 #include "integer_number_theory.hpp"
@@ -110,6 +117,7 @@
 #include "deferred_snapshots.hpp"
 #include <algorithm>
 #include <charconv>
+#include <cstdint>
 #include <functional>
 #include <map>
 #include <set>
@@ -248,7 +256,32 @@ void check_expression(Expression& expr, const Scope& parameters,
     if (!lower_dynamic_array_spreads(expr, expected)) expr.kind = "dynamic-new";
   }
   if (expr.kind == "array-new") lower_array_spreads(expr);
+  if (expr.kind == "record-new" && native_struct_type(expected)) {
+    check_native_struct_initializer(expr, expected, [&](Expression& value, const std::string& member) {
+      check_expression(value, parameters, signatures, member);
+    });
+    return;
+  }
   if (expr.kind == "record-new") lower_record_spreads(expr);
+  if (expr.kind == "record-new" && native_union_type(expected)) {
+    if (expr.fields.empty() && expr.arguments.empty()) {
+      expr.kind = "native-union-value-init";
+      expr.type = expected;
+      return;
+    }
+    if (expr.fields.size() != 1 || expr.arguments.size() != 1)
+      throw std::runtime_error("native union initializer requires exactly one named member");
+    const auto& field = expr.fields.front();
+    const auto type = native_union_field(expected, field);
+    auto& value = expr.arguments.front();
+    check_expression(value, parameters, signatures, type);
+    if (value.type != type) throw std::runtime_error("native union initializer type mismatch");
+    expr.kind = "native-union-new";
+    expr.type = expected;
+    expr.text = field;
+    expr.fields.clear();
+    return;
+  }
   if (expr.kind == "layout-size" || expr.kind == "layout-align" || expr.kind == "layout-offset") {
     if (!layout_value_type(expr.text)) throw std::runtime_error("layout query requires a value type with a proven numeric or boolean layout");
     value_storage_units(expr.text);
@@ -264,6 +297,7 @@ void check_expression(Expression& expr, const Scope& parameters,
     expr.kind = "name"; expr.arguments.clear();
   }
   if (expr.kind == "function-nil") {
+    if (!shared_atomic_element(expected).empty()) { expr.kind = "atomic-nil"; expr.type = expected; return; }
     if (!channel_element(expected).empty()) { expr.kind = "channel-nil"; expr.type = expected; return; }
     if (!task_element(expected).empty()) { expr.kind = "task-nil"; expr.type = expected; return; }
     if (shared_reference_type(expected)) { expr.kind = shared_box_element(expected).empty() ? "weak-nil" : "shared-nil"; expr.type = expected; return; }
@@ -490,6 +524,21 @@ void check_expression(Expression& expr, const Scope& parameters,
         expr.kind = integer_number_theory_operation(expr.text);
       } else if (!integer_safe_operation(expr.text).empty()) {
         expr.kind = integer_safe_operation(expr.text);
+      } else if (expr.text == "mmioRead" || expr.text == "mmioWrite") {
+        check_mmio(expr, [&](Expression& argument, const std::string& context) {
+          check_expression(argument, parameters, signatures, context);
+        });
+        return;
+      } else if (tagged_union_builtin(expr.text)) {
+        check_tagged_union(expr, [&](Expression& argument, const std::string& context) {
+          check_expression(argument, parameters, signatures, context);
+        });
+        return;
+      } else if (const auto operation = atomic_operation(expr.text); !operation.empty()) {
+        check_atomic_operation(expr, operation, parameters, [&](Expression& argument, const std::string& context) {
+          check_expression(argument, parameters, signatures, context);
+        });
+        return;
       } else if (checked_arithmetic_name(expr.text)) {
         expr.kind = expr.text == "checkedAdd" ? "checked-add" : expr.text == "checkedSub" ? "checked-sub" : "checked-mul";
       } else if (saturating_arithmetic_name(expr.text)) {
@@ -619,6 +668,7 @@ void check_expression(Expression& expr, const Scope& parameters,
       if (shape.parameters.size() == 1) context = shape.parameters.at(0);
     }
     else if(expr.kind=="channel-new") context="i64";
+    else if (expr.kind == "atomic-new") context = shared_atomic_element(expr.text);
     else if(expr.kind=="channel-send" && i==1) context=channel_element(expr.arguments.at(0).type);
     else if (expr.kind == "shared-new") context = shared_box_element(expected);
     else if ((expr.kind == "shared-equal" || expr.kind == "weak-equal") && i == 1) context = expr.arguments.at(0).type;
@@ -750,6 +800,11 @@ void check_expression(Expression& expr, const Scope& parameters,
     check_native_enum_flags(expr);
   } else if (expr.kind=="enum-value" || expr.kind=="enum-from-value") {
     check_native_enum(expr);
+  } else if (expr.kind == "atomic-new") {
+    const auto element = shared_atomic_element(expr.text);
+    if (expr.arguments.size() != 1 || expr.arguments.front().type != element)
+      throw std::runtime_error("new Atomic<T> requires one value of its payload type");
+    expr.type = expr.text; expr.text.clear();
   } else if(expr.kind.rfind("channel-",0)==0) {
     check_channel(expr);
   } else if (expr.kind.rfind("task-", 0) == 0) {
@@ -799,6 +854,18 @@ void check_expression(Expression& expr, const Scope& parameters,
   } else if (expr.kind == "record-merge") {
     check_record_merge(expr, expected);
   } else if (expr.kind == "record-field") {
+    if (native_struct_type(expr.arguments.at(0).type)) {
+      if (!expr.type_arguments.empty()) throw std::runtime_error("native struct members do not accept type arguments");
+      expr.type = native_struct_field(expr.arguments.at(0).type, expr.text);
+      expr.kind = "native-struct-read";
+      return;
+    }
+    if (native_union_type(expr.arguments.at(0).type)) {
+      if (!expr.type_arguments.empty()) throw std::runtime_error("native union members do not accept type arguments");
+      expr.type = native_union_field(expr.arguments.at(0).type, expr.text);
+      expr.kind = "native-union-read";
+      return;
+    }
     if (lower_collection_property(expr)) return;
     if (lower_class_getter_read(expr, signatures)) {
       check_expression(expr, parameters, signatures, expected); return;
@@ -870,7 +937,10 @@ void check_expression(Expression& expr, const Scope& parameters,
   } else if (expr.kind == "bytes-encode-le" || expr.kind == "bytes-encode-be" || expr.kind == "bytes-decode-le" || expr.kind == "bytes-decode-be") {
     check_byte_order(expr);
   } else if (expr.kind == "bit-cast") {
+    if (check_aggregate_bit_cast(expr)) return;
     const auto width = bit_cast_width(expr.text);
+    if (expr.text == "bool" && expr.arguments.at(0).type != "bool")
+      throw std::runtime_error("bitCast to boolean requires a boolean source");
     if (width == 0 || width != bit_cast_width(expr.arguments.at(0).type)) throw std::runtime_error("bitCast requires same-sized integers, float32/float64 or fixed uint8 arrays");
     expr.type = expr.text;
   } else if (expr.kind == "array-index") {
@@ -886,6 +956,7 @@ void check_expression(Expression& expr, const Scope& parameters,
     }
     check_array_index(expr.arguments.at(0).type, expr.arguments.at(1));
     expr.type = array_element(expr.arguments.at(0).type);
+    lower_native_struct_array_read(expr);
   } else if (expr.kind == "array-len") {
     if (array_element(expr.arguments.at(0).type).empty()) throw std::runtime_error("len requires an array");
     expr.type = "i64";
@@ -930,6 +1001,7 @@ void check_expression(Expression& expr, const Scope& parameters,
       expr.type = specialize_type(signature.result, signature, expr.type_arguments);
     }
     for (const auto& type : expr.type_arguments) {
+      if (!shared_atomic_element(type).empty()) throw std::runtime_error("Atomic generic specialization is not connected");
       if(!channel_element(type).empty()) throw std::runtime_error("Channel generic specialization is not connected");
       if (!task_element(type).empty()) throw std::runtime_error("Task generic specialization is not connected");
       if (shared_reference_type(type)) throw std::runtime_error("shared/weak generic specialization is not connected");
@@ -955,6 +1027,8 @@ void check_expression(Expression& expr, const Scope& parameters,
       check_integer_literal(lhs.text, right); lhs.type = right;
     }
     const auto left = lhs.type;
+    if (!shared_atomic_element(left).empty() || !shared_atomic_element(right).empty())
+      throw std::runtime_error("Atomic handles require atomicHas for presence checks");
     if (native_enum_type(left) || native_enum_type(right)) {
       if (left!=right || (expr.text!="==" && expr.text!="!=" && expr.text!="<" && expr.text!="<=" && expr.text!=">" && expr.text!=">=")) throw std::runtime_error("native enum comparison requires matching identities; arithmetic requires enumValue");
       expr.type="bool";return;
@@ -1079,6 +1153,12 @@ bool check_statements(std::vector<Statement>& body, Scope scope,
       result.accept("void");
       returned = true; continue;
     }
+    if (s.kind == "let" && s.value.kind.empty() && native_union_type(s.type)) {
+      auto& binding = scope.at(s.name);
+      binding.initialized = true;
+      s.name = binding.symbol;
+      continue;
+    }
     std::string expected;
     if ((s.kind == "array-set" || s.kind == "array-update") && scope.count(s.name))
       lower_tuple_index_write(s, scope.at(s.name).type);
@@ -1086,6 +1166,16 @@ bool check_statements(std::vector<Statement>& body, Scope scope,
       if (!scope.count(s.name)) throw std::runtime_error("unknown value target: " + s.name);
       const auto binding = scope.at(s.name);
       if (!binding.initialized || binding.constant) throw std::runtime_error("value target must be initialized and mutable");
+      if (native_struct_type(binding.type) || native_struct_array_type(binding.type)) {
+        lower_native_struct_assignment(s, Expression{"name", binding.symbol, {}, binding.type},
+            [&](Expression& value, const std::string& member) { check_expression(value, scope, signatures, member); });
+        continue;
+      }
+      if (native_union_type(binding.type)) {
+        lower_native_union_assignment(s, Expression{"name", binding.symbol, {}, binding.type},
+            [&](Expression& value, const std::string& member) { check_expression(value, scope, signatures, member); });
+        continue;
+      }
       if (lower_nested_class_setter(s,binding,signatures,ordinal,[&](Expression& index){check_expression(index,scope,signatures);})) {
         check_statements(s.body,scope,signatures,result,ordinal,{},in_loop,in_switch);
         continue;
@@ -1157,20 +1247,20 @@ bool check_statements(std::vector<Statement>& body, Scope scope,
       check_expression(s.value, scope, signatures, expected, &context);
     }
     else check_expression(s.value, scope, signatures, expected);
-    if (s.kenbi_arena || s.kenbi_arena_alloc) {
+    if (s.koichiro_arena || s.koichiro_arena_alloc) {
       const auto element = dynamic_array_element(s.value.type);
       if (s.value.kind != "dynamic-new" || element == "bool" || !managed_scalar_payload_type(element))
-        throw std::runtime_error("Kenbi arena annotations require one numeric Array literal declaration");
+        throw std::runtime_error("Koichiro arena annotations require one numeric Array literal declaration");
     }
-    if (s.kenbi_variant && (s.value.kind != "dynamic-read" || s.value.arguments.size() != 2 ||
+    if (s.koichiro_variant && (s.value.kind != "dynamic-read" || s.value.arguments.size() != 2 ||
         !managed_scalar_payload_type(dynamic_array_element(s.value.arguments.at(0).type))))
       throw std::runtime_error("@variant requires a single local declaration initialized by a scalar Array read");
-    if (s.kenbi_goto_noreturn && s.value.kind != "runtime-assert")
+    if (s.koichiro_goto_noreturn && s.value.kind != "runtime-assert")
       throw std::runtime_error("@goto_noreturn requires trap() or a standalone assert(...)");
-    if (s.kenbi_adopts && (s.value.kind != "dynamic-box-push" || s.value.arguments.size() != 2 ||
+    if (s.koichiro_adopts && (s.value.kind != "dynamic-box-push" || s.value.arguments.size() != 2 ||
         s.value.arguments.at(1).kind != "owned-new"))
       throw std::runtime_error("@adopts requires a push of a freshly constructed Box");
-    if (s.kenbi_goto_finally && (s.value.kind != "dynamic-box-insert" || s.value.arguments.size() != 3 ||
+    if (s.koichiro_goto_finally && (s.value.kind != "dynamic-box-insert" || s.value.arguments.size() != 3 ||
         s.value.arguments.at(2).kind != "owned-new"))
       throw std::runtime_error("@goto_finally requires an indexed insertion of a freshly constructed Box");
     retain_callable_defaults(s, scope, signatures);
@@ -1197,13 +1287,13 @@ bool check_statements(std::vector<Statement>& body, Scope scope,
       result.accept(s.value.type);
       returned = true;
     } else if (s.kind == "let" || s.kind == "const") {
-      if (s.kenbi_mem && s.value.kind != "owned-new")
+      if (s.koichiro_mem && s.value.kind != "owned-new")
         throw std::runtime_error("@mem requires a declaration initialized with box(...)");
-      if (s.kenbi_escapes && s.value.kind != "owned-new")
+      if (s.koichiro_escapes && s.value.kind != "owned-new")
         throw std::runtime_error("@escapes requires a single local declaration initialized with box(...)");
-      if (s.kenbi_allocator && s.value.kind != "owned-new")
+      if (s.koichiro_allocator && s.value.kind != "owned-new")
         throw std::runtime_error("@allocator requires a declaration initialized with box(...)");
-      if (s.kenbi_copy) {
+      if (s.koichiro_copy) {
         const auto type = s.value.type;
         const auto payload = owned_value_element(type);
         if (payload.empty()) throw std::runtime_error("@copy requires a Box initializer");
@@ -1214,10 +1304,10 @@ bool check_statements(std::vector<Statement>& body, Scope scope,
       }
       if (s.type.empty()) s.type = s.value.type;
       if (s.type != s.value.type) throw std::runtime_error("initializer type mismatch");
-      if (!s.kenbi_call_targets.empty()) {
+      if (!s.koichiro_call_targets.empty()) {
         if (!is_function_type(s.type) || s.value.kind != "function-ref" || !s.value.type_arguments.empty())
           throw std::runtime_error("@calls requires a callback initialized with a direct named function");
-        for (auto& target : s.kenbi_call_targets) {
+        for (auto& target : s.koichiro_call_targets) {
           check_expression(target, scope, signatures, s.type);
           if (target.kind != "function-ref" || !target.type_arguments.empty() || target.type != s.type)
             throw std::runtime_error("@calls requires named functions with the declared callback signature");
@@ -1294,6 +1384,17 @@ std::string check_constant_extent_value(Expression value, checking::Signatures& 
   check_expression(value, checking::Scope{}, signatures);
   return std::to_string(constant_bound(value, 0, 4096));
 }
+std::string check_constant_alignment_value(Expression value, checking::Signatures& signatures) {
+  check_expression(value, checking::Scope{}, signatures);
+  if (!integer_type(value.type)) throw std::runtime_error("alignas requires an integer constant");
+  const auto folded = constant_shape_value(value);
+  std::uint64_t alignment = 0;
+  const auto end = folded.text.data() + folded.text.size();
+  const auto parsed = std::from_chars(folded.text.data(), end, alignment);
+  if (parsed.ec != std::errc{} || parsed.ptr != end || (alignment != 0 && (alignment & (alignment - 1)) != 0))
+    throw std::runtime_error("alignas requires zero or a positive power of two");
+  return std::to_string(alignment);
+}
 std::string checking::check_inferred_arrow_body(std::vector<Statement>& body, Scope scope,
     Signatures& signatures, const Signature& signature, bool expression_body, const std::string& expected_result) {
   if (expression_body && expected_result == "void")
@@ -1367,7 +1468,8 @@ void check(std::vector<Function>& functions, const std::string& entry) {
   if (selected->second.result == "string") throw std::runtime_error("string entry cannot cross the executable C ABI");
   if (!array_element(selected->second.result).empty() || !dynamic_array_element(selected->second.result).empty() || !map_shape(selected->second.result).first.empty()) throw std::runtime_error("entry requires a scalar result");
   if (is_function_type(selected->second.result)) throw std::runtime_error("entry requires a scalar result");
-  if (record_type_name(selected->second.result)) throw std::runtime_error("entry requires a scalar result");
+  if (record_type_name(selected->second.result) || is_tagged_union_type(selected->second.result) || native_union_type(selected->second.result))
+    throw std::runtime_error("entry requires a scalar result");
   }
   const auto check_body = [&](Function& fn) {
     if (fn.global_constant) return;
@@ -1401,8 +1503,8 @@ void check(std::vector<Function>& functions, const std::string& entry) {
       const auto minimum = fn.parameter_minimums.find(name);
       if (minimum != fn.parameter_minimums.end())
         lowered_minimums.emplace(parameter.name, minimum->second);
-      if (fn.kenbi_moves.count(name)) lowered_moves.insert(parameter.name);
-      if (fn.kenbi_frees.count(name)) lowered_frees.insert(parameter.name);
+      if (fn.koichiro_moves.count(name)) lowered_moves.insert(parameter.name);
+      if (fn.koichiro_frees.count(name)) lowered_frees.insert(parameter.name);
       const bool mutable_owner_method = fn.class_member && !fn.class_getter && owned_class_setter_receiver(parameter.type);
       const bool readonly_receiver = name == "this" && fn.value_method && !fn.class_setter && class_type_name(parameter.type) && !mutable_owner_method;
       parameters.emplace(name, Binding{parameter.type, readonly_receiver ||
@@ -1412,12 +1514,12 @@ void check(std::vector<Function>& functions, const std::string& entry) {
     if (lowered_minimums.size() != fn.parameter_minimums.size())
       throw std::runtime_error("@invariant names an unknown parameter: " + fn.name);
     fn.parameter_minimums = std::move(lowered_minimums);
-    if (lowered_moves.size() != fn.kenbi_moves.size())
+    if (lowered_moves.size() != fn.koichiro_moves.size())
       throw std::runtime_error("@moves names an unknown parameter: " + fn.name);
-    fn.kenbi_moves = std::move(lowered_moves);
-    if (lowered_frees.size() != fn.kenbi_frees.size())
+    fn.koichiro_moves = std::move(lowered_moves);
+    if (lowered_frees.size() != fn.koichiro_frees.size())
       throw std::runtime_error("@frees names an unknown parameter: " + fn.name);
-    fn.kenbi_frees = std::move(lowered_frees);
+    fn.koichiro_frees = std::move(lowered_frees);
     if (!fn.parameter_orders.empty()) {
       std::map<std::string, ParameterOrder> lowered_orders;
       for (const auto& [lower, order] : fn.parameter_orders) {

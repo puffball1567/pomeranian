@@ -88,7 +88,7 @@ func TestCPPFrontendNativeOperatorSignatureGuards(t *testing.T) {
 		if err = os.WriteFile(unit, enumMapKeyChecked(raw), 0600); err != nil {
 			t.Fatal(err)
 		}
-		out, err := exec.Command(os.Getenv("KIR_KENBI"), "--format=json", unit, "--", "-std=c++20", "-I"+nativeOperatorDirectory).Output()
+		out, err := exec.Command(os.Getenv("KIR_KOICHIRO"), "--format=json", unit, "--", "-std=c++20", "-I"+nativeOperatorDirectory).Output()
 		var report struct {
 			Findings []struct {
 				Code string `json:"code"`

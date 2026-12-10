@@ -1,5 +1,5 @@
 #pragma once
-// @kenbi
+// @koichiro
 #include <cstdint>
 #include <memory>
 #include <utility>
@@ -46,6 +46,6 @@ using Store=::native_vault::Vault;
 using Item=::vault_alias::Legacy;
 using Token=Store::Entry::Token;
 }
-// @kenbi
+// @koichiro
 // @spatial
 // @initcheck

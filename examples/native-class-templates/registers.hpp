@@ -1,5 +1,5 @@
 #pragma once
-// @kenbi
+// @koichiro
 #include <array>
 #include <cstddef>
 #include <cstdint>
@@ -21,6 +21,6 @@ public:
   }
 };
 }
-// @kenbi
+// @koichiro
 // @spatial
 // @initcheck

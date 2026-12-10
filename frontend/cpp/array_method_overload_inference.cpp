@@ -1,4 +1,4 @@
-// @kenbi
+// @koichiro
 #include "array_method_overload_inference.hpp"
 #include "arrays.hpp"
 #include "dynamic_arrays.hpp"
@@ -120,4 +120,4 @@ void select_inferred_array_method_overload(Expression& value,
 }
 // @spatial
 // @initcheck
-// @kenbi file-wide ownership checking; no declaration follows this marker.
+// @koichiro file-wide ownership checking; no declaration follows this marker.

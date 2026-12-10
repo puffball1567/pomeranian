@@ -14,14 +14,16 @@ func FormatFlags(f *flag.FlagSet, o *sourcecompiler.Options, formats string) {
 	f.BoolVar(&o.Executable, "executable", false, "emit C++ with an executable main")
 	f.IntVar(&o.PointerBits, "pointer-bits", 0, "explicit target pointer width: 32 or 64")
 	f.StringVar(&o.DataModel, "data-model", "", "explicit C++ data model: ilp32, lp64 or llp64")
-	f.StringVar(&o.KenbiTarget, "target", "", "Clang target triple for source artifact verification")
-	f.StringVar(&o.KenbiSysroot, "sysroot", "", "Clang sysroot for source artifact verification")
+	f.StringVar(&o.KoichiroTarget, "target", "", "Clang target triple for source artifact verification")
+	f.StringVar(&o.KoichiroSysroot, "sysroot", "", "Clang sysroot for source artifact verification")
 	FreestandingFlags(f, o)
 }
 
 // FreestandingFlags selects the restricted, nonallocating core profile.
 func FreestandingFlags(f *flag.FlagSet, o *sourcecompiler.Options) {
 	f.BoolVar(&o.Freestanding, "freestanding", false, "restrict source output to the nonallocating C++ core")
+	f.StringVar(&o.MMIOMap, "mmio-map", "", "Koichiro register-map protocol JSON for a freestanding object build")
+	f.StringVar(&o.MMIOAssumption, "mmio-assumption", "", "explicitly accept the declared register-map assumption")
 	f.Uint64Var(&o.FreestandingMaxArrayElements, "freestanding-max-array-elements", 0, "maximum flattened scalar elements per fixed array; requires -freestanding")
 	f.Uint64Var(&o.FreestandingMaxRecordFields, "freestanding-max-record-fields", 0, "maximum flattened scalar fields per record; requires -freestanding")
 	f.Uint64Var(&o.FreestandingMaxCallDepth, "freestanding-max-call-depth", 0, "maximum direct source-function call depth; rejects recursion and requires -freestanding")

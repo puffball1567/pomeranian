@@ -30,7 +30,7 @@ func TestCPPFrontendArrayRangeEdit(t *testing.T) {
 		t.Fatal(err)
 	}
 	oracle := "testdata/array_range_edit_reference.cpp"
-	checkNativeOwnerKenbi(t, oracle)
+	checkNativeOwnerKoichiro(t, oracle)
 	ctx, cancel := context.WithTimeout(context.Background(), time.Minute)
 	defer cancel()
 	binary := filepath.Join(t.TempDir(), "reference")

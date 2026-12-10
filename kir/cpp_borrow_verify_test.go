@@ -10,9 +10,9 @@ import (
 )
 
 func TestCPPBorrowActualVerifier(t *testing.T) {
-	tool := os.Getenv("KIR_KENBI")
+	tool := os.Getenv("KIR_KOICHIRO")
 	if tool == "" {
-		t.Skip("explicit Kenbi executable required")
+		t.Skip("explicit Koichiro executable required")
 	}
 	dir := t.TempDir()
 	scratch := filepath.Join(dir, "scratch")
@@ -35,7 +35,7 @@ func TestCPPBorrowActualVerifier(t *testing.T) {
 	f := cppBorrowTestFunction()
 	f.ForeignCPP.Symbol = "checked_borrow_sum"
 	m := Module{Version: Version, Name: "borrow", Memory: MemoryHosted, Entry: "entry", Functions: []Function{f, {Name: "Entry", Symbol: "entry", ExportC: true, Result: TypeI64, Body: []Statement{ownedReturn(Expression{Op: "constant", Type: TypeI64, Value: "1"})}}}}
-	o := CPPVerificationOptions{Kenbi: tool, IncludeRoot: dir}
+	o := CPPVerificationOptions{Koichiro: tool, IncludeRoot: dir}
 	checked, err := VerifyCPPImports(context.Background(), m, o)
 	if err != nil {
 		t.Fatal(err)
@@ -44,7 +44,7 @@ func TestCPPBorrowActualVerifier(t *testing.T) {
 		t.Fatal(err)
 	}
 	evidence, err := CPPImportEvidence(checked)
-	if err != nil || len(evidence) != 1 || len(evidence[0].HeaderSHA256) != 64 || len(evidence[0].KenbiSHA256) != 64 {
+	if err != nil || len(evidence) != 1 || len(evidence[0].HeaderSHA256) != 64 || len(evidence[0].KoichiroSHA256) != 64 {
 		t.Fatal("missing evidence", err)
 	}
 	if evidence[0].MemoryFunctions != 2 || evidence[0].VerifiedFunctions != 2 {
@@ -66,7 +66,7 @@ func TestCPPBorrowActualVerifier(t *testing.T) {
 		t.Fatal("fresh verification rejected round trip", err)
 	}
 	for _, bad := range []string{
-		strings.Replace(string(header), "// @kenbi", "", 1),
+		strings.Replace(string(header), "// @koichiro", "", 1),
 		strings.Replace(string(header), "// @borrows(input)", "", 1),
 		strings.Replace(string(header), "checked_borrow_sum(const std::int64_t* input, std::size_t count) noexcept", "checked_borrow_sum(const std::int64_t* input, std::size_t count)", 1),
 		strings.Replace(string(header), "const std::int64_t* input, std::size_t count", "const std::int64_t* input, unsigned short count", 1),

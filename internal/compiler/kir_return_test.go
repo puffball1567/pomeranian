@@ -166,6 +166,9 @@ func runKIRSourceDifferential(t *testing.T, fixtureName, packageName, input, goH
 			if variant.sanitizer != "" {
 				args = append(args, "-fsanitize="+variant.sanitizer, "-fno-sanitize-recover=all")
 			}
+			if variant.sanitizer == "leak" {
+				args = append(args, "-fno-pie", "-no-pie")
+			}
 			args = append(args, path, "-o", binary)
 			cmd := exec.Command(variant.compiler, args...)
 			if out, err := cmd.CombinedOutput(); err != nil {

@@ -32,22 +32,13 @@ func moduleUsesSourceErrors(m Module) bool {
 // to be handled by a source catch.
 func escapingSourceErrors(body []Statement, effects map[string]bool) bool {
 	for _, s := range body {
-		if s.Op == "throw" {
-			return true
-		}
 		if s.Op == "try" {
 			if escapingSourceErrors(s.Else, effects) {
 				return true
 			}
 			continue
 		}
-		found := false
-		walkStatementExpressions([]Statement{{Value: s.Value, Condition: s.Condition, Index: s.Index, Indices: s.Indices, Path: s.Path}}, func(e Expression) {
-			if (e.Op == "call" || borrowedArrayAlgorithm(e.Op)) && effects[e.Target] {
-				found = true
-			}
-		})
-		if found {
+		if statementMayRaiseSourceError(s, func(target string) bool { return effects[target] }) {
 			return true
 		}
 		for _, nested := range statementBodies(s) {
@@ -58,6 +49,20 @@ func escapingSourceErrors(body []Statement, effects map[string]bool) bool {
 	}
 	return false
 }
+
+func statementMayRaiseSourceError(s Statement, raises func(string) bool) bool {
+	if s.Op == "throw" {
+		return true
+	}
+	found := false
+	walkStatementInputs(s, func(e Expression) {
+		if (e.Op == "call" || borrowedArrayAlgorithm(e.Op)) && raises(e.Target) {
+			found = true
+		}
+	})
+	return found
+}
+
 func validateSourceErrors(m Module) error {
 	if !moduleUsesSourceErrors(m) {
 		return nil
@@ -89,7 +94,7 @@ func validateSourceErrors(m Module) error {
 			return fmt.Errorf("escaping source errors require a private void function: %s", f.Name)
 		}
 		for _, p := range f.Parameters {
-			guardedBox := isOwnedScalar(p.Type) && p.Ownership == OwnershipConsume && slices.Contains(f.KenbiFrees, p.Name)
+			guardedBox := isOwnedScalar(p.Type) && p.Ownership == OwnershipConsume && slices.Contains(f.KoichiroFrees, p.Name)
 			if !guardedBox && (!taskScalar(p.Type) || p.Ownership != OwnershipValue) {
 				return fmt.Errorf("throwing function parameters require copied scalars or @frees Box parameters: %s", f.Name)
 			}

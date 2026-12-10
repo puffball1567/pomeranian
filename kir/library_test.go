@@ -119,7 +119,8 @@ func TestLibraryEmissionIdentity(t *testing.T) {
 				t.Fatal("Go public boundary")
 			}
 		} else {
-			if !bytes.Contains(a.Header, []byte("std::int64_t answer() noexcept;")) || bytes.Contains(a.Header, []byte("kir_library_callable_")) || bytes.Contains(a.Source, []byte("extern \"C\"")) {
+			librarySource := bytes.ReplaceAll(a.Source, []byte(`extern "C" void __builtin_trap();`), nil)
+			if !bytes.Contains(a.Header, []byte("std::int64_t answer() noexcept;")) || bytes.Contains(a.Header, []byte("kir_library_callable_")) || bytes.Contains(librarySource, []byte(`extern "C"`)) {
 				t.Fatal("C++ public boundary")
 			}
 		}

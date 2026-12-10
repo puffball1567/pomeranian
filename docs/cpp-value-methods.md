@@ -207,7 +207,7 @@ The executable test compares 203 inputs, including both signed 64-bit
 extremes, against a separately handwritten Go implementation at Clang O0 and
 O2 with UBSan. Compiler and generated-program memory checks run under
 ASan/UBSan, standalone LSan and Valgrind; see
-[recorded verification](kenbi-compiler-verification.md).
+[recorded verification](koichiro-compiler-verification.md).
 
 ## Nominal source value classes
 

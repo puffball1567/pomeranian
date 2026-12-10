@@ -49,7 +49,7 @@ func collectCPPSurface(root string) (cppSurfaceReport, error) {
 		parents[row.ID] = row
 	}
 	report := cppSurfaceReport{Version: cppSurfaceCatalogVersion,
-		PreviousCatalog: cppSurfaceVersion3Baseline(),
+		PreviousCatalog: cppSurfaceVersion9Baseline(),
 		SourcePlan:      sourcePlanSummary(sourceRows),
 		Metric:          "selected C++/Pomeranian surface correspondence, not language completeness or effort",
 		Excluded:        []string{"JavaScript dynamic coercion/prototypes/eval", "ECMAScript/TypeScript specification compatibility", "Node.js/npm package or event-loop compatibility"},
@@ -94,10 +94,23 @@ func collectCPPSurface(root string) (cppSurfaceReport, error) {
 			row.Evidence = append(row.Evidence, cppNativeNestedClassesEvidence()...)
 			row.Evidence = append(row.Evidence, cppNativeOperatorsEvidence()...)
 			row.Evidence = append(row.Evidence, cppNativeFreeOperatorsEvidence()...)
+			row.CurrentScope += " Project-registered headers also resolve requested scalar free functions automatically during a normal build."
+			row.CurrentScope += " Public enclosing namespace spellings resolve free functions and typedefs under inline C++ namespaces, with direct and inline overloads considered together."
+			row.CurrentScope += " Live Clang discovery verifies computed noexcept for supported instance, free and static calls, including scalar conversion operators, native owners and reference copies. The generated adapters check that making the pointer nonthrowing preserves the selected declaration."
+			row.Implementation = append(row.Implementation, "internal/cppbindings/automatic.go", "internal/cppbindings/discovery_inline_namespaces.go", "internal/cppbindings/discovery_noexcept.go", "internal/sourcecompiler/automatic_imports.go", "frontend/cpp/source_imports.cpp")
+			row.Implementation = append(row.Implementation, "internal/cppbindings/discovery_scalar_conversions.go", "kir/native_noexcept.go")
+			row.Evidence = append([]backendEvidence{
+				{"internal/cppfrontendtest/automatic_noexcept_imports_test.go", "TestCPPFrontendAutomaticComputedNoexceptImports"},
+				{"internal/cppfrontendtest/computed_method_noexcept_test.go", "TestCPPFrontendComputedMethodNoexceptDiscovery"},
+				{"internal/cppfrontendtest/computed_value_noexcept_test.go", "TestCPPFrontendComputedValueNoexceptDiscovery"},
+				{"internal/cppfrontendtest/computed_conversion_noexcept_test.go", "TestCPPFrontendComputedConversionNoexceptDiscovery"},
+				{"internal/cppfrontendtest/automatic_inline_imports_test.go", "TestCPPFrontendAutomaticInlineImports"},
+			}, row.Evidence...)
+			row.Evidence = append(row.Evidence, backendEvidence{"internal/cppfrontendtest/automatic_imports_test.go", "TestCPPFrontendAutomaticScalarImports"})
 			row.Implementation = append(row.Implementation, "kir/native_free_operators.go")
 			row.Implementation = append(row.Implementation, "internal/cppbindings/discovery_operators.go", "kir/native_operator_names.go")
 			row.Implementation = append(row.Implementation, "internal/cppbindings/discovery_owner_results.go", "internal/cppbindings/discovery_object_arguments.go", "internal/cppbindings/discovery_aliases.go", "internal/cppbindings/discovery_member_lookup.go")
-			row.Remaining = "General headers, class layouts/inheritance/templates, pointers, computed exception specifications, mixed-linkage headers and reusable verified ownership/effect metadata."
+			row.Remaining = "General headers, class layouts/inheritance/templates, pointers, computed exception specifications on constructors, mixed-linkage headers and reusable verified ownership/effect metadata."
 		}
 		if row.ID == "operator-overloads" {
 			row.Status = syntaxPartial
@@ -118,6 +131,141 @@ func collectCPPSurface(root string) (cppSurfaceReport, error) {
 		}
 		if row.ID == "modules" {
 			row.Remaining = "General resource/reference/source-class aliases, generic alias contracts, runtime namespace objects/computed access/shadowing, arbitrary default expressions/classes, public native templates/overload interfaces and package/initialization models; source type publication is not native public type ABI."
+		}
+		if row.ID == "atomics" {
+			row.Status = syntaxPartial
+			row.CurrentScope = "C++20 atomic_ref on mutable fixed-width integer and boolean bindings with default and explicit memory orders, expected-value write-back and target traits. The hosted Atomic<T> handle shares an atomic scalar across tasks and exposes checked wait and notification. The Linux x86_64 freestanding profile requires always-lock-free local storage and audits atomic ELF objects before publication."
+			row.Implementation = []string{"frontend/cpp/atomic_operations.cpp", "frontend/cpp/shared_atomics.cpp", "kir/atomic_operations.go", "kir/shared_atomics.go", "kir/atomic_freestanding.go", "internal/sourcecompiler/freestanding.go", "internal/nativebuild/build.go"}
+			row.Evidence = []backendEvidence{
+				{"internal/cppfrontendtest/freestanding_atomics_test.go", "TestCPPFrontendFreestandingAtomics"},
+				{"internal/cppfrontendtest/atomic_ref_parity_test.go", "TestCPPFrontendAtomicRefParity"},
+				{"internal/cppfrontendtest/atomic_ref_parity_test.go", "TestCPPFrontendAtomicRefRejections"},
+				{"internal/cppfrontendtest/shared_atomics_test.go", "TestCPPFrontendSharedAtomics"},
+				{"internal/cppfrontendtest/shared_atomics_test.go", "TestCPPFrontendSharedAtomicRejections"},
+				{"internal/cppfrontendtest/atomic_integer_widths_test.go", "TestCPPFrontendAtomicIntegerWidthsAndTraits"},
+				{"internal/cppfrontendtest/atomic_integer_widths_test.go", "TestCPPFrontendAtomicIntegerWidthsAndTraitRejections"},
+				{"internal/cppfrontendtest/atomic_compare_exchange_test.go", "TestCPPFrontendAtomicCompareExchangeAndFences"},
+				{"internal/cppfrontendtest/atomic_compare_exchange_test.go", "TestCPPFrontendAtomicCompareExchangeAndFenceRejections"},
+				{"internal/cppfrontendtest/atomic_operations_test.go", "TestCPPFrontendAtomicOperations"},
+				{"internal/cppfrontendtest/atomic_operations_test.go", "TestCPPFrontendAtomicRejections"},
+			}
+		}
+		if row.ID == "layout" {
+			row.CurrentScope += " Native scalar unions also expose named member offsets through C++ offsetof, and bitCast can read a valid one-byte boolean representation."
+			row.Evidence = append(row.Evidence, backendEvidence{"internal/cppfrontendtest/native_union_members_test.go", "TestCPPFrontendNativeUnionMembers"})
+			row.CurrentScope += " Native structs expose target size, alignment and member offsets in declaration order. Constant indices in offset paths can select native array rows, elements and fields of aggregate elements, including in static assertions."
+			row.CurrentScope += " Standalone fixed arrays and fixed array fields in value records also support constant-index offset paths. The target verifies contiguous storage without container padding before calculating strides."
+			row.CurrentScope += " Native struct, union and field alignas accept numeric constant expressions or direct alignOf queries for scalars, native aggregates and supported fixed arrays. The target checks alignment, including imported type providers and layout dependencies between structs and unions."
+			row.CurrentScope += " Repeated alignas clauses combine numeric and type requests, select the strongest nonzero alignment and validate each clause."
+			row.CurrentScope += " Native bitCast reinterprets padding-free integer structs, fixed-width integers and fixed integer arrays of equal native size. This includes multidimensional arrays, arrays of native structs and casts between different shapes. The target compiler checks size and representation in hosted and Linux x86_64 freestanding builds."
+			row.Remaining = "Foreign and packed layouts, other aggregate representations, pointer bit casts and broader cross-target evidence."
+			row.CurrentScope += " The Linux x86_64 freestanding profile admits these layout queries for native integer and boolean aggregates within the configured array and record limits."
+			row.Implementation = append(row.Implementation, "internal/sourcecompiler/freestanding_native_structs.go", "frontend/cpp/constant_extents.cpp", "kir/native_struct_alignment.go", "frontend/cpp/aggregate_bit_cast.cpp", "kir/aggregate_bit_cast.go", "kir/freestanding_aggregate_memory.go", "kir/layout_offset.go")
+			row.Evidence = append([]backendEvidence{
+				{"internal/cppfrontendtest/fixed_array_offsets_test.go", "TestCPPFrontendFixedArrayOffsets"},
+				{"internal/cppfrontendtest/fixed_array_offsets_test.go", "TestCPPFrontendFixedArrayOffsetRejections"},
+				{"internal/cppfrontendtest/native_struct_multiple_alignments_test.go", "TestCPPFrontendNativeStructMultipleAlignments"},
+				{"internal/cppfrontendtest/native_struct_multiple_alignments_test.go", "TestCPPFrontendNativeStructMultipleAlignmentRejections"},
+				{"internal/cppfrontendtest/native_struct_type_alignment_test.go", "TestCPPFrontendNativeStructTypeAlignment"},
+				{"internal/cppfrontendtest/native_struct_type_alignment_test.go", "TestCPPFrontendNativeStructTypeAlignmentRejections"},
+				{"internal/cppfrontendtest/aggregate_bit_cast_test.go", "TestCPPFrontendAggregateBitCast"},
+				{"internal/cppfrontendtest/aggregate_bit_cast_test.go", "TestCPPFrontendAggregateBitCastRejections"},
+				{"internal/cppfrontendtest/native_struct_bit_cast_test.go", "TestCPPFrontendNativeStructBitCast"},
+				{"internal/cppfrontendtest/native_struct_bit_cast_test.go", "TestCPPFrontendNativeStructBitCastRejections"},
+				{"internal/cppfrontendtest/native_struct_alignment_test.go", "TestCPPFrontendNativeStructAlignment"},
+				{"internal/cppfrontendtest/freestanding_native_layout_test.go", "TestCPPFrontendFreestandingNativeLayout"},
+				{"internal/cppfrontendtest/native_indexed_offsets_test.go", "TestCPPFrontendNativeIndexedOffsets"},
+				{"internal/cppfrontendtest/native_indexed_offsets_test.go", "TestCPPFrontendNativeIndexedOffsetRejections"},
+			}, row.Evidence...)
+			row.Evidence = append(row.Evidence,
+				backendEvidence{"internal/cppfrontendtest/native_struct_layout_test.go", "TestCPPFrontendNativeStructLayout"},
+				backendEvidence{"internal/cppfrontendtest/native_struct_members_test.go", "TestCPPFrontendNativeStructMembers"},
+				backendEvidence{"internal/cppfrontendtest/native_struct_arrays_test.go", "TestCPPFrontendNativeStructArrays"})
+		}
+		if row.ID == "records" {
+			row.CurrentScope += " A named struct declaration produces a native C++ aggregate with ordered scalar and nested native struct members, contextual aggregate initialization, copy and named member access. Fixed arrays of scalars or native structs use C++ array storage, nested partial aggregate initialization and an independent check per subscript. Struct elements support field access and replacement. Direct source calls pass and return these structs by value, including a type exported to other source modules."
+			row.CurrentScope += " The Linux x86_64 freestanding profile supports bounded native struct values with fixed-width integer and boolean members. The public build audits the ELF object before publishing it."
+			row.CurrentScope += " Numeric fields and fully indexed array elements support compound assignment and statement increment/decrement with checked indices and single evaluation."
+			row.CurrentScope += " Native array members and partially indexed rows expose the current extent through length, including in the freestanding profile."
+			row.CurrentScope += " Hosted standalone fixed arrays of native structs are std::array values with checked indexed writes, length and direct by-value parameters and results. Source modules can share the fixed array alias."
+			row.CurrentScope += " Freestanding standalone arrays of plain integer and boolean structs use the same value shape, bounded by array slots and expanded field units. Their checked indexes require no exception runtime on the audited target."
+			row.CurrentScope += " Native structs preserve explicit type and member alignment across source-module type imports, local copies and internal signatures."
+			row.Remaining = "Foreign and packed layouts, union or owning members, and reference and external ABI signatures for native structs."
+			row.Implementation = append(row.Implementation, "frontend/cpp/native_structs.cpp", "frontend/cpp/source_type_exports.cpp", "kir/native_structs.go", "kir/native_struct_flow.go", "kir/native_aggregates_emit.go", "kir/native_struct_arrays.go")
+			row.Implementation = append(row.Implementation, "internal/sourcecompiler/freestanding_native_structs.go", "kir/freestanding_aggregate_memory.go", "internal/nativebuild/build.go")
+			row.Implementation = append(row.Implementation, "kir/freestanding_array_access.go", "kir/native_struct_alignment.go")
+			row.Evidence = append([]backendEvidence{
+				{"internal/cppfrontendtest/freestanding_native_struct_array_test.go", "TestCPPFrontendFreestandingNativeStructArrays"},
+				{"internal/cppfrontendtest/native_struct_array_values_test.go", "TestCPPFrontendNativeStructArrayValues"},
+				{"internal/cppfrontendtest/native_struct_array_values_test.go", "TestCPPFrontendNativeStructArrayValueRejections"},
+				{"internal/cppfrontendtest/native_struct_array_length_test.go", "TestCPPFrontendNativeStructArrayLength"},
+				{"internal/cppfrontendtest/native_struct_array_length_test.go", "TestCPPFrontendNativeStructArrayLengthRejections"},
+				{"internal/cppfrontendtest/native_struct_updates_test.go", "TestCPPFrontendNativeStructUpdates"},
+				{"internal/cppfrontendtest/native_struct_updates_test.go", "TestCPPFrontendNativeStructUpdateRejections"},
+				{"internal/cppfrontendtest/freestanding_native_struct_test.go", "TestCPPFrontendFreestandingNativeStructValues"},
+				{"internal/cppfrontendtest/native_struct_elements_test.go", "TestCPPFrontendNativeStructElements"},
+				{"internal/cppfrontendtest/native_struct_elements_test.go", "TestCPPFrontendNativeStructElementRejections"},
+				{"internal/cppfrontendtest/native_struct_matrices_test.go", "TestCPPFrontendNativeStructMatrices"},
+				{"internal/cppfrontendtest/native_struct_matrices_test.go", "TestCPPFrontendNativeStructMatrixRejections"},
+				{"internal/cppfrontendtest/native_struct_arrays_test.go", "TestCPPFrontendNativeStructArrays"},
+				{"internal/cppfrontendtest/native_struct_arrays_test.go", "TestCPPFrontendNativeStructArrayRejections"},
+				{"internal/cppfrontendtest/native_struct_members_test.go", "TestCPPFrontendNativeStructMembers"},
+				{"internal/cppfrontendtest/native_struct_members_test.go", "TestCPPFrontendNativeStructMemberRejections"},
+				{"internal/cppfrontendtest/native_struct_signatures_test.go", "TestCPPFrontendNativeStructSignatures"},
+				{"internal/cppfrontendtest/native_struct_signatures_test.go", "TestCPPFrontendNativeStructSignatureRejections"},
+				{"internal/cppfrontendtest/native_struct_layout_test.go", "TestCPPFrontendNativeStructLayout"},
+				{"internal/cppfrontendtest/native_struct_layout_test.go", "TestCPPFrontendNativeStructRejections"},
+			}, row.Evidence...)
+		}
+		if row.ID == "mmio" {
+			row.Status = syntaxPartial
+			row.CurrentScope = "Fixed-address volatile reads and writes with explicit unsigned widths on the Linux x86_64 freestanding object profile. Configured Koichiro verifies each generated C access against the explicitly accepted register map before compilation. The combined ELF object is audited before publication."
+			row.Implementation = []string{"frontend/cpp/mmio.cpp", "kir/mmio.go", "internal/sourcecompiler/mmio.go", "internal/mmiogate/verify.go", "internal/nativebuild/mmio.go"}
+			row.Evidence = []backendEvidence{
+				{"internal/cppfrontendtest/mmio_test.go", "TestCPPFrontendFreestandingMMIO"},
+				{"internal/cppfrontendtest/mmio_test.go", "TestCPPFrontendMMIORejections"},
+			}
+		}
+		if row.ID == "tagged-unions" {
+			row.Status = syntaxPartial
+			row.CurrentScope = "Two concrete fixed-width integer or boolean alternatives use a native C++ union and a discriminator. Value construction and copying preserve the active member. Guarded reads return a scalar result with a presence flag and require Koichiro tagged-union verification."
+			row.Implementation = []string{"frontend/cpp/tagged_unions.cpp", "kir/tagged_unions.go", "internal/koichirogate/variant.go"}
+			row.Evidence = []backendEvidence{
+				{"internal/cppfrontendtest/tagged_unions_test.go", "TestCPPFrontendFreestandingTaggedUnions"},
+				{"internal/cppfrontendtest/tagged_unions_test.go", "TestCPPFrontendTaggedUnionRejections"},
+			}
+		}
+		if row.ID == "unions" {
+			row.Status = syntaxPartial
+			row.CurrentScope = "Named fixed-width integer and boolean members of local native C++ unions in declared order, plus float32 and float64 in the hosted IEEE profile. Omitted initializers, empty braces, named initialization, member reads and member assignment lower directly to C++ without a discriminator. KIR checks active-member facts before Koichiro and native compilation."
+			row.CurrentScope += " Union and member alignas clauses accept numeric and type providers. Source type imports preserve the layout."
+			row.CurrentScope += " Same-type local copy initialization and assignment transfer a proven active member with scalar lowering."
+			row.CurrentScope += " Loop, switch and exception regions preserve incoming active members when the region cannot change them."
+			row.CurrentScope += " Active members can change at if and switch branches and be proven at the continuation. Switch analysis includes explicit breaks, case fallthrough, direct entry and the no-match path."
+			row.CurrentScope += " Hosted source throws and throwing calls transfer their active-member facts to catch handlers. Normal and handled continuations are joined, including nested rethrows."
+			row.CurrentScope += " Loop-header facts converge across initial entry, normal backedges and continues. Condition-false and explicit break exits join independently."
+			row.CurrentScope += " Direct numeric member compound assignments and statement increments and decrements reuse scalar operators and require a proven active member. Boolean logical updates short-circuit."
+			row.Remaining = "Foreign C++ union imports, public union ABI, nontrivial members, predicate-dependent active-member proofs and user-defined destruction."
+			row.Implementation = []string{"frontend/cpp/native_unions.cpp", "kir/native_unions.go", "kir/native_union_flow.go", "kir/native_union_switch.go", "kir/native_union_exceptions.go", "kir/native_union_loops.go", "kir/native_union_copy.go", "kir/native_aggregates_emit.go"}
+			row.Evidence = []backendEvidence{
+				{"internal/cppfrontendtest/native_union_updates_test.go", "TestCPPFrontendNativeUnionUpdates"},
+				{"internal/cppfrontendtest/native_union_updates_test.go", "TestCPPFrontendNativeUnionUpdateRejections"},
+				{"internal/cppfrontendtest/native_union_loops_test.go", "TestCPPFrontendNativeUnionLoopJoins"},
+				{"internal/cppfrontendtest/native_union_loops_test.go", "TestCPPFrontendNativeUnionLoopJoinRejections"},
+				{"internal/cppfrontendtest/native_union_exceptions_test.go", "TestCPPFrontendNativeUnionExceptionJoins"},
+				{"internal/cppfrontendtest/native_union_exceptions_test.go", "TestCPPFrontendNativeUnionExceptionJoinRejections"},
+				{"internal/cppfrontendtest/native_union_switch_test.go", "TestCPPFrontendNativeUnionSwitchJoins"},
+				{"internal/cppfrontendtest/native_union_switch_test.go", "TestCPPFrontendNativeUnionSwitchJoinRejections"},
+				{"internal/cppfrontendtest/native_union_region_test.go", "TestCPPFrontendNativeUnionRegions"},
+				{"internal/cppfrontendtest/native_union_region_test.go", "TestCPPFrontendNativeUnionRegionRejections"},
+				{"internal/cppfrontendtest/native_union_floating_test.go", "TestCPPFrontendNativeUnionFloating"},
+				{"internal/cppfrontendtest/native_union_floating_test.go", "TestCPPFrontendNativeUnionFloatingProfile"},
+				{"internal/cppfrontendtest/native_union_copy_test.go", "TestCPPFrontendNativeUnionCopy"},
+				{"internal/cppfrontendtest/native_union_copy_test.go", "TestCPPFrontendNativeUnionCopyRejections"},
+				{"internal/cppfrontendtest/native_union_alignment_test.go", "TestCPPFrontendNativeUnionAlignment"},
+				{"internal/cppfrontendtest/native_union_alignment_test.go", "TestCPPFrontendNativeUnionAlignmentRejections"},
+				{"internal/cppfrontendtest/native_union_members_test.go", "TestCPPFrontendNativeUnionMembers"},
+			}
 		}
 		report.Rows = append(report.Rows, row)
 	}
@@ -226,10 +374,10 @@ func formatCPPSurface(format string, report cppSurfaceReport) ([]byte, error) {
 		fmt.Fprintf(&out, "| Selected C++ correspondence: %s, version %d | %d / %d | %d | %d | %d |\n", s.Layer, report.Version, s.Supported+s.Partial, total, s.Supported, s.Partial, s.Unsupported)
 	}
 	out.WriteString("\nThese are separate work lists, not a historical before/after comparison. The detailed low-level inventory has pending families even after every original source-plan goal has a usable subset. A managed Ref does not implement general C++ reference categories, and an imported class wrapper does not implement source inheritance.\n\n")
-	out.WriteString("`supported` closes only the explicit row acceptance goal; `partial` has an executable source-to-C++ subset; `unsupported` has no accepted independent-source slice for that row. References are checked for existing implementation files and Go test declarations; collecting this report does not execute those tests or assert a new pass. See [executed verification](kenbi-compiler-verification.md).\n\n")
+	out.WriteString("`supported` closes only the explicit row acceptance goal; `partial` has an executable source-to-C++ subset; `unsupported` has no accepted independent-source slice for that row. References are checked for existing implementation files and Go test declarations; collecting this report does not execute those tests or assert a new pass. See [executed verification](koichiro-compiler-verification.md).\n\n")
 	out.WriteString("Rows have unequal scope and effort. Do not average or sum them into overall completion, C++ syntax coverage or API-size-weighted progress. The old mixed 48-goal report remains separate. Break a large partial row into versioned, testable acceptance milestones before reporting a percentage within it; do not assign an invented fractional score to `partial`. Four completed float-classification rows are four bounded binary32/binary64 APIs, not all of `<cmath>`.\n\n")
 	if previous := report.PreviousCatalog; previous != nil {
-		fmt.Fprintf(&out, "Previous correspondence catalog: version %d, %d rows, goal fingerprint `%s`. Version 4 specifies the namespace-declaration spelling and adds its first usable scope; row IDs, acceptance goals and layer totals are retained.\n\n", previous.Version, previous.Total, previous.Fingerprint)
+		fmt.Fprintf(&out, "Previous correspondence catalog: version %d, %d rows, goal fingerprint `%s`. Version 10 records the Koichiro name and opt-in spelling with the same row IDs and acceptance criteria.\n\n", previous.Version, previous.Total, previous.Fingerprint)
 		for _, before := range previous.Summary {
 			for _, after := range report.Summary {
 				if before.Layer != after.Layer {
@@ -259,7 +407,7 @@ func formatCPPSurface(format string, report cppSurfaceReport) ([]byte, error) {
 			fmt.Fprintf(&out, "| `%s`: %s | `%s` | %s | %s | %s |\n", row.ID, surfaceCell(row.CPP), surfaceCell(row.Source), row.Status, surfaceCell(remaining), evidence)
 		}
 	}
-	out.WriteString("\nDetailed current scopes remain in [source progress](cpp-source-progress.md), referenced by `existingPlanGoal` in JSON. Automatic management follows [the memory policy](memory-management.md); low-level operations are not permission to bypass Kenbi checks.\n")
+	out.WriteString("\nDetailed current scopes remain in [source progress](cpp-source-progress.md), referenced by `existingPlanGoal` in JSON. Automatic management follows [the memory policy](memory-management.md); low-level operations are not permission to bypass Koichiro checks.\n")
 	return []byte(out.String()), nil
 }
 

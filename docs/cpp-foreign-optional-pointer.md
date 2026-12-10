@@ -15,8 +15,8 @@ copies may safely refer to those wrapper-local snapshots under both contracts.
 | `value-const-pointer-copy` | `const T*` | Integer `T` |
 | `optional-value-pointer-copy` | `T*` | `{present: boolean; value: T}` |
 | `optional-value-const-pointer-copy` | `const T*` | `{present: boolean; value: T}` |
-| `optional-array-pointer-copy` | `T*` | `{present: boolean; value: [N]T}` |
-| `optional-array-const-pointer-copy` | `const T*` | `{present: boolean; value: [N]T}` |
+| `optional-array-pointer-copy` | `T*` | `{present: boolean; value: T[N]}` |
+| `optional-array-const-pointer-copy` | `const T*` | `{present: boolean; value: T[N]}` |
 
 `T` is a signed/unsigned 8/16/32/64-bit integer. Optional arrays allow 0 through
 4095 elements: the presence flag shares the existing 4096-unit source aggregate
@@ -90,7 +90,7 @@ For each nonnull result, the native contract must guarantee readable initialized
 storage for the declared scalar/extent, proper alignment and validity through
 the entire copy, without concurrent mutation. Null handling does not prove a
 nonnull pointer's provenance, lifetime or length. These remain reviewed native
-obligations, not automatically Kenbi-verified library bodies.
+obligations, not automatically Koichiro-verified library bodies.
 
 Do not use these contracts for allocations requiring caller release. There is
 no generated deallocator and no ownership-transfer inference. Strings, records,
@@ -100,4 +100,4 @@ remain outside these modes.
 Scalars require one copy; arrays require work proportional to their fixed
 extent, including payload initialization. No mandatory heap allocation or user
 release is introduced, but these are not zero-copy or measured performance
-claims. See [verification results](kenbi-compiler-verification.md).
+claims. See [verification results](koichiro-compiler-verification.md).

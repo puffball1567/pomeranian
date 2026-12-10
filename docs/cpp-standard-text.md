@@ -132,9 +132,9 @@ all ASCII whitespace, NUL, invalid UTF-8, Unicode payloads, empty and overlappin
 separators, long strings and minimum/maximum `int64` limits. Additional tests
 cover aliases, private-helper isolation, diamond imports, function references,
 defaults, independent array copies, `std/numeric` composition and separate
-scalar C++/C library clients. Frontend and generated C++ pass Kenbi before
+scalar C++/C library clients. Frontend and generated C++ pass Koichiro before
 compilation; applicable sanitizer/Valgrind results and exclusions are recorded
-in [compiler verification](kenbi-compiler-verification.md).
+in [compiler verification](koichiro-compiler-verification.md).
 
 Additional tests compare nine complete join/case results and eight complete
 append/fallback strings plus a call trace across 387 executed rows. They include

@@ -1,4 +1,4 @@
-// @kenbi
+// @koichiro
 #include "constant_tuples.hpp"
 #include "constant_aggregates.hpp"
 #include "tuple_transform_bounds.hpp"
@@ -43,6 +43,6 @@ Expression fold_tuple_constant(const Expression& value) {
   return build_positional_constant(value.type, value.kind != "tuple-to-array", items);
 }
 }
-// @kenbi file-wide ownership checking; no declaration follows this marker.
+// @koichiro file-wide ownership checking; no declaration follows this marker.
 // @spatial
 // @initcheck

@@ -17,7 +17,7 @@ func TestCPPFrontendConsoleBytesPartialIO(t *testing.T) {
 	defer cancel()
 	cpp, err := sourcecompiler.GenerateChecked(ctx, sourcecompiler.Options{
 		Frontend: buildFrontend(t), SourceFile: fixture + ".kirsrc", Emit: "cpp",
-		Library: "console_probe", Kenbi: os.Getenv("KIR_KENBI"),
+		Library: "console_probe", Koichiro: os.Getenv("KIR_KOICHIRO"),
 	}, nil)
 	if err != nil {
 		t.Fatal(err)
@@ -28,7 +28,7 @@ func TestCPPFrontendConsoleBytesPartialIO(t *testing.T) {
 		t.Fatal(err)
 	}
 	adapter := fixture + ".cpp"
-	checkNativeOwnerKenbi(t, adapter)
+	checkNativeOwnerKoichiro(t, adapter)
 	command := exec.CommandContext(ctx, "clang++", "-std=c++20", "-Wall", "-Wextra", "-Werror", "-O2",
 		"-fsanitize=address,undefined", "-fno-sanitize-recover=all", "-fno-pie", "-no-pie",
 		adapter, generated, "-o", binary)

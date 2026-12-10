@@ -15,18 +15,18 @@ func TestCPPFrontendGateFailures(t *testing.T) {
 	if err != nil {
 		t.Fatal(err)
 	}
-	const control = `{"version":1,"tool":"kenbi","findings":[{"code":"DOUBLE_FREE","severity":"error"},{"code":"UNVALIDATED_INDEX","severity":"error"},{"code":"USE_OF_UNINITIALIZED","severity":"error"}]}`
+	const control = `{"version":1,"tool":"koichiro","findings":[{"code":"DOUBLE_FREE","severity":"error"},{"code":"UNVALIDATED_INDEX","severity":"error"},{"code":"USE_OF_UNINITIALIZED","severity":"error"}]}`
 	for _, tc := range []struct{ name, script string }{
 		{"missing", ""},
 		{"invalid json", "echo broken; exit 1"},
-		{"control not detected", `echo '{"version":1,"tool":"kenbi","findings":[]}'; exit 0`},
-		{"bounds control not detected", `echo '{"version":1,"tool":"kenbi","findings":[{"code":"DOUBLE_FREE","severity":"error"},{"code":"USE_OF_UNINITIALIZED","severity":"error"}]}'; exit 1`},
-		{"initialisation control not detected", `echo '{"version":1,"tool":"kenbi","findings":[{"code":"DOUBLE_FREE","severity":"error"},{"code":"UNVALIDATED_INDEX","severity":"error"}]}'; exit 1`},
-		{"implementation error", "echo '{\"version\":1,\"tool\":\"kenbi\",\"findings\":[{\"code\":\"TEST_ERROR\",\"severity\":\"error\"}]}'; exit 1"},
+		{"control not detected", `echo '{"version":1,"tool":"koichiro","findings":[]}'; exit 0`},
+		{"bounds control not detected", `echo '{"version":1,"tool":"koichiro","findings":[{"code":"DOUBLE_FREE","severity":"error"},{"code":"USE_OF_UNINITIALIZED","severity":"error"}]}'; exit 1`},
+		{"initialisation control not detected", `echo '{"version":1,"tool":"koichiro","findings":[{"code":"DOUBLE_FREE","severity":"error"},{"code":"UNVALIDATED_INDEX","severity":"error"}]}'; exit 1`},
+		{"implementation error", "echo '{\"version\":1,\"tool\":\"koichiro\",\"findings\":[{\"code\":\"TEST_ERROR\",\"severity\":\"error\"}]}'; exit 1"},
 		{"malformed clean report", "echo '{}'; exit 0"},
-		{"unsafe override", `echo '{"version":1,"tool":"kenbi","findings":[],"coverage":{"unsafeVouches":[{}]}}'; exit 0`},
-		{"nonzero clean report", `echo '{"version":1,"tool":"kenbi","findings":[]}'; exit 2`},
-		{"partial ownership scope", `echo '{"version":1,"tool":"kenbi","findings":[],"scope":[{"file":"../../frontend/cpp/array_find.cpp","functions":2,"axes":{"ownership":{"mode":"functions","checked":1,"unchecked":["second"]}}}]}'; exit 0`},
+		{"unsafe override", `echo '{"version":1,"tool":"koichiro","findings":[],"coverage":{"unsafeVouches":[{}]}}'; exit 0`},
+		{"nonzero clean report", `echo '{"version":1,"tool":"koichiro","findings":[]}'; exit 2`},
+		{"partial ownership scope", `echo '{"version":1,"tool":"koichiro","findings":[],"scope":[{"file":"../../frontend/cpp/array_find.cpp","functions":2,"axes":{"ownership":{"mode":"functions","checked":1,"unchecked":["second"]}}}]}'; exit 0`},
 	} {
 		t.Run(tc.name, func(t *testing.T) {
 			dir := t.TempDir()
@@ -44,8 +44,8 @@ func TestCPPFrontendGateFailures(t *testing.T) {
 			}
 			ctx, cancel := context.WithTimeout(context.Background(), 10*time.Second)
 			defer cancel()
-			cmd := exec.CommandContext(ctx, self, "-test.run=^TestCPPFrontendKenbi$", "-test.v")
-			cmd.Env = append(os.Environ(), "KIR_KENBI="+checker, "TMPDIR="+dir)
+			cmd := exec.CommandContext(ctx, self, "-test.run=^TestCPPFrontendKoichiro$", "-test.v")
+			cmd.Env = append(os.Environ(), "KIR_KOICHIRO="+checker, "TMPDIR="+dir)
 			out, err := cmd.CombinedOutput()
 			if err == nil || !strings.Contains(string(out), "C++ pre-compilation gate:") || strings.Contains(string(out), "=== RUN") {
 				t.Fatalf("test execution was not blocked: %v\n%s", err, out)

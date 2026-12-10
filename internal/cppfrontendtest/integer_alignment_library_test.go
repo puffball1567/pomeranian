@@ -25,19 +25,19 @@ func testIntegerAlignmentLibrary(t *testing.T) {
 	if err != nil {
 		t.Fatal(err)
 	}
-	client := `// @kenbi
+	client := `// @koichiro
 #include "library.hpp"
 #include "cabi.h"
 #include <iostream>
 static void WriteText(const std::string& value){constexpr char hex[]="0123456789abcdef";std::cout<<'h';for(unsigned char c:value)std::cout<<hex[c>>4]<<hex[c&15];}
 int main(){std::uint64_t n,a;while(std::cin>>n>>a){WriteText(integer_alignment::Run(n,a));std::cout<<' '<<alignedSize(n,a)<<'\n';}}`
 	dir := t.TempDir()
-	for name, data := range map[string][]byte{"library.hpp": artifact.Header, "library.cpp": append([]byte("// @kenbi\n"), artifact.Source...), "cabi.h": cabi, "client.cpp": []byte(client)} {
+	for name, data := range map[string][]byte{"library.hpp": artifact.Header, "library.cpp": append([]byte("// @koichiro\n"), artifact.Source...), "cabi.h": cabi, "client.cpp": []byte(client)} {
 		if err := os.WriteFile(filepath.Join(dir, name), data, 0600); err != nil {
 			t.Fatal(err)
 		}
 	}
-	checkNativeOwnerKenbiFlags(t, []string{"-I" + dir}, filepath.Join(dir, "library.cpp"), filepath.Join(dir, "client.cpp"))
+	checkNativeOwnerKoichiroFlags(t, []string{"-I" + dir}, filepath.Join(dir, "library.cpp"), filepath.Join(dir, "client.cpp"))
 	var input, want strings.Builder
 	for _, row := range integerAlignmentLibraryInputs() {
 		values := integerAlignmentExpected(row[0], row[1], 64)

@@ -8,7 +8,7 @@ import (
 
 func validFreshBoxInsertion(s Statement, operation string, arity int) bool {
 	if (s.Op != "declare" && s.Op != "discard") || s.Value == nil ||
-		s.KenbiCopy || s.KenbiMem || s.KenbiAllocator || s.KenbiMove || len(s.KenbiCalls) != 0 {
+		s.KoichiroCopy || s.KoichiroMem || s.KoichiroAllocator || s.KoichiroMove || len(s.KoichiroCalls) != 0 {
 		return false
 	}
 	e := s.Value
@@ -16,7 +16,7 @@ func validFreshBoxInsertion(s Statement, operation string, arity int) bool {
 		e.Arguments[arity-1].Op == "owned-new" && len(e.Arguments[arity-1].Arguments) == 1
 }
 
-func (m Module) kenbiBoxInsertionTypes(marked func(Statement) bool, operation string, arity int) []Type {
+func (m Module) koichiroBoxInsertionTypes(marked func(Statement) bool, operation string, arity int) []Type {
 	var payloads []Type
 	var visit func([]Statement)
 	visit = func(body []Statement) {
@@ -38,17 +38,17 @@ func (m Module) kenbiBoxInsertionTypes(marked func(Statement) bool, operation st
 	return slices.Compact(payloads)
 }
 
-func (m Module) kenbiBoxAdoptionTypes() []Type {
-	return m.kenbiBoxInsertionTypes(func(s Statement) bool { return s.KenbiAdopts }, "dynamic-box-push", 2)
+func (m Module) koichiroBoxAdoptionTypes() []Type {
+	return m.koichiroBoxInsertionTypes(func(s Statement) bool { return s.KoichiroAdopts }, "dynamic-box-push", 2)
 }
 
 func boxAdoptionID(payload Type) string {
 	return hex.EncodeToString([]byte(payload))
 }
 
-// KenbiBoxAdoptionIDs identifies each concrete C++ ownership hand-off.
-func (m Module) KenbiBoxAdoptionIDs() []string {
-	return boxPayloadIDs(m.kenbiBoxAdoptionTypes())
+// KoichiroBoxAdoptionIDs identifies each concrete C++ ownership hand-off.
+func (m Module) KoichiroBoxAdoptionIDs() []string {
+	return boxPayloadIDs(m.koichiroBoxAdoptionTypes())
 }
 
 func boxPayloadIDs(payloads []Type) []string {
@@ -59,13 +59,13 @@ func boxPayloadIDs(payloads []Type) []string {
 	return ids
 }
 
-const cppKenbiBoxAdoptionFactory = `  static kir_owned_scalar kir_from_adopted_payload(T* payload) noexcept {
+const cppKoichiroBoxAdoptionFactory = `  static kir_owned_scalar kir_from_adopted_payload(T* payload) noexcept {
     return kir_owned_scalar(payload, kir_checked_allocation_tag{});
   }
 `
 
-// Emit a concrete sink so Kenbi resolves the @adopts contract at the call site.
-func cppKenbiBoxAdoptionHelpers(payload Type) string {
+// Emit a concrete sink so Koichiro resolves the @adopts contract at the call site.
+func cppKoichiroBoxAdoptionHelpers(payload Type) string {
 	return fmt.Sprintf(`
 // @adopts(payload)
 static void kir_adopt_box_%[1]s(%[2]s& target, %[3]s* payload) noexcept {
@@ -88,13 +88,13 @@ static bool kir_push_adopted_box_%[1]s(%[2]s& target, %[3]s value) noexcept {
 }
 
 func emitCPPStatementValue(s Statement, e Expression, bindings map[string]string, functions map[string]Function, effects map[string]bool) (string, error) {
-	if s.KenbiVariant {
-		return emitCPPKenbiVariantRead(e, bindings, functions, effects)
+	if s.KoichiroVariant {
+		return emitCPPKoichiroVariantRead(e, bindings, functions, effects)
 	}
-	if s.KenbiArena || s.KenbiArenaAlloc {
-		return emitCPPArrayArena(s.KenbiArenaAlloc, e, bindings, functions, effects)
+	if s.KoichiroArena || s.KoichiroArenaAlloc {
+		return emitCPPArrayArena(s.KoichiroArenaAlloc, e, bindings, functions, effects)
 	}
-	if !s.KenbiAdopts && !s.KenbiGotoFinally {
+	if !s.KoichiroAdopts && !s.KoichiroGotoFinally {
 		return emitCPPExpressionWithEffects(e, bindings, functions, effects)
 	}
 	receiver, err := emitCPPExpressionWithEffects(e.Arguments[0], bindings, functions, effects)
@@ -108,7 +108,7 @@ func emitCPPStatementValue(s Statement, e Expression, bindings map[string]string
 		return "", err
 	}
 	value = cppCoerce(payload, box.Arguments[0].Type, value)
-	if s.KenbiGotoFinally {
+	if s.KoichiroGotoFinally {
 		position, err := emitCPPExpressionWithEffects(e.Arguments[1], bindings, functions, effects)
 		if err != nil {
 			return "", err

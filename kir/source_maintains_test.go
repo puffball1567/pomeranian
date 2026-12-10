@@ -6,7 +6,7 @@ import (
 )
 
 func TestSourceMaintainsKIR(t *testing.T) {
-	const input = `{"version":1,"name":"maintains","entry":"result","functions":[
+	const input = `{"version":2,"name":"maintains","entry":"result","functions":[
 	  {"name":"adjust","symbol":"adjust","result":"i64",
 	   "parameters":[{"name":"n","type":"i64","ownership":"value"}],"parameterMinimums":{"n":"2"},
 	   "body":[{"op":"assign","name":"n","type":"i64","maintainsInvariant":true,"value":{"op":"constant","type":"i64","value":"42"}},
@@ -23,7 +23,7 @@ func TestSourceMaintainsKIR(t *testing.T) {
 	if err != nil {
 		t.Fatal(err)
 	}
-	if !module.NeedsSourceKenbi() || !strings.Contains(string(cpp), "p0 = 42LL; // @maintains\n") {
+	if !module.NeedsSourceKoichiro() || !strings.Contains(string(cpp), "p0 = 42LL; // @maintains\n") {
 		t.Fatal("KIR lost the assignment contract or verification requirement")
 	}
 	for _, tc := range []struct{ previous, next, diagnostic string }{

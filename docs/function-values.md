@@ -73,7 +73,7 @@ Still rejected or unconnected:
 - Generic/variadic callable signatures and references to templates.
 - References to foreign/C ABI functions and callback parameters crossing those
   ABIs. An internal wrapper may call a separately checked trusted foreign
-  function; that does not connect `import cpp` or establish a kenbi contract.
+  function; that does not connect `import cpp` or establish a koichiro contract.
 - Source imports, package-level mutable initialization and the older checked-Go
   adapter's function-value lowering.
 

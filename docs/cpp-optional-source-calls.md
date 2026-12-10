@@ -69,4 +69,4 @@ variadic ABI, unsupported ownership/lifetime function signatures and bounded
 rest storage remain separate work. Use an ordinary call to obtain a result.
 
 Complete handwritten-Go comparisons and static/native memory checks are
-recorded in [compiler verification](kenbi-compiler-verification.md).
+recorded in [compiler verification](koichiro-compiler-verification.md).

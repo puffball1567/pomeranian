@@ -5,6 +5,7 @@ import (
 	"context"
 	"fmt"
 	"path/filepath"
+	"slices"
 	"sort"
 	"unicode/utf8"
 )
@@ -24,15 +25,17 @@ func Dependencies(ctx context.Context, o Options) (DependencyReport, error) {
 	if o.SourceFile == "" || o.Frontend == "" {
 		return report, fmt.Errorf("dependency listing requires an entry source and a checked frontend")
 	}
-	catalog, err := readBindings(o.CPPBindings)
+	catalog, err := loadBindings(ctx, o)
 	if err != nil {
 		return report, err
 	}
-	if catalog != nil {
+	if o.CPPBindings != "" {
 		report.CPPBindings, err = filepath.Abs(o.CPPBindings)
 		if err != nil {
 			return report, err
 		}
+	}
+	if catalog != nil {
 		report.NativeHeaders = append(report.NativeHeaders, catalog.Headers()...)
 	}
 	data, err := runFrontend(ctx, o, nil, catalog, []string{"--dependencies"})
@@ -62,6 +65,7 @@ func Dependencies(ctx context.Context, o Options) (DependencyReport, error) {
 		return report, fmt.Errorf("frontend did not report an entry source")
 	}
 	sort.Strings(report.Sources)
+	report.Sources = slices.Compact(report.Sources)
 	sort.Strings(report.StandardModules)
 	return report, ctx.Err()
 }

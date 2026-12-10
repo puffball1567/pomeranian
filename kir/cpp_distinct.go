@@ -76,7 +76,7 @@ func cppDistinctSnapshot(source string, functions []Function) (string, error) {
 		marker := "/* @distinct(" + contract.First + ", " + contract.Second + ") */ "
 		edits = append(edits, cppTextEdit{target.helperStart, target.helperStart, marker})
 	}
-	return applyCPPTextEdits(source, edits) + "\n// @kenbi file\n", nil
+	return applyCPPTextEdits(source, edits) + "\n// @koichiro file\n", nil
 }
 
 func cppDistinctTargets(source string, functions []Function) ([]cppDistinctTarget, error) {

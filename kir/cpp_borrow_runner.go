@@ -6,7 +6,7 @@ import (
 	"encoding/json"
 	"errors"
 	"fmt"
-	"go-to-nim/internal/kenbigate"
+	"go-to-nim/internal/koichirogate"
 	"io"
 	"os"
 	"os/exec"
@@ -20,7 +20,7 @@ func readCPPVerificationLimited(r io.Reader, limit int64) ([]byte, error) {
 		return nil, err
 	}
 	if int64(len(data)) > limit {
-		return nil, fmt.Errorf("Kenbi input exceeds size limit")
+		return nil, fmt.Errorf("Koichiro input exceeds size limit")
 	}
 	return data, nil
 }
@@ -36,7 +36,7 @@ func (b *cppVerificationBuffer) String() string { return b.buffer.String() }
 
 func (b *cppVerificationBuffer) Write(p []byte) (int, error) {
 	if len(p) > b.limit-b.Len() {
-		return 0, fmt.Errorf("Kenbi report exceeds size limit")
+		return 0, fmt.Errorf("Koichiro report exceeds size limit")
 	}
 	return b.buffer.Write(p)
 }
@@ -59,7 +59,7 @@ func verifyCPPBorrowHeader(ctx context.Context, header []byte, functions []Funct
 		if f.CPPReturnsInto != "" {
 			nativeResult = cppReturnsIntoNativeType(f)
 		}
-		fmt.Fprintf(&source, "using kir_checked_signature_%d = %s (*)(%s) noexcept;\nstatic_assert(std::is_same_v<decltype(&%s), kir_checked_signature_%d>, \"Kenbi import signature/noexcept mismatch\");\n", i, nativeResult, strings.Join(cppBorrowNativeTypes(f), ", "), f.ForeignCPP.Symbol, i)
+		fmt.Fprintf(&source, "using kir_checked_signature_%d = %s (*)(%s) noexcept;\nstatic_assert(std::is_same_v<decltype(&%s), kir_checked_signature_%d>, \"Koichiro import signature/noexcept mismatch\");\n", i, nativeResult, strings.Join(cppBorrowNativeTypes(f), ", "), f.ForeignCPP.Symbol, i)
 	}
 	if err = os.WriteFile(path, []byte(source.String()), 0600); err != nil {
 		return nil, nil, err
@@ -83,10 +83,10 @@ func verifyCPPBorrowHeader(ctx context.Context, header []byte, functions []Funct
 			}
 			var exit *exec.ExitError
 			if !errors.As(err, &exit) || exit.ExitCode() != wantExit {
-				return nil, fmt.Errorf("Kenbi %s failed: %w: %s %s", mode, err, diagnostic.String(), out.String())
+				return nil, fmt.Errorf("Koichiro %s failed: %w: %s %s", mode, err, diagnostic.String(), out.String())
 			}
 		} else if wantExit != 0 {
-			return nil, fmt.Errorf("Kenbi did not reject static control %s", filepath.Base(input))
+			return nil, fmt.Errorf("Koichiro did not reject static control %s", filepath.Base(input))
 		}
 		return out.Bytes(), nil
 	}
@@ -142,7 +142,7 @@ func verifyCPPBorrowHeader(ctx context.Context, header []byte, functions []Funct
 		}
 	}
 	if hasCPPLocks(functions) {
-		if err = validateCPPNativeAxis(checked, path, "Kenbi lock contracts", "locks"); err != nil {
+		if err = validateCPPNativeAxis(checked, path, "Koichiro lock contracts", "locks"); err != nil {
 			return nil, nil, err
 		}
 		if err = verifyCPPLockControls(source.String(), functions, runControl); err != nil {
@@ -173,6 +173,14 @@ func verifyCPPBorrowHeader(ctx context.Context, header []byte, functions []Funct
 			return nil, nil, err
 		}
 	}
+	if contracts := cppRefcountContracts(functions); len(contracts) != 0 {
+		if err = validateCPPNativeAxis(checked, path, "@refcounted", "ownership"); err != nil {
+			return nil, nil, err
+		}
+		if err = verifyCPPRefcountControls(source.String(), contracts, runControl); err != nil {
+			return nil, nil, err
+		}
+	}
 	if hasCPPUnsafeReview(functions) {
 		if err = validateCPPNativeAxis(checked, path, "@unsafe release review", "ownership"); err != nil {
 			return nil, nil, err
@@ -195,7 +203,7 @@ func validateCPPBorrowCheck(data []byte, functions []Function, path, source stri
 	var r struct {
 		Version  int
 		Tool     string
-		Findings []kenbigate.Finding
+		Findings []koichirogate.Finding
 		Coverage *struct {
 			MemoryFunctions, Verified, Adopted, Red int
 			TrustedFrontier, UnsafeVouches          []json.RawMessage
@@ -207,15 +215,15 @@ func validateCPPBorrowCheck(data []byte, functions []Function, path, source stri
 		}
 	}
 	if err := json.Unmarshal(data, &r); err != nil {
-		return fmt.Errorf("invalid Kenbi check report: %w", err)
+		return fmt.Errorf("invalid Koichiro check report: %w", err)
 	}
 	c := r.Coverage
-	remaining, err := kenbigate.ValidateLockFindings(path, source, cppLockOrders(functions), cppLockRequirements(functions), r.Findings)
+	remaining, err := koichirogate.ValidateLockFindings(path, source, cppLockOrders(functions), cppLockRequirements(functions), r.Findings)
 	if err != nil {
 		return err
 	}
-	if r.Version != 1 || r.Tool != "kenbi" || r.Findings == nil || len(remaining) != 0 || c == nil || c.MemoryFunctions < 1 || c.Verified != c.MemoryFunctions || c.Adopted != c.MemoryFunctions || c.Red != 0 || c.TrustedFrontier == nil || len(c.TrustedFrontier) != 0 || c.UnsafeVouches == nil || len(c.UnsafeVouches) != 0 {
-		return fmt.Errorf("Kenbi borrow check requires fully verified memory coverage without findings, trust residue or unsafe vouches")
+	if r.Version != 1 || r.Tool != "koichiro" || r.Findings == nil || len(remaining) != 0 || c == nil || c.MemoryFunctions < 1 || c.Verified != c.MemoryFunctions || c.Adopted != c.MemoryFunctions || c.Red != 0 || c.TrustedFrontier == nil || len(c.TrustedFrontier) != 0 || c.UnsafeVouches == nil || len(c.UnsafeVouches) != 0 {
+		return fmt.Errorf("Koichiro borrow check requires fully verified memory coverage without findings, trust residue or unsafe vouches")
 	}
 	for _, f := range functions {
 		symbols := []string{f.ForeignCPP.Symbol}
@@ -230,7 +238,7 @@ func validateCPPBorrowCheck(data []byte, functions []Function, path, source stri
 				}
 			}
 			if matches != 1 {
-				return fmt.Errorf("Kenbi borrow check lacks one verified flow for %s", symbol)
+				return fmt.Errorf("Koichiro borrow check lacks one verified flow for %s", symbol)
 			}
 		}
 	}
@@ -247,10 +255,10 @@ func validateCPPBorrowContracts(data []byte, functions []Function, path string) 
 		}
 	}
 	if err := json.Unmarshal(data, &r); err != nil {
-		return fmt.Errorf("invalid Kenbi contract report: %w", err)
+		return fmt.Errorf("invalid Koichiro contract report: %w", err)
 	}
-	if r.Version != 1 || r.Tool != "kenbi" || r.Kind != "contract-set" || r.Contracts == nil {
-		return fmt.Errorf("invalid Kenbi contract-set envelope")
+	if r.Version != 1 || r.Tool != "koichiro" || r.Kind != "contract-set" || r.Contracts == nil {
+		return fmt.Errorf("invalid Koichiro contract-set envelope")
 	}
 	checkBorrow := func(name, symbol, parameter string) error {
 		matches := 0
@@ -260,7 +268,7 @@ func validateCPPBorrowContracts(data []byte, functions []Function, path string) 
 			}
 		}
 		if matches != 1 {
-			return fmt.Errorf("Kenbi import %s lacks one verified implementation borrow contract for %s", name, parameter)
+			return fmt.Errorf("Koichiro import %s lacks one verified implementation borrow contract for %s", name, parameter)
 		}
 		return nil
 	}

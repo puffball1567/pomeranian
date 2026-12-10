@@ -23,7 +23,7 @@ func TestCPPFrontendEnumOrderingCLI(t *testing.T) {
 	if err = os.WriteFile(p, []byte(strings.ReplaceAll(string(b), "#pragma once\n", "")), 0600); err != nil {
 		t.Fatal(err)
 	}
-	checkNativeOwnerKenbi(t, p)
+	checkNativeOwnerKoichiro(t, p)
 	var output, diagnostic bytes.Buffer
 	if err = sourcecli.Run("pomeranian", []string{"-I", "../../examples/native-enum-ordering", "-frontend", buildFrontend(t), "-executable", "../../examples/native-enum-ordering/main.kirsrc"}, nil, &output, &diagnostic); err != nil {
 		t.Fatal(err, diagnostic.String())
@@ -58,21 +58,21 @@ export function Order(x:uint16):[3]uint64{const value=enumFromValue<E>(x);const 
 	if strings.Contains(string(a.Header), "enum_fixture") || strings.Contains(string(c), "enum_fixture") {
 		t.Fatal("native enum identity escaped public headers")
 	}
-	client := `// @kenbi
+	client := `// @koichiro
 #include "library.hpp"
 #include "cabi.h"
 #include <iostream>
 int main(){std::uint64_t x,y;while(std::cin>>x>>y){const auto a=static_cast<std::uint16_t>(x),b=static_cast<std::uint16_t>(y);std::cout<<enum_ordering::Bound(a,b)<<' '<<boundC(a,b)<<' ';for(auto id:enum_ordering::Order(a))std::cout<<id<<' ';std::cout<<'\n';}}
-// @kenbi
+// @koichiro
 // @spatial
 // @initcheck
 `
-	for name, data := range map[string][]byte{"library.cpp": append(append([]byte("// @kenbi\n"), a.Source...), []byte("\n// @kenbi\n// @spatial\n// @initcheck\n")...), "library.hpp": a.Header, "cabi.h": c, "client.cpp": []byte(client)} {
+	for name, data := range map[string][]byte{"library.cpp": append(append([]byte("// @koichiro\n"), a.Source...), []byte("\n// @koichiro\n// @spatial\n// @initcheck\n")...), "library.hpp": a.Header, "cabi.h": c, "client.cpp": []byte(client)} {
 		if err = os.WriteFile(filepath.Join(d, name), data, 0600); err != nil {
 			t.Fatal(err)
 		}
 	}
-	checkNativeOwnerKenbiFlags(t, []string{"-Itestdata", "-I" + d}, filepath.Join(d, "library.cpp"), filepath.Join(d, "client.cpp"))
+	checkNativeOwnerKoichiroFlags(t, []string{"-Itestdata", "-I" + d}, filepath.Join(d, "library.cpp"), filepath.Join(d, "client.cpp"))
 	var input, want strings.Builder
 	for _, row := range taskDataInputs() {
 		x, y := uint16(row.x), uint16(row.y)

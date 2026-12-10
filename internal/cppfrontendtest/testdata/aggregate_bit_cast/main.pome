@@ -1,0 +1,31 @@
+type Matrix = uint16[2][3]
+type Payload = Matrix[4]
+type Words = uint32[12]
+type Bytes = uint8[48]
+
+function result(): uint64 {
+  const data: Payload = [
+    [[1, 258, 65535], [65280, 0, 42]],
+    [[255, 256, 257], [4096, 513, 512]],
+    [[3, 9, 27], [81, 243, 729]],
+    [[65534, 300, 12345], [54321, 150, 400]],
+  ]
+  const words = bitCast<Words>(data)
+  const bytes = bitCast<Bytes>(words)
+  const restored = bitCast<Payload>(bytes)
+  const signed = bitCast<int32[1]>(uint32(4294967295))
+  if (signed[0] != int32(-1) || bitCast<uint32>(signed) != 4294967295) { return 0 }
+
+  let digest: uint64 = 0
+  for (let i: int64 = 0; i < data.length; i++) {
+    for (let row: int64 = 0; row < data[i].length; row++) {
+      for (let column: int64 = 0; column < data[i][row].length; column++) {
+        if (data[i][row][column] != restored[i][row][column]) { return 0 }
+      }
+    }
+  }
+  for (let i: int64 = 0; i < bytes.length; i++) {
+    digest += uint64(bytes[i]) * uint64(i + 1)
+  }
+  return digest
+}

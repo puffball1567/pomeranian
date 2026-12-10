@@ -1,4 +1,4 @@
-// @kenbi
+// @koichiro
 #include "value_ordering.hpp"
 #include "scalar_types.hpp"
 #include "native_enums.hpp"
@@ -9,6 +9,6 @@ bool total_order_value_type(const std::string& type) {
 }
 }
 
-// @kenbi
+// @koichiro
 // @spatial
 // @initcheck

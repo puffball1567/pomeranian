@@ -92,4 +92,4 @@ Sixteen reached/unreached effect rows check operand trace 123456 and discarded
 conversion trace 1234, including failed parsing. Twenty accepted/rejected
 compiler inputs receive additional memory checks. The suite requests Clang
 O0/O2 UBSan, GCC UBSan, ASan/UBSan, LSan subject to an independent runtime
-control and full Valgrind. See [executed results](kenbi-compiler-verification.md).
+control and full Valgrind. See [executed results](koichiro-compiler-verification.md).

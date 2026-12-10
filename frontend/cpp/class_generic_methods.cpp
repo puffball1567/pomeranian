@@ -37,7 +37,7 @@ bool supports_instance_method_generics(const Function& function) {
 }
 }
 
-// @kenbi file-wide ownership checking; no declaration follows this marker.
+// @koichiro file-wide ownership checking; no declaration follows this marker.
 
 // @spatial
 // @initcheck

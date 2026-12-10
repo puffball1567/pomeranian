@@ -3,7 +3,7 @@ package kir
 import (
 	"encoding/json"
 	"fmt"
-	"go-to-nim/internal/kenbigate"
+	"go-to-nim/internal/koichirogate"
 	"path/filepath"
 	"slices"
 	"strings"
@@ -17,7 +17,7 @@ func hasCPPPointerNullability(functions []Function) bool {
 	return slices.ContainsFunc(functions, Function.hasCPPPointerNullability)
 }
 
-// The three cases prove that Kenbi sees a nullable declaration, recognizes a
+// The three cases prove that Koichiro sees a nullable declaration, recognizes a
 // guard, and applies @nonnull to a known-valid alias. This file is never built.
 const cppNullabilityControl = `
 #include <cstdlib>
@@ -40,20 +40,20 @@ int nonnull_probe(int value) {
   free(raw);
   return value;
 }
-// @kenbi
+// @koichiro
 `
 
 func validateCPPNullabilityControl(data []byte, path string) error {
 	if err := validateCPPNativeAxis(data, path, "nullability control", "ownership"); err != nil {
 		return err
 	}
-	var report kenbigate.Report
+	var report koichirogate.Report
 	if err := json.Unmarshal(data, &report); err != nil {
-		return fmt.Errorf("invalid Kenbi nullability control report: %w", err)
+		return fmt.Errorf("invalid Koichiro nullability control report: %w", err)
 	}
-	if report.Version != 1 || report.Tool != "kenbi" || report.Coverage.UnsafeVouches == nil ||
+	if report.Version != 1 || report.Tool != "koichiro" || report.Coverage.UnsafeVouches == nil ||
 		len(report.Coverage.UnsafeVouches) != 0 {
-		return fmt.Errorf("invalid Kenbi nullability control coverage")
+		return fmt.Errorf("invalid Koichiro nullability control coverage")
 	}
 	if len(report.Findings) == 1 {
 		f := report.Findings[0]
@@ -62,5 +62,5 @@ func validateCPPNullabilityControl(data []byte, path string) error {
 			return nil
 		}
 	}
-	return fmt.Errorf("Kenbi nullability control expected only NULL_DEREF on nullable_pointer")
+	return fmt.Errorf("Koichiro nullability control expected only NULL_DEREF on nullable_pointer")
 }

@@ -2,15 +2,18 @@ package kir
 
 import (
 	"fmt"
-	"go-to-nim/internal/kenbichecks"
+	"go-to-nim/internal/koichirochecks"
 	"go/token"
 )
 
 const CPPMoveIntrinsic = "kir.cpp.move"
 
 func validateTarget(module Module, backend Backend) error {
-	if backend != BackendCPP && module.NeedsSourceKenbi() {
-		return fmt.Errorf("Kenbi source obligations require checked C++ output")
+	if backend != BackendCPP && module.UsesMMIO() {
+		return fmt.Errorf("MMIO requires C++ output")
+	}
+	if backend != BackendCPP && module.NeedsSourceKoichiro() {
+		return fmt.Errorf("Koichiro source obligations require checked C++ output")
 	}
 	if backend != BackendCPP && moduleUsesDeferredCalls(module) {
 		return fmt.Errorf("scope-exit defer requires C++ output")
@@ -20,6 +23,9 @@ func validateTarget(module Module, backend Backend) error {
 	}
 	if backend != BackendCPP && moduleUsesType(module, isChannel) {
 		return fmt.Errorf("channels require C++ output")
+	}
+	if backend != BackendCPP && moduleUsesType(module, isSharedAtomic) {
+		return fmt.Errorf("Atomic handles require C++ output")
 	}
 	if backend != BackendCPP && moduleUsesType(module, isTask) {
 		return fmt.Errorf("tasks require C++ output")
@@ -56,6 +62,9 @@ func validateTarget(module Module, backend Backend) error {
 	}
 	if backend != BackendCPP && len(consoleUsage(module)) != 0 {
 		return fmt.Errorf("console operations require C++ output")
+	}
+	if backend != BackendCPP && module.UsesAtomics() {
+		return fmt.Errorf("atomic operations require C++ output")
 	}
 	if (module.PointerBits != 0 || module.DataModel != "") && backend != BackendCPP {
 		return fmt.Errorf("explicit pointer-width contract requires C++ output")
@@ -111,25 +120,25 @@ func Validate(module Module) error {
 	if module.Name == "" {
 		return fmt.Errorf("KIR module name is empty")
 	}
-	if _, err := kenbichecks.Parse(module.KenbiChecks); err != nil {
+	if _, err := koichirochecks.Parse(module.KoichiroChecks); err != nil {
 		return fmt.Errorf("KIR module %s: %w", module.Name, err)
 	}
 	if err := validateMemoryPolicy(module); err != nil {
 		return err
 	}
-	if module.HasKenbiBoxRAII() && (module.Memory != MemoryHosted || !moduleUsesType(module, isOwnedScalar)) {
+	if module.HasKoichiroBoxRAII() && (module.Memory != MemoryHosted || !moduleUsesType(module, isOwnedScalar)) {
 		return fmt.Errorf("@raii requires Box use in the generated C++ unit")
 	}
-	if module.Memory != MemoryHosted && module.HasKenbiBoxMem() {
+	if module.Memory != MemoryHosted && module.HasKoichiroBoxMem() {
 		return fmt.Errorf("@mem requires the hosted Box allocation profile")
 	}
-	if module.Memory != MemoryHosted && module.HasKenbiBoxAllocator() {
+	if module.Memory != MemoryHosted && module.HasKoichiroBoxAllocator() {
 		return fmt.Errorf("@allocator requires the hosted Box allocation profile")
 	}
-	if module.Memory != MemoryHosted && module.KenbiFreesCount() != 0 {
+	if module.Memory != MemoryHosted && module.KoichiroFreesCount() != 0 {
 		return fmt.Errorf("@frees requires the hosted Box allocation profile")
 	}
-	if err := validateKenbiContractPackages(module); err != nil {
+	if err := validateKoichiroContractPackages(module); err != nil {
 		return err
 	}
 	if err := validateBoundedBoxes(module); err != nil {
@@ -187,52 +196,55 @@ func Validate(module Module) error {
 		if err := validateForeignCPP(module, function); err != nil {
 			return err
 		}
-		if function.CPPCountedBy != nil && !function.RequireKenbi {
+		if function.CPPCountedBy != nil && !function.RequireKoichiro {
 			return fmt.Errorf("@counted_by requires a verified C++ import")
 		}
-		if function.CPPUnique != "" && !function.RequireKenbi {
+		if function.CPPUnique != "" && !function.RequireKoichiro {
 			return fmt.Errorf("@unique requires a verified C++ import")
 		}
-		if function.CPPReturnsInto != "" && !function.RequireKenbi {
+		if function.CPPReturnsInto != "" && !function.RequireKoichiro {
 			return fmt.Errorf("@returns_into requires a verified C++ import")
 		}
-		if function.hasCPPPointerNullability() && !function.RequireKenbi {
+		if function.hasCPPPointerNullability() && !function.RequireKoichiro {
 			return fmt.Errorf("C++ pointer nullability requires a verified C++ import")
 		}
-		if function.CPPList != nil && !function.RequireKenbi {
+		if function.CPPList != nil && !function.RequireKoichiro {
 			return fmt.Errorf("@list and @drains require a verified C++ import")
 		}
-		if function.CPPLocks != nil && !function.RequireKenbi {
-			return fmt.Errorf("Kenbi lock contracts require a verified C++ import")
+		if function.CPPLocks != nil && !function.RequireKoichiro {
+			return fmt.Errorf("Koichiro lock contracts require a verified C++ import")
 		}
-		if function.CPPJump != nil && !function.RequireKenbi {
+		if function.CPPJump != nil && !function.RequireKoichiro {
 			return fmt.Errorf("@longjmps and @longjmps_to require a verified C++ import")
 		}
-		if function.CPPRealloc != nil && !function.RequireKenbi {
+		if function.CPPRealloc != nil && !function.RequireKoichiro {
 			return fmt.Errorf("@realloc requires a verified C++ import")
 		}
-		if function.CPPDistinct != nil && !function.RequireKenbi {
+		if function.CPPDistinct != nil && !function.RequireKoichiro {
 			return fmt.Errorf("@distinct requires a verified C++ import")
 		}
-		if function.CPPUnsafeRelease != "" && !function.RequireKenbi {
+		if function.CPPRefcounted != nil && !function.RequireKoichiro {
+			return fmt.Errorf("@refcounted requires a verified C++ import")
+		}
+		if function.CPPUnsafeRelease != "" && !function.RequireKoichiro {
 			return fmt.Errorf("@unsafe release review requires a verified C++ import")
 		}
-		if function.RequireKenbi {
+		if function.RequireKoichiro {
 			if err := validateCPPBorrowProof(function); err != nil {
 				return err
 			}
 		}
-		if (function.SourceKenbi || len(function.KenbiChecks) != 0 || function.hasSourceContracts() ||
-			function.KenbiBoxRAII) && function.ForeignCPP != nil {
-			return fmt.Errorf("source Kenbi annotation requires a source function")
+		if (function.SourceKoichiro || len(function.KoichiroChecks) != 0 || function.hasSourceContracts() ||
+			function.KoichiroBoxRAII) && function.ForeignCPP != nil {
+			return fmt.Errorf("source Koichiro annotation requires a source function")
 		}
-		if err := validateKenbiReview(function); err != nil {
+		if err := validateKoichiroReview(function); err != nil {
 			return err
 		}
 		if err := validateSourceContracts(function, module.Exports); err != nil {
 			return err
 		}
-		if _, err := kenbichecks.Parse(function.KenbiChecks); err != nil {
+		if _, err := koichirochecks.Parse(function.KoichiroChecks); err != nil {
 			return fmt.Errorf("KIR function %s: %w", function.Name, err)
 		}
 		if function.ExportC && len(function.TypeParameters) != 0 {
@@ -265,6 +277,9 @@ func Validate(module Module) error {
 		}
 		if function.ExportC && isChannel(function.Result) {
 			return fmt.Errorf("Channel results cannot cross C ABI")
+		}
+		if (function.ExportC || function.ForeignCPP != nil) && typeUses(function.Result, isSharedAtomic) {
+			return fmt.Errorf("Atomic results require source-private signatures")
 		}
 		if function.ExportC && isTask(function.Result) {
 			return fmt.Errorf("Task results cannot cross C ABI")
@@ -340,6 +355,9 @@ func Validate(module Module) error {
 		scope := map[string]Type{}
 		typeParameters := functionTypeParameters(function)
 		for _, parameter := range function.Parameters {
+			if typeUses(parameter.Type, isSharedAtomic) && (function.ExportC || function.ForeignCPP != nil || parameter.Ownership != OwnershipValue) {
+				return fmt.Errorf("Atomic parameters require source-private copied capabilities")
+			}
 			if isChannel(parameter.Type) && (function.ExportC || parameter.Ownership != OwnershipValue) {
 				return fmt.Errorf("Channel parameters require private copied capabilities")
 			}
@@ -387,7 +405,7 @@ func Validate(module Module) error {
 		if function.ForeignCPP != nil {
 			continue // Its declared signature is checked above; its body is external.
 		}
-		if err := validateKenbiBackwardLoops(function); err != nil {
+		if err := validateKoichiroBackwardLoops(function); err != nil {
 			return err
 		}
 		if err := validateFunctionForeignSequencing(function, foreignEffects, functions); err != nil {
@@ -398,7 +416,10 @@ func Validate(module Module) error {
 		if err != nil {
 			return err
 		}
-		if err := validateKenbiCalls(function, function.Body, nil, functions); err != nil {
+		if err := validateAtomicContracts(function, functions); err != nil {
+			return err
+		}
+		if err := validateKoichiroCalls(function, function.Body, nil, functions); err != nil {
 			return err
 		}
 		if requiresReturn && !returned {
@@ -413,7 +434,13 @@ func Validate(module Module) error {
 			return err
 		}
 	}
+	if err := validateNativeStructValues(module); err != nil {
+		return err
+	}
 	if err := validateSourceErrors(module); err != nil {
+		return err
+	}
+	if err := validateNativeUnionLocals(module, functions); err != nil {
 		return err
 	}
 	return validateTaskWorkers(module, functions)

@@ -22,7 +22,7 @@ func runExecutableSource(t *testing.T, backend Backend, code []byte) string {
 	compiler, args := "go", []string{"build", "-o", binary, source}
 	if backend == BackendCPP {
 		compiler, args = "c++", []string{"-std=c++20", "-Wall", "-Wextra", "-Werror", "-O2", source, "-o", binary}
-		checkGeneratedCPPTestKenbi(t, source)
+		checkGeneratedCPPTestKoichiro(t, source)
 	}
 	ctx, cancel := context.WithTimeout(context.Background(), time.Minute)
 	defer cancel()

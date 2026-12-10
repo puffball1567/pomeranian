@@ -1,0 +1,17 @@
+import cpp { Make, Read, Size, Tag, Sum, Length } from "packets"
+
+function result(): int64 {
+  const packet = Make(uint64(11))
+  const label = "pomeranian-native-ok"
+  const numbers: uint64[2] = [4, 5]
+  const value = Read(packet)
+  const size = Size(packet)
+  const tag = Tag(packet, uint64(9))
+  const total = Sum(numbers)
+  const length = Length(label)
+  if (value !== uint64(11) || size !== value || tag !== uint64(2) ||
+      total !== uint64(9) || length !== uint64(20)) {
+    return 0
+  }
+  return int64(value + total + length + tag)
+}

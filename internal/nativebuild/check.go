@@ -9,7 +9,7 @@ import (
 )
 
 // Check validates a hosted program or library without object generation,
-// linking or execution. Native syntax analysis still follows the Kenbi gate.
+// linking or execution. Native syntax analysis still follows the Koichiro gate.
 func Check(ctx context.Context, o Options, log io.Writer) error {
 	if err := ctx.Err(); err != nil {
 		return err

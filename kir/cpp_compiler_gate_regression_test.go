@@ -43,17 +43,17 @@ func TestKIRNativeCompilerGate(t *testing.T) {
 						t.Fatal(err)
 					}
 				}
-				checker, message := "", "KIR_KENBI is required before generated C++ compilation"
+				checker, message := "", "KIR_KOICHIRO is required before generated C++ compilation"
 				if rejected {
-					checker, message = filepath.Join(dir, "checker"), "generated C++ Kenbi gate"
-					if err := os.WriteFile(checker, []byte("#!/bin/sh\nprintf '%s\\n' '{\"version\":1,\"tool\":\"kenbi\",\"findings\":[{}]}'\nexit 1\n"), 0700); err != nil {
+					checker, message = filepath.Join(dir, "checker"), "generated C++ Koichiro gate"
+					if err := os.WriteFile(checker, []byte("#!/bin/sh\nprintf '%s\\n' '{\"version\":1,\"tool\":\"koichiro\",\"findings\":[{}]}'\nexit 1\n"), 0700); err != nil {
 						t.Fatal(err)
 					}
 				}
 				ctx, cancel := context.WithTimeout(context.Background(), 15*time.Second)
 				defer cancel()
 				cmd := exec.CommandContext(ctx, self, "-test.run=^TestKIRNativeCompilerGate$", "-test.v")
-				cmd.Env = append(os.Environ(), "KIR_CPP_GATE_PROBE="+mode, "KIR_KENBI="+checker, "KIR_GATE_SENTINEL="+sentinel, "PATH="+dir+string(os.PathListSeparator)+os.Getenv("PATH"))
+				cmd.Env = append(os.Environ(), "KIR_CPP_GATE_PROBE="+mode, "KIR_KOICHIRO="+checker, "KIR_GATE_SENTINEL="+sentinel, "PATH="+dir+string(os.PathListSeparator)+os.Getenv("PATH"))
 				out, err := cmd.CombinedOutput()
 				if err == nil || !strings.Contains(string(out), message) {
 					t.Fatalf("native helper did not reject missing/failed gate: %v %s", err, out)
@@ -72,11 +72,11 @@ func TestKIRNativeGateCompanionFlags(t *testing.T) {
 	}
 	dir := t.TempDir()
 	checker, log := filepath.Join(dir, "checker"), filepath.Join(dir, "arguments")
-	script := "#!/bin/sh\nprintf '%s\\n' \"$@\" > \"$KIR_GATE_ARGUMENTS\"\nprintf '%s\\n' '{\"version\":1,\"tool\":\"kenbi\",\"findings\":[],\"coverage\":{\"unsafeVouches\":[]}}'\n"
+	script := "#!/bin/sh\nprintf '%s\\n' \"$@\" > \"$KIR_GATE_ARGUMENTS\"\nprintf '%s\\n' '{\"version\":1,\"tool\":\"koichiro\",\"findings\":[],\"coverage\":{\"unsafeVouches\":[]}}'\n"
 	if err := os.WriteFile(checker, []byte(script), 0700); err != nil {
 		t.Fatal(err)
 	}
-	t.Setenv("KIR_KENBI", checker)
+	t.Setenv("KIR_KOICHIRO", checker)
 	t.Setenv("KIR_GATE_ARGUMENTS", log)
 	checkForeignCPPTestSources(t, "primary.cpp", []string{"-Iheaders", "companion.cpp", "-DEXACT=1", "-fno-rtti"})
 	data, err := os.ReadFile(log)

@@ -37,20 +37,20 @@ export c function round32(bits:uint32):uint64{return Round32(bits);}`
 					}
 				}
 			}
-			client := `// @kenbi
+			client := `// @koichiro
 #include "library.hpp"
 #include "cabi.h"
 #include <iostream>
 int main(){std::uint64_t a,b;std::uint32_t x,y;bool flag;while(std::cin>>a>>b>>x>>y>>flag){for(auto v:floating_owners::Wide(a,b,flag))std::cout<<v<<' ';for(auto v:floating_owners::Narrow(x,y,flag))std::cout<<v<<' ';for(auto v:floating_owners::Both(a,x))std::cout<<v<<' ';std::cout<<round64(a)<<' '<<round32(x)<<'\n';}}
-// @kenbi
+// @koichiro
 `
 			dir := t.TempDir()
-			for name, data := range map[string][]byte{"library.hpp": artifact.Header, "library.cpp": append(append([]byte("// @kenbi\n"), artifact.Source...), []byte("\n// @kenbi\n")...), "cabi.h": cabi, "client.cpp": []byte(client)} {
+			for name, data := range map[string][]byte{"library.hpp": artifact.Header, "library.cpp": append(append([]byte("// @koichiro\n"), artifact.Source...), []byte("\n// @koichiro\n")...), "cabi.h": cabi, "client.cpp": []byte(client)} {
 				if err := os.WriteFile(filepath.Join(dir, name), data, 0600); err != nil {
 					t.Fatal(err)
 				}
 			}
-			checkNativeOwnerKenbiFlags(t, []string{"-I" + dir}, filepath.Join(dir, "library.cpp"), filepath.Join(dir, "client.cpp"))
+			checkNativeOwnerKoichiroFlags(t, []string{"-I" + dir}, filepath.Join(dir, "library.cpp"), filepath.Join(dir, "client.cpp"))
 			input, want := floatingOwnerVectors(capacity, true)
 			checkNativeLibraryClient(t, dir, input, want)
 		})

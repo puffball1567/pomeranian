@@ -1,5 +1,5 @@
-type Request = { values: [2]int64, step: int64 }
-type Response = { total: int64, values: [2]int64 }
+type Request = { values: int64[2], step: int64 }
+type Response = { total: int64, values: int64[2] }
 
 function Work(request: Request): Response {
   let values = request.values

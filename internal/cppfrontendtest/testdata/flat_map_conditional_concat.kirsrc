@@ -5,7 +5,7 @@ function choose(value: int64): boolean {
   return value === 0
 }
 
-function fixedPart(value: int64): [1]uint8 {
+function fixedPart(value: int64): uint8[1] {
   console.log("fixed", value)
   return [uint8(value + 10)]
 }
@@ -17,7 +17,7 @@ function owningPart(value: int64): Array<uint16> {
 
 function main(): void {
   const input: Array<int64> = [0, 1]
-  const tail: [1]uint8 = [9]
+  const tail: uint8[1] = [9]
   const packed = input.flatMap(value => (choose(value) ? [81] : fixedPart(value)).concat([82]).concat(tail))
   console.log(len(packed), packed.at(0).value, packed.at(1).value, packed.at(2).value,
     packed.at(3).value, packed.at(4).value, packed.at(5).value)

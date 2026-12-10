@@ -1,0 +1,98 @@
+# Low-level C++ parity audit
+
+A low-level correspondence is verified for a stated type, operation and target
+when independently written C++ produces the same observable behavior. The
+comparison covers result types and values, writes to storage and arguments,
+and native layout where those are part of the contract. A source rejection
+test checks unsupported or invalid forms without executing the program.
+Reading an inactive union member is generally undefined in C++. Pomeranian
+diagnoses unguarded inactive reads before running a binary.
+
+## C++ test references
+
+- LLVM libc++ checks the result and the final value of `expected` for successful
+  and unsuccessful atomic exchanges. It also checks the default order, one
+  and two explicit orders, and permits a matching weak exchange to fail
+  spuriously. These patterns inform the atomic comparison matrix.
+  [Strong exchange](https://raw.githubusercontent.com/llvm/llvm-project/main/libcxx/test/std/atomics/atomics.ref/compare_exchange_strong.pass.cpp)
+  [Weak exchange](https://raw.githubusercontent.com/llvm/llvm-project/main/libcxx/test/std/atomics/atomics.ref/compare_exchange_weak.pass.cpp)
+- LLVM libc++ checks the byte representation and round trips for `std::bit_cast`.
+  Pomeranian compares positive and negative zero, subnormals, infinities,
+  quiet NaNs with payloads, the largest finite values and both Boolean values.
+  [Bit cast tests](https://codebrowser.dev/llvm/libcxx/test/std/numerics/bit/bit.cast/bit_cast.pass.cpp.html)
+- Clang's constant-expression tests distinguish active and inactive union
+  members. The Pomeranian rejection suite checks its active-member rules at
+  the source level and compares defined union behavior in compiled code.
+  [Clang constant-expression tests](https://llvm.googlesource.com/llvm-project/%2B/9e8706140440d79bb7040d5461e9d31ea75cc7bb/clang/test/SemaCXX/constant-expression-cxx11.cpp)
+
+The local suite uses original handwritten C++ and covers the cases described
+below. It uses Clang 14 with libstdc++ on Linux x86_64. The atomic comparison
+checks single-threaded effects under the selected orders. Interthread ordering
+requires separate tests.
+
+## Correspondence inventory
+
+The [selected version 9 inventory](cpp-pomeranian-correspondence.md) has 37
+low-level rows. Of these, 6 satisfy their stated acceptance goals, 27 expose a
+verified subset, and 4 are pending. The counts measure the selected inventory.
+
+| Rows | Audit scope |
+| --- | --- |
+| 6 scalar rows | Boolean and fixed-width integer types, plus the four classification and sign queries. The fixed-width type goal covers storage and signatures. Arithmetic is tracked separately. |
+| 3 atomics, layout and union rows | The supported scope includes compare-exchange write-back, default atomic orders, selected `consume` combinations, Boolean bit representations and union member offsets. Native struct layout queries support indexed paths and the freestanding profile checks the queried integer and boolean aggregate against configured caps. |
+| 3 arithmetic and numeric type rows | Fixed-width operator behavior and target-width aliases have accepted subsets. Native integral promotions and C++ nominal type distinctions in overloads remain open. |
+| 3 control-flow rows | Conditionals, loops and switch have supported source forms. The source's condition types and accepted control-flow forms limit native correspondence. |
+| 6 call and declaration rows | Functions, overloads, function pointers, lambda environments, templates and namespaces have scoped mappings. General C++ overload resolution, template forms and captures remain open. |
+| 3 record, class and operator rows | Structural records, initialized native structs, implemented class forms and selected operator overloads have scoped mappings. Native structs support nested members, multidimensional arrays, numeric compound member assignments and direct by-value source calls. The freestanding build audits objects using bounded integer and boolean native struct values. External ABI remains open. |
+| 2 compile-time and exception rows | Both have accepted source forms with restrictions on expressions and exception handling. |
+| 6 interop rows | Native functions, classes, contracts, the C ABI, enums and header discovery cover selected declarations and reviewed contracts. Coverage varies by signature and ABI. |
+| 1 MMIO row | The Linux x86_64 freestanding profile verifies volatile reads and writes for the supported widths against an explicit register map. Hardware ordering and DMA require separate evidence. |
+| 4 pending rows | General C++ inheritance, destructors, references and raw pointer expressions. |
+
+Two separate native object comparisons confirmed source-level differences on
+Linux x86_64:
+
+| Case | Pomeranian | Handwritten C++ |
+| --- | ---: | ---: |
+| Byte offset of `tag` in a structural record declared as `{ tag: uint8, payload: uint64 }` and a C++ struct in the same declared order | 8 | 0 |
+| Widened result of adding two `uint8` values, 250 and 10 | 4 | 260 |
+
+Structural records use canonical field order. The native struct and scalar
+union forms preserve declared member order. Pomeranian integer operators in this example
+use the operand width, while C++ promotes the operands to `int` before adding.
+Native integer promotion semantics remain open. The
+[native struct profile](cpp-native-structs.md) covers the declared field
+order, padding and alignment of initialized aggregates, including native
+array member storage, nested offsets and by-value pass and return across source
+modules.
+
+## Verification
+
+| Check | Result |
+| --- | --- |
+| Hosted native object linked with [handwritten C++](../examples/cpp-api-parity/reference.cpp) | 261 atomic cases and 114 bit-representation checks passed for each of `-O0` and `-O2`. The additional atomic case uses a fetch-add to verify that the desired operand's side effect occurs once, before compare-exchange. |
+| Static rejections | Six atomic reference cases, including aliased and constant `expected`, a wrong-width operand and invalid memory orders. Eight native union cases, including invalid offset paths and reads of inactive members. |
+| Freestanding workflows | The native scalar union and local atomics matched handwritten C++ at both optimization levels. The object inspection also reported zero undefined symbols. Tagged union and MMIO regressions passed. |
+| AddressSanitizer and UndefinedBehaviorSanitizer | The hosted parity matrix passed at both optimization levels with no diagnostics. |
+| Valgrind Memcheck | The hosted parity matrix passed at both optimization levels with zero errors and zero bytes in use at exit. Native union checks passed at both levels. |
+| LeakSanitizer | The standalone run was blocked by the environment's ptrace restrictions. |
+
+The selected checker was Kenbi **0.3.2**, built in release mode with Nim 2.2.10
+from revision `3242919cbd74f5610d3ea1ecfc2cc7ffbbea4b1b`. The checker sources
+were unchanged from the preceding verified revision. Checker SHA-256:
+`18af2a9db4e19794ccc87f1858c4b5e2afdf7e82532c6bf7bdec1c4ebc09830c`.
+The checker reported Ubuntu Clang 14.0.0-1ubuntu1.1. The loaded libclang
+SHA-256 was `7d33f06ae903a2cdfada29672a0f19ae82353f7e0c6e74c66a21b1e4aba219c5`.
+The frontend gate passed its positive control and reported zero Red findings
+across 244 translation units, with ownership, bounds and initialization
+enabled at file scope. The public compiler-command check also passed its Red
+rejection controls.
+
+To repeat the native comparison and obtain a JSON report, build the bundle
+as described in [Getting started](getting-started.md) and run:
+
+```sh
+PYTHONDONTWRITEBYTECODE=1 python3 scripts/verify-workflow-commands.py \
+  --driver build/pomeranian/pomec --koichiro /path/to/koichiro \
+  --report build/cpp-parity-workflow.json
+```

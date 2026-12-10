@@ -1,11 +1,12 @@
-// @kenbi
+// @koichiro
 #include "static_assertions.hpp"
+#include "atomic_operations.hpp"
 #include <stdexcept>
 
 namespace source_frontend {
 namespace {
 bool constant_expression(const Expression& value) {
-  if (value.kind == "literal" || value.kind == "typed-constant" || value.kind == "boolean" || value.kind.rfind("layout-", 0) == 0) return true;
+  if (value.kind == "literal" || value.kind == "typed-constant" || value.kind == "boolean" || value.kind.rfind("layout-", 0) == 0 || atomic_query(value.kind)) return true;
   if (value.kind != "unary" && value.kind != "binary" && value.kind != "convert") return false;
   if (value.kind == "binary" && (value.text == "/" || value.text == "%" || value.text == "<<" || value.text == ">>")) return false;
   for (const auto& child : value.arguments) if (!constant_expression(child)) return false;
@@ -19,7 +20,7 @@ void check_static_assertion(Expression& value) {
 }
 }
 
-// @kenbi file-wide ownership checking; no declaration follows this marker.
+// @koichiro file-wide ownership checking; no declaration follows this marker.
 
 // @spatial
 // @initcheck

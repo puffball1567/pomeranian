@@ -1,4 +1,4 @@
-// @kenbi
+// @koichiro
 #include "syntax.hpp"
 #include "native_enums.hpp"
 #include "generic_reference_syntax.hpp"
@@ -6,6 +6,7 @@
 #include "call_expressions.hpp"
 #include "call_statement_lower.hpp"
 #include "strings.hpp"
+#include "native_unions.hpp"
 #include "operators.hpp"
 #include "scalar_types.hpp"
 #include "owned_values.hpp"
@@ -13,8 +14,10 @@
 #include "native_class_templates.hpp"
 #include "bounded_boxes.hpp"
 #include "shared_boxes.hpp"
+#include "tagged_unions.hpp"
 #include "tasks.hpp"
 #include "channels.hpp"
+#include "shared_atomics.hpp"
 #include "safe_references.hpp"
 #include "dynamic_arrays.hpp"
 #include "maps.hpp"
@@ -45,7 +48,7 @@
 #include "class_static_methods.hpp"
 #include "class_setters.hpp"
 #include "class_static_setters.hpp"
-#include "source_kenbi.hpp"
+#include "source_koichiro.hpp"
 #include <charconv>
 #include <cstdint>
 #include <limits>
@@ -65,16 +68,16 @@ class Parser {
   std::vector<std::string> active_type_parameter_order;
   std::map<std::string, std::string> active_type_parameter_constraints;
   std::size_t import_count = 0;
-  bool block_requires_kenbi = false;
+  bool block_requires_koichiro = false;
   bool block_box_raii = false;
-  std::set<std::string> block_kenbi_checks;
+  std::set<std::string> block_koichiro_checks;
   unsigned extent_depth;
   std::string active_namespace;
   std::map<std::string, std::string> active_namespace_members;
   std::string quoted_text() {
     const auto value = string_literal_value(peek()); ++position; return value;
   }
-  void cpp_import(std::vector<Function>& functions, bool require_kenbi,
+  void cpp_import(std::vector<Function>& functions, bool require_koichiro,
                   const CPPImportAnnotations& annotations) {
     expect("cpp"); expect("{");
     std::vector<std::pair<std::string,std::string>> selections;
@@ -89,7 +92,7 @@ class Parser {
         (annotations.list.first.empty() || annotations.drains.empty() || selections.size() != 1))
       fail("@list and @drains require one annotated C++ import together");
     if (annotations.has_locks() && selections.size() != 1)
-      fail("Kenbi lock annotations require one C++ import selection");
+      fail("Koichiro lock annotations require one C++ import selection");
     if (annotations.has_jump() && (selections.size() != 1 || annotations.jumping_helper.empty() ||
         annotations.jumping_helper != annotations.jump_target.first))
       fail("@longjmps and @longjmps_to must name the same helper on one C++ import");
@@ -97,6 +100,8 @@ class Parser {
       fail("@realloc requires one C++ import selection");
     if (!annotations.distinct.empty() && selections.size() != 1)
       fail("@distinct requires one C++ import selection");
+    if (!annotations.refcounted.type.empty() && selections.size() != 1)
+      fail("@refcounted requires one C++ import selection");
     if (!annotations.unsafe_release.empty() && selections.size() != 1)
       fail("@unsafe requires one reviewed C++ import selection");
     for (const auto& selection : selections) {
@@ -106,7 +111,7 @@ class Parser {
         if (binding.foreign_library != library || binding.foreign_name != selection.first) continue;
         if (found) fail("ambiguous C++ binding");
         auto function = binding; function.name = selection.second;
-        function.require_kenbi = require_kenbi || annotations.any();
+        function.require_koichiro = require_koichiro || annotations.any();
         function.cpp_annotations = annotations;
         functions.push_back(std::move(function)); found = true;
       }
@@ -289,7 +294,7 @@ class Parser {
     if (text == "defer" || text == "try" || text == "catch" || text == "throw" || text == "finally") fail("reserved cleanup/error-handling keyword");
     if (text.empty() || !((text.at(0) >= 'a' && text.at(0) <= 'z') ||
         (text.at(0) >= 'A' && text.at(0) <= 'Z') || text.at(0) == '_')) fail("expected identifier");
-    if (text == "CppValue" || text == "Channel" || text == "Task" || text == "interface" || text == "BoundedBox" || text == "CppEnum" || text == "CppObject" || text == "Box" || text == "Ref" || text == "Array" || text == "Map" || text == "trap" || text == "null" || text == "type" || text == "function" || text == "return" || !scalar_name(text).empty() || text == "void" ||
+    if (text == "CppValue" || text == "Union" || text == "Channel" || text == "Task" || text == "interface" || text == "BoundedBox" || text == "CppEnum" || text == "CppObject" || text == "Box" || text == "Ref" || text == "Array" || text == "Map" || text == "trap" || text == "null" || text == "type" || text == "function" || text == "return" || !scalar_name(text).empty() || text == "void" ||
         text == "let" || text == "const" || text == "if" || text == "else" || text == "true" || text == "false" ||
         text == "while" || text == "for" || text == "do" || text == "switch" || text == "case" || text == "default" || text == "break" || text == "continue") fail("reserved identifier");
     ++position;
@@ -342,9 +347,11 @@ class Parser {
       left = Expression{"string-literal", string_literal_hex(peek()), {}, "string"}; ++position;
     }
     else if (take("new")) {
-      if (take("Channel")) {
+      if (peek() == "Channel" || peek() == "Atomic") {
+        const bool atomic = take("Atomic");
+        if (!atomic) expect("Channel");
         expect("<"); const auto element=scalar_type(); expect(">"); expect("(");
-        left=Expression{"channel-new",channel_type(element),{}};
+        left = atomic ? Expression{"atomic-new", shared_atomic_type(element), {}} : Expression{"channel-new", channel_type(element), {}};
         if(!take(")")) {
           do {left.arguments.push_back(call_argument());} while(take(",") && peek()!=")");
           expect(")");
@@ -421,8 +428,16 @@ class Parser {
       left = Expression{operation, type, {}, "i64"};
       if (left.kind == "layout-offset") {
         do {
-          if (!record_field_name(peek())) fail("offsetOf requires a field path");
-          left.fields.push_back(peek()); ++position;
+          std::string field;
+          if (left.fields.empty() && take("[")) {
+            field = "[" + scoped_extent(extent_tokens(tokens, position, "]", "offsetOf index")) + "]";
+          } else {
+            if (!record_field_name(peek())) fail("offsetOf requires a field or array index path");
+            field = peek(); ++position;
+          }
+          for (const auto& index : fixed_array_suffixes(tokens, position))
+            field += "[" + scoped_extent(index) + "]";
+          left.fields.push_back(std::move(field));
         } while (take("."));
       }
       expect(")");
@@ -531,18 +546,33 @@ class Parser {
   }
   unsigned nodes = 0;
   std::string scalar_type(unsigned rank = 0) {
-    auto type = primary_type(rank);
+    auto type = postfix_type(rank);
     unsigned operands = 1;
     while (take("&")) {
       if (++operands > 32) fail("record intersection exceeds 32 operands");
-      type = intersect_record_types(type, primary_type(rank));
+      type = intersect_record_types(type, postfix_type(rank));
       local_types.check_expansion(type);
     }
     local_types.check_expansion(type);
     return type;
   }
+  std::string postfix_type(unsigned rank) {
+    auto type = primary_type(rank);
+    const auto extents = fixed_array_suffixes(tokens, position);
+    for (auto it = extents.rbegin(); it != extents.rend(); ++it)
+      type = array_type(scoped_extent(*it), type);
+    return type;
+  }
   std::string primary_type(unsigned rank) {
     if (rank > 32) fail("type nesting limit exceeded");
+    if (take("Union")) {
+      expect("<"); const auto first = scalar_type(rank + 1);
+      expect(","); const auto second = scalar_type(rank + 1); expect(">");
+      return tagged_union_type(first, second);
+    }
+    if (take("Atomic")) {
+      expect("<"); const auto element = scalar_type(rank + 1); expect(">"); return shared_atomic_type(element);
+    }
     if(take("Channel")) {
       expect("<"); const auto element=scalar_type(rank+1); expect(">"); return channel_type(element);
     }
@@ -750,7 +780,11 @@ class Parser {
       }
       Statement s; s.kind = kind; s.name = identifier();
       if (take(":")) s.type = scalar_type();
-      expect("="); nodes = 0; s.value = expression();
+      if (take("=")) {
+        nodes = 0; s.value = expression();
+      } else if (kind != "let" || !native_union_type(s.type)) {
+        fail("expected '='");
+      }
       result.push_back(s);
     } while (take(","));
     return result;
@@ -1072,12 +1106,12 @@ class Parser {
         s.kind = peek(); ++position;
         if (peek() != ";" && !implicit_terminator(tokens, position)) s.label = identifier();
         terminator();
-      } else if (tokens.at(position).kenbi_target != std::string::npos) {
-        const auto annotations = kenbi_annotations();
+      } else if (tokens.at(position).koichiro_target != std::string::npos) {
+        const auto annotations = koichiro_annotations();
         check_cpp_annotation_placement(annotations.cpp);
         if (!annotations.review.empty()) fail("@llm requires a named source function");
         if (!annotations.borrows.empty()) fail("@borrows applies to a source function parameter");
-        if (annotations.has_contracts()) fail("Kenbi function contracts require a named source function");
+        if (annotations.has_contracts()) fail("Koichiro function contracts require a named source function");
         if (annotations.box_raii && peek() != "{") fail("@raii applies to a named source function or block");
         const bool calls = !annotations.call_targets.empty();
         const bool arena = annotations.arena || annotations.arena_alloc;
@@ -1094,18 +1128,18 @@ class Parser {
             if (s.kind != "discard") fail(target);
             terminator();
           }
-          s.kenbi_goto_noreturn = true;
-          block_requires_kenbi = true;
-          block_kenbi_checks.insert(annotations.checks.begin(), annotations.checks.end());
+          s.koichiro_goto_noreturn = true;
+          block_requires_koichiro = true;
+          block_koichiro_checks.insert(annotations.checks.begin(), annotations.checks.end());
         } else if (annotations.goto_backward) {
           if (annotations.adopts || annotations.goto_finally || annotations.variant || annotations.escapes || annotations.copy || annotations.mem || annotations.allocator ||
               annotations.move || calls || arena || annotations.maintains || annotations.box_raii ||
               block_depth != 1 || !take("while"))
             fail("@goto_backward requires a top-level while loop in a function body");
           s = while_statement();
-          s.kenbi_goto_backward = true;
-          block_requires_kenbi = true;
-          block_kenbi_checks.insert(annotations.checks.begin(), annotations.checks.end());
+          s.koichiro_goto_backward = true;
+          block_requires_koichiro = true;
+          block_koichiro_checks.insert(annotations.checks.begin(), annotations.checks.end());
         } else if (annotations.adopts || annotations.goto_finally) {
           const auto target = annotations.adopts ? "@adopts requires a push of a freshly constructed Box" :
               "@goto_finally requires an indexed insertion of a freshly constructed Box";
@@ -1122,14 +1156,14 @@ class Parser {
             s = simple();
             if (s.kind != "discard") fail(target);
           }
-          s.kenbi_adopts = annotations.adopts;
-          s.kenbi_goto_finally = annotations.goto_finally;
-          block_requires_kenbi = true;
-          block_kenbi_checks.insert(annotations.checks.begin(), annotations.checks.end());
+          s.koichiro_adopts = annotations.adopts;
+          s.koichiro_goto_finally = annotations.goto_finally;
+          block_requires_koichiro = true;
+          block_koichiro_checks.insert(annotations.checks.begin(), annotations.checks.end());
           terminator();
         } else if (annotations.copy || annotations.mem || annotations.allocator || annotations.move || annotations.variant || annotations.escapes || calls || arena) {
           const auto target = calls ? "@calls requires a single local callback declaration" :
-              arena ? "Kenbi arena annotations require one numeric Array literal declaration" :
+              arena ? "Koichiro arena annotations require one numeric Array literal declaration" :
               annotations.variant ? "@variant requires a single local declaration initialized by a scalar Array read" :
               annotations.escapes ? "@escapes requires a single local declaration initialized with box(...)" :
               annotations.allocator ? "@allocator requires a single named declaration initialized with box(...)" :
@@ -1158,17 +1192,17 @@ class Parser {
             s = simple();
             if (s.kind != "assign" || !s.operation.empty()) fail(target);
           }
-          s.kenbi_copy = annotations.copy;
-          s.kenbi_mem = annotations.mem;
-          s.kenbi_allocator = annotations.allocator;
-          s.kenbi_move = annotations.move;
-          s.kenbi_variant = annotations.variant;
-          s.kenbi_escapes = annotations.escapes;
-          s.kenbi_arena = annotations.arena;
-          s.kenbi_arena_alloc = annotations.arena_alloc;
-          s.kenbi_call_targets = annotations.call_targets;
-          block_requires_kenbi = true;
-          block_kenbi_checks.insert(annotations.checks.begin(), annotations.checks.end());
+          s.koichiro_copy = annotations.copy;
+          s.koichiro_mem = annotations.mem;
+          s.koichiro_allocator = annotations.allocator;
+          s.koichiro_move = annotations.move;
+          s.koichiro_variant = annotations.variant;
+          s.koichiro_escapes = annotations.escapes;
+          s.koichiro_arena = annotations.arena;
+          s.koichiro_arena_alloc = annotations.arena_alloc;
+          s.koichiro_call_targets = annotations.call_targets;
+          block_requires_koichiro = true;
+          block_koichiro_checks.insert(annotations.checks.begin(), annotations.checks.end());
           terminator();
         } else if (annotations.maintains) {
           if (annotations.requested || !annotations.checks.empty())
@@ -1179,9 +1213,9 @@ class Parser {
           s.maintains_invariant = true;
           terminator();
         } else {
-          block_requires_kenbi = block_requires_kenbi || annotations.requested;
+          block_requires_koichiro = block_requires_koichiro || annotations.requested;
           block_box_raii = block_box_raii || annotations.box_raii;
-          block_kenbi_checks.insert(annotations.checks.begin(), annotations.checks.end());
+          block_koichiro_checks.insert(annotations.checks.begin(), annotations.checks.end());
           s.kind = "block"; s.body = block();
         }
       } else if (peek() == "{") { s.kind = "block"; s.body = block(); }
@@ -1262,7 +1296,7 @@ class Parser {
     } while (take(","));
     expect(">");
   }
-  struct KenbiAnnotations {
+  struct KoichiroAnnotations {
     bool requested = false;
     bool maintains = false;
     bool copy = false;
@@ -1297,7 +1331,7 @@ class Parser {
     bool has_contracts() const { return must_use || nothrow || has_invariants() || !reference_effects.empty() || !moves.empty() || !frees.empty() || owns_result || !contract_package.name.empty(); }
     bool any() const { return requested || maintains || box_raii || !review.empty() || !borrows.empty() || !checks.empty() || has_contracts(); }
   };
-  void parameter_invariant(KenbiAnnotations& annotations) {
+  void parameter_invariant(KoichiroAnnotations& annotations) {
     expect("(");
     auto lower = identifier();
     if (take("==") || take("===")) {
@@ -1343,7 +1377,7 @@ class Parser {
     }
     expect(")");
   }
-  void read_ownership_overlay(KenbiAnnotations& annotations) {
+  void read_ownership_overlay(KoichiroAnnotations& annotations) {
     if (!annotations.ownership_overlay.empty() || !annotations.moves.empty() || annotations.owns_result)
       fail("@contract cannot be combined with another ownership annotation on the same function");
     annotations.ownership_overlay = identifier();
@@ -1382,10 +1416,10 @@ class Parser {
     } while (peek() != "}");
     expect("}");
   }
-  void read_kenbi_annotation(KenbiAnnotations& annotations, const std::string& raw) {
+  void read_koichiro_annotation(KoichiroAnnotations& annotations, const std::string& raw) {
     expect("@");
-    if (take("kenbi")) {
-      if (annotations.requested) fail("duplicate @kenbi annotation");
+    if (take("koichiro")) {
+      if (annotations.requested) fail("duplicate @koichiro annotation");
       annotations.requested = true;
     } else if (take("must_use")) {
       if (annotations.must_use) fail("duplicate @must_use annotation");
@@ -1500,6 +1534,8 @@ class Parser {
       expect(")");
       if (first == second) fail("@distinct requires two distinct native parameter names");
       annotations.cpp.distinct = {helper, first, second};
+    } else if (take("refcounted")) {
+      read_refcounted(annotations.cpp.refcounted);
     } else if (take("realloc")) {
       if (!annotations.cpp.realloc.first.empty()) fail("duplicate @realloc annotation");
       expect("(");
@@ -1601,12 +1637,31 @@ class Parser {
       if (!annotations.borrows.insert(name).second) fail("duplicate @borrows parameter: " + name);
     } else {
       const auto name = peek();
-      const auto check = source_kenbi_axis(name);
-      if (check.empty()) fail("unknown Kenbi annotation: @" + name);
+      const auto check = source_koichiro_axis(name);
+      if (check.empty()) fail("unknown Koichiro annotation: @" + name);
       ++position;
       if (!annotations.checks.emplace(check).second) fail("duplicate @" + name + " annotation");
     }
-    if (!peek().empty()) fail("unexpected text after Kenbi comment annotation");
+    if (!peek().empty()) fail("unexpected text after Koichiro comment annotation");
+  }
+  void read_refcounted(CPPRefcountContract& contract) {
+    if (!contract.type.empty()) fail("duplicate @refcounted annotation");
+    contract.type = identifier();
+    std::map<std::string, std::string*> fields{
+        {"count", &contract.count}, {"retain", &contract.retain},
+        {"release", &contract.release}, {"destroy", &contract.destroy}};
+    expect("{");
+    do {
+      const auto field = identifier();
+      const auto output = fields.find(field);
+      if (output == fields.end()) fail("unknown or duplicate @refcounted field: " + field);
+      expect(":");
+      *output->second = identifier();
+      fields.erase(output);
+    } while (take(","));
+    expect("}");
+    if (contract.count.empty() || contract.retain.empty() || contract.release.empty())
+      fail("@refcounted requires count, retain and release");
   }
   void read_lock_handoff(CPPImportAnnotations& annotations, const std::string& directive) {
     expect("(");
@@ -1620,18 +1675,18 @@ class Parser {
     if (!annotations.lock_handoff.emplace(directive, std::make_pair(helper, parameter + "->" + field)).second)
       fail("duplicate @" + directive + " annotation");
   }
-  KenbiAnnotations kenbi_annotations() {
-    KenbiAnnotations annotations;
+  KoichiroAnnotations koichiro_annotations() {
+    KoichiroAnnotations annotations;
     const auto start = position;
-    while (tokens.at(position).kenbi_target != std::string::npos) ++position;
+    while (tokens.at(position).koichiro_target != std::string::npos) ++position;
     for (auto index = start; index < position; ++index) {
       const auto& comment = tokens.at(index);
-      if (peek().empty() || comment.kenbi_target != tokens.at(position).offset)
-        fail("Kenbi comment requires a supported source declaration or statement");
+      if (peek().empty() || comment.koichiro_target != tokens.at(position).offset)
+        fail("Koichiro comment requires a supported source declaration or statement");
       const auto tag = comment.text.substr(0, comment.text.find_first_of(" \t"));
       auto words = lex(tag == "@llm" ? tag : comment.text);
       for (auto& word : words) word.offset += comment.offset;
-      Parser(words, module, foreign_bindings, false, extent_depth, active_namespace).read_kenbi_annotation(annotations, comment.text);
+      Parser(words, module, foreign_bindings, false, extent_depth, active_namespace).read_koichiro_annotation(annotations, comment.text);
     }
     return annotations;
   }
@@ -1645,9 +1700,10 @@ class Parser {
   void check_cpp_annotation_placement(const CPPImportAnnotations& annotations) const {
     if (!annotations.unsafe_release.empty()) fail("@unsafe review requires import cpp");
     if (!annotations.distinct.empty()) fail("@distinct requires import cpp");
+    if (!annotations.refcounted.type.empty()) fail("@refcounted requires import cpp");
     if (!annotations.realloc.first.empty()) fail("@realloc requires import cpp");
     if (annotations.has_jump()) fail("@longjmps and @longjmps_to require import cpp");
-    if (annotations.has_locks()) fail("Kenbi lock annotations require import cpp");
+    if (annotations.has_locks()) fail("Koichiro lock annotations require import cpp");
     if (!annotations.list.first.empty() || !annotations.drains.empty()) fail("@list and @drains require import cpp");
     if (!annotations.counted_by.first.empty()) fail("@counted_by requires import cpp");
     if (!annotations.unique.empty()) fail("@unique requires import cpp");
@@ -1681,7 +1737,7 @@ public:
         if (functions.size() > 256) fail("C++ binding limit exceeded");
         continue;
       }
-      const auto annotations = kenbi_annotations();
+      const auto annotations = koichiro_annotations();
       if (annotations.copy) fail("@copy requires a single named Box declaration");
       if (annotations.mem) fail("@mem requires a single named declaration initialized with box(...)");
       if (annotations.allocator) fail("@allocator requires a single named declaration initialized with box(...)");
@@ -1690,7 +1746,7 @@ public:
       if (annotations.goto_noreturn) fail("@goto_noreturn requires trap() or a standalone assert(...)");
       if (annotations.variant) fail("@variant requires a single local declaration initialized by a scalar Array read");
       if (annotations.escapes) fail("@escapes requires a single local declaration initialized with box(...)");
-      if (annotations.arena || annotations.arena_alloc) fail("Kenbi arena annotations require one numeric Array literal declaration");
+      if (annotations.arena || annotations.arena_alloc) fail("Koichiro arena annotations require one numeric Array literal declaration");
       if (annotations.goto_backward) fail("@goto_backward requires a top-level while loop in a function body");
       if (!annotations.call_targets.empty()) fail("@calls requires a single local callback declaration");
       if (annotations.move) fail("@move requires a single named Box declaration or simple assignment");
@@ -1700,8 +1756,8 @@ public:
         if (!annotations.review.empty()) fail("@llm requires a named source function");
         if (annotations.box_raii) fail("@raii applies to a named source function or block");
         if (!annotations.borrows.empty()) fail("@borrows applies to a source function parameter");
-        if (!annotations.checks.empty()) fail("Kenbi analysis axes apply to a source function or block");
-        if (annotations.has_contracts()) fail("Kenbi function contracts require a named source function");
+        if (!annotations.checks.empty()) fail("Koichiro analysis axes apply to a source function or block");
+        if (annotations.has_contracts()) fail("Koichiro function contracts require a named source function");
         cpp_import(functions, annotations.requested, annotations.cpp); continue;
       }
       check_cpp_annotation_placement(annotations.cpp);
@@ -1712,7 +1768,7 @@ public:
       const bool c_export = public_export && take("c");
       const bool arrow = take("const");
       if (arrow && annotations.any())
-        fail("Kenbi annotations require a named function declaration");
+        fail("Koichiro annotations require a named function declaration");
       const bool constructor = !arrow && take("$class-function");
       const bool custom_constructor = !arrow && take("$class-constructor");
       const bool class_getter = !arrow && take("$class-getter");
@@ -1725,9 +1781,9 @@ public:
       if (class_member) { method_name = peek(); ++position; }
       if (!arrow) expect("function");
       Function fn;
-      block_requires_kenbi = false;
+      block_requires_koichiro = false;
       block_box_raii = false;
-      block_kenbi_checks.clear();
+      block_koichiro_checks.clear();
       if (constructor || custom_constructor || class_member) { fn.name = peek(); ++position; }
       else if (arrow && class_static_target_name(peek())) { fn.name = peek(); ++position; }
       else fn.name = identifier();
@@ -1759,7 +1815,7 @@ public:
       const auto bindings = signature(fn);
       check_annotated_borrows(fn, annotations.borrows);
       if (annotations.has_contracts() && (class_member || constructor || custom_constructor || fn.value_method))
-        fail("Kenbi function contracts require a standalone function");
+        fail("Koichiro function contracts require a standalone function");
       if (annotations.has_invariants() && (public_export || !fn.type_parameters.empty() ||
           fn.rest_parameter))
         fail("@invariant requires a private nongeneric function with fixed parameters");
@@ -1779,12 +1835,12 @@ public:
       fn.parameter_minimums = annotations.minimums;
       fn.parameter_orders = annotations.orders;
       fn.reference_effects = annotations.reference_effects;
-      fn.kenbi_review = annotations.review;
-      fn.kenbi_moves = annotations.moves;
-      fn.kenbi_frees = annotations.frees;
-      fn.kenbi_ownership_overlay = !annotations.ownership_overlay.empty();
-      fn.kenbi_contract_package = annotations.contract_package;
-      fn.kenbi_owns_result = annotations.owns_result;
+      fn.koichiro_review = annotations.review;
+      fn.koichiro_moves = annotations.moves;
+      fn.koichiro_frees = annotations.frees;
+      fn.koichiro_ownership_overlay = !annotations.ownership_overlay.empty();
+      fn.koichiro_contract_package = annotations.contract_package;
+      fn.koichiro_owns_result = annotations.owns_result;
       if (static_setter && (fn.parameters.size() != 1 || fn.rest_parameter ||
           !fn.parameters.front().default_value.kind.empty() || fn.result_type != "void"))
         fail("static setter requires exactly one nondefault, nonrest value parameter and a void result");
@@ -1806,10 +1862,10 @@ public:
         else { result.kind = "return"; result.value = expression(); }
         fn.body.push_back(result);
       } else fail("expected function body");
-      fn.require_kenbi = annotations.requested || !annotations.borrows.empty() || block_requires_kenbi;
-      fn.kenbi_box_raii = annotations.box_raii || block_box_raii;
-      fn.kenbi_checks = annotations.checks;
-      fn.kenbi_checks.insert(block_kenbi_checks.begin(), block_kenbi_checks.end());
+      fn.require_koichiro = annotations.requested || !annotations.borrows.empty() || block_requires_koichiro;
+      fn.koichiro_box_raii = annotations.box_raii || block_box_raii;
+      fn.koichiro_checks = annotations.checks;
+      fn.koichiro_checks.insert(block_koichiro_checks.begin(), block_koichiro_checks.end());
       fn.body.insert(fn.body.begin(), bindings.begin(), bindings.end());
       if (class_setter) lower_class_setter_body(fn);
       active_type_parameters.clear();
@@ -1836,7 +1892,11 @@ Expression parse_extent_expression(const std::vector<Token>& tokens, const Alias
   bind_namespace_expression(value, module.namespaces, namespace_scope);
   return value;
 }
-ParsedSource parse_source(const std::vector<Token>& tokens, unsigned pointer_bits, const std::string& data_model, const std::vector<Function>& bindings, bool binding_prelude, const std::set<std::string>& imported_names, const std::map<std::string, Expression>& imported_constants, const std::set<std::string>& local_export_names, const std::map<std::string, std::string>& imported_types, const SourceNamespaces& namespaces) {
+ParsedSource parse_source(const std::vector<Token>& tokens, unsigned pointer_bits, const std::string& data_model,
+    const std::vector<Function>& bindings, bool binding_prelude, const std::set<std::string>& imported_names,
+    const std::map<std::string, Expression>& imported_constants, const std::set<std::string>& local_export_names,
+    const std::map<std::string, std::string>& imported_types, const SourceNamespaces& namespaces,
+    const std::string& native_struct_scope) {
   const auto namespace_aliases = binding_prelude ? NamespaceAliases{tokens, {}} : collect_namespace_aliases(tokens);
   std::set<std::string> namespace_alias_names;
   for (const auto& [name, unused] : namespace_aliases.targets) { (void)unused; namespace_alias_names.insert(name); }
@@ -1857,7 +1917,8 @@ ParsedSource parse_source(const std::vector<Token>& tokens, unsigned pointer_bit
           throw std::runtime_error("expected one module constant declaration");
         bind_namespace_function_references(functions, input.namespaces);
         return functions.front();
-      }, classes.names, imported_names, imported_constants, imported_types, combined_namespaces, declarations.declaration_scopes);
+      }, classes.names, imported_names, imported_constants, imported_types, combined_namespaces,
+      declarations.declaration_scopes, native_struct_scope);
   auto functions = Parser(module, bindings, binding_prelude).program();
   check_source_namespace_bindings(functions, combined_namespaces);
   for (const auto& [name, unused] : combined_namespaces) {

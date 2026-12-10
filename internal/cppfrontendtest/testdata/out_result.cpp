@@ -1,4 +1,4 @@
-// @kenbi
+// @koichiro
 #include "out_result.hpp"
 namespace out_test {
 void zero(std::uint64_t* output) noexcept { (void)output; }

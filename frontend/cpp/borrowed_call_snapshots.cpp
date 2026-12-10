@@ -23,6 +23,6 @@ void mark_borrowed_call_snapshots(Expression& call,
   call.snapshot_arguments = borrowed;
 }
 }
-// @kenbi file-wide ownership checking; no declaration follows this marker.
+// @koichiro file-wide ownership checking; no declaration follows this marker.
 // @spatial
 // @initcheck

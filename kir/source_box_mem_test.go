@@ -5,10 +5,10 @@ import (
 	"testing"
 )
 
-func TestKenbiBoxMemLowersOnlyMarkedInitializers(t *testing.T) {
+func TestKoichiroBoxMemLowersOnlyMarkedInitializers(t *testing.T) {
 	box := func(name, value string, marked bool) Statement {
 		statement := ownedDeclare(name, ownedNew(Expression{Op: "constant", Type: TypeI64, Value: value}))
-		statement.KenbiMem = marked
+		statement.KoichiroMem = marked
 		return statement
 	}
 	owner := OwnedScalarType(TypeI64)
@@ -21,12 +21,12 @@ func TestKenbiBoxMemLowersOnlyMarkedInitializers(t *testing.T) {
 	if err != nil {
 		t.Fatal(err)
 	}
-	if !module.NeedsSourceKenbi() || !strings.Contains(string(code), "// @mem kir_box_allocation { free: delete, owner: kir_box_allocated_payload }") ||
+	if !module.NeedsSourceKoichiro() || !strings.Contains(string(code), "// @mem kir_box_allocation { free: delete, owner: kir_box_allocated_payload }") ||
 		!strings.Contains(string(code), "::kir_checked_box_allocate(42") ||
 		strings.Contains(string(code), "::kir_checked_box_allocate(0") {
 		t.Fatalf("lost or misapplied the allocation obligation:\n%s", code)
 	}
-	module.Functions[0].Body[0].KenbiCopy = true
+	module.Functions[0].Body[0].KoichiroCopy = true
 	if err := Validate(module); err == nil {
 		t.Fatal("accepted incompatible allocation annotations")
 	}

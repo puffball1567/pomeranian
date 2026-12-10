@@ -18,6 +18,37 @@ func validateOwnershipValue(e Expression, flow *ownershipFlow, functions map[str
 	}
 	var visit func(Expression, OwnershipMode, map[string]OwnershipMode) error
 	visit = func(expr Expression, mode OwnershipMode, uses map[string]OwnershipMode) error {
+		if atomicMethod(expr.Op) != "" && !isSharedAtomic(expr.Arguments[0].Type) {
+			storage := expr.Arguments[0].Name
+			if flow.readOnly[storage] || flow.modes[storage] == OwnershipBorrow || flow.modes[storage] == OwnershipBorrowMut {
+				return fmt.Errorf("atomic storage %s requires a mutable value binding", storage)
+			}
+		}
+		if atomicCompareExchangeRef(expr.Op) {
+			expected := expr.Arguments[1].Name
+			if flow.readOnly[expected] || flow.modes[expected] == OwnershipBorrow || flow.modes[expected] == OwnershipBorrowMut {
+				return fmt.Errorf("atomic expected %s requires a mutable value binding", expected)
+			}
+			// The desired value is copied before either argument is borrowed.
+			local := map[string]OwnershipMode{}
+			if err := visit(expr.Arguments[2], OwnershipBorrow, local); err != nil {
+				return err
+			}
+			for _, name := range []string{expr.Arguments[0].Name, expected} {
+				if local[name] == OwnershipBorrow {
+					delete(local, name)
+				}
+				if err := merge(local, name, OwnershipBorrowMut); err != nil {
+					return err
+				}
+			}
+			for name, mode := range local {
+				if err := merge(uses, name, mode); err != nil {
+					return err
+				}
+			}
+			return nil
+		}
 		if borrowedArrayAlgorithm(expr.Op) {
 			staged, err := borrowedArrayUses(expr, functions, visit)
 			if err != nil {

@@ -1,4 +1,4 @@
-// @kenbi
+// @koichiro
 #include "source_type_exports.hpp"
 #include "arrays.hpp"
 #include "records.hpp"
@@ -9,17 +9,20 @@
 #include "complex_values.hpp"
 #include "native_enums.hpp"
 #include "native_objects.hpp"
+#include "native_structs.hpp"
+#include "native_unions.hpp"
 #include "owned_values.hpp"
 #include "safe_references.hpp"
 #include "shared_boxes.hpp"
 #include "bounded_boxes.hpp"
+#include "tagged_unions.hpp"
 #include <stdexcept>
 
 namespace source_frontend {
 namespace {
 void check_type(const std::string& type, unsigned depth = 0) {
   if (depth > 32) throw std::runtime_error("exported type nesting exceeds 32");
-  if (native_enum_type(type)) return;
+  if (native_enum_type(type) || is_tagged_union_type(type)) return;
   const auto owner_payload = owned_value_element(type);
   if (!owner_payload.empty()) { owned_value_type(owner_payload); return; }
   // Publishing an alias creates no reference value or longer lifetime. Keep
@@ -43,6 +46,7 @@ void check_type(const std::string& type, unsigned depth = 0) {
   // Its use still passes ordinary move/borrow validation; embedding owners in
   // exported structural aliases remains outside this publication profile.
   if (depth == 0 && native_object_type(type)) return;
+  if (depth == 0 && (native_union_type(type) || native_struct_type(type) || native_struct_array_type(type))) return;
   if (type == "bool" || type == "string" || numeric_type(type) || complex_type(type)) return;
   const auto element = array_element(type);
   if (!element.empty()) { check_type(element, depth + 1); return; }

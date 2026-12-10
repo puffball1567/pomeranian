@@ -1,0 +1,16 @@
+const Block: int64 = 32
+type Boundary = struct alignas(Block) { tag: uint8 }
+
+export type Packet = struct alignas(0) alignas(4)
+    alignas(alignOf<Boundary[3]>()) alignas(16) {
+  tag: uint8
+  lanes: uint32[2] alignas(1)
+      alignas(alignOf<uint64>()) alignas(2)
+  tail: uint16 alignas(0) alignas(0)
+}
+
+export type Reverse = struct alignas(64) alignas(alignOf<Boundary>()) alignas(8) {
+  tag: uint8
+}
+
+export type Default = struct alignas(0) alignas(0) { value: uint64 }

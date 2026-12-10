@@ -80,7 +80,7 @@ objects and resource/nominal alias contracts remain unsupported.
 `TestCPPFrontendLocalModuleExports` compares complete results against independent
 handwritten Go, checks stable KIR and defining-function identity, validates
 separate C++/C entry wrappers and scalar freestanding-profile composition, and
-checks compiler cleanup for accepted/rejected module graphs. Kenbi runs before
+checks compiler cleanup for accepted/rejected module graphs. Koichiro runs before
 C++ compilation; ASan/UBSan and Valgrind exercise compiler and generated programs.
 Executed results and LSan availability are recorded in
-[compiler verification](kenbi-compiler-verification.md).
+[compiler verification](koichiro-compiler-verification.md).

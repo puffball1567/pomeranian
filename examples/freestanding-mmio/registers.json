@@ -1,0 +1,24 @@
+{
+  "schemaVersion": 1,
+  "kind": "protocols",
+  "id": "example-registers",
+  "version": "1",
+  "mmio": {
+    "assumption": "example.device",
+    "registers": [
+      {
+        "id": "CONTROL",
+        "address": "0x40001000",
+        "width": 4,
+        "access": "write-only",
+        "reserved": {"mask": "0xFFFFFF00", "write": "zero"}
+      },
+      {
+        "id": "STATUS",
+        "address": "0x40001004",
+        "width": 4,
+        "access": "read-only"
+      }
+    ]
+  }
+}

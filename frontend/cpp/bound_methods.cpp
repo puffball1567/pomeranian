@@ -1,4 +1,4 @@
-// @kenbi
+// @koichiro
 #include "bound_methods.hpp"
 #include "class_getters.hpp"
 #include "collection_access.hpp"
@@ -6,6 +6,8 @@
 #include "generic_bound_methods.hpp"
 #include "owning_bound_methods.hpp"
 #include "method_overloads.hpp"
+#include "native_unions.hpp"
+#include "native_structs.hpp"
 #include "records.hpp"
 #include "value_methods.hpp"
 #include <stdexcept>
@@ -39,7 +41,7 @@ void lower_bound_value_method(Statement& declaration, Scope& scope,
   auto& receiver = access.arguments.front();
   check_receiver(receiver);
   if (lower_class_getter_read(access, signatures)) return;
-  if (lower_collection_property(access)) {
+  if (native_union_type(receiver.type) || native_struct_type(receiver.type) || lower_collection_property(access)) {
     Expression checked{"checked-value", "", {}, receiver.type};
     checked.arguments.push_back(std::move(receiver));
     receiver = std::move(checked);

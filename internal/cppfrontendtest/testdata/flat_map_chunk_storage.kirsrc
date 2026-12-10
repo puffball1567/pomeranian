@@ -9,7 +9,7 @@ function expand(value: int64, index: int64): Array<string> {
   return ["gamma payload with independent storage"]
 }
 
-function fixedWords(value: int64): [2]string {
+function fixedWords(value: int64): string[2] {
   if (value === 1) {
     return ["alpha payload with independent storage", "beta payload with independent storage"]
   }
@@ -21,7 +21,7 @@ function bits(value: boolean): Array<boolean> {
   return []
 }
 
-function fixedBit(value: boolean): [1]boolean {
+function fixedBit(value: boolean): boolean[1] {
   return [!value]
 }
 
@@ -54,7 +54,7 @@ function main(): void {
   const fixedFlags = flags.flatMap(fixedBit)
   const boxedFlags: Array<Box<boolean>> = [box(false), box(true), box(true)]
   const fromFlagOwners = boxedFlags.flatMap(bits)
-  const empty: [0]boolean = []
+  const empty: boolean[0] = []
   const noFlags: Array<boolean> = flatMap(empty, fixedBit)
   console.log(len(copiedFlags), copiedFlags.at(0).value, copiedFlags.at(3).value)
   console.log(len(fixedFlags), fixedFlags.at(0).value, fixedFlags.at(1).value)

@@ -35,7 +35,7 @@ a hosted value-copy boundary, not zero-copy or bounded-memory support.
 
 The library must guarantee that the view and all storage needed to copy its
 elements remain valid and unmodified until copying completes. This lifetime
-promise is trusted, not inferred or Kenbi-proved. A span into a native local or
+promise is trusted, not inferred or Koichiro-proved. A span into a native local or
 destroyed by-value parameter violates it. Views into borrowed wrapper arguments
 may qualify; mutable shared storage needs synchronization spanning both the
 call and copy. Parameter noEscape forbids library retention, while this result

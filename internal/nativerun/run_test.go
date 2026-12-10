@@ -34,7 +34,7 @@ func fixture(t *testing.T) (Options, string, string) {
 	t.Setenv("POMEC_RUN_HELPER", "1")
 	t.Setenv("POMEC_RUN_LOG", log)
 	t.Setenv("TMPDIR", scratch)
-	return Options{Build: nativebuild.Options{Source: sourcecompiler.Options{Frontend: self, SourceFile: source}, Kenbi: self, CXX: self, Optimize: 2}, BuildTimeout: 5 * time.Second}, scratch, log
+	return Options{Build: nativebuild.Options{Source: sourcecompiler.Options{Frontend: self, SourceFile: source}, Koichiro: self, CXX: self, Optimize: 2}, BuildTimeout: 5 * time.Second}, scratch, log
 }
 
 func assertClean(t *testing.T, path string) {

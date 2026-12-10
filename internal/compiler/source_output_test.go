@@ -133,7 +133,7 @@ func TestSourceOutputRejectsInvalidRoutesAndRetainsNimAggregates(t *testing.T) {
 		t.Fatalf("Nim aggregate path lost: %s", formatDiagnostics(diagnostics))
 	}
 	result, diagnostics = compileDirWithOutput("testdata/p0_freestanding_core", &profile, sourceOutputKIR)
-	if !reflect.DeepEqual(result, Result{}) || !strings.Contains(formatDiagnostics(diagnostics), "KIR version 1 scalar profile") {
+	if !reflect.DeepEqual(result, Result{}) || !strings.Contains(formatDiagnostics(diagnostics), "KIR scalar profile") {
 		t.Fatalf("KIR profile widened: %s", formatDiagnostics(diagnostics))
 	}
 }

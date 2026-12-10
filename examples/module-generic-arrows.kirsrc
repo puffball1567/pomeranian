@@ -1,5 +1,5 @@
 const identity = <T>(value:T):T => value;
-const pair = <T extends comparable>(first:T,second:T=first):[2]T => [first,second];
+const pair = <T extends comparable>(first:T,second:T=first):T[2] => [first,second];
 const update = <K extends integer,V extends comparable>(table:Map<K,V>,key:K,value:V):Map<K,V> => mapSet(table,key,value);
 function result():int64 {
   const table=update(new Map<int16,string>(),int16(2),"original");

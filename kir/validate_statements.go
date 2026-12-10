@@ -20,38 +20,38 @@ func validateStatements(function Function, statements []Statement, scope map[str
 		if statement.MaintainsInvariant && statement.Op != "assign" {
 			return false, fmt.Errorf("%s @maintains requires a simple assignment", context)
 		}
-		if statement.KenbiCopy && !validKenbiBoxCopy(statement) {
+		if statement.KoichiroCopy && !validKoichiroBoxCopy(statement) {
 			return false, fmt.Errorf("%s @copy requires a Box declaration initialized from a matching Box", context)
 		}
-		if statement.KenbiMem && !validKenbiBoxMem(statement) {
+		if statement.KoichiroMem && !validKoichiroBoxMem(statement) {
 			return false, fmt.Errorf("%s @mem requires a declaration initialized with box(...)", context)
 		}
-		if statement.KenbiEscapes && (!validKenbiBoxAllocation(statement) || statement.KenbiMem || statement.KenbiAllocator) {
+		if statement.KoichiroEscapes && (!validKoichiroBoxAllocation(statement) || statement.KoichiroMem || statement.KoichiroAllocator) {
 			return false, fmt.Errorf("%s @escapes requires a single local declaration initialized with box(...)", context)
 		}
-		if statement.KenbiAllocator && (!validKenbiBoxAllocation(statement) || statement.KenbiMem) {
+		if statement.KoichiroAllocator && (!validKoichiroBoxAllocation(statement) || statement.KoichiroMem) {
 			return false, fmt.Errorf("%s @allocator requires a declaration initialized with box(...)", context)
 		}
-		if statement.KenbiMove && !validKenbiBoxMove(statement) {
+		if statement.KoichiroMove && !validKoichiroBoxMove(statement) {
 			return false, fmt.Errorf("%s @move requires a matching Box variable distinct from its destination", context)
 		}
-		if statement.KenbiAdopts && (statement.KenbiGotoFinally || !validFreshBoxInsertion(statement, "dynamic-box-push", 2)) {
+		if statement.KoichiroAdopts && (statement.KoichiroGotoFinally || !validFreshBoxInsertion(statement, "dynamic-box-push", 2)) {
 			return false, fmt.Errorf("%s @adopts requires a push of a freshly constructed Box", context)
 		}
-		if statement.KenbiGotoFinally && !validFreshBoxInsertion(statement, "dynamic-box-insert", 3) {
+		if statement.KoichiroGotoFinally && !validFreshBoxInsertion(statement, "dynamic-box-insert", 3) {
 			return false, fmt.Errorf("%s @goto_finally requires an indexed insertion of a freshly constructed Box", context)
 		}
-		if statement.KenbiGotoNoreturn && !validKenbiTerminal(statement) {
+		if statement.KoichiroGotoNoreturn && !validKoichiroTerminal(statement) {
 			return false, fmt.Errorf("%s @goto_noreturn requires trap() or a standalone assert(...)", context)
 		}
-		if statement.KenbiVariant {
-			if _, ok := kenbiVariantPayload(statement); !ok {
+		if statement.KoichiroVariant {
+			if _, ok := koichiroVariantPayload(statement); !ok {
 				return false, fmt.Errorf("%s @variant requires a single local declaration initialized by a scalar Array read", context)
 			}
 		}
-		if statement.KenbiArena || statement.KenbiArenaAlloc {
-			if _, ok := kenbiArrayArenaPayload(statement); !ok {
-				return false, fmt.Errorf("%s Kenbi arena annotations require one numeric Array literal declaration", context)
+		if statement.KoichiroArena || statement.KoichiroArenaAlloc {
+			if _, ok := koichiroArrayArenaPayload(statement); !ok {
+				return false, fmt.Errorf("%s Koichiro arena annotations require one numeric Array literal declaration", context)
 			}
 		}
 		if err := validateLoopBodyStart(statement); err != nil {
@@ -158,7 +158,7 @@ func validateStatements(function Function, statements []Statement, scope map[str
 			}
 			_, parameter := parameterTypeName(statement.Value.Type)
 			copyableParameter := parameter && genericCopyValueType(function, statement.Value.Type)
-			if !copyableParameter && statement.Value.Type != TypeString && !isNativeEnum(statement.Value.Type) && !isRuntimeType(statement.Value.Type) && !isComplex(statement.Value.Type) && !isChannel(statement.Value.Type) && !isSharedHandle(statement.Value.Type) && !isTask(statement.Value.Type) && !isOwnedScalar(statement.Value.Type) && !isNativeObject(statement.Value.Type) && !isBoundedBox(statement.Value.Type) && !isScalarRef(statement.Value.Type) && !isDynamicArray(statement.Value.Type) && !isMap(statement.Value.Type) && !isArray(statement.Value.Type) && !isRecord(statement.Value.Type) && !isFunctionValue(statement.Value.Type) && !(statement.Value.Type == TypeVoid && (statement.Value.Op == "call" || statement.Value.Op == "indirect-call" || statement.Value.Op == "optional-call" || statement.Value.Op == "array-forEach" || statement.Value.Op == "borrowed-array-forEach" || statement.Value.Op == "dynamic-box-for-each" || statement.Value.Op == "owned-write")) {
+			if !copyableParameter && statement.Value.Type != TypeString && !isNativeEnum(statement.Value.Type) && !isNativeStruct(statement.Value.Type) && !isRuntimeType(statement.Value.Type) && !isComplex(statement.Value.Type) && !synchronizedCapability(statement.Value.Type) && !isSharedHandle(statement.Value.Type) && !isTask(statement.Value.Type) && !isOwnedScalar(statement.Value.Type) && !isNativeObject(statement.Value.Type) && !isBoundedBox(statement.Value.Type) && !isScalarRef(statement.Value.Type) && !isDynamicArray(statement.Value.Type) && !isMap(statement.Value.Type) && !isArray(statement.Value.Type) && !isRecord(statement.Value.Type) && !isFunctionValue(statement.Value.Type) && !(statement.Value.Type == TypeVoid && (statement.Value.Op == "call" || statement.Value.Op == "indirect-call" || statement.Value.Op == "optional-call" || statement.Value.Op == "array-forEach" || statement.Value.Op == "borrowed-array-forEach" || statement.Value.Op == "dynamic-box-for-each" || statement.Value.Op == "owned-write" || atomicVoidOperation(statement.Value.Op) || statement.Value.Op == "mmio-write" || statement.Value.Op == "native-union-write" || nativeStructWrite(statement.Value.Op))) {
 				return false, fmt.Errorf("%s discard requires a concrete scalar or void call", context)
 			}
 			if err := validateExpression(function, *statement.Value, scope, functions, intrinsics); err != nil {

@@ -11,8 +11,8 @@ struct Token {
   std::string text;
   std::size_t offset;
   bool line_break_before = false;
-  // For a Kenbi comment, the offset of the code token it annotates.
-  std::size_t kenbi_target = std::string::npos;
+  // For a Koichiro comment, the offset of the code token it annotates.
+  std::size_t koichiro_target = std::string::npos;
 };
 struct Expression {
   std::string kind;
@@ -53,19 +53,19 @@ struct Statement {
   unsigned loop_body_start = 0;
   std::string label = {};
   bool maintains_invariant = false;
-  bool kenbi_copy = false;
-  bool kenbi_mem = false;
-  bool kenbi_allocator = false;
-  bool kenbi_move = false;
-  bool kenbi_adopts = false;
-  bool kenbi_goto_finally = false;
-  bool kenbi_goto_noreturn = false;
-  bool kenbi_variant = false;
-  bool kenbi_escapes = false;
-  bool kenbi_arena = false;
-  bool kenbi_arena_alloc = false;
-  bool kenbi_goto_backward = false;
-  std::vector<Expression> kenbi_call_targets = {};
+  bool koichiro_copy = false;
+  bool koichiro_mem = false;
+  bool koichiro_allocator = false;
+  bool koichiro_move = false;
+  bool koichiro_adopts = false;
+  bool koichiro_goto_finally = false;
+  bool koichiro_goto_noreturn = false;
+  bool koichiro_variant = false;
+  bool koichiro_escapes = false;
+  bool koichiro_arena = false;
+  bool koichiro_arena_alloc = false;
+  bool koichiro_goto_backward = false;
+  std::vector<Expression> koichiro_call_targets = {};
 };
 struct SwitchCase {
   Expression value;
@@ -88,6 +88,14 @@ struct ParameterOrder {
   bool strict;
 };
 
+struct CPPRefcountContract {
+  std::string type = {};
+  std::string count = {};
+  std::string retain = {};
+  std::string release = {};
+  std::string destroy = {};
+};
+
 struct CPPImportAnnotations {
   std::pair<std::string, std::string> counted_by = {};
   std::pair<std::string, std::string> list = {};
@@ -96,6 +104,7 @@ struct CPPImportAnnotations {
   std::pair<std::string, std::string> jump_target = {};
   std::pair<std::string, std::string> realloc = {};
   std::vector<std::string> distinct = {};
+  CPPRefcountContract refcounted = {};
   std::string unsafe_release = {};
   std::vector<std::pair<std::string, std::string>> lock_classes = {};
   std::pair<std::string, std::string> lock_order = {};
@@ -114,7 +123,7 @@ struct CPPImportAnnotations {
   bool any() const {
     return !counted_by.first.empty() || !list.first.empty() || !drains.empty() ||
         has_locks() || has_jump() || !realloc.first.empty() || !distinct.empty() || !unsafe_release.empty() ||
-        !unique.empty() || !returns_into.empty() || !nonnull.empty() || nullable;
+        !refcounted.type.empty() || !unique.empty() || !returns_into.empty() || !nonnull.empty() || nullable;
   }
 };
 struct SourceContractPackage {
@@ -161,16 +170,16 @@ struct Function {
   std::set<std::string> source_imports = {};
   bool rest_parameter = false;
   bool throws_source_error = false;
-  bool require_kenbi = false;
+  bool require_koichiro = false;
   CPPImportAnnotations cpp_annotations = {};
-  std::set<std::string> kenbi_checks = {};
-  std::string kenbi_review = {};
-  bool kenbi_box_raii = false;
-  std::set<std::string> kenbi_moves = {};
-  std::set<std::string> kenbi_frees = {};
-  bool kenbi_ownership_overlay = false;
-  SourceContractPackage kenbi_contract_package = {};
-  bool kenbi_owns_result = false;
+  std::set<std::string> koichiro_checks = {};
+  std::string koichiro_review = {};
+  bool koichiro_box_raii = false;
+  std::set<std::string> koichiro_moves = {};
+  std::set<std::string> koichiro_frees = {};
+  bool koichiro_ownership_overlay = false;
+  SourceContractPackage koichiro_contract_package = {};
+  bool koichiro_owns_result = false;
   bool must_use_result = false;
   bool no_source_throw = false;
   std::map<std::string, std::string> parameter_minimums = {};

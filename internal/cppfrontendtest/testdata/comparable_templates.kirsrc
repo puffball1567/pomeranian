@@ -9,7 +9,7 @@ function EqualWrapped<T extends comparable>(left: {value: T}, right: {value: T})
 }
 
 function main(): void {
-  const empty: [0]int64 = []
+  const empty: int64[0] = []
   const left = [{text: "alpha-01234567890123456789"}, {text: "beta-01234567890123456789"}]
   let right = left
   right[1].text = "gamma-01234567890123456789"

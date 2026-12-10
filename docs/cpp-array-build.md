@@ -30,8 +30,8 @@ arrays and capture-free callback values use existing copy semantics. Expected
 types supply context for narrow literals and empty arrays:
 
 ```ts
-const bytes: [3]uint8 = repeat(7, 3);
-const empty: [0]int64 = slice([], 0, 0);
+const bytes: uint8[3] = repeat(7, 3);
+const empty: int64[0] = slice([], 0, 0);
 const part = slice(concat([1], repeat(2, 3)), 1, 3);
 ```
 

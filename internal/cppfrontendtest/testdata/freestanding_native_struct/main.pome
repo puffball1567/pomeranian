@@ -1,0 +1,36 @@
+type Cell = struct { reading: uint8; valid: boolean; };
+type Frame = struct { grid: Cell[2][2]; bias: uint16; bytes: uint8[48]; };
+
+function adjust(frame: Frame, row: int64, column: uint64, reading: uint8): Frame {
+  frame.grid[row][column].reading += reading;
+  frame.grid[row][column].valid = true;
+  return frame;
+}
+
+function temporaryReading(frame: Frame, row: int64, column: uint64): uint8 {
+  return adjust(frame, row, column, 19).grid[row][column].reading;
+}
+
+function result(): uint64 {
+  const original: Frame = { grid: [[{ reading: 3, valid: true }], [{ reading: 7 }]], bias: 5, bytes: [31] };
+  const row = (original.bias as int64) % 2;
+  let updated = adjust(original, row, 1, 11);
+  const saved = updated.grid[1][1];
+  updated.grid[1][1] = { reading: 13 };
+  updated.grid[0][1] = saved;
+  updated.bytes[47] += 17;
+
+  let copy: Frame = {};
+  copy = updated;
+  updated.grid[0][0].reading += 20;
+  updated.bytes[0] -= 31;
+  if (original.grid[1][1].valid || original.grid[1][1].reading != 0 ||
+      copy.grid[1][1].valid || !copy.grid[0][1].valid || !copy.grid[0][0].valid ||
+      original.bytes[47] != 0 || copy.bytes[47] != 17 || copy.bytes[0] != 31 ||
+      copy.grid.length != 2 || copy.grid[row].length != 2 || copy.bytes.length != 48) {
+    return 0;
+  }
+  return (copy.grid[1][1].reading as uint64) + (copy.grid[0][1].reading as uint64) +
+    (temporaryReading(original, 0, 1) as uint64) + (copy.grid[0][0].reading as uint64) +
+    (original.grid[1][0].reading as uint64) + (copy.bias as uint64);
+}

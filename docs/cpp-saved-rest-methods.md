@@ -74,7 +74,7 @@ runtime callable allocation or user-managed memory.
 
 See [module extensions](cpp-module-extensions.md),
 [source rest methods](cpp-rest-methods.md) and
-[compiler verification](kenbi-compiler-verification.md).
+[compiler verification](koichiro-compiler-verification.md).
 
 [Saved ordinary/static rest functions](cpp-saved-rest-functions.md) retain
 source identities without a receiver or runtime callable allocation.

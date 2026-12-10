@@ -1,5 +1,6 @@
 #include "api.hpp"
 #include <array>
+#include <atomic>
 #include <cstdint>
 #include <cstdio>
 #include <future>
@@ -19,6 +20,28 @@ struct Point {
 };
 
 std::int64_t twice(std::int64_t value) { return 2 * value; }
+
+std::uint32_t freestanding_atomics() {
+  alignas(std::atomic_ref<std::uint32_t>::required_alignment) std::uint32_t storage = 0;
+  const std::atomic_ref<std::uint32_t> value(storage);
+  value.store(3, std::memory_order_release);
+  if (value.fetch_or(4, std::memory_order_acq_rel) != 3 ||
+      value.fetch_and(5, std::memory_order_relaxed) != 7 ||
+      value.fetch_xor(3, std::memory_order_seq_cst) != 5 ||
+      value.fetch_add(9, std::memory_order_acq_rel) != 6 ||
+      value.fetch_sub(2, std::memory_order_relaxed) != 15 ||
+      value.exchange(17, std::memory_order_acq_rel) != 13) return 0;
+  std::uint32_t expected = 17;
+  if (!value.compare_exchange_strong(expected, 42, std::memory_order_acq_rel, std::memory_order_acquire) || expected != 17) return 0;
+  if (value.compare_exchange_weak(expected, 0, std::memory_order_release) || expected != 42) return 0;
+  expected = 17;
+  if (value.compare_exchange_strong(expected, 99) || expected != 42) return 0;
+  std::atomic_thread_fence(std::memory_order_seq_cst);
+  std::atomic_signal_fence(std::memory_order_acquire);
+  std::atomic<bool> ready{false};
+  ready.store(true, std::memory_order_release);
+  return ready.load(std::memory_order_acquire) ? value.load(std::memory_order_consume) : 0;
+}
 
 bool snapshots_match() {
   string_arrays::reset();
@@ -55,11 +78,13 @@ int main(int argc, char** argv) {
   } else if (scenario == "annotated-task") {
     auto job = std::async(std::launch::async, [](std::int64_t value) { return value + 1; }, 41);
     result = job.get();
+  } else if (scenario == "freestanding-atomics") {
+    result = freestanding_atomics();
   } else return 1;
   std::cout << result << '\n';
   return std::cout ? 0 : 1;
 }
 
-// @kenbi
+// @koichiro
 // @spatial
 // @initcheck

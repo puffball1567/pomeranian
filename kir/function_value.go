@@ -48,7 +48,7 @@ func functionValueSlot(typ Type) bool {
 	if _, parameter := parameterTypeName(typ); parameter {
 		return true
 	}
-	if isChannel(typ) {
+	if synchronizedCapability(typ) {
 		return true
 	}
 	return isNativeEnum(typ) || typ == TypeString || isRuntimeType(typ) || isComplex(typ) || isDynamicArray(typ) && !isOwnedArray(typ) || isMap(typ) || isArray(typ) || isRecord(typ) && !isOwnedRecord(typ) || isFunctionValue(typ)

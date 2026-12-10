@@ -132,7 +132,7 @@ first and are never compiled. Generated application/library/client code passes
 its ownership gates before compilation. The frontend's modeled counters remain
 `memoryFunctions=0, verified=0`; clean configured checking is the development
 gate, not a whole-compiler static memory-safety proof. See the
-[configured boundaries](../kenbi-configured-safety.md).
+[configured boundaries](../koichiro-configured-safety.md).
 
 ## Progress accounting
 

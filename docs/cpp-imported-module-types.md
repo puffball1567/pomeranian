@@ -62,7 +62,7 @@ outside this scope.
 Both ordinary lists and [type-only lists/stars](cpp-star-module-exports.md)
 can forward aliases. [Default type aliases](cpp-default-module-exports.md) use
 `export type { Alias as default }` and `import type`. These limits do not weaken existing ownership,
-borrow, native binding or Kenbi contracts. Native library APIs still require
+borrow, native binding or Koichiro contracts. Native library APIs still require
 explicit supported entry-module function exports; type-only source publication
 is not a native library API. Stdin-only public type declarations are rejected.
 
@@ -79,6 +79,6 @@ host-native checks do not prove bare-metal or cross-target execution.
 array values, callbacks, dynamic arrays/maps, private defining-module extents,
 constant-bound conversions, separate C++/C wrappers, restricted freestanding
 composition and compiler success/rejection cleanup. Complete results are compared
-with independent handwritten Go. Kenbi gates C++ compilation; ASan/UBSan and
+with independent handwritten Go. Koichiro gates C++ compilation; ASan/UBSan and
 Valgrind exercise compiler and generated programs. Executed results and LSan
-availability are recorded in [compiler verification](kenbi-compiler-verification.md).
+availability are recorded in [compiler verification](koichiro-compiler-verification.md).

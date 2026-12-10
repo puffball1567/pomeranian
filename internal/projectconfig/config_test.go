@@ -17,12 +17,12 @@ func write(t *testing.T, data string) string {
 }
 
 func TestReadAndResolve(t *testing.T) {
-	path := write(t, `{"version":1,"entry":"src/main.kirsrc","target":"linux-x86_64","optimization":0,"boxSlots":0,"runTimeout":"0s","tools":{"cxx":"clang++","kenbi":"../checker/bin/kenbi"}}`)
+	path := write(t, `{"version":1,"entry":"src/main.kirsrc","target":"linux-x86_64","optimization":0,"boxSlots":0,"runTimeout":"0s","tools":{"cxx":"clang++","koichiro":"../checker/bin/koichiro"}}`)
 	c, err := Read(path)
 	if err != nil || c.Optimization == nil || *c.Optimization != 0 || c.BoxSlots == nil || *c.BoxSlots != 0 {
 		t.Fatal("explicit zero values were lost", c, err)
 	}
-	if c.FilePath(*c.Entry) != filepath.Join(filepath.Dir(path), "src/main.kirsrc") || c.ToolPath(*c.Tools.CXX) != "clang++" || c.ToolPath(*c.Tools.Kenbi) != filepath.Join(filepath.Dir(path), "../checker/bin/kenbi") {
+	if c.FilePath(*c.Entry) != filepath.Join(filepath.Dir(path), "src/main.kirsrc") || c.ToolPath(*c.Tools.CXX) != "clang++" || c.ToolPath(*c.Tools.Koichiro) != filepath.Join(filepath.Dir(path), "../checker/bin/koichiro") {
 		t.Fatal("project-relative and PATH lookup disagree", c)
 	}
 }
@@ -31,8 +31,8 @@ func TestRejectAmbiguousOrUnsupportedConfiguration(t *testing.T) {
 	inputs := []string{
 		`{}`, `{"version":2}`, `{"version":1,"target":"windows-x86_64"}`,
 		`{"version":1,"typo":true}`, `{"Version":1}`, `{"version":1,"Version":1}`,
-		`{"version":1,"version":1}`, `{"version":1,"tools":{"kenbi":"a","kenbi":"b"}}`,
-		`{"version":1,"tools":{"skipKenbi":true}}`, `{"version":1,"cxx":"clang++"}`,
+		`{"version":1,"version":1}`, `{"version":1,"tools":{"koichiro":"a","koichiro":"b"}}`,
+		`{"version":1,"tools":{"skipKoichiro":true}}`, `{"version":1,"cxx":"clang++"}`,
 		`{"version":1,"boxSlots":null}`, `{"version":1,"tools":null}`,
 		`{"version":1,"includeDirs":[null]}`, `{"version":1,"boxSlots":4097}`,
 		`{"version":1,"boxSlots":-1}`, `{"version":1,"optimization":4}`,

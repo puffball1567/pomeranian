@@ -51,7 +51,7 @@ bool lower_optional_generic_call(Expression& expression, const Scope& scope,
 }
 }
 
-// @kenbi file-wide ownership checking; no declaration follows this marker.
+// @koichiro file-wide ownership checking; no declaration follows this marker.
 
 // @spatial
 // @initcheck

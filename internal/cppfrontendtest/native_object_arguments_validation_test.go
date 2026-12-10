@@ -44,7 +44,7 @@ func TestCPPFrontendNativeObjectArgumentDiscovery(t *testing.T) {
 	if err := os.WriteFile(probe, h[len("#pragma once\n"):], 0600); err != nil {
 		t.Fatal(err)
 	}
-	checkNativeOwnerKenbi(t, probe)
+	checkNativeOwnerKoichiro(t, probe)
 	p := cppbindings.DiscoveryPlan{Version: 1, Library: "cells", Header: "cells.hpp"}
 	symbols := []string{"example::make", "example::read", "example::copy", "example::same", "example::Cell::merge", "example::Mirror::Mirror", "example::Mirror::restore"}
 	for i, s := range symbols {
@@ -124,7 +124,7 @@ func TestCPPFrontendNativeObjectArgumentSignatureGuards(t *testing.T) {
 		if err := os.WriteFile(unit, enumMapKeyChecked(cpp), 0600); err != nil {
 			t.Fatal(err)
 		}
-		out, err := exec.Command(os.Getenv("KIR_KENBI"), "--format=json", unit, "--", "-std=c++20", "-Itestdata").Output()
+		out, err := exec.Command(os.Getenv("KIR_KOICHIRO"), "--format=json", unit, "--", "-std=c++20", "-Itestdata").Output()
 		var r struct {
 			Findings []struct {
 				Code string `json:"code"`

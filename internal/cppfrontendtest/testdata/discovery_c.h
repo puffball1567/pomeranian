@@ -1,4 +1,4 @@
-// @kenbi
+// @koichiro
 #pragma once
 #include <stdint.h>
 #ifdef __cplusplus
@@ -10,4 +10,4 @@ uint32_t discovery_double(uint32_t x);
 #endif
 // @spatial
 // @initcheck
-// @kenbi
+// @koichiro

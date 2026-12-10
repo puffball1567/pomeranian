@@ -100,7 +100,7 @@ accepted source graphs and eighteen normally rejected cases. Independent KIR
 tests check declaration scope, recursive copy proofs, phantom arguments,
 constraint forwarding, mutable-borrow rejection and deterministic transport.
 
-Kenbi runs before C++ compilation. Generated programs and compiler
+Koichiro runs before C++ compilation. Generated programs and compiler
 success/rejection paths run under ASan/UBSan and full Valgrind; LSan requires a
 working independent leak control. Executed modes, durations and availability
-are recorded in [compiler verification](kenbi-compiler-verification.md).
+are recorded in [compiler verification](koichiro-compiler-verification.md).

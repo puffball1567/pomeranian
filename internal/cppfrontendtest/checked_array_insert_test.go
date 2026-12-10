@@ -44,7 +44,7 @@ func checkArrayEditFixture(t *testing.T, fixture, operation string, fields int, 
 		t.Fatal(err)
 	}
 	oracle := "testdata/" + fixture + "_reference.cpp"
-	checkNativeOwnerKenbi(t, oracle)
+	checkNativeOwnerKoichiro(t, oracle)
 	ctx, cancel := context.WithTimeout(context.Background(), time.Minute)
 	defer cancel()
 	binary := filepath.Join(t.TempDir(), "reference")

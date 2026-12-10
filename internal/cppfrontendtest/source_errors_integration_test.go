@@ -53,18 +53,18 @@ func TestCPPFrontendSourceErrorsLibrary(t *testing.T) {
 	if strings.Contains(string(artifact.Header), "kir_source_error") || !strings.Contains(string(artifact.Header), "noexcept") {
 		t.Fatal("source error escaped public API")
 	}
-	client := `// @kenbi
+	client := `// @koichiro
 #include "library.hpp"
 #include "cabi.h"
 #include <iostream>
 int main(){std::int64_t n;while(std::cin>>n)std::cout<<sample::Run(n)<<' '<<runC(n)<<'\n';}`
 	dir := t.TempDir()
-	for name, contents := range map[string][]byte{"library.cpp": append([]byte("// @kenbi\n"), artifact.Source...), "library.hpp": artifact.Header, "cabi.h": header, "client.cpp": []byte(client)} {
+	for name, contents := range map[string][]byte{"library.cpp": append([]byte("// @koichiro\n"), artifact.Source...), "library.hpp": artifact.Header, "cabi.h": header, "client.cpp": []byte(client)} {
 		if err := os.WriteFile(filepath.Join(dir, name), contents, 0600); err != nil {
 			t.Fatal(err)
 		}
 	}
-	checkNativeOwnerKenbi(t, filepath.Join(dir, "library.cpp"), filepath.Join(dir, "client.cpp"))
+	checkNativeOwnerKoichiro(t, filepath.Join(dir, "library.cpp"), filepath.Join(dir, "client.cpp"))
 	var input, want strings.Builder
 	for _, seed := range []int64{-999, -5, -1, 0, 1, 5, 999} {
 		fmt.Fprintln(&input, seed)

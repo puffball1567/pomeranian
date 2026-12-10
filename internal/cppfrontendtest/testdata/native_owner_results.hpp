@@ -1,5 +1,5 @@
 #pragma once
-// @kenbi
+// @koichiro
 #include <cstdint>
 #include <utility>
 namespace native_results {
@@ -57,4 +57,4 @@ inline Packet make_packet(std::uint64_t input) noexcept{return Packet(input);}
 }
 // @spatial
 // @initcheck
-// @kenbi
+// @koichiro

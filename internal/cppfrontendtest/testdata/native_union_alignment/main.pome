@@ -1,0 +1,23 @@
+import type { Payload, MemberAligned, Packet } from "./types.pome"
+
+function result(): uint64 {
+  staticAssert(alignOf<Payload>() == 32 && sizeOf<Payload>() == 32)
+  staticAssert(alignOf<MemberAligned>() == 16 && sizeOf<MemberAligned>() == 16)
+  staticAssert(alignOf<Packet>() == 32 && sizeOf<Packet>() == 32)
+  staticAssert(offsetOf<Payload>(code) == 0 && offsetOf<Payload>(timestamp) == 0)
+
+  const empty: Payload = {}
+  if (empty.code != 0) { return 0 }
+  let payload: Payload = { timestamp: initialTimestamp() }
+  const before = payload.timestamp
+  payload.code = -7
+  const magnitude = uint64(-int64(payload.code))
+  payload.timestamp = before + 5
+  let member: MemberAligned
+  member.code = 6
+  return uint64(alignOf<Payload>() + sizeOf<Payload>() + alignOf<MemberAligned>() +
+    sizeOf<MemberAligned>() + alignOf<Packet>() + sizeOf<Packet>()) + before + magnitude +
+    payload.timestamp + uint64(member.code)
+}
+
+function initialTimestamp(): uint64 { return 42 }

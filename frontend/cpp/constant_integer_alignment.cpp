@@ -1,4 +1,4 @@
-// @kenbi file
+// @koichiro file
 // @spatial
 // @initcheck
 #include "constant_integer_alignment.hpp"

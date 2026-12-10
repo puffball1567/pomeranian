@@ -9,6 +9,11 @@ import shutil
 import sys
 import tempfile
 
+from verify_freestanding_mmio import INPUTS as MMIO_INPUTS, verify_mmio
+from verify_tagged_unions import INPUTS as UNION_INPUTS, verify_tagged_unions
+from verify_native_unions import INPUTS as NATIVE_UNION_INPUTS, verify_native_unions
+from verify_cpp_api_parity import REFERENCE as PARITY_REFERENCE, verify_cpp_api_parity
+
 
 def load_checks(root):
     spec = importlib.util.spec_from_file_location("bootstrap_checks", root / "scripts/verify-bootstrap.py")
@@ -34,12 +39,12 @@ def check_format(command, work, checker):
         '}\r\n'
     ).encode()
     source.write_bytes(original)
-    before = command("emit", "-kenbi", checker, "-emit", "kir", source)
+    before = command("emit", "-koichiro", checker, "-emit", "kir", source)
     rejected = command("fmt", "--check", source)
     if rejected.returncode != 1 or rejected.stdout or source.read_bytes() != original:
         raise RuntimeError("fmt --check changed the source or did not report changes")
     command("fmt", "-w", source, success="format in place")
-    after = command("emit", "-kenbi", checker, "-emit", "kir", source)
+    after = command("emit", "-koichiro", checker, "-emit", "kir", source)
     result = source.read_bytes()
     if (before.returncode or after.returncode or before.stdout != after.stdout
             or b'  const text = `x${`y${1}`}`\r\n' not in result
@@ -67,10 +72,10 @@ def check_artifacts(command, checks, checker, cxx, work, root, reference, env):
             (asm, ["emit", "-emit", "asm", "-executable"]),
         ]
         for artifact, args in outputs:
-            built = command(*args, "-kenbi", checker, "-O", level, "-o", artifact, source,
+            built = command(*args, "-koichiro", checker, "-O", level, "-o", artifact, source,
                             env=env, success="checked native artifact")
-            if built.stdout or "kenbi positive control passed;" not in built.stderr:
-                raise RuntimeError("artifact did not use the native Kenbi gate")
+            if built.stdout or "koichiro positive control passed;" not in built.stderr:
+                raise RuntimeError("artifact did not use the native Koichiro gate")
             exe = artifact.with_suffix(artifact.suffix + ".bin")
             checks.require_success(checks.invoke([cxx, artifact, "-o", exe], cwd=work), "link native artifact")
             ran = checks.invoke([exe], cwd=work)
@@ -78,21 +83,21 @@ def check_artifacts(command, checks, checker, cxx, work, root, reference, env):
                 raise RuntimeError("linked artifact differs from handwritten C++")
             results.append({"optimization": level, "kind": artifact.suffix, "stdout": ran.stdout,
                             "cppStdout": expected, "exit": ran.returncode})
-        stdout = command("emit", "-emit", "asm", "-executable", "-kenbi", checker,
+        stdout = command("emit", "-emit", "asm", "-executable", "-koichiro", checker,
                          "-O", level, source, env=env, success="assembly stdout")
         if stdout.stdout != asm.read_text():
             raise RuntimeError("assembly differs between stdout and file output")
     core = work / "core.kirsrc"
     core.write_text("function result(): int64 { return 17 + 25; }\n")
     obj, asm = work / "core.o", work / "core.s"
-    command("build", "-c", "-freestanding", "-kenbi", checker, "-o", obj, core,
+    command("build", "-c", "-freestanding", "-koichiro", checker, "-o", obj, core,
             env=env, success="freestanding ELF object")
-    command("emit", "-emit", "asm", "-freestanding", "-kenbi", checker, "-o", asm, core,
+    command("emit", "-emit", "asm", "-freestanding", "-koichiro", checker, "-o", asm, core,
             env=env, success="freestanding assembly")
     if b"source_fn_0" not in asm.read_bytes() or obj.read_bytes()[:4] != b"\x7fELF":
         raise RuntimeError("freestanding core artifacts are missing")
     old = checks.digest(obj)
-    failed = command("build", "-c", "-kenbi", checker, "-o", obj, work / "invalid.kirsrc", env=env)
+    failed = command("build", "-c", "-koichiro", checker, "-o", obj, work / "invalid.kirsrc", env=env)
     if failed.returncode != 1 or checks.digest(obj) != old:
         raise RuntimeError("failed object build changed a previous artifact")
     return results
@@ -100,32 +105,77 @@ def check_artifacts(command, checks, checker, cxx, work, root, reference, env):
 
 def check_annotations(command, checks, checker, cxx, work, root, reference, env):
     source = root / "examples/compiler-commands/annotations.kirsrc"
-    missing = command("emit", "-kenbi", work / "missing", source, env=env)
-    if missing.returncode != 1 or missing.stdout or "source Kenbi" not in missing.stderr:
+    missing = command("emit", "-koichiro", work / "missing", source, env=env)
+    if missing.returncode != 1 or missing.stdout or "source Koichiro" not in missing.stderr:
         raise RuntimeError("source annotations did not require a checker")
     invalid = work / "invalid-borrow.kirsrc"
     invalid.write_text("\n// @borrows(x)\nfunction f(x: int64): int64 { return x; }\n"
                        "function result(): int64 { return f(42); }\n")
-    rejected = command("emit", "-kenbi", checker, invalid, env=env)
+    rejected = command("emit", "-koichiro", checker, invalid, env=env)
     if rejected.returncode != 1 or rejected.stdout or "@borrows requires" not in rejected.stderr:
         raise RuntimeError("unsupported annotated borrow did not fail closed")
-    ir = command("emit", "-emit", "kir", "-kenbi", checker, source, env=env, success="annotated KIR")
-    marked = [fn for fn in json.loads(ir.stdout)["functions"] if fn.get("sourceKenbi")]
+    ir = command("emit", "-emit", "kir", "-koichiro", checker, source, env=env, success="annotated KIR")
+    marked = [fn for fn in json.loads(ir.stdout)["functions"] if fn.get("sourceKoichiro")]
     if len(marked) != 3:
         raise RuntimeError("function, borrow or block verification obligation was lost")
-    cpp = command("emit", "-executable", "-kenbi", checker, source, env=env, success="annotated C++")
+    cpp = command("emit", "-executable", "-koichiro", checker, source, env=env, success="annotated C++")
     if "// @borrows(p0)" not in cpp.stdout:
         raise RuntimeError("annotated borrow did not lower to a C++ contract")
-    ran = command("run", "-kenbi", checker, "-cxx", cxx, source, env=env, success="annotated native run")
+    ran = command("run", "-koichiro", checker, "-cxx", cxx, source, env=env, success="annotated native run")
     expected = checks.require_success(checks.invoke([reference, "annotated-task"], cwd=work), "task C++ reference")
-    if ran.stdout != expected or ran.stderr.count("kenbi positive control passed;") != 1:
+    if ran.stdout != expected or ran.stderr.count("koichiro positive control passed;") != 1:
         raise RuntimeError("annotated executable differed from C++ or used an unexpected gate")
     unit = work / "annotated.cpp"
     unit.write_text(cpp.stdout)
     scope = checks.gate(checker, unit, [], work)
     memory = [checks.check_program(cxx, unit, [], work, mode, expected)
               for mode in ("asan-O2", "valgrind-O2")]
-    return {"obligations": len(marked), "cppStdout": expected, "kenbi": scope, "memory": memory}
+    return {"obligations": len(marked), "cppStdout": expected, "koichiro": scope, "memory": memory}
+
+
+def check_freestanding_atomics(command, checks, checker, cxx, work, root, reference, env):
+    source = root / "examples/freestanding-atomics.pome"
+    options = ("-freestanding", "-freestanding-max-record-fields", 2, "-koichiro", checker)
+    expected = checks.require_success(checks.invoke([reference, "freestanding-atomics"], cwd=work),
+                                      "freestanding atomics C++ reference")
+    if expected != "42\n":
+        raise RuntimeError("freestanding atomics reference failed its operation checks")
+    harness = work / "atomic-harness.cpp"
+    harness.write_text("// @koichiro file\n// @spatial file\n// @initcheck file\n"
+                       "#include <cstdint>\n#include <iostream>\n"
+                       'extern "C" std::uint32_t source_fn_0() noexcept;\n'
+                       "int main() { std::cout << source_fn_0() << '\\n'; }\n")
+    checks.gate(checker, harness, [], work)
+    objects = []
+    for level in (0, 2):
+        obj, exe = work / f"atomic-O{level}.o", work / f"atomic-O{level}"
+        command("build", "-c", *options, "-O", level, "-o", obj, source, env=env,
+                success="audited freestanding atomic ELF object")
+        undefined = checks.require_success(checks.invoke(["nm", "-u", obj], cwd=work), "inspect atomic dependencies")
+        if undefined:
+            raise RuntimeError("atomic core references external symbols: " + undefined)
+        checks.require_success(checks.invoke([cxx, "-std=c++20", harness, obj, "-o", exe], cwd=work),
+                               "link audited atomic core")
+        if checks.require_success(checks.invoke([exe], cwd=work), "run atomic core") != expected:
+            raise RuntimeError("atomic core differs from handwritten C++")
+        objects.append({"optimization": level, "stdout": expected, "undefinedSymbols": []})
+
+    unit = work / "atomic-instrumented.cpp"
+    code = command("emit", *options, source, env=env, success="freestanding atomic C++").stdout
+    unit.write_text(harness.read_text() + code)
+    checks.gate(checker, unit, [], work)
+    memory = [checks.check_program(cxx, unit, [], work, mode, expected)
+              for mode in ("asan-O2", "valgrind-O2")]
+    small = command("emit", "-freestanding", "-freestanding-max-record-fields", 1,
+                    "-koichiro", checker, source, env=env)
+    if small.returncode != 1 or small.stdout or "freestanding core" not in small.stderr:
+        raise RuntimeError("atomic compare-exchange bypassed the record-field cap")
+    shared = work / "shared-atomic.pome"
+    shared.write_text('function result():int64 { const value = new Atomic<int64>(42); return atomicLoad(value,"acquire").value; }\n')
+    hosted = command("emit", *options, shared, env=env)
+    if hosted.returncode != 1 or hosted.stdout or "nonallocating" not in hosted.stderr:
+        raise RuntimeError("freestanding profile accepted a heap-backed Atomic handle")
+    return {"objects": objects, "cppStdout": expected, "memory": memory}
 
 
 def verify(root, driver, checker, cxx):
@@ -133,10 +183,14 @@ def verify(root, driver, checker, cxx):
     frontend = driver.parent / "pomeranian-frontend"
     inputs = checks.smoke_inputs(root)
     script = "scripts/verify-workflow-commands.py"
+    concurrent_examples = ("examples/task-data.kirsrc", "examples/channel-data.kirsrc")
     extra = {path: checks.digest(root / path) for path in
-             (script, "examples/compiler-commands/annotations.kirsrc")}
+             (script, "scripts/verify_freestanding_mmio.py", "scripts/verify_tagged_unions.py", "scripts/verify_native_unions.py",
+              "scripts/verify_cpp_api_parity.py", PARITY_REFERENCE,
+              "examples/compiler-commands/annotations.kirsrc", "examples/freestanding-atomics.pome",
+              *MMIO_INPUTS, *UNION_INPUTS, *NATIVE_UNION_INPUTS, *concurrent_examples)}
     inputs.update(extra)
-    tools = {"pomec": driver, "frontend": frontend, "kenbi": checker, "cxx": cxx}
+    tools = {"pomec": driver, "frontend": frontend, "koichiro": checker, "cxx": cxx}
     hashes = {name: checks.digest(path) for name, path in tools.items()}
     result = {"schemaVersion": 1, "sourceFiles": inputs, "toolSHA256": hashes}
     with tempfile.TemporaryDirectory(prefix="pomec-workflow-") as scratch:
@@ -159,16 +213,16 @@ def verify(root, driver, checker, cxx):
                 or [path.read_bytes() for path in (config, main)] != created):
             raise RuntimeError("init overwrote an existing project")
         config_data = json.loads(config.read_text())
-        config_data["tools"] = {"kenbi": str(checker), "cxx": str(cxx)}
+        config_data["tools"] = {"koichiro": str(checker), "cxx": str(cxx)}
         config.write_text(json.dumps(config_data))
         doctor = command("doctor", "-project", config, success="configured toolchain probe")
-        if not all(name in doctor.stdout for name in ("frontend:", "Kenbi:", "C++:")):
+        if not all(name in doctor.stdout for name in ("frontend:", "Koichiro:", "C++:")):
             raise RuntimeError("doctor did not report selected tools")
         if command("doctor", "-project", config, "-cxx", work / "missing").returncode != 1:
             raise RuntimeError("doctor did not detect the missing tool")
         check_format(command, work, checker)
         native = root / "examples/native-string-arrays"
-        reference, result["referenceKenbi"] = checks.build_reference(root, checker, cxx, [native], work)
+        reference, result["referenceKoichiro"] = checks.build_reference(root, checker, cxx, [native], work)
         catalog = work / "bindings.json"
         catalog.write_text(command("bindings", "-plan", native / "selections.json", "-I", native,
                                    success="selected binding catalog").stdout)
@@ -200,13 +254,25 @@ def verify(root, driver, checker, cxx):
         env = dict(os.environ, TMPDIR=str(run_temp))
         expected = checks.require_success(checks.invoke([reference, "quickstart"], cwd=work), "quickstart C++ reference")
         passed = command("test", "-project", config, env=env, success="project test")
-        mixed = command("test", "-kenbi", checker, invalid, modules, main, env=env)
+        mixed = command("test", "-koichiro", checker, invalid, modules, main, env=env)
         expected_modules = checks.require_success(checks.invoke([reference, "modules"], cwd=work), "module C++ reference")
         if (passed.stdout != expected or mixed.returncode != 1 or mixed.stdout != expected_modules + expected
                 or mixed.stderr.count("\nPASS ") != 2 or "FAIL " not in mixed.stderr or list(run_temp.iterdir())):
             raise RuntimeError("test did not aggregate cases or clean its temporary artifacts")
         result["artifactRuns"] = check_artifacts(command, checks, checker, cxx, work, root, reference, env)
         result["sourceAnnotations"] = check_annotations(command, checks, checker, cxx, work, root, reference, env)
+        result["freestandingAtomics"] = check_freestanding_atomics(command, checks, checker, cxx, work, root, reference, env)
+        result["freestandingMMIO"] = verify_mmio(command, checks, checker, cxx, work, root, env)
+        result["freestandingTaggedUnions"] = verify_tagged_unions(command, checks, checker, cxx, work, root, env)
+        result["freestandingNativeUnions"] = verify_native_unions(command, checks, checker, cxx, work, root, env)
+        result["cppAPIParity"] = verify_cpp_api_parity(command, checks, checker, cxx, work, root, env)
+        result["concurrentExamples"] = {}
+        for source in concurrent_examples:
+            run = command("run", "-koichiro", checker, "-cxx", cxx, "-run-timeout", "10s",
+                          root / source, env=env, success="checked concurrent example")
+            if run.stdout != "42\n":
+                raise RuntimeError(f"unexpected result for {source}: {run.stdout!r}")
+            result["concurrentExamples"][source] = run.stdout
         if list(run_temp.iterdir()) or any(work.glob(".pomec-*")):
             raise RuntimeError("temporary build or output staging remains")
         result["workflows"] = ["doctor", "init", "test", "fmt", "bindings", "deps",
@@ -222,11 +288,11 @@ def main():
     parser = argparse.ArgumentParser(description=__doc__)
     parser.add_argument("--root", type=Path, default=Path(__file__).resolve().parent.parent)
     parser.add_argument("--driver", type=Path, required=True)
-    parser.add_argument("--kenbi", type=Path, required=True)
+    parser.add_argument("--koichiro", type=Path, required=True)
     parser.add_argument("--report", type=Path, required=True)
     args = parser.parse_args()
     cxx = Path(shutil.which("clang++")).absolute()
-    result = verify(args.root.resolve(), args.driver.resolve(), args.kenbi.resolve(), cxx)
+    result = verify(args.root.resolve(), args.driver.resolve(), args.koichiro.resolve(), cxx)
     args.report.write_text(json.dumps(result, indent=2) + "\n")
 
 

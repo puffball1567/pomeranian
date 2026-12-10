@@ -5,7 +5,7 @@ package kir
 // snapshots merely because their enclosing operation has a concrete type.
 func orderedOwnerCopyType(typ Type) bool {
 	return validValueType(typ, nil) && !typeUses(typ, func(t Type) bool {
-		return isOwnershipBearing(t) || isScalarRef(t) || isChannel(t)
+		return isOwnershipBearing(t) || isScalarRef(t) || synchronizedCapability(t)
 	})
 }
 

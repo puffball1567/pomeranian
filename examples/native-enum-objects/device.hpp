@@ -1,4 +1,4 @@
-// @kenbi
+// @koichiro
 #pragma once
 #include <cstdint>
 namespace devices {
@@ -18,4 +18,4 @@ public:
 }
 // @spatial
 // @initcheck
-// @kenbi
+// @koichiro

@@ -17,7 +17,7 @@ function result(): int64 {
 ```
 
 The runnable [example](../examples/generic-function-values.kirsrc) returns 42.
-With an existing Kenbi-checked frontend, generate an executable C++ source:
+With an existing Koichiro-checked frontend, generate an executable C++ source:
 
 ```sh
 go run -buildvcs=false ./tools/pomec -frontend <checked-frontend> -executable examples/generic-function-values.kirsrc
@@ -98,10 +98,10 @@ compiled C++ client calls C++ and C exports, checking aggregate copy isolation
 and an escaping returned scalar callback. Compiler success/rejection inputs cover explicit/contextual inference,
 constraints, arity, scope and resource guards.
 
-Kenbi precedes C++ compilation. Native and compiler workloads use ASan/UBSan and
+Koichiro precedes C++ compilation. Native and compiler workloads use ASan/UBSan and
 full Valgrind; LSan requires its independent leak control to work. Availability,
 executed modes and measured results are recorded in
-[compiler verification](kenbi-compiler-verification.md). These tests expand
+[compiler verification](koichiro-compiler-verification.md). These tests expand
 partial generic/function goals without changing the frozen checklist's status
 counts or claiming all C++ templates are supported.
 

@@ -70,7 +70,7 @@ Readonly direct-call parameters infer native const-reference borrowing, while
 stored/returned handle copies retain shared ownership. Weak reads do not return
 raw references, and no source operation dereferences an unpinned weak pointer.
 Generated shared/weak function seams and runtime read/identity helpers carry
-Kenbi borrow contracts derived from those rules. Annotations do not suppress
+Koichiro borrow contracts derived from those rules. Annotations do not suppress
 findings or stand in for native execution and leak checks.
 
 Creation requires a hosted heap and C++ exception support. The private factory

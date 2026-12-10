@@ -56,6 +56,6 @@ int main() {
   std::cout << (std::cerr ? "1 4\n" : "0 0\n");
 }
 
-// @kenbi
+// @koichiro
 // @spatial
 // @initcheck

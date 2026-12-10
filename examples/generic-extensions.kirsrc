@@ -8,7 +8,7 @@ function appendValues<T extends comparable>(
   return [...this, ...values]
 }
 
-function second<T>(this: [2]T): T {
+function second<T>(this: T[2]): T {
   return this[1]
 }
 
@@ -33,7 +33,7 @@ function result(): int64 {
   const values: Array<int64> = [1, 2]
   const combined = values.appendValues(3, ...values)
   assert(len(combined) == 5)
-  const pair: [2]int64 = [40, 42]
+  const pair: int64[2] = [40, 42]
   assert(pair.second() == 42)
   let table = mapSet(new Map<string, int64>(), "value", 40)
   const lookupSaved = table.lookup

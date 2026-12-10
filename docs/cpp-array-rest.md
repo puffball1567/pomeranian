@@ -6,7 +6,7 @@ Array patterns can collect their remaining elements into a named fixed-array
 value with `...name`:
 
 ```ts
-function sum([head, ...tail]: [3]int64): int64 {
+function sum([head, ...tail]: int64[3]): int64 {
   return head + tail[0] + tail[1];
 }
 function result(): int64 {
@@ -27,10 +27,10 @@ Record patterns have their own [structural rest support](cpp-record-rest.md).
 An `.entries()` loop still requires the outer `[index, value-pattern]` pair;
 rest is allowed inside its value pattern, not instead of that pair.
 
-For a source of `[N]T` with `K` preceding positions (including holes), the result
-is `[N-K]T`. `K > N` is rejected. Empty remainders preserve the element type,
+For a source of `T[N]` with `K` preceding positions (including holes), the result
+is `T[N-K]`. `K > N` is rejected. Empty remainders preserve the element type,
 including arrays, records and callback signatures. An entirely empty literal
-still needs context: `const [...values]: [0]int64 = [];` is valid.
+still needs context: `const [...values]: int64[0] = [];` is valid.
 
 The source expression is evaluated once into an immutable value snapshot before
 any target assignment. Each source element expression is evaluated even if a

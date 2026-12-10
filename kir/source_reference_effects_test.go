@@ -1,7 +1,7 @@
 package kir
 
 import (
-	"go-to-nim/internal/kenbichecks"
+	"go-to-nim/internal/koichirochecks"
 	"strings"
 	"testing"
 )
@@ -18,8 +18,8 @@ func TestSourceReferenceEffects(t *testing.T) {
 	if err != nil {
 		t.Fatal(err)
 	}
-	checks, err := m.SourceKenbiChecks()
-	if err != nil || checks != kenbichecks.References || !m.NeedsSourceKenbi() {
+	checks, err := m.SourceKoichiroChecks()
+	if err != nil || checks != koichirochecks.References || !m.NeedsSourceKoichiro() {
 		t.Fatalf("missing reference verification obligation: %v (%v)", checks, err)
 	}
 	cpp, err := EmitCPP(m)

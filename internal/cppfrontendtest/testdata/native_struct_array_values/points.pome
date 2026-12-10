@@ -1,0 +1,2 @@
+export type Point = struct { x: uint16; tags: uint8[2] }
+export type Grid = Point[2][2]

@@ -28,20 +28,20 @@ func testNumericWorkerLibrary(t *testing.T) {
 			t.Fatal("private concurrent state in public header")
 		}
 	}
-	client := `// @kenbi
+	client := `// @koichiro
 #include "library.hpp"
 #include "cabi.h"
 #include <iostream>
 int main(){std::uint64_t a,x,y;std::uint32_t b;while(std::cin>>a>>b>>x>>y){for(auto v:numeric_workers::Evaluate(a,b,x,y)){std::cout<<v<<' ';}std::cout<<count(a,b,x,y)<<'\n';}}
-// @kenbi
+// @koichiro
 `
 	d := t.TempDir()
-	for name, b := range map[string][]byte{"library.cpp": append(append([]byte("// @kenbi\n"), a.Source...), []byte("\n// @kenbi\n")...), "library.hpp": a.Header, "cabi.h": cabi, "client.cpp": []byte(client)} {
+	for name, b := range map[string][]byte{"library.cpp": append(append([]byte("// @koichiro\n"), a.Source...), []byte("\n// @koichiro\n")...), "library.hpp": a.Header, "cabi.h": cabi, "client.cpp": []byte(client)} {
 		if err := os.WriteFile(filepath.Join(d, name), b, 0600); err != nil {
 			t.Fatal(err)
 		}
 	}
-	checkNativeOwnerKenbiFlags(t, []string{"-I" + d, "-pthread"}, filepath.Join(d, "library.cpp"), filepath.Join(d, "client.cpp"))
+	checkNativeOwnerKoichiroFlags(t, []string{"-I" + d, "-pthread"}, filepath.Join(d, "library.cpp"), filepath.Join(d, "client.cpp"))
 	input, want := numericWorkerVectors(true)
 	checkNativeLibraryClient(t, d, input, want, "-pthread", "-fsanitize=float-cast-overflow")
 }

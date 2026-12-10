@@ -90,25 +90,30 @@ func validateIndexedWriteValue(element Type, s Statement) error {
 
 func validateFunctionIndexedWriteValue(function Function, element Type, s Statement) error {
 	if s.Op == "array-update" || s.Op == "value-update" {
-		if element == TypeString && s.Operator == "+" && s.Value.Type == TypeString {
-			return nil
-		}
-		left := Expression{Op: "variable", Type: element}
-		binary := Expression{Op: "binary", Type: element, Operator: s.Operator, Arguments: []Expression{left, *s.Value}}
-		constraint := typeParameterConstraint(function, element)
-		genericNumeric := integerParameterConstraint(constraint) || numericParameterConstraint(constraint)
-		if (!genericNumeric && !isRuntimeInteger(element) && !isFloating(element) && !isComplex(element)) || !validBinaryForFunction(function, binary) {
-			return fmt.Errorf("array-update requires an integer arithmetic operator and compatible RHS")
-		}
-		if s.Operator == "<<" || s.Operator == ">>" {
-			if s.Value.Op == "constant" {
-				count, _ := new(big.Int).SetString(s.Value.Value, 0)
-				if count.Sign() < 0 {
-					return fmt.Errorf("constant shift count must not be negative")
-				}
-			}
-			return nil
-		}
+		return validateCompoundUpdate(function, element, s.Operator, *s.Value)
 	}
 	return validateArrayElement(element, *s.Value)
+}
+
+func validateCompoundUpdate(function Function, element Type, operator string, right Expression) error {
+	if element == TypeString && operator == "+" && right.Type == TypeString {
+		return nil
+	}
+	left := Expression{Op: "variable", Type: element}
+	binary := Expression{Op: "binary", Type: element, Operator: operator, Arguments: []Expression{left, right}}
+	constraint := typeParameterConstraint(function, element)
+	genericNumeric := integerParameterConstraint(constraint) || numericParameterConstraint(constraint)
+	if (!genericNumeric && !isRuntimeInteger(element) && !isFloating(element) && !isComplex(element)) || !validBinaryForFunction(function, binary) {
+		return fmt.Errorf("compound update requires an arithmetic operator and compatible RHS")
+	}
+	if operator == "<<" || operator == ">>" {
+		if right.Op == "constant" {
+			count, ok := new(big.Int).SetString(right.Value, 0)
+			if !ok || count.Sign() < 0 {
+				return fmt.Errorf("constant shift count must not be negative")
+			}
+		}
+		return nil
+	}
+	return validateArrayElement(element, right)
 }

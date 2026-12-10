@@ -1,4 +1,4 @@
-// @kenbi
+// @koichiro
 #include "channels.hpp"
 #include "scalar_types.hpp"
 #include "floating_point.hpp"
@@ -6,6 +6,7 @@
 #include "function_types.hpp"
 #include "arrays.hpp"
 #include "copied_data.hpp"
+#include "shared_atomics.hpp"
 #include <stdexcept>
 
 namespace source_frontend {
@@ -34,7 +35,7 @@ void check_channel(Expression& value) {
 }
 namespace {
 bool uses_type(const std::string& type) {
-  if(!channel_element(type).empty()) return true;
+  if (!channel_element(type).empty() || !shared_atomic_element(type).empty()) return true;
   if(!array_element(type).empty()) return uses_type(array_element(type));
   if(record_type_name(type)) for(const auto& field:record_fields(type)) if(uses_type(field.second)) return true;
   if(is_function_type(type)) {
@@ -59,7 +60,7 @@ bool uses_body(const std::vector<Statement>& body) {
   return false;
 }
 }
-bool functions_use_channels(const std::vector<Function>& functions) {
+bool functions_use_synchronized_storage(const std::vector<Function>& functions) {
   for(const auto& f:functions) {
     if(uses_type(f.result_type) || uses_body(f.body)) return true;
     for(const auto& p:f.parameters) if(uses_type(p.type) || uses_expression(p.default_value)) return true;

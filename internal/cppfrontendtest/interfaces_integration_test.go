@@ -55,7 +55,7 @@ export function Invoke(value:Calculator,n:int64):int64{return Apply(value,n);}`
 	if err != nil {
 		t.Fatal(err)
 	}
-	client := `// @kenbi
+	client := `// @koichiro
 #include "library.hpp"
 #include "cabi.h"
 #include <iostream>
@@ -65,12 +65,12 @@ int main(){std::int64_t n;while(std::cin>>n){
  Operation value=sample::Create(n<0);const auto saved=value;value.run=Neg;value.tag+=3;
  std::cout<<sample::Run(n)<<' '<<runC(n)<<' '<<sample::Invoke(value,n)<<' '<<sample::Invoke(saved,n)<<' '<<value.run(n)<<'\n';}}`
 	dir := t.TempDir()
-	for name, data := range map[string][]byte{"library.cpp": append([]byte("// @kenbi\n"), artifact.Source...), "library.hpp": artifact.Header, "cabi.h": cabi, "client.cpp": []byte(client)} {
+	for name, data := range map[string][]byte{"library.cpp": append([]byte("// @koichiro\n"), artifact.Source...), "library.hpp": artifact.Header, "cabi.h": cabi, "client.cpp": []byte(client)} {
 		if err := os.WriteFile(filepath.Join(dir, name), data, 0600); err != nil {
 			t.Fatal(err)
 		}
 	}
-	checkNativeOwnerKenbi(t, filepath.Join(dir, "library.cpp"), filepath.Join(dir, "client.cpp"))
+	checkNativeOwnerKoichiro(t, filepath.Join(dir, "library.cpp"), filepath.Join(dir, "client.cpp"))
 	var input, want strings.Builder
 	for _, seed := range []int64{-999, -101, -1, 0, 1, 101, 999} {
 		fmt.Fprintln(&input, seed)

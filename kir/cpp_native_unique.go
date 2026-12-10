@@ -21,7 +21,7 @@ int kir_equal_pointer_pair(const int* kirExclusive, const int* other) {
 int kir_alias_control(int value) { return kir_equal_pointer_pair(&value, &value); }
 // @unique(kirEscaping)
 void kir_escape_control(const int* kirEscaping) { kir_retained_pointer = kirEscaping; }
-// @kenbi
+// @koichiro
 `
 
 func validateCPPUniqueControl(data []byte, _ string) error {
@@ -31,10 +31,10 @@ func validateCPPUniqueControl(data []byte, _ string) error {
 		Findings []struct{ Code, Message string }
 	}
 	if err := json.Unmarshal(data, &report); err != nil {
-		return fmt.Errorf("invalid Kenbi @unique control report: %w", err)
+		return fmt.Errorf("invalid Koichiro @unique control report: %w", err)
 	}
-	if report.Version != 1 || report.Tool != "kenbi" {
-		return fmt.Errorf("invalid Kenbi @unique control report")
+	if report.Version != 1 || report.Tool != "koichiro" {
+		return fmt.Errorf("invalid Koichiro @unique control report")
 	}
 	for _, want := range []struct{ code, subject string }{
 		{"UNIQUE_ALIASED", "kir_equal_pointer_pair"},
@@ -43,7 +43,7 @@ func validateCPPUniqueControl(data []byte, _ string) error {
 		if !slices.ContainsFunc(report.Findings, func(f struct{ Code, Message string }) bool {
 			return f.Code == want.code && strings.Contains(f.Message, "'"+want.subject+"'")
 		}) {
-			return fmt.Errorf("Kenbi @unique control did not detect %s (%s)", want.code, want.subject)
+			return fmt.Errorf("Koichiro @unique control did not detect %s (%s)", want.code, want.subject)
 		}
 	}
 	return nil

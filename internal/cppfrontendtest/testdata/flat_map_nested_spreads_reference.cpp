@@ -1,4 +1,4 @@
-// @kenbi
+// @koichiro
 #include <array>
 #include <cstdint>
 #include <iostream>

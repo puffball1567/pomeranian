@@ -1,5 +1,5 @@
 #pragma once
-// @kenbi
+// @koichiro
 #include <cstdint>
 #include <utility>
 #include <type_traits>
@@ -25,7 +25,7 @@ public:
   T exchange(const T& v) noexcept(std::is_nothrow_copy_constructible_v<T> && std::is_nothrow_copy_assignable_v<T>) {T old=value;value=v;return old;}
   std::uint64_t tag() const noexcept {return Tag^static_cast<std::uint64_t>(Delta)^(Enabled?1U:0U);}
 };
-// @kenbi
+// @koichiro
 inline void reset() noexcept {live=0;created=0;released=0;}
 inline std::uint64_t live_count() noexcept {return live;}
 inline std::uint64_t created_count() noexcept {return created;}
@@ -48,6 +48,6 @@ public:
   ThrowingConstructor& operator=(ThrowingConstructor&&) noexcept=default;
 };
 }
-// @kenbi
+// @koichiro
 // @spatial
 // @initcheck

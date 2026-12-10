@@ -90,5 +90,5 @@ has its argument order fixed at compile time.
 
 Automatic header discovery, dynamic output sizing, arbitrary native classes and
 general ownership/exception interoperability remain separate work. See
-[recorded verification](kenbi-compiler-verification.md) for tested layouts and
+[recorded verification](koichiro-compiler-verification.md) for tested layouts and
 dynamic memory checks.

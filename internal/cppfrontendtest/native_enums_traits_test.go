@@ -65,10 +65,10 @@ func TestCPPFrontendNativeEnumsLaterHeader(t *testing.T) {
 		t.Fatal(err)
 	}
 	probe := filepath.Join(t.TempDir(), "later.cpp")
-	if err = os.WriteFile(probe, []byte("// @kenbi\n#include \"native_enum_later.hpp\"\n// @kenbi\n"), 0600); err != nil {
+	if err = os.WriteFile(probe, []byte("// @koichiro\n#include \"native_enum_later.hpp\"\n// @koichiro\n"), 0600); err != nil {
 		t.Fatal(err)
 	}
-	checkNativeOwnerKenbiFlags(t, []string{"-Itestdata"}, probe)
+	checkNativeOwnerKoichiroFlags(t, []string{"-Itestdata"}, probe)
 	source := `import cpp {OneU8} from "enums";import cpp {Value} from "later";function result():int64{const value=OneU8();return value==value?int64(Value()):0;}`
 	b, err = sourcecompiler.Generate(context.Background(), sourcecompiler.Options{Frontend: buildFrontend(t), CPPBindings: catalog, Emit: "cpp"}, bytes.NewBufferString(source))
 	if err != nil {

@@ -1,4 +1,4 @@
-// @kenbi
+// @koichiro
 #include "inout.hpp"
 #define KIR_INOUT_INSTANTIATE(T) \
  template void inout_test::value<T>(T*, T) noexcept; \

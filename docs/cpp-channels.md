@@ -117,8 +117,8 @@ check accepted/rejected frontend inputs and ordinary error exits. Rejected
 worker graphs are checked through the source driver/KIR validator, not treated
 as native crash tests.
 
-Kenbi runs before native compilation. Native modes include Clang O0/O2 with
+Koichiro runs before native compilation. Native modes include Clang O0/O2 with
 UBSan, GCC/UBSan, ASan/UBSan, full Valgrind and ThreadSanitizer after its race
 positive control. LSan depends on its independent leaking control; unavailable
 runtime modes are explicit skips, not safety evidence. Exact runs and exclusions
-are recorded in [verification results](kenbi-compiler-verification.md).
+are recorded in [verification results](koichiro-compiler-verification.md).

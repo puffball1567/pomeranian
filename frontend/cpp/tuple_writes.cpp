@@ -1,4 +1,4 @@
-// @kenbi
+// @koichiro
 #include "tuple_writes.hpp"
 #include "arrays.hpp"
 #include "records.hpp"
@@ -31,6 +31,6 @@ void lower_tuple_index_write(Statement& statement, const std::string& root_type)
 }
 }
 
-// @kenbi file-wide ownership checking; no declaration follows this marker.
+// @koichiro file-wide ownership checking; no declaration follows this marker.
 // @spatial
 // @initcheck

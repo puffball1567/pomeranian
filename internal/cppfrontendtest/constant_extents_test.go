@@ -10,23 +10,23 @@ import (
 )
 
 const constantExtentsSource = `
-type Buffer=Later;type Later=[WIDTH]int64;
+type Buffer=Later;type Later=int64[WIDTH];
 type Count=Scalar;type Scalar=uint16;
 type Packet={data:Buffer,tag:int64};
-type Transform=(data:[WIDTH]int64)=>Buffer;
+type Transform=(data:int64[WIDTH])=>Buffer;
 function Evaluate(x:int64):int64 {
  let data:Buffer=[x,x+1,x+2];const original=data;
  data=Change(data);
  let packet:Packet={data:data,tag:x};
- let grid:[ROWS]Buffer=[packet.data,original];
+ let grid:Buffer[ROWS]=[packet.data,original];
  for(let i=0;i<int64(WIDTH);i++){grid[0][i]+=i;}
  { const WIDTH=7;
- let local:[WIDTH]int64=[1,2,3];
- const empty:[ZERO]int64=[];
+ let local:int64[WIDTH]=[1,2,3];
+ const empty:int64[ZERO]=[];
  return grid[0][0]+grid[0][1]+grid[1][2]+packet.tag+len(local)+WIDTH+len(empty);
  }
 }
-function Change(data:[WIDTH]int64,delta:int64=DELTA):[WIDTH]int64 {
+function Change(data:int64[WIDTH],delta:int64=DELTA):int64[WIDTH] {
  data[0]+=delta;return data;
 }
 const WIDTH:Count=BASE+1;
@@ -79,11 +79,11 @@ func TestCPPFrontendConstantExtentResolution(t *testing.T) {
 		chain += fmt.Sprintf("type Count%d=%s;", i, target)
 	}
 	for _, source := range []string{
-		chain + `type A=[SIZE]int64;function result():int64{const a:A=[42];return a[0];}`,
-		`type A=[MAX]uint8;const MAX:uint64=4096;function Use(a:A):int64{return len(a);}function result():int64{return 0;}`,
-		`type A=[WIDTH][WIDTH]int64;const WIDTH:int64=64;function Use(a:A):int64{return len(a);}function result():int64{return 0;}`,
-		`const SIZE:uint8=uint8(255)+uint8(2);function result():int64{const a:[SIZE]int64=[42];return a[0];}`,
-		`type F=(a:[SIZE]int64)=>[SIZE]int64;const SIZE:int64=1;function Copy(a:[SIZE]int64):[SIZE]int64{return a;}function result():int64{const f:F=Copy;return f([42])[0];}`,
+		chain + `type A=int64[SIZE];function result():int64{const a:A=[42];return a[0];}`,
+		`type A=uint8[MAX];const MAX:uint64=4096;function Use(a:A):int64{return len(a);}function result():int64{return 0;}`,
+		`type A=int64[WIDTH][WIDTH];const WIDTH:int64=64;function Use(a:A):int64{return len(a);}function result():int64{return 0;}`,
+		`const SIZE:uint8=uint8(255)+uint8(2);function result():int64{const a:int64[SIZE]=[42];return a[0];}`,
+		`type F=(a:int64[SIZE])=>int64[SIZE];const SIZE:int64=1;function Copy(a:int64[SIZE]):int64[SIZE]{return a;}function result():int64{const f:F=Copy;return f([42])[0];}`,
 		`const SIZE:int64=3;function result():int64{const a=stringToBytes<SIZE>("abc");return int64(a[2]);}`,
 	} {
 		encoded, diagnostic, err := invoke(t, frontend, source)
@@ -94,7 +94,7 @@ func TestCPPFrontendConstantExtentResolution(t *testing.T) {
 			t.Fatal(err)
 		}
 	}
-	encoded, diagnostic, err := invokeLibrary(t, frontend, `export function Copy(a:[SIZE]int64):[SIZE]int64{return a;}const SIZE:int64=BASE+1;const BASE:int64=2;`)
+	encoded, diagnostic, err := invokeLibrary(t, frontend, `export function Copy(a:int64[SIZE]):int64[SIZE]{return a;}const SIZE:int64=BASE+1;const BASE:int64=2;`)
 	if err != nil {
 		t.Fatalf("library extent: %v %s", err, diagnostic)
 	}
@@ -114,19 +114,19 @@ func TestCPPFrontendConstantExtentResolution(t *testing.T) {
 func TestCPPFrontendConstantExtentRejections(t *testing.T) {
 	frontend := buildFrontend(t)
 	for _, source := range []string{
-		`const N:int64=-1;type A=[N]int64;`,
-		`const N:boolean=true;type A=[N]int64;`,
-		`const N:uint64=18446744073709551615;type A=[N]int64;`,
-		`const N:int64=4097;type A=[N]int64;`,
-		`const N:int64=65;type A=[N][N]int64;`,
-		`type A=[MISSING]int64;`,
-		`function Use(N:int64):int64{let a:[N]int64=[1];return a[0];}`,
-		`function Use():int64{const N=1;let a:[N]int64=[1];return a[0];}`,
-		`const N:Count=1;type Count=A;type A=[N]int64;`,
+		`const N:int64=-1;type A=int64[N];`,
+		`const N:boolean=true;type A=int64[N];`,
+		`const N:uint64=18446744073709551615;type A=int64[N];`,
+		`const N:int64=4097;type A=int64[N];`,
+		`const N:int64=65;type A=int64[N][N];`,
+		`type A=int64[MISSING];`,
+		`function Use(N:int64):int64{let a:int64[N]=[1];return a[0];}`,
+		`function Use():int64{const N=1;let a:int64[N]=[1];return a[0];}`,
+		`const N:Count=1;type Count=A;type A=int64[N];`,
 		`const N:Count=1;type Count=Other;type Other=Count;`,
-		`const N:int64=M;const M:int64=N;type A=[N]int64;`,
-		`const N:int64=1;const N:int64=2;type A=[N]int64;`,
-		`const N:int64=1;type A=[N]int64;function Use():A{return [1,2];}`,
+		`const N:int64=M;const M:int64=N;type A=int64[N];`,
+		`const N:int64=1;const N:int64=2;type A=int64[N];`,
+		`const N:int64=1;type A=int64[N];function Use():A{return [1,2];}`,
 		`const N:int64=-1;function Use():int64{const a=stringToBytes<N>("a");return 0;}`,
 	} {
 		out, diagnostic, err := invoke(t, frontend, source+`function result():int64{return 0;}`)
@@ -142,9 +142,9 @@ func TestCPPFrontendConstantExtentsCompilerMemory(t *testing.T) {
 
 func TestCPPFrontendConstantExtentsLibrary(t *testing.T) {
 	source := strings.NewReplacer(
-		"[3]int64", "[TRIPLE]int64", "[2][2]uint8", "[PAIR][PAIR]uint8",
-		"[2]boolean", "[PAIR]boolean", "[0]int64", "[EMPTY]int64",
-		"[3]uint8", "[TRIPLE]uint8", "<3>", "<TRIPLE>").Replace(arrayLibrarySource)
+		"int64[3]", "int64[TRIPLE]", "uint8[2][2]", "uint8[PAIR][PAIR]",
+		"boolean[2]", "boolean[PAIR]", "int64[0]", "int64[EMPTY]",
+		"uint8[3]", "uint8[TRIPLE]", "<3>", "<TRIPLE>").Replace(arrayLibrarySource)
 	source += `const TRIPLE:int64=PAIR+1;const PAIR:int64=2;const EMPTY:uint8=0;`
 	checkArrayLibraryDifferential(t, source)
 }

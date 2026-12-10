@@ -29,6 +29,15 @@ func TestDiscoveryScalarConversionAliases(t *testing.T) {
 		if err != nil || fs[0].Result != kir.TypeI64 || fs[0].ForeignCPP.Symbol != "operator std::int64_t" || fs[0].ForeignCPP.ReceiverQualifier != "&" {
 			t.Fatal("canonical conversion lost", err)
 		}
+		number := &root.Inner[len(root.Inner)-1].Inner[1]
+		number.Inner[0].Type.Qual += "(policy)"
+		computed, err := json.Marshal(root)
+		if err != nil {
+			t.Fatal(err)
+		}
+		if out, err := GenerateDiscoveredCatalog(bytes.NewReader(computed), p); err == nil || len(out) != 0 {
+			t.Fatal("conversion accepted without live verification of computed noexcept")
+		}
 		p.Functions[0].Symbol = "api::Alias::operator std::uint64_t"
 		if _, err := GenerateDiscoveredCatalog(bytes.NewReader(b), p); err == nil {
 			t.Fatal("wrong target type accepted")

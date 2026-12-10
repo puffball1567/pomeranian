@@ -37,7 +37,7 @@ also passed with this checker.
 
 For inputs, diagnostics, tool hashes and memory output, see the
 [JSON report](kenbi-default-contracts.json). For supported syntax, see the
-[source guide](../source-kenbi-annotations.md).
+[source guide](../source-koichiro-annotations.md).
 
 ```sh
 python3 scripts/verify-kenbi-defaults.py \

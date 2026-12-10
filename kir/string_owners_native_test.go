@@ -23,7 +23,7 @@ int main(){for(int n=0;n<128;++n){
  const kir_scalar_ref<std::string> absent;
  if(absent.has()||!absent.value().empty())return 4;
  }std::puts("ok");}
-// @kenbi file-wide ownership checking; no declaration follows this marker.
+// @koichiro file-wide ownership checking; no declaration follows this marker.
 // @spatial
 // @initcheck
 `)...)

@@ -28,7 +28,7 @@ func TestCPPFrontendAsCastDifferential(t *testing.T) {
 		t.Fatal(err)
 	}
 	reference := fixture + "_reference.cpp"
-	checkNativeOwnerKenbi(t, reference)
+	checkNativeOwnerKoichiro(t, reference)
 	ctx, cancel := context.WithTimeout(context.Background(), time.Minute)
 	defer cancel()
 	binary := filepath.Join(t.TempDir(), "reference")

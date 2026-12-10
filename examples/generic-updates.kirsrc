@@ -9,7 +9,7 @@ function boundedAdd<T extends integer>(left: T, right: T): T {
   return checked.overflow ? saturatingAdd(left, right) : checked.value
 }
 
-function shifted<T extends number>(values: [2]T, offset: T): [2]T {
+function shifted<T extends number>(values: T[2], offset: T): T[2] {
   values[0] += offset
   values[1] -= offset
   return values
@@ -19,7 +19,7 @@ function result(): int64 {
   const value = boundedAdd(20, 22)
   const capped = boundedAdd(uint8(250), uint8(10))
   const real = adjusted(float32(20.0), float32(22.0))
-  const original: [2]int64 = [20, 22]
+  const original: int64[2] = [20, 22]
   const copy = shifted(original, 22)
   return capped == uint8(255) && real == float32(42.0)
     && original[0] == 20 && original[1] == 22

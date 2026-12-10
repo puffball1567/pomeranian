@@ -30,7 +30,7 @@ func TestCPPFrontendSequenceWrite(t *testing.T) {
 		t.Fatal(err)
 	}
 	oracle := "testdata/sequence_write_reference.cpp"
-	checkNativeOwnerKenbi(t, oracle)
+	checkNativeOwnerKoichiro(t, oracle)
 	ctx, cancel := context.WithTimeout(context.Background(), time.Minute)
 	defer cancel()
 	binary := filepath.Join(t.TempDir(), "reference")

@@ -26,21 +26,21 @@ func testBorrowLoopLibrary(t *testing.T) {
 	if err != nil {
 		t.Fatal(err)
 	}
-	client := `// @kenbi
+	client := `// @koichiro
 #include "library.hpp"
 #include "cabi.h"
 #include <iostream>
 static void Text(const std::string& s){constexpr char hex[]="0123456789abcdef";std::cout<<'h';for(unsigned char c:s)std::cout<<hex[c>>4]<<hex[c&15];}
 int main(){std::int64_t seed;while(std::cin>>seed){Text(borrow_loops::Run(seed));std::cout<<' '<<observed(seed)<<'\n';}}
-// @kenbi
+// @koichiro
 `
 	dir := t.TempDir()
-	for name, data := range map[string][]byte{"library.hpp": artifact.Header, "library.cpp": append(append([]byte("// @kenbi\n"), artifact.Source...), []byte("\n// @kenbi\n")...), "cabi.h": cabi, "client.cpp": []byte(client)} {
+	for name, data := range map[string][]byte{"library.hpp": artifact.Header, "library.cpp": append(append([]byte("// @koichiro\n"), artifact.Source...), []byte("\n// @koichiro\n")...), "cabi.h": cabi, "client.cpp": []byte(client)} {
 		if err := os.WriteFile(filepath.Join(dir, name), data, 0600); err != nil {
 			t.Fatal(err)
 		}
 	}
-	checkNativeOwnerKenbiFlags(t, []string{"-I" + dir}, filepath.Join(dir, "library.cpp"), filepath.Join(dir, "client.cpp"))
+	checkNativeOwnerKoichiroFlags(t, []string{"-I" + dir}, filepath.Join(dir, "library.cpp"), filepath.Join(dir, "client.cpp"))
 	var input, want strings.Builder
 	rows := lazyOwnerInputs()
 	for _, seed := range rows {

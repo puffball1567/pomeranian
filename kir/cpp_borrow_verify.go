@@ -4,7 +4,7 @@ import (
 	"context"
 	"encoding/json"
 	"fmt"
-	"go-to-nim/internal/kenbichecks"
+	"go-to-nim/internal/koichirochecks"
 	"os"
 	"os/exec"
 	"path/filepath"
@@ -12,7 +12,7 @@ import (
 	"strings"
 )
 
-type CPPVerificationOptions struct{ Kenbi, IncludeRoot string }
+type CPPVerificationOptions struct{ Koichiro, IncludeRoot string }
 
 // VerifyCPPImports explicitly performs IO. Ordinary Validate/Emit remain pure
 // and reject unresolved obligations. No saved report is used as authority.
@@ -22,7 +22,7 @@ func VerifyCPPImports(ctx context.Context, m Module, o CPPVerificationOptions) (
 	}
 	needed := false
 	for _, f := range m.Functions {
-		needed = needed || f.RequireKenbi
+		needed = needed || f.RequireKoichiro
 	}
 	if !needed {
 		return m, nil
@@ -32,14 +32,14 @@ func VerifyCPPImports(ctx context.Context, m Module, o CPPVerificationOptions) (
 	plain.Functions = append([]Function(nil), m.Functions...)
 	groups := map[string][]int{}
 	for i, f := range m.Functions {
-		if !f.RequireKenbi {
+		if !f.RequireKoichiro {
 			continue
 		}
 		if err := validateCPPBorrowProfile(f); err != nil {
 			return Module{}, err
 		}
 		groups[f.ForeignCPP.Header] = append(groups[f.ForeignCPP.Header], i)
-		plain.Functions[i].RequireKenbi = false
+		plain.Functions[i].RequireKoichiro = false
 		plain.Functions[i].CPPCountedBy = nil
 		plain.Functions[i].CPPUnique = ""
 		plain.Functions[i].CPPReturnsInto = ""
@@ -50,8 +50,9 @@ func VerifyCPPImports(ctx context.Context, m Module, o CPPVerificationOptions) (
 		plain.Functions[i].CPPJump = nil
 		plain.Functions[i].CPPRealloc = nil
 		plain.Functions[i].CPPDistinct = nil
+		plain.Functions[i].CPPRefcounted = nil
 		plain.Functions[i].CPPUnsafeRelease = ""
-		plain.Functions[i].kenbiBorrow = nil
+		plain.Functions[i].koichiroBorrow = nil
 	}
 	if len(groups) == 0 {
 		return m, nil
@@ -74,11 +75,14 @@ func VerifyCPPImports(ctx context.Context, m Module, o CPPVerificationOptions) (
 	if err := validateCPPDistinctBindings(m.Functions); err != nil {
 		return Module{}, err
 	}
-	if o.Kenbi == "" || o.IncludeRoot == "" {
-		return Module{}, fmt.Errorf("@kenbi imports require an explicit Kenbi executable and binding include root")
+	if err := validateCPPRefcountBindings(m.Functions); err != nil {
+		return Module{}, err
+	}
+	if o.Koichiro == "" || o.IncludeRoot == "" {
+		return Module{}, fmt.Errorf("@koichiro imports require an explicit Koichiro executable and binding include root")
 	}
 	if m.PointerBits != 0 || m.DataModel != "" {
-		return Module{}, fmt.Errorf("Kenbi imports do not yet support explicit cross-target contracts")
+		return Module{}, fmt.Errorf("Koichiro imports do not yet support explicit cross-target contracts")
 	}
 	root, err := filepath.Abs(o.IncludeRoot)
 	if err != nil {
@@ -88,17 +92,17 @@ func VerifyCPPImports(ctx context.Context, m Module, o CPPVerificationOptions) (
 	if err != nil {
 		return Module{}, err
 	}
-	toolPath, err := exec.LookPath(o.Kenbi)
+	toolPath, err := exec.LookPath(o.Koichiro)
 	if err != nil {
-		return Module{}, fmt.Errorf("Kenbi executable: %w", err)
+		return Module{}, fmt.Errorf("Koichiro executable: %w", err)
 	}
-	o.Kenbi, err = filepath.Abs(toolPath)
+	o.Koichiro, err = filepath.Abs(toolPath)
 	if err != nil {
 		return Module{}, err
 	}
-	tool, err := readCPPVerificationFile(o.Kenbi, 64*1024*1024)
+	tool, err := readCPPVerificationFile(o.Koichiro, 64*1024*1024)
 	if err != nil {
-		return Module{}, fmt.Errorf("Kenbi executable: %w", err)
+		return Module{}, fmt.Errorf("Koichiro executable: %w", err)
 	}
 	toolHash := cppVerificationHash(tool)
 	var headers []string
@@ -114,7 +118,7 @@ func VerifyCPPImports(ctx context.Context, m Module, o CPPVerificationOptions) (
 		}
 		rel, err := filepath.Rel(root, path)
 		if err != nil || rel == ".." || strings.HasPrefix(rel, ".."+string(filepath.Separator)) {
-			return Module{}, fmt.Errorf("Kenbi header escapes binding root")
+			return Module{}, fmt.Errorf("Koichiro header escapes binding root")
 		}
 		data, err := readCPPVerificationHeader(path)
 		if err != nil {
@@ -168,12 +172,19 @@ func VerifyCPPImports(ctx context.Context, m Module, o CPPVerificationOptions) (
 			}
 			checkedSource = []byte(snapshot)
 		}
+		if contracts := cppRefcountContracts(functions); len(contracts) != 0 {
+			snapshot, err = cppRefcountSnapshot(snapshot, contracts)
+			if err != nil {
+				return Module{}, err
+			}
+			checkedSource = []byte(snapshot)
+		}
 		if hasCPPRealloc(functions) {
 			snapshot, err = cppReallocSnapshot(snapshot, functions)
 			if err != nil {
 				return Module{}, err
 			}
-			unvouched, _ := kenbichecks.UnvouchRealloc(snapshot)
+			unvouched, _ := koichirochecks.UnvouchRealloc(snapshot)
 			checkedSource = []byte(unvouched)
 		}
 		if hasCPPUnsafeReview(functions) {
@@ -181,13 +192,13 @@ func VerifyCPPImports(ctx context.Context, m Module, o CPPVerificationOptions) (
 			if err != nil {
 				return Module{}, err
 			}
-			unvouched, _ := kenbichecks.UnvouchUnsafeReview(snapshot)
+			unvouched, _ := koichirochecks.UnvouchUnsafeReview(snapshot)
 			if hasCPPRealloc(functions) {
-				unvouched, _ = kenbichecks.UnvouchRealloc(unvouched)
+				unvouched, _ = koichirochecks.UnvouchRealloc(unvouched)
 			}
 			checkedSource = []byte(unvouched)
 		}
-		check, contracts, err := verifyCPPBorrowHeader(ctx, checkedSource, functions, o.Kenbi)
+		check, contracts, err := verifyCPPBorrowHeader(ctx, checkedSource, functions, o.Koichiro)
 		if err != nil {
 			return Module{}, err
 		}
@@ -199,39 +210,43 @@ func VerifyCPPImports(ctx context.Context, m Module, o CPPVerificationOptions) (
 		}
 		after, err := readCPPVerificationHeader(path)
 		if err != nil || cppVerificationHash(after) != cppVerificationHash(data) {
-			return Module{}, fmt.Errorf("Kenbi header changed during verification")
+			return Module{}, fmt.Errorf("Koichiro header changed during verification")
 		}
 		for _, i := range groups[header] {
 			f := &m.Functions[i]
-			f.kenbiBorrow = &cppBorrowProof{
+			f.koichiroBorrow = &cppBorrowProof{
 				binding: cppBorrowBinding(*f), snapshot: snapshot,
 				evidence: CPPBorrowEvidence{
 					MemoryFunctions: counts.Coverage.MemoryFunctions, VerifiedFunctions: counts.Coverage.Verified,
-					Profile: "kenbi-borrow.v1", Symbol: f.ForeignCPP.Symbol, Parameter: f.ForeignCPP.BorrowParameter,
-					Header: header, HeaderSHA256: cppVerificationHash(data), KenbiSHA256: toolHash,
+					Profile: "koichiro-borrow.v1", Symbol: f.ForeignCPP.Symbol, Parameter: f.ForeignCPP.BorrowParameter,
+					Header: header, HeaderSHA256: cppVerificationHash(data), KoichiroSHA256: toolHash,
 					CheckSHA256: cppVerificationHash(check), ContractsSHA256: cppVerificationHash(contracts),
 				},
 			}
 			if f.CPPCountedBy != nil {
-				f.kenbiBorrow.evidence.CountParameter = f.CPPCountedBy.Count
+				f.koichiroBorrow.evidence.CountParameter = f.CPPCountedBy.Count
 			}
-			f.kenbiBorrow.evidence.UniqueParameter = f.CPPUnique
-			f.kenbiBorrow.evidence.ReturnsInto = f.CPPReturnsInto
-			f.kenbiBorrow.evidence.NonnullParameter = f.CPPNonnull
-			f.kenbiBorrow.evidence.NullableResult = f.CPPNullable
+			f.koichiroBorrow.evidence.UniqueParameter = f.CPPUnique
+			f.koichiroBorrow.evidence.ReturnsInto = f.CPPReturnsInto
+			f.koichiroBorrow.evidence.NonnullParameter = f.CPPNonnull
+			f.koichiroBorrow.evidence.NullableResult = f.CPPNullable
 			if f.CPPList != nil {
 				list := *f.CPPList
-				f.kenbiBorrow.evidence.List = &list
+				f.koichiroBorrow.evidence.List = &list
+			}
+			if f.CPPRefcounted != nil {
+				contract := *f.CPPRefcounted
+				f.koichiroBorrow.evidence.Refcounted = &contract
 			}
 			if f.hasCPPNativeAnnotation() || f.CPPList != nil || f.CPPLocks != nil || f.CPPJump != nil ||
-				f.CPPRealloc != nil || f.CPPDistinct != nil || f.CPPUnsafeRelease != "" {
-				f.kenbiBorrow.evidence.SnapshotSHA256 = cppVerificationHash(checkedSource)
+				f.CPPRealloc != nil || f.CPPDistinct != nil || f.CPPRefcounted != nil || f.CPPUnsafeRelease != "" {
+				f.koichiroBorrow.evidence.SnapshotSHA256 = cppVerificationHash(checkedSource)
 			}
 		}
 	}
-	after, err := readCPPVerificationFile(o.Kenbi, 64*1024*1024)
+	after, err := readCPPVerificationFile(o.Koichiro, 64*1024*1024)
 	if err != nil || cppVerificationHash(after) != toolHash {
-		return Module{}, fmt.Errorf("Kenbi executable changed during verification")
+		return Module{}, fmt.Errorf("Koichiro executable changed during verification")
 	}
 	if err := Validate(m); err != nil {
 		return Module{}, err
@@ -249,7 +264,7 @@ func readCPPVerificationFile(path string, limit int64) ([]byte, error) {
 		return nil, err
 	}
 	if !info.Mode().IsRegular() || info.Size() > limit {
-		return nil, fmt.Errorf("Kenbi input requires a regular file of at most %d bytes", limit)
+		return nil, fmt.Errorf("Koichiro input requires a regular file of at most %d bytes", limit)
 	}
 	f, err := os.Open(path)
 	if err != nil {
@@ -261,7 +276,7 @@ func readCPPVerificationFile(path string, limit int64) ([]byte, error) {
 		return nil, err
 	}
 	if !info.Mode().IsRegular() || info.Size() > limit {
-		return nil, fmt.Errorf("Kenbi input requires a regular file of at most %d bytes", limit)
+		return nil, fmt.Errorf("Koichiro input requires a regular file of at most %d bytes", limit)
 	}
 	return readCPPVerificationLimited(f, limit)
 }

@@ -34,7 +34,7 @@ func snapshotOwnerCall(e Expression, functions map[string]Function) bool {
 			continue
 		}
 		if !snapshotCopyParameter(f.Parameters[i+1], len(f.TypeParameters) != 0) || !validValueType(a.Type, nil) ||
-			isOwnershipBearing(a.Type) || isScalarRef(a.Type) || isChannel(a.Type) {
+			isOwnershipBearing(a.Type) || isScalarRef(a.Type) || synchronizedCapability(a.Type) {
 			return false
 		}
 	}

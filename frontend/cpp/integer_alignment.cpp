@@ -1,4 +1,4 @@
-// @kenbi
+// @koichiro
 #include "integer_alignment.hpp"
 #include "scalar_types.hpp"
 #include "native_enums.hpp"

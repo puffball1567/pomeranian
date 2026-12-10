@@ -1,4 +1,4 @@
-// @kenbi
+// @koichiro
 #include "classes.hpp"
 #include "class_initialization_effects.hpp"
 #include "class_initialization_exits.hpp"
@@ -95,6 +95,6 @@ bool extract_constructor_leaf_initialization(const Statement& statement, Constru
 }
 }
 
-// @kenbi
+// @koichiro
 // @spatial
 // @initcheck

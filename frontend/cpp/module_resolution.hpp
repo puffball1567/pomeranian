@@ -19,5 +19,6 @@ AliasModule resolve_module_declarations(const std::vector<Token>& tokens, unsign
     const std::set<std::string>& imported_names = {},
     const std::map<std::string, Expression>& imported_constants = {},
     const std::map<std::string, std::string>& imported_types = {}, const SourceNamespaces& namespaces = {},
-    const std::map<std::string, std::string>& declaration_scopes = {});
+    const std::map<std::string, std::string>& declaration_scopes = {},
+    const std::string& native_struct_scope = "");
 }

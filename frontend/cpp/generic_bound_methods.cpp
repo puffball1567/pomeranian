@@ -61,7 +61,7 @@ checking::Signature specialize_bound_method_signature(const checking::Signature&
 }
 }
 
-// @kenbi file-wide ownership checking; no declaration follows this marker.
+// @koichiro file-wide ownership checking; no declaration follows this marker.
 
 // @spatial
 // @initcheck

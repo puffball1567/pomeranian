@@ -36,7 +36,7 @@ func TestCPPFrontendNativeFreeValueCallsLibrary(t *testing.T) {
 			t.Fatal(err)
 		}
 	}
-	checkNativeOwnerKenbiFlags(t, []string{"-I" + d, "-I" + nativeFreeValueDirectory}, filepath.Join(d, "library.cpp"), filepath.Join(d, "client.cpp"))
+	checkNativeOwnerKoichiroFlags(t, []string{"-I" + d, "-I" + nativeFreeValueDirectory}, filepath.Join(d, "library.cpp"), filepath.Join(d, "client.cpp"))
 	var input, want strings.Builder
 	for i, p := range nativeStringInputs() {
 		token := "h" + hex.EncodeToString([]byte(p[0]))

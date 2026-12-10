@@ -37,7 +37,7 @@ func TestCPPFrontendModuleArrowsLibrary(t *testing.T) {
 #include <bit>
 #include <iostream>
 int main(){std::uint64_t word=0;while(std::cin>>word){const auto value=std::bit_cast<std::int64_t>(word);std::cout<<static_cast<std::uint64_t>(module_arrows::Evaluate(value))<<' '<<static_cast<std::uint64_t>(increment(value))<<'\n';}}
-// @kenbi
+// @koichiro
 // @spatial
 // @initcheck
 `
@@ -47,7 +47,7 @@ int main(){std::uint64_t word=0;while(std::cin>>word){const auto value=std::bit_
 			t.Fatal(err)
 		}
 	}
-	checkNativeOwnerKenbiFlags(t, []string{"-I" + d}, filepath.Join(d, "library.cpp"), filepath.Join(d, "client.cpp"))
+	checkNativeOwnerKoichiroFlags(t, []string{"-I" + d}, filepath.Join(d, "library.cpp"), filepath.Join(d, "client.cpp"))
 	var input, want strings.Builder
 	for _, v := range taskDataInputs() {
 		fmt.Fprintln(&input, v.x)

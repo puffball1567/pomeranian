@@ -1,0 +1,14 @@
+{
+  "version": 1,
+  "entry": "main.pome",
+  "includeDirs": ["."],
+  "cppDefines": ["POME_NATIVE_NOTHROW=1"],
+  "cppHeaders": [
+    {
+      "name": "packet",
+      "header": "api.hpp",
+      "namespace": "packet",
+      "trustReason": "Reviewed this fixture's by-value C++ functions."
+    }
+  ]
+}

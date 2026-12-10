@@ -1,4 +1,4 @@
-// @kenbi
+// @koichiro
 #include "map_selection.hpp"
 #include "arrays.hpp"
 #include "dynamic_arrays.hpp"

@@ -31,7 +31,7 @@ func TestCPPFrontendConcatStorage(t *testing.T) {
 		t.Fatal(err)
 	}
 	const oracle = "testdata/concat_storage_reference.cpp"
-	checkNativeOwnerKenbi(t, oracle)
+	checkNativeOwnerKoichiro(t, oracle)
 	ctx, cancel := context.WithTimeout(context.Background(), time.Minute)
 	defer cancel()
 	binary := filepath.Join(t.TempDir(), "reference")

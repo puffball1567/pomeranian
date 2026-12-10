@@ -35,7 +35,7 @@ int main(){for(std::size_t n=0;n<=16;++n){for(std::size_t m=0;m<=17;++m){
  for(std::size_t i=0;i<n;++i)if(left.at(i).read()!=static_cast<std::int64_t>(i%3)||!left.at(i).borrow().same(li.at(i)))return 3;
  for(std::size_t i=0;i<m;++i)if(right.at(i).read()!=(changed&&i==m/2?9:static_cast<std::int64_t>(i%3))||!right.at(i).borrow().same(ri.at(i)))return 4;
  }} }std::puts("ok");}
-// @kenbi file-wide ownership checking; no declaration follows this marker.
+// @koichiro file-wide ownership checking; no declaration follows this marker.
 // @spatial
 // @initcheck
 `)...)

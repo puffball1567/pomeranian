@@ -66,5 +66,5 @@ func validateControlValues(function Function, statement Statement, valueType fun
 }
 
 func borrowedControlValueType(f Function, typ Type) bool {
-	return isOwnedArray(typ) || isOwnedScalar(typ) || isOwnedRecord(typ) || isBoundedBox(typ) || isSharedHandle(typ) || isNativeObject(typ) || isScalarRef(typ) || scalarLoopValueType(f, typ)
+	return isOwnedArray(typ) || isOwnedScalar(typ) || isOwnedRecord(typ) || isBoundedBox(typ) || isSharedHandle(typ) || isSharedAtomic(typ) || isNativeObject(typ) || isScalarRef(typ) || scalarLoopValueType(f, typ)
 }

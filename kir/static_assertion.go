@@ -4,7 +4,7 @@ import "fmt"
 
 func staticAssertionOperand(e Expression) bool {
 	switch e.Op {
-	case "constant", "layout-size", "layout-align", "layout-offset":
+	case "constant", "layout-size", "layout-align", "layout-offset", "atomic-always-lock-free", "atomic-required-alignment":
 		return true
 	case "unary", "convert":
 	case "binary":

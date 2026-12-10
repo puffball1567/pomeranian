@@ -6,7 +6,7 @@ function Flag(value: boolean): void { Trace(value ? uint64(1) : uint64(0)); }
 
 function Evaluate(index: int64): void {
   const old: Numbers = [10, 0, 20];
-  const added: [2]int64 = [42, 43];
+  const added: int64[2] = [42, 43];
   const edited = arrayInsertAllAt(old, index, added);
   Flag(edited.ok);
   Trace(uint64(edited.value.length));

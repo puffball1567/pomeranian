@@ -66,7 +66,7 @@ func cppListSnapshot(snapshot string, functions []Function) (string, error) {
 		start = target.loop
 	}
 	output.WriteString(snapshot[start:])
-	output.WriteString("\n// @kenbi file\n")
+	output.WriteString("\n// @koichiro file\n")
 	for _, target := range targets {
 		output.WriteString(target.contract.directive())
 		output.WriteByte('\n')

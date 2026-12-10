@@ -44,7 +44,10 @@ func cppNativeFreeBody(function Function, types, args []string) string {
 	if stringResult {
 		body = stringBody
 	}
-	return "  using native_function_type = " + result + " (*)(" + strings.Join(types, ", ") + ") noexcept;\n" +
-		"  auto native_function = static_cast<native_function_type>(&" + cppForeignTarget(f) + ");\n" +
+	pointerType := result + " (*)(" + strings.Join(types, ", ") + ")"
+	address := "&" + cppForeignTarget(f)
+	return "  using native_function_type = " + pointerType + " noexcept;\n" +
+		"  constexpr auto native_function = static_cast<native_function_type>(" + address + ");\n" +
+		cppNativeNoexceptCheck(pointerType, address, "native_function") +
 		body
 }

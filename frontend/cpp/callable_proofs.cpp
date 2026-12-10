@@ -1,4 +1,4 @@
-// @kenbi
+// @koichiro
 #include "callable_proofs.hpp"
 #include "function_types.hpp"
 
@@ -66,7 +66,7 @@ void retain_nonnull_callable(const Statement& declaration, Scope& scope) {
 }
 }
 
-// @kenbi file-wide ownership checking; no declaration follows this marker.
+// @koichiro file-wide ownership checking; no declaration follows this marker.
 
 // @spatial
 // @initcheck

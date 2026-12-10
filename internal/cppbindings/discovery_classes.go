@@ -77,7 +77,9 @@ func (x discoveryIndex) objectDefinition(p DiscoveryPlan, s DiscoverySelection, 
 	if c.node.Variadic {
 		return definition{}, fmt.Errorf("variadic native members are unsupported")
 	}
-	result, noThrow, readonly, qualifier, err := discoveryMemberType(c.node.Type.Qual)
+	// Both method kinds preserve an exact member pointer in the emitted adapter.
+	verifyComputed := x.verifyComputedNoexcept && (c.node.Kind == "CXXMethodDecl" || c.node.Kind == "CXXConversionDecl")
+	result, noThrow, readonly, qualifier, err := discoveryMemberType(c.node.Type.Qual, verifyComputed)
 	if err != nil {
 		return definition{}, err
 	}

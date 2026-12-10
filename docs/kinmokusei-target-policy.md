@@ -46,12 +46,12 @@ representations alone do not establish a complete C++ source translator.
 
 Automatic memory management is the default. Explicit manual operations are an
 escape from that automation for requirements such as drivers, not an escape from
-checking: low-level/manual regions require Kenbi verification, including relevant
+checking: low-level/manual regions require Koichiro verification, including relevant
 call boundaries. Generic annotations describe contracts; external configuration
 can supply library or target-specific specifications. Unsupported checks and
 trusted assumptions must remain visible. Hardware protocols and timing guarantees
 require corresponding models and evidence, not merely configuration declarations.
-The current compiler-implementation Kenbi gate does not yet implement this
+The current compiler-implementation Koichiro gate does not yet implement this
 source-language region verification.
 
 ## Responsibility split
@@ -61,7 +61,7 @@ separate layers. The frontend owns parsing and checking; lowering produces
 validated KIR consumed by the C++ backend. The existing Kinmokusei integration
 currently reuses an external checked frontend and is a bootstrap asset, not
 the completed new language frontend. Frontend/backend integration covers
-`import cpp`, kenbi contracts, ABI classification, target profiles and
+`import cpp`, koichiro contracts, ABI classification, target profiles and
 cross-target diagnostics.
 
 ## Language features
@@ -109,11 +109,11 @@ APIs with the same module display name to be included together.
 `import cpp` accepts both C and C++ headers. `extern "C"` functions and opaque
 handles are C ABI; classes, templates, overloads and standard-library objects
 use the C++ compilation model. Ownership, borrowing, lifetimes and exception
-behavior are expressed with kenbi contracts:
+behavior are expressed with koichiro contracts:
 
 ```kinmokusei
 import cpp {
-    @[kenbi(returns = owned)]
+    @[koichiro(returns = owned)]
     function create_user(id: int64): User;
 } from "user.hpp";
 ```

@@ -1,0 +1,20 @@
+import * as console from "std/console";
+
+type Cell = struct { values: uint16[4]; length: uint8; };
+type Packet = struct { cells: Cell[2][3]; tags: uint8[5]; };
+type Frame = struct { packet: Packet; };
+
+function observe(frame: Frame): Frame { console.log(701); return frame; }
+function row(): int64 { console.log(702); return 1; }
+function column(): uint64 { console.log(703); return 2; }
+
+function result(): int64 {
+  const frame: Frame = { packet: { cells: [[], [{}, {}, { values: [4], length: 7 }]] } };
+  console.log(frame.packet.cells.length);
+  console.log(observe(frame).packet.cells[row()].length);
+  console.log(observe(frame).packet.cells[row()][column()].values.length);
+  console.log(frame.packet.tags.length);
+  console.log(frame.packet.cells[1][2].length);
+  return frame.packet.cells.length * 100 +
+    frame.packet.cells[1].length * 10 + frame.packet.cells[1][2].values.length;
+}

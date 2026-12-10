@@ -34,19 +34,19 @@ func recordCompositionLibrary(t *testing.T) (kir.LibraryArtifact, []byte) {
 
 func testRecordCompositionLibrary(t *testing.T) {
 	a, cabi := recordCompositionLibrary(t)
-	client := `// @kenbi
+	client := `// @koichiro
 #include "library.hpp"
 #include "cabi.h"
 #include <iostream>
 static std::int64_t Negative(std::int64_t n) noexcept{return -n;}
 int main(){std::int64_t n;while(std::cin>>n){const auto m=n%31;auto value=composed::Get(n);const auto saved=value;value.run=&Negative;value.label="changed";std::cout<<composed::Run(n)<<' '<<runC(n)<<' '<<composed::Invoke(value,m)<<' '<<composed::Invoke(saved,m)<<'\n';}}`
 	dir := t.TempDir()
-	for name, data := range map[string][]byte{"library.cpp": append([]byte("// @kenbi\n"), a.Source...), "library.hpp": a.Header, "cabi.h": cabi, "client.cpp": []byte(client)} {
+	for name, data := range map[string][]byte{"library.cpp": append([]byte("// @koichiro\n"), a.Source...), "library.hpp": a.Header, "cabi.h": cabi, "client.cpp": []byte(client)} {
 		if err := os.WriteFile(filepath.Join(dir, name), data, 0600); err != nil {
 			t.Fatal(err)
 		}
 	}
-	checkNativeOwnerKenbi(t, filepath.Join(dir, "library.cpp"), filepath.Join(dir, "client.cpp"))
+	checkNativeOwnerKoichiro(t, filepath.Join(dir, "library.cpp"), filepath.Join(dir, "client.cpp"))
 	var input, want strings.Builder
 	for _, n := range []int64{-1 << 63, -255, -31, -1, 0, 1, 31, 255, 1<<63 - 1} {
 		m := n % 31

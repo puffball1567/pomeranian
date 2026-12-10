@@ -26,7 +26,7 @@ type example struct {
 	Source     string       `json:"source"`
 	CPP        string       `json:"cppSHA256"`
 	CPPStdout  string       `json:"cppStdout"`
-	Kenbi      checkerScope `json:"kenbi"`
+	Koichiro   checkerScope `json:"koichiro"`
 	Executions []execution  `json:"executions"`
 }
 type smokeReport struct {
@@ -38,7 +38,7 @@ type smokeReport struct {
 	Tools         map[string]string `json:"toolSHA256"`
 	SourceFiles   map[string]string `json:"sourceFiles"`
 	NativeHeader  checkerScope      `json:"nativeHeader"`
-	Reference     checkerScope      `json:"referenceKenbi"`
+	Reference     checkerScope      `json:"referenceKoichiro"`
 	Examples      []example         `json:"examples"`
 	Diagnostics   map[string]string `json:"diagnostics"`
 }
@@ -91,11 +91,11 @@ func validateSmoke(data []byte, m bundle.Manifest, root, manifestHash string) er
 	modes := map[string]bool{"O0": true, "O2": true, "asan-O0": true, "asan-O2": true, "valgrind-O0": true, "valgrind-O2": true}
 	seen := map[string]bool{}
 	for _, e := range report.Examples {
-		if expected[e.Name] == "" || expected[e.Name] != e.Source || seen[e.Name] || !bundle.ValidDigest(e.CPP) || !validScope(e.Kenbi) || e.CPPStdout != "42\n" {
+		if expected[e.Name] == "" || expected[e.Name] != e.Source || seen[e.Name] || !bundle.ValidDigest(e.CPP) || !validScope(e.Koichiro) || e.CPPStdout != "42\n" {
 			return fmt.Errorf("incomplete/duplicate smoke example")
 		}
 		seen[e.Name] = true
-		if e.Name == "native-strings" && e.Kenbi.Modeled == 0 {
+		if e.Name == "native-strings" && e.Koichiro.Modeled == 0 {
 			return fmt.Errorf("native-owner smoke profile has no modeled ownership checks")
 		}
 		ran := map[string]bool{}

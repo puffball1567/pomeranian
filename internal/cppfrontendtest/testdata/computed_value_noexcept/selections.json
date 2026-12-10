@@ -1,0 +1,48 @@
+{
+  "version": 1,
+  "library": "packets",
+  "header": "api.hpp",
+  "functions": [
+    {
+      "name": "Make",
+      "symbol": "computed_values::make",
+      "noEscape": true,
+      "trustReason": "Constructs a packet with independent inline storage."
+    },
+    {
+      "name": "Read",
+      "symbol": "computed_values::Packet::read",
+      "resultPassing": "const-ref-copy",
+      "resultLifetime": "until-copy",
+      "noEscape": true,
+      "trustReason": "The packet owns the returned field through the synchronous copy."
+    },
+    {
+      "name": "Size",
+      "symbol": "computed_values::Packet::size",
+      "signature": {"parameters": ["cpp-owned:{\"header\":\"api.hpp\",\"symbol\":\"computed_values::Packet\"}"], "result": "u64", "parameterPassing": ["const-ref"]},
+      "noEscape": true,
+      "trustReason": "Reads the packet without retaining its address."
+    },
+    {
+      "name": "Tag",
+      "symbol": "computed_values::Packet::tag",
+      "signature": {"parameters": ["u64"], "result": "u64", "parameterPassing": ["const-ref"], "receiver": "const", "receiverQualifier": "&"},
+      "noEscape": true,
+      "trustReason": "Calculates a tag from the packet and the borrowed scalar."
+    },
+    {
+      "name": "Sum",
+      "symbol": "computed_values::sum",
+      "noEscape": true,
+      "trustReason": "Reads the two elements of the array during the call."
+    },
+    {
+      "name": "Length",
+      "symbol": "computed_values::length",
+      "signature": {"parameters": ["string"], "result": "u64", "parameterPassing": ["string-view"]},
+      "noEscape": true,
+      "trustReason": "Reads the size without retaining the string view."
+    }
+  ]
+}

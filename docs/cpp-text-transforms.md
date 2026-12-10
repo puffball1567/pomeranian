@@ -73,4 +73,4 @@ hosted profile.
 
 See [split/join/trim methods](cpp-text-value-methods.md),
 [the progress checklist](cpp-source-progress.md) and
-[executed verification](kenbi-compiler-verification.md).
+[executed verification](koichiro-compiler-verification.md).

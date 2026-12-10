@@ -21,7 +21,7 @@ selected binary's `strip` command. All 51 names matched, and the 13 direct
 rows matched the Pomeranian parser. The upstream returned-reference C
 fixture produced all seven expected static diagnostics. The annotation
 and its source placement remain tracked in the
-[inventory](../kenbi-annotation-progress.md).
+[inventory](../koichiro-annotation-progress.md).
 
 ## Checker revision
 

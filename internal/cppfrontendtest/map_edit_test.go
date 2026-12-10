@@ -32,7 +32,7 @@ func TestCPPFrontendMapEdit(t *testing.T) {
 	}
 
 	const oracle = "testdata/map_edit_reference.cpp"
-	checkNativeOwnerKenbi(t, oracle)
+	checkNativeOwnerKoichiro(t, oracle)
 	ctx, cancel := context.WithTimeout(context.Background(), time.Minute)
 	defer cancel()
 	binary := filepath.Join(t.TempDir(), "reference")

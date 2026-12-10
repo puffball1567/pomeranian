@@ -28,7 +28,7 @@ function Report(split: Split, groups: Map<int64, Numbers>): void {
 
 function Evaluate(a: int64, b: int64): void {
   const dynamic: Numbers = [a, b, b + 2, a + 1];
-  const fixed: [4]int64 = [a, b, b + 2, a + 1];
+  const fixed: int64[4] = [a, b, b + 2, a + 1];
   const offset = (a + b) % 3;
   Report(dynamic.partition((v: int64, i: int64): boolean => Key(v, i) == offset), dynamic["groupBy"](Key));
   Report(partition(fixed, (v: int64, i: int64): boolean => Key(v, i) == offset), groupBy(fixed, Key));
@@ -46,7 +46,7 @@ function SpecialValues(): void {
   const slots = flags.groupBy((v: boolean): boolean => v);
   Trace(BoolValues(slots.get(true).value));
   Trace(BoolValues(slots.get(false).value));
-  const none: [0]int64 = [];
+  const none: int64[0] = [];
   Report(none.partition(IsEven), none.groupBy(Key));
   const generic: Array<uint8> = [uint8(3), uint8(2), uint8(3)];
   const grouped = GenericGroup(generic);
@@ -81,7 +81,7 @@ class Classifier {
 
 function Borrowed(): void {
   let classifier = new Classifier(box(1));
-  const values: [4]int64 = [2, 3, 2, 3];
+  const values: int64[4] = [2, 3, 2, 3];
   const groups = values.groupBy(classifier.Previous);
   Trace(Encode(groups.get(1).value));
   Trace(Encode(groups.get(2).value));

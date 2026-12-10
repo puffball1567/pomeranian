@@ -20,7 +20,7 @@ func nativeConsumingCatalog(t *testing.T) string {
 	if err := os.WriteFile(unit, []byte(strings.TrimPrefix(string(h), "#pragma once\n")), 0600); err != nil {
 		t.Fatal(err)
 	}
-	checkNativeOwnerKenbi(t, unit)
+	checkNativeOwnerKoichiro(t, unit)
 	var fs []any
 	add := func(name, op, symbol, q string, params []kir.Value, result kir.Type, modes []string, template []kir.ForeignTemplateArgument) {
 		fs = append(fs, map[string]any{"name": name, "parameters": params, "result": result, "contract": kir.ForeignCPP{Header: "native_consuming_arguments.hpp", Symbol: symbol, ObjectOperation: op, ReceiverQualifier: q, Effects: "stateful", NoThrow: true, NoEscape: op != "", Safety: "trusted", TrustReason: "Reviewed native ownership transfer; no references to wrapper objects are retained.", ParameterPassing: modes, TemplateSpecialization: template}})

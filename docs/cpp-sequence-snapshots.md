@@ -106,4 +106,4 @@ arguments remain rejected. Keys, values and entries accept no explicit runtime
 arguments. See [method lookup](cpp-collection-methods.md#lookup-and-evaluation),
 [checked sequence access](cpp-sequence-access.md),
 [progress](cpp-source-progress.md) and
-[executed verification](kenbi-compiler-verification.md).
+[executed verification](koichiro-compiler-verification.md).

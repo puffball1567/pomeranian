@@ -1,4 +1,4 @@
-// @kenbi
+// @koichiro
 #include "class_initialization_effects.hpp"
 
 namespace source_frontend {
@@ -57,6 +57,6 @@ bool constructor_effects(const std::vector<Statement>& body,
 }
 }
 
-// @kenbi
+// @koichiro
 // @spatial
 // @initcheck

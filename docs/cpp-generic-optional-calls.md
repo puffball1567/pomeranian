@@ -90,7 +90,7 @@ wrappers do not enter serialized KIR. There is no new KIR opcode, heap closure
 object, runtime type/default dictionary or manual memory interface.
 
 Executed Go comparisons and native memory results are recorded in
-[compiler verification](kenbi-compiler-verification.md).
+[compiler verification](koichiro-compiler-verification.md).
 
 [Direct optional source calls](cpp-optional-source-calls.md) also support method
 and known rest invocations while preserving void optional-call semantics.

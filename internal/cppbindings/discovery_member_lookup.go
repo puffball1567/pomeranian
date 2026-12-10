@@ -40,6 +40,9 @@ func (x discoveryIndex) qualifiedAlias(name string) (discoveryAlias, bool) {
 }
 
 func (x discoveryIndex) memberCandidates(symbol string) ([]discoveryFunction, error) {
+	if candidates := x.inlineNamespaceCandidates(symbol); len(candidates) != 0 {
+		return candidates, nil
+	}
 	if direct := x.functions[symbol]; len(direct) != 0 {
 		return direct, nil
 	}

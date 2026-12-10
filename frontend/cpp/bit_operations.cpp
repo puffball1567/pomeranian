@@ -1,4 +1,4 @@
-// @kenbi
+// @koichiro
 #include "bit_operations.hpp"
 #include "scalar_types.hpp"
 #include "native_enums.hpp"
@@ -31,7 +31,7 @@ void check_bit_transform(Expression& expression) {
 }
 }
 
-// @kenbi file-wide ownership checking; no declaration follows this marker.
+// @koichiro file-wide ownership checking; no declaration follows this marker.
 
 // @spatial
 // @initcheck

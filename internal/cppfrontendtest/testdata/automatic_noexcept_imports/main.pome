@@ -1,0 +1,5 @@
+import cpp { addBias, doubleValue as twice } from "packet"
+
+function result(): int64 {
+  return addBias(2) + twice(10)
+}

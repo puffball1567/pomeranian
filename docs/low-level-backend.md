@@ -145,7 +145,7 @@ than translated approximately or sent through the Nim backend.
 
 ### K1: KIR and Direct-C++ scalar functions — implemented
 
-The public `kir` package defines KIR version 1, validates its symbol, type,
+The public `kir` package defines KIR version 2, validates its symbol, type,
 scope, call, intrinsic, and control-flow invariants, and emits deterministic
 JSON with a SHA-256 summary. The current checked freestanding input lowers into
 this representation before `BackendDirectCPP` emits `generated.cpp`. The C++20

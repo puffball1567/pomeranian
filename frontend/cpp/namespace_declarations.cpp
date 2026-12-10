@@ -1,4 +1,4 @@
-// @kenbi
+// @koichiro
 #include "namespace_declarations.hpp"
 #include "namespace_data_tokens.hpp"
 #include "namespace_aliases.hpp"
@@ -155,4 +155,4 @@ NamespaceDeclarations expand_namespace_declarations(const std::vector<Token>& to
 }
 // @spatial
 // @initcheck
-// @kenbi
+// @koichiro

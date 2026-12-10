@@ -48,6 +48,6 @@ int main() {
   return std::puts("3 preserved bytes, 2 accepted bytes") < 0 ? 15 : 0;
 }
 
-// @kenbi
+// @koichiro
 // @spatial
 // @initcheck

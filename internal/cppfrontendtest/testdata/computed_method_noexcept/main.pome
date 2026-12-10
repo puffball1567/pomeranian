@@ -1,0 +1,15 @@
+import cpp { Create, Add, Read, ReadMutable, Finish, Marker } from "members"
+
+function result(): int64 {
+  let counter = Create(uint64(5))
+  Add(counter, uint64(3))
+  const reading = Read(counter)
+  const mutableReading = ReadMutable(counter)
+  const ending = Finish(counter)
+  const marker = Marker()
+  if (reading !== uint64(8) || mutableReading !== uint64(10) ||
+      ending !== uint64(16) || marker !== uint64(8)) {
+    return 0
+  }
+  return int64(reading + mutableReading + ending + marker)
+}

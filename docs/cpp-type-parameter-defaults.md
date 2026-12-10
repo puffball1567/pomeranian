@@ -105,10 +105,10 @@ A separately compiled C++ client checks C++/C exports, declaring-file aliases,
 owned record copies and an escaping scalar callback.
 
 The compiler memory suite covers eight valid graphs and twenty-three invalid
-declaration/call inputs. Kenbi precedes native compilation; ASan/UBSan and full
+declaration/call inputs. Koichiro precedes native compilation; ASan/UBSan and full
 Valgrind check generated programs and compiler success/rejection paths. LSan
 requires a working independent positive control. Executed modes, durations and
-availability are recorded in [compiler verification](kenbi-compiler-verification.md).
+availability are recorded in [compiler verification](koichiro-compiler-verification.md).
 
 Dependent structural record defaults may also contain [owning-array and
 function fields](cpp-copy-records.md) under a recursive copy proof. Such a

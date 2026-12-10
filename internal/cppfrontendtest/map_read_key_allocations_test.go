@@ -70,10 +70,10 @@ func runMapReadKeyAllocationProbe(t *testing.T, source, want string) mapKeyHeapU
 	t.Helper()
 	dir := t.TempDir()
 	path, binary, log := filepath.Join(dir, "program.cpp"), filepath.Join(dir, "program"), filepath.Join(dir, "valgrind.log")
-	if err := os.WriteFile(path, []byte("// @kenbi\n"+source), 0600); err != nil {
+	if err := os.WriteFile(path, []byte("// @koichiro\n"+source), 0600); err != nil {
 		t.Fatal(err)
 	}
-	checkNativeOwnerKenbiFlags(t, nil, path)
+	checkNativeOwnerKoichiroFlags(t, nil, path)
 	ctx, cancel := context.WithTimeout(context.Background(), 2*time.Minute)
 	defer cancel()
 	flags := []string{"-std=c++20", "-Wall", "-Wextra", "-Werror", "-O2", "-gdwarf-4", "-fno-pie", "-no-pie", path, "-o", binary}

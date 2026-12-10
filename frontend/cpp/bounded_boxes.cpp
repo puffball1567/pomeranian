@@ -1,4 +1,4 @@
-// @kenbi
+// @koichiro
 #include "bounded_boxes.hpp"
 #include "owned_values.hpp"
 #include "native_enums.hpp"
@@ -33,7 +33,7 @@ void check_bounded_box(Expression& value, const std::string& expected) {
 }
 }
 
-// @kenbi file-wide ownership checking; no declaration follows this marker.
+// @koichiro file-wide ownership checking; no declaration follows this marker.
 
 // @spatial
 // @initcheck

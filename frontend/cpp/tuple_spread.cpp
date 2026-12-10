@@ -1,4 +1,4 @@
-// @kenbi
+// @koichiro
 #include "tuple_spread.hpp"
 #include "tuple_types.hpp"
 #include "records.hpp"
@@ -91,6 +91,6 @@ bool lower_tuple_spreads(Expression& value, const std::string& expected,
 }
 }
 
-// @kenbi file-wide ownership checking; no declaration follows this marker.
+// @koichiro file-wide ownership checking; no declaration follows this marker.
 // @spatial
 // @initcheck

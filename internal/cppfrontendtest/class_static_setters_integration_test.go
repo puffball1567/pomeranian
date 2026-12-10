@@ -45,7 +45,7 @@ int main(){std::uint64_t x;while(std::cin>>x)std::cout<<static_api::Run(x)<<' '<
 			t.Fatal(err)
 		}
 	}
-	checkNativeOwnerKenbiFlags(t, []string{"-I" + dir}, filepath.Join(dir, "library.cpp"), filepath.Join(dir, "client.cpp"))
+	checkNativeOwnerKoichiroFlags(t, []string{"-I" + dir}, filepath.Join(dir, "library.cpp"), filepath.Join(dir, "client.cpp"))
 	var input, want strings.Builder
 	for _, p := range nestedStorageInputs() {
 		x := uint64(p[0])

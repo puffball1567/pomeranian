@@ -31,7 +31,7 @@ The run used Linux amd64, Clang 14.0.0, Valgrind 3.18.1 and Kenbi 0.1.3 built
 from commit `976432d3064360050e8a3bfca5d5b001327be9aa`. The checker binary
 SHA256 was `c41312ec3a0de44067aba96115cfd90ef480d92f217ab7427b1b05659d7bfffa`.
 See the [JSON report](kenbi-maintains.json) for tool and input hashes and
-the [source guide](../source-kenbi-annotations.md) for the supported forms.
+the [source guide](../source-koichiro-annotations.md) for the supported forms.
 
 ```sh
 python3 scripts/verify-kenbi-maintains.py \

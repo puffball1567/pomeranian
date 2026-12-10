@@ -36,7 +36,7 @@ void lower_saved_rest_function(Statement& declaration, Scope& scope,
 }
 }
 
-// @kenbi file-wide ownership checking; no declaration follows this marker.
+// @koichiro file-wide ownership checking; no declaration follows this marker.
 
 // @spatial
 // @initcheck

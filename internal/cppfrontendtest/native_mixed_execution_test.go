@@ -10,18 +10,18 @@ import (
 	"time"
 )
 
-// Native inputs must pass their Kenbi gate before invoking this compiler helper.
+// Native inputs must pass their Koichiro gate before invoking this compiler helper.
 func checkMixedNativeOutput(t *testing.T, dir, path, cUnit, cppUnit, input, want string) {
 	t.Helper()
 	data, err := os.ReadFile(path)
 	if err != nil {
 		t.Fatal(err)
 	}
-	data = append(data, []byte("\n// @kenbi file-wide ownership checking; no declaration follows this marker.\n")...)
+	data = append(data, []byte("\n// @koichiro file-wide ownership checking; no declaration follows this marker.\n")...)
 	if err := os.WriteFile(path, data, 0600); err != nil {
 		t.Fatal(err)
 	}
-	checkNativeOwnerKenbiFlags(t, []string{"-Itestdata"}, path)
+	checkNativeOwnerKoichiroFlags(t, []string{"-Itestdata"}, path)
 	for _, mode := range []string{"O0", "O2", "asan", "lsan", "valgrind"} {
 		t.Run(mode, func(t *testing.T) {
 			if mode == "lsan" {

@@ -25,6 +25,7 @@ type DiscoverySelection struct {
 	TrustReason    string              `json:"trustReason"`
 	NoEscape       bool                `json:"noEscape,omitempty"`
 	Signature      *DiscoverySignature `json:"signature,omitempty"`
+	scalarOnly     bool
 }
 type DiscoverySignature struct {
 	Parameters        []kir.Type `json:"parameters"`

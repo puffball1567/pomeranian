@@ -101,4 +101,4 @@ adapters. Invalid field names, C ABI records and record-bearing callbacks are
 rejected. Successful and rejected compiler inputs also undergo memory checks.
 
 Executed configurations and results are recorded in
-[compiler verification](kenbi-compiler-verification.md).
+[compiler verification](koichiro-compiler-verification.md).

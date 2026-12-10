@@ -1,5 +1,5 @@
 #pragma once
-// @kenbi
+// @koichiro
 #include <cstdint>
 #include <memory>
 #include <utility>
@@ -56,4 +56,4 @@ std::uint64_t operator*(const Number&,std::uint64_t) noexcept=delete;
 inline bool operator<(const free_ops::Number& a,const free_ops::Number& b) noexcept{return a.read()<b.read();}
 // @spatial
 // @initcheck
-// @kenbi
+// @koichiro

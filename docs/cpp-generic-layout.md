@@ -56,4 +56,4 @@ observations per case. A handwritten Go implementation supplies native layout
 expectations for the common nonempty value subset; empty-object size/alignment
 positivity is a separate C++ contract. It also checks three default/callback results and
 dependent assertions. Compiler acceptance/rejection inputs run under the
-memory tools described in [compiler verification](kenbi-compiler-verification.md).
+memory tools described in [compiler verification](koichiro-compiler-verification.md).

@@ -86,7 +86,7 @@ Private ordinary generic functions and explicit receiver/environment values
 represent these methods in KIR. No new KIR opcode, runtime type/default
 dictionary, heap closure object, changed class ABI or user release operation is
 introduced. Test results are recorded in
-[compiler verification](kenbi-compiler-verification.md).
+[compiler verification](koichiro-compiler-verification.md).
 
 [Generic extension methods](cpp-generic-extensions.md) also infer type arguments
 from explicit `this` receiver patterns outside a class.

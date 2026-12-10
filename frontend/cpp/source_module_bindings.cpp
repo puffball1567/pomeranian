@@ -1,4 +1,4 @@
-// @kenbi
+// @koichiro
 #include "source_modules.hpp"
 #include "namespace_declarations.hpp"
 #include "namespace_lookup.hpp"
@@ -61,7 +61,7 @@ void body(std::vector<Statement>& statements, Names locals, const Globals& globa
   for (const auto& s : statements) if (s.kind == "let" || s.kind == "const") locals.insert(s.name);
   for (auto& s : statements) {
     expression(s.value, locals, globals); expression(s.index, locals, globals);
-    for (auto& target : s.kenbi_call_targets) expression(target, locals, globals);
+    for (auto& target : s.koichiro_call_targets) expression(target, locals, globals);
     for (auto& i : s.indices) expression(i, locals, globals);
     for (auto& p : s.path) expression(p.index, locals, globals);
     body(s.body, locals, globals);

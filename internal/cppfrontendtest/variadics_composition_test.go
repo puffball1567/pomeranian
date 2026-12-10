@@ -14,12 +14,12 @@ import (
 
 func traceFixtureCatalog(t *testing.T) string {
 	t.Helper()
-	checked, err := exec.Command(os.Getenv("KIR_KENBI"), "--format=json", "testdata/variadic_order.cpp", "--", "-std=c++20", "-Itestdata").Output()
+	checked, err := exec.Command(os.Getenv("KIR_KOICHIRO"), "--format=json", "testdata/variadic_order.cpp", "--", "-std=c++20", "-Itestdata").Output()
 	var report struct {
 		Findings []json.RawMessage `json:"findings"`
 	}
 	if err != nil || json.Unmarshal(checked, &report) != nil || report.Findings == nil || len(report.Findings) != 0 {
-		t.Fatalf("native order fixture Kenbi check: %v %s", err, checked)
+		t.Fatalf("native order fixture Koichiro check: %v %s", err, checked)
 	}
 	var functions []any
 	for _, entry := range []struct{ name, symbol string }{{"Mark", "mark"}, {"Trace", "trace"}, {"Calls", "calls"}} {

@@ -1,4 +1,4 @@
-// @kenbi
+// @koichiro
 #include "boolean_api.hpp"
 #include "inout_status.cpp"
 namespace boolean_api {

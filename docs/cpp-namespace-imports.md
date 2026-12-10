@@ -79,7 +79,7 @@ and record results with handwritten Go. It covers namespace-qualified defaults,
 callbacks, type aliases, conversions, constant bounds, standard modules,
 component functions and private-name hygiene. Separate C++/C clients and a
 bounded scalar freestanding source profile exercise the same module resolver.
-Compiler success/rejection paths and generated programs are checked with Kenbi
+Compiler success/rejection paths and generated programs are checked with Koichiro
 before compilation, ASan/UBSan and Valgrind. See
-[executed verification](kenbi-compiler-verification.md) for measured results and
+[executed verification](koichiro-compiler-verification.md) for measured results and
 LSan availability. Host-native checks do not establish bare-metal execution.

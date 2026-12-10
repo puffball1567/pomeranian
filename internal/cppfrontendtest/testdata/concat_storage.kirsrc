@@ -10,14 +10,14 @@ function Bits(seed: int64): Array<boolean> {
 }
 
 function AddLast<T extends comparable>(values: Array<T>, last: T): Array<T> {
-  const suffix: [1]T = [last];
+  const suffix: T[1] = [last];
   return concat(values, suffix);
 }
 
 function Evaluate(seed: int64): void {
   const payload = "owned-01234567890123456789\0\xff" + formatInteger(seed);
   const words: Array<string> = [payload, "A\0\xff"];
-  const fixed: [1]string = ["fixed"];
+  const fixed: string[1] = ["fixed"];
   const empty: Array<string> = [];
   const combined = concat(words, Piece(1, "computed"), fixed, empty, Piece(2, "tail"));
   Trace(uint64(combined.length));
@@ -34,7 +34,7 @@ function Evaluate(seed: int64): void {
   for (const flag of flags) { Trace(flag ? uint64(1) : uint64(0)); }
 
   const sections: Array<Array<string>> = [["tail"], []];
-  const last: [1]Array<string> = [words];
+  const last: Array<string>[1] = [words];
   const nested = concat(sections, last);
   Trace(uint64(nested.length));
   TraceBytes(nested.read(2).value.atOr(0, ""));

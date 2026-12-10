@@ -1,4 +1,4 @@
-// @kenbi
+// @koichiro
 #include "dynamic_insert.hpp"
 #include "arrays.hpp"
 #include "dynamic_arrays.hpp"

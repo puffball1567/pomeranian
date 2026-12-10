@@ -43,7 +43,7 @@ field restrictions remain enforced for nested tuple writes. Nonconstant tuple po
 negative/out-of-range positions, wrong element types, invalid operators and
 writes into empty tuples are compile-time errors. The tuple width remains
 bounded to 64, and existing path-depth/storage budgets still apply. Fixed
-arrays preserve their existing `[N]T` syntax and pure-array lowering.
+arrays preserve their existing `T[N]` syntax and pure-array lowering.
 
 Freestanding integer/boolean tuples require explicit array and record-field
 budgets for all stored aggregates. Hosted payloads do not become available

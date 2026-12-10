@@ -1,4 +1,4 @@
-// @kenbi
+// @koichiro
 #include "arrays.hpp"
 #include "records.hpp"
 #include <stdexcept>
@@ -19,7 +19,7 @@ void check_array_find_result(Expression& value, const std::string& element) {
 }
 }
 
-// @kenbi file-wide ownership checking; no declaration follows this marker.
+// @koichiro file-wide ownership checking; no declaration follows this marker.
 
 // @spatial
 // @initcheck

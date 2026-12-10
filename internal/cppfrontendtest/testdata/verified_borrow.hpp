@@ -1,5 +1,5 @@
 #pragma once
-// @kenbi
+// @koichiro
 #include <cstddef>
 #include <cstdint>
 #include <bit>
@@ -12,7 +12,7 @@ inline std::int64_t checked_borrow_sum(const std::int64_t* input, std::size_t co
   return std::bit_cast<std::int64_t>(total);
 }
 
-// @kenbi
+// @koichiro
 // @borrows(input)
 // @counted_by(input: count)
 inline std::int64_t checked_borrow_xor(const std::int64_t* input, std::size_t count) noexcept {

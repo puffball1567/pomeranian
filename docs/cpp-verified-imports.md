@@ -1,10 +1,10 @@
-# Kenbi-required native imports
+# Koichiro-required native imports
 
-An annotated native import requires a fresh Kenbi memory-borrow check before
+An annotated native import requires a fresh Koichiro memory-borrow check before
 the driver can return KIR or C++:
 
 ```ts
-// @kenbi
+// @koichiro
 import cpp { First } from "numbers"
 
 function result(): int64 {
@@ -12,7 +12,7 @@ function result(): int64 {
 }
 ```
 
-This is the first `kenbi-borrow.v1` profile, not arbitrary C++ verification.
+This is the first `koichiro-borrow.v1` profile, not arbitrary C++ verification.
 Ordinary unannotated `import cpp` remains an explicitly trusted catalog boundary.
 An annotation on one import does not silently certify other imports.
 
@@ -28,7 +28,7 @@ and returning a fixed-width integer or boolean. For example:
 #include <cstdint>
 #include <cstddef>
 
-// @kenbi
+// @koichiro
 // @borrows(input)
 // @counted_by(input: count)
 inline std::int64_t first_or_zero(const std::int64_t* input,
@@ -38,7 +38,7 @@ inline std::int64_t first_or_zero(const std::int64_t* input,
 ```
 
 Each implementation needs its own adoption and borrow annotations.
-`@counted_by(input: count)` gives Kenbi the pointer's element count for
+`@counted_by(input: count)` gives Koichiro the pointer's element count for
 bounds analysis. The generated call passes the array's data and size.
 
 ```json
@@ -93,7 +93,7 @@ parameter. The verifier matches the named native parameters to the
 catalog's expanded argument positions after any permutation. It writes
 the annotation at the native definition in the frozen C++ snapshot and
 checks the snapshot with file-wide bounds enabled. Keep the adapter's
-`@kenbi` and `@borrows(input)` comments for the verified borrow.
+`@koichiro` and `@borrows(input)` comments for the verified borrow.
 
 When an annotated import selects several bindings, each must have the
 specified pair. All bindings that call the same native symbol in the
@@ -107,7 +107,7 @@ See the [counted import verification](verification/kenbi-counted-import.md).
 Use `// @unique(input)` before a verified `import cpp` to declare an
 exclusive native pointer in the same single-buffer profile. The name is the
 C++ pointer parameter named by the catalog's `borrowParameter`. The adapter
-retains its verified-borrow contract. Kenbi also checks whether the pointer
+retains its verified-borrow contract. Koichiro also checks whether the pointer
 escapes and whether calls covered by the checker alias an exclusive argument.
 
 ```ts
@@ -126,7 +126,7 @@ before the adapter is accepted. See the
 
 Use `// @returns_into(input)` before an `import cpp` whose adapter returns
 a nullable `const T*` into its read-only fixed integer buffer. `input`
-names the native `borrowParameter`. Keep `@kenbi` and `@borrows(input)`
+names the native `borrowParameter`. Keep `@koichiro` and `@borrows(input)`
 on the adapter, and use `@counted_by(input: count)` where the adapter
 indexes the buffer using the native count.
 
@@ -147,7 +147,7 @@ and `resultLifetime: "until-copy"` with the source result
 type as the buffer element. Every pointer-copy alias of the native symbol
 in the module declares the contract.
 
-Kenbi checks returned-pointer provenance in the frozen adapter and enables
+Koichiro checks returned-pointer provenance in the frozen adapter and enables
 reference analysis over the generated translation unit. The adapter returns
 non-owning pointers. The leaf profile rejects explicit `new` and C allocation
 primitives. The catalog contract still covers allocation hidden behind APIs
@@ -166,7 +166,7 @@ See the [returned-pointer verification](verification/kenbi-returns-into.md).
 `@nonnull(input)` applies to the native input named by `borrowParameter`.
 This binding must pass a nonempty fixed array through `const-buffer`.
 The compiler derives the non-null argument from that array and attaches
-Kenbi's marker to the generated C++ pointer declaration. An empty-array
+Koichiro's marker to the generated C++ pointer declaration. An empty-array
 binding to the same C++ symbol can use its own contract.
 
 `@nullable` applies to the pointer returned by an import with a checked
@@ -182,7 +182,7 @@ retains the null and array-membership checks. The result uses the same
 import cpp { Select } from "checked"
 ```
 
-Each marker is an explicit Kenbi requirement. Before accepting the binding,
+Each marker is an explicit Koichiro requirement. Before accepting the binding,
 the compiler runs a static control for null-state tracking and keeps
 ownership checking enabled for the generated unit. See the
 [pointer-nullability verification](verification/kenbi-pointer-nullability.md).
@@ -198,7 +198,7 @@ For example, a source binding with parameters `(values: [4]int64, scale: int64,
 negative: boolean, bias: int64)` can call this native API:
 
 ```cpp
-// @kenbi
+// @koichiro
 // @borrows(input)
 // @counted_by(input: count)
 inline std::int64_t weighted(std::int64_t bias, const std::int64_t* input,
@@ -245,7 +245,7 @@ Invoke the driver with the explicitly selected checker:
 
 ```sh
 pomeranian -frontend /path/to/checked-frontend \
-  -cpp-bindings adapters/bindings.json -kenbi /path/to/kenbi program.kirsrc
+  -cpp-bindings adapters/bindings.json -koichiro /path/to/koichiro program.kirsrc
 ```
 
 No installed checker is silently substituted. Header paths resolve relative to
@@ -280,10 +280,10 @@ Pomeranian rejects branches, early exits, and
 rewrites of the saved pointer in the drain. List storage and ownership stay
 inside the C++ adapter.
 
-Kenbi checks the frozen adapter and the generated C++. Before accepting an
-annotated adapter, the driver requires Kenbi to reject two separate static
+Koichiro checks the frozen adapter and the generated C++. Before accepting an
+annotated adapter, the driver requires Koichiro to reject two separate static
 controls at the specified drain loop. One omits the list declaration and
-the other removes the node release. See the [runnable fixture](../examples/kenbi-checks/intrusive-list/main.kirsrc)
+the other removes the node release. See the [runnable fixture](../examples/koichiro-checks/intrusive-list/main.kirsrc)
 and the [verification record](verification/kenbi-list.md).
 
 ## Checking native mutexes and guarded access
@@ -311,12 +311,12 @@ The checker verifies reads and writes of the guarded field. The guarded
 field and lock order can also be checked separately.
 
 The hosted adapter uses the native POSIX header and the compiler enables
-`-pthread` when building it. Kenbi checks the frozen native adapter and the
+`-pthread` when building it. Koichiro checks the frozen native adapter and the
 generated C++ translation unit with file-wide lock checking. Reversed
 acquisitions and an unprotected field access are exercised only by the
 checker. The driver matches the order advisory against the declared
 classes and generated source location before accepting the report.
-See the [runnable fixture](../examples/kenbi-checks/native-locks/main.kirsrc)
+See the [runnable fixture](../examples/koichiro-checks/native-locks/main.kirsrc)
 and [verification record](verification/kenbi-native-locks.md).
 
 ## Checking a lock hand-off between native helpers
@@ -339,11 +339,11 @@ by fixed-width scalar fields. The adapter creates a local instance with
 `PTHREAD_MUTEX_INITIALIZER`, binds a const pointer to that instance and passes
 it directly to all three helpers.
 
-Kenbi checks that the acquisition and release helpers fulfill their contracts
+Koichiro checks that the acquisition and release helpers fulfill their contracts
 on return and that the protected call occurs with the same mutex held. This
 profile covers hosted POSIX mutexes scoped to the adapter call. The source
 interface remains a scalar result and a read-only buffer.
-See the [runnable fixture](../examples/kenbi-checks/lock-handoff/main.kirsrc)
+See the [runnable fixture](../examples/koichiro-checks/lock-handoff/main.kirsrc)
 and [verification record](verification/kenbi-lock-handoff.md).
 
 ## Checking a non-local jump contained in a native adapter
@@ -370,7 +370,7 @@ to the adapter's automatic variables.
 The jump begins and lands inside the frozen native adapter. Pomeranian
 checks the generated C++ along with checker-only controls for an
 undeclared jump and an unknown destination. See the
-[runnable fixture](../examples/kenbi-checks/contained-jump/main.kirsrc)
+[runnable fixture](../examples/koichiro-checks/contained-jump/main.kirsrc)
 and the [verification record](verification/kenbi-contained-jump.md).
 
 ## Checking a native byte-buffer resize
@@ -391,11 +391,11 @@ keeps the original allocation live. The adapter finishes with one
 
 The compiler keeps the native `@realloc` comment in the emitted C++.
 For verification it disables the marker in both the frozen adapter and
-the generated translation unit. Kenbi must reject an early use of the
+the generated translation unit. Koichiro must reject an early use of the
 old pointer and a missing release in separate static controls. Place
 the annotation on the Pomeranian import. The verifier rejects a native
 header that adds its own `@realloc` marker.
-See the [runnable fixture](../examples/kenbi-checks/native-realloc/main.kirsrc)
+See the [runnable fixture](../examples/koichiro-checks/native-realloc/main.kirsrc)
 and the [verification record](verification/kenbi-native-realloc.md).
 
 ## Checking two distinct objects at a native call
@@ -410,11 +410,36 @@ The private inline helper `combine` takes two const pointers to the same
 fixed-width scalar type and returns a scalar. Declare a native `@borrows`
 contract for each pointer. The adapter calls the helper with the direct
 addresses of initialized local scalars. The verifier checks the helper's
-borrow contracts and requires Kenbi to reject both a repeated address
+borrow contracts and requires Koichiro to reject both a repeated address
 and two pointers whose relationship is unknown in checker-only controls.
 
-See the [runnable fixture](../examples/kenbi-checks/native-distinct/main.kirsrc)
+See the [runnable fixture](../examples/koichiro-checks/native-distinct/main.kirsrc)
 and the [verification record](verification/kenbi-native-distinct.md).
+
+## Checking a reference-counted native type
+
+```ts
+// @counted_by(input: count)
+// @refcounted NativeBuffer { count: refs, retain: retain_buffer, release: release_buffer, destroy: destroy_buffer }
+import cpp { Read as read } from "buffers"
+```
+
+Put the comment on a single checked `import cpp` selection. The native
+header provides a top-level struct with plain scalar fields and an integer
+counter, plus inline `void(NativeBuffer*) noexcept` lifecycle functions.
+`count`, `retain` and `release` are required. Supply `destroy` when release
+calls a separate destroy helper at zero. Counted pointers stay in C++.
+Pomeranian callers pass existing fixed scalar arrays and receive a scalar.
+
+The compiler emits the comment beside the struct in the frozen header.
+Identical declarations for the same native type and header share one
+annotation. Conflicting declarations are rejected. The verifier requires
+Koichiro to prove the implementation and to report `COUNT_LEAK` when a
+checker-only function retains a borrowed parameter and exits without
+returning the share.
+
+See the [runnable fixture](../examples/koichiro-checks/native-refcounted/main.pome)
+and the [verification record](verification/kenbi-native-refcounted.md).
 
 ## Reviewing a native release
 
@@ -427,7 +452,7 @@ import cpp { Sum } from "checked"
 Apply the annotation to one imported inline adapter. The name identifies
 the pointer in a direct `free(storage);` or `std::free(storage);` statement
 on its own line. The adapter still needs a verified ownership flow, and
-Kenbi must report `DOUBLE_FREE` on the annotated line in a checker-only
+Koichiro must report `DOUBLE_FREE` on the annotated line in a checker-only
 control that repeats the release.
 
 The generated C++ carries `/* @unsafe */` on the release for review. The
@@ -438,7 +463,7 @@ marker suppresses no findings. Place the annotation on the Pomeranian
 import. The verifier rejects `@unsafe` written directly in a verified
 native header.
 
-See the [runnable fixture](../examples/kenbi-checks/manual-release-review/main.kirsrc)
+See the [runnable fixture](../examples/koichiro-checks/manual-release-review/main.kirsrc)
 and the [verification record](verification/kenbi-unsafe-review.md).
 
 ## Verification and frozen input
@@ -446,7 +471,7 @@ and the [verification record](verification/kenbi-unsafe-review.md).
 The driver validates ordinary KIR/type/ownership contracts first, without
 authorizing the pending import. It then copies each required header into a
 private C++ translation unit. Merely including a header can expose declarations
-without making Kenbi verify its implementation, so include-only reports are
+without making Koichiro verify its implementation, so include-only reports are
 not sufficient.
 
 The integration checks both outputs:
@@ -461,7 +486,7 @@ The integration checks both outputs:
 Exact function-pointer type assertions additionally check signature and
 `noexcept`. The checker receives C++20 arguments and a private empty compilation
 database, so an unrelated discovered compilation database cannot silently
-change this check. This is the classic ownership/borrow checker, not Kenbi's
+change this check. This is the classic ownership/borrow checker, not Koichiro's
 configured C++ effects, protocols, real-time or manual-block verification.
 The catalog directory is not added to the verifier's include path, so a local
 file cannot masquerade as one of the allowed standard headers through that path.
@@ -488,8 +513,10 @@ The initial envelope admits inline function definitions, not global variables,
 external declarations or persistent/static/thread-local storage. Low-level
 `const_cast`, `reinterpret_cast` and `dynamic_cast` forms are rejected rather
 than assigned an unsupported safety guarantee. The envelope check is
-conservative and is not a replacement for C++ parsing or Kenbi analysis.
+conservative and is not a replacement for C++ parsing or Koichiro analysis.
 The lock hand-off profile also admits one data-only mutex record definition.
+The reference-count profile admits the scalar struct definitions named by
+its source contracts.
 
 Only unconditional canonical includes of `cstddef`, `cstdint`, `bit`,
 `type_traits`, `utility`, `cstdlib`, `array` and `limits` are admitted.
@@ -511,7 +538,7 @@ is introduced.
 
 ## KIR transport and library output
 
-KIR carries `requireKenbi: true`. Successful verification attaches a private
+KIR carries `requireKoichiro: true`. Successful verification attaches a private
 binding-specific authorization that cannot be supplied through JSON. Changes
 to the native binding, type or passing contract invalidate it. Ordinary
 library-wrapper renaming preserves native identity and is allowed.
@@ -527,4 +554,4 @@ a CLI feature.
 Source modules and selected scalar C++/C public exports can use these imports
 privately. No pointer/owner ABI is added to their public interface. Executed
 comparisons, compiler memory checks, exclusions and negative controls are
-recorded in [compiler verification](kenbi-compiler-verification.md).
+recorded in [compiler verification](koichiro-compiler-verification.md).

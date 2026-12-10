@@ -8,6 +8,7 @@ const cppChannelPrelude = `
 #include <mutex>
 #include <condition_variable>
 #include <new>
+#include <stdexcept>
 #include <system_error>
 template<class T> struct kir_channel_state {
   explicit kir_channel_state(std::size_t capacity): values(capacity) {}
@@ -30,10 +31,15 @@ template<class T> static bool kir_channel_send(const std::shared_ptr<kir_channel
     std::unique_lock<std::mutex> lock(channel->mutex);
     channel->writable.wait(lock,[&]{return channel->closed || channel->count<channel->values.size();});
     if(channel->closed) return false;
-    channel->values[(channel->head+channel->count)%channel->values.size()]=value;
+    auto& values=channel->values;
+    const auto capacity=values.size();
+    if(capacity==0) return false;
+    const auto index=(channel->head+channel->count)%capacity;
+    values.at(index)=value;
     ++channel->count;
     lock.unlock(); channel->readable.notify_one(); return true;
-  } catch(const std::system_error&) { return false; }
+  } catch(const std::out_of_range&) { return false; }
+  catch(const std::system_error&) { return false; }
 }
 // @borrows(channel)
 template<class Result,class T> static Result kir_channel_receive(const std::shared_ptr<kir_channel_state<T>>& channel) noexcept {
@@ -42,10 +48,13 @@ template<class Result,class T> static Result kir_channel_receive(const std::shar
     std::unique_lock<std::mutex> lock(channel->mutex);
     channel->readable.wait(lock,[&]{return channel->closed || channel->count!=0;});
     if(channel->count==0) return {false,T{}};
-    const T value=channel->values[channel->head];
-    channel->head=(channel->head+1)%channel->values.size(); --channel->count;
+    const auto& values=channel->values;
+    const auto index=channel->head;
+    const T value=values.at(index);
+    channel->head=(index+1)%values.size(); --channel->count;
     lock.unlock(); channel->writable.notify_one(); return {true,value};
-  } catch(const std::system_error&) { return {false,T{}}; }
+  } catch(const std::out_of_range&) { return {false,T{}}; }
+  catch(const std::system_error&) { return {false,T{}}; }
 }
 // @borrows(channel)
 template<class T> static bool kir_channel_close(const std::shared_ptr<kir_channel_state<T>>& channel) noexcept {

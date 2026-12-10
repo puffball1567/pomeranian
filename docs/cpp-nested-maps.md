@@ -92,7 +92,7 @@ storage limits and separate generic restrictions remain unchanged.
 Deferred cleanup applies the same shape and copy proofs, while retaining its
 separate nonthrowing direct-call and lexical lifetime restrictions.
 
-The [verification report](kenbi-compiler-verification.md) records handwritten-Go
+The [verification report](koichiro-compiler-verification.md) records handwritten-Go
 comparisons, ordinary rejection paths and sanitizer/Valgrind results.
 These additions extend existing partial scopes; they do not establish full
 C++ syntax support or JavaScript/TypeScript compatibility.

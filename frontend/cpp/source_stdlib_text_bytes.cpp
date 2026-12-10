@@ -9,6 +9,6 @@ export function fromBytes(value:Array<uint8>):string { return stringFromBytes(va
 }
 }
 
-// @kenbi
+// @koichiro
 // @spatial
 // @initcheck

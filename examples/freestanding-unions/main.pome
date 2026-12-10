@@ -1,0 +1,31 @@
+type Reading = Union<int16, uint64>;
+
+function result(): uint64 {
+  let reading: Reading = choose(true, -32768, 0);
+  const first = unionReadFirst(reading);
+  const wrongUnsigned = unionReadSecond(reading);
+  if (!unionIsFirst(reading) || !first.ok || first.value !== -32768
+      || wrongUnsigned.ok || wrongUnsigned.value !== 0) {
+    return 1;
+  }
+  const saved = reading;
+  reading = choose(false, 0, 18446744073709551615);
+  const second = unionReadSecond(reading);
+  const wrongSigned = unionReadFirst(reading);
+  if (unionIsFirst(reading) || !second.ok || second.value !== 18446744073709551615
+      || wrongSigned.ok || wrongSigned.value !== 0) {
+    return 2;
+  }
+  if (unionReadFirst(saved).value !== -32768) {
+    return 3;
+  }
+  const falseMember = unionReadSecond(unionSecond<boolean, boolean>(false));
+  if (!falseMember.ok || falseMember.value) {
+    return 4;
+  }
+  return 42;
+}
+
+function choose(signed: boolean, left: int16, right: uint64): Reading {
+  return signed ? unionFirst<int16, uint64>(left) : unionSecond<int16, uint64>(right);
+}

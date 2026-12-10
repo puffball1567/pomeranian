@@ -12,7 +12,7 @@ class Mapper {
 
 function result(): int64 {
   let mapper = new Mapper(box(0));
-  const values: [2]int64 = [20, 22];
+  const values: int64[2] = [20, 22];
   const copied = values.map(mapper.Copy);
   return copied[0] + copied[1] + boxRead(mapper.owner) - 2;
 }

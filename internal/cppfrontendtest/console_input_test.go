@@ -26,7 +26,7 @@ func TestCPPFrontendConsoleInput(t *testing.T) {
 		t.Fatal(err)
 	}
 	reference := fixture + "_reference.cpp"
-	checkNativeOwnerKenbi(t, reference)
+	checkNativeOwnerKoichiro(t, reference)
 	ctx, cancel := context.WithTimeout(context.Background(), time.Minute)
 	defer cancel()
 	binary := filepath.Join(t.TempDir(), "reference")
@@ -75,7 +75,7 @@ func checkConsoleReadError(t *testing.T, cpp []byte, reference string) {
 	if err := os.WriteFile(source, cpp, 0600); err != nil {
 		t.Fatal(err)
 	}
-	checkNativeOwnerKenbi(t, source)
+	checkNativeOwnerKoichiro(t, source)
 	ctx, cancel := context.WithTimeout(context.Background(), time.Minute)
 	defer cancel()
 	if out, err := exec.CommandContext(ctx, "clang++", "-std=c++20", "-O2", source, "-o", binary).CombinedOutput(); err != nil {

@@ -41,7 +41,7 @@ a claim of zero-copy access to caller storage.
 
 The external function must neither modify the bytes nor retain the view or
 its pointer past the call, including asynchronous use. This is an explicit
-trusted promise, not a Kenbi-verified borrow lifetime. Exact native pointer
+trusted promise, not a Koichiro-verified borrow lifetime. Exact native pointer
 typing selects a by-value `std::string_view` parameter and checks `noexcept`.
 Reference-to-view signatures and mutable character pointers are not accepted.
 

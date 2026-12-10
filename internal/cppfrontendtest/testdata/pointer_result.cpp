@@ -1,4 +1,4 @@
-// @kenbi
+// @koichiro
 #include "pointer_result.hpp"
 #define KIR_POINTER_INSTANTIATE(T) \
  template T* pointer_result::mut<T>(T) noexcept; \

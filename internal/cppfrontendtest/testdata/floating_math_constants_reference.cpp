@@ -1,4 +1,4 @@
-// @kenbi file
+// @koichiro file
 #include <array>
 #include <bit>
 #include <cmath>

@@ -72,4 +72,4 @@ Tests compare complete output bytes with handwritten Go, including embedded NUL
 and non-UTF-8 bytes. A checked native C++ fixture exposes call counts to verify
 substitution order, exactly-once evaluation and lazy branches. Compiler and
 generated-program memory checks are recorded in
-[the verification report](kenbi-compiler-verification.md).
+[the verification report](koichiro-compiler-verification.md).

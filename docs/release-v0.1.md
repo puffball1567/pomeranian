@@ -8,8 +8,8 @@ current patch version. Development builds report **0.1.0-dev**.
 
 The first documented profile is a source-built **Linux x86_64** compiler bundle
 using Clang/C++20 and libstdc++. It includes the two public CLIs and matching
-frontend. Go bootstraps the driver, KIR validator and emitter. Kenbi is selected
-explicitly as an external checker; neither Kenbi nor the native toolchain is
+frontend. Go bootstraps the driver, KIR validator and emitter. Koichiro is selected
+explicitly as an external checker; neither Koichiro nor the native toolchain is
 bundled. Go/Nim development backends are retained assets, not product outputs.
 
 The [native build command](native-build.md) combines checked generation,
@@ -29,14 +29,14 @@ The release exposes the implemented source profiles in the
 functions, classes, generics, collections, automatic owners, source modules and
 selected C++ imports have usable subsets. Each retains its documented limits.
 
-Low-level correspondence currently has **6 supported / 24 partial / 7 pending**
-rows, with **30/37** admitting a usable source slice. High-level correspondence
-has **18 partial** rows. These selected inventories are not whole-language
+Low-level correspondence currently has **6 supported / 27 partial / 4 pending**
+rows, with **33/37** admitting a usable source slice. High-level correspondence
+has **19 partial** rows. These selected inventories are not whole-language
 completion, C++ grammar coverage or API-size-weighted percentages.
 
-General source inheritance/virtual dispatch, custom destructors, raw
-pointer/reference operations, unions, user-facing atomics and MMIO remain
-unimplemented. Arbitrary C++ header/template discovery, general owner/reference
+General source inheritance and virtual dispatch, custom destructors, and raw
+pointer and reference operations remain pending. Native unions, atomics and
+MMIO have documented source subsets. Arbitrary C++ header/template discovery, general owner/reference
 composition and unrestricted closure lifetimes are not promised. External
 contracts and target-specific ABI requirements remain explicit.
 
@@ -51,7 +51,7 @@ program's logic. JavaScript coercion, npm/Node compatibility and a Go-output
 backend are outside the product contract.
 
 Ordinary source memory management is automatic. Low-level reach does not grant
-permission to bypass required verification. Kenbi runs before native frontend
+permission to bypass required verification. Koichiro runs before native frontend
 compilation. `pomec build` checks generated programs before native compilation;
 source-only output receives file-wide opt-in markers and requires a separate
 check before manual native compilation/execution. External noescape and
@@ -64,20 +64,20 @@ claim is made for the initial hosted profile.
 
 - [x] [Verified `pomec` command](verification/pomec-command.md) and `pomeranian-bindings` identity.
 - [x] Development-version queries independent of native tool availability.
-- [x] Shared mandatory Kenbi gate for source bootstrap and frontend tests.
+- [x] Shared mandatory Koichiro gate for source bootstrap and frontend tests.
 - [x] Staged source build with matching binaries and relative-path fingerprints.
 - [x] Getting-started examples, documented pipeline and support boundaries.
 - [x] [Checked hosted `pomec build`](verification/native-build.md), with preserved output on verification/compiler failure.
 - [x] [Temporary checked `pomec run`](verification/run-command.md), with standard streams, arguments and program exit status.
 - [x] [Verified explicit project settings](verification/project-settings.md) shared by build/run, with strict version/field validation.
 - [x] [Verified compiler commands](verification/compiler-commands.md): check, emit, command help and version.
-- [x] [Verified workflow and C++ reference](verification/workflow-and-cpp-reference.md), including object/assembly output and source Kenbi annotations.
+- [x] [Verified workflow and C++ reference](verification/workflow-and-cpp-reference.md), including object/assembly output and source annotations.
 - [x] Fast Go CI definition with pinned action revisions and read-only permissions.
 - [x] [Completed bootstrap/example verification](verification/v0.1-bootstrap.md) for the recorded inputs.
 - [x] [Verified local source candidate](verification/source-candidate.md) with matching source, build and smoke identities.
 - [x] [Apache-2.0 license](../LICENSE) and [permission for generated output](generated-output-permission.md).
 - [x] [Verified current 0.1.0 candidate](verification/v0.1.0-candidate.md), including native smoke tests and public compiler commands.
-- [x] [Public Kenbi source revision](https://github.com/puffball1567/kenbi/commit/1ab2e9dbf2a5da025f1409b5bdfb2f817123a1a3) with documented build prerequisites.
+- [x] [Verified Koichiro v0.4.0 source revision](verification/koichiro-v0.4.0.md) with documented build prerequisites.
 - [x] [Pomeranian's public repository](https://github.com/puffball1567/pomeranian) and project overview.
 
 The [hosted Go workflow](https://github.com/puffball1567/pomeranian/actions/workflows/go-checks.yml)
@@ -87,7 +87,7 @@ generated programs with sanitizers and Valgrind.
 
 Pomeranian uses [Apache-2.0](../LICENSE). The
 [generated-output permission](generated-output-permission.md) covers generated
-C++ sources, headers, libraries and executables. Kenbi is a separate
+C++ sources, headers, libraries and executables. Koichiro is a separate
 dependency with its own license.
 
 Use [getting started](getting-started.md) and
@@ -98,3 +98,6 @@ their checked build and smoke report. The
 provides the initial source and verification reports.
 [v0.1.1](https://github.com/puffball1567/pomeranian/releases/tag/v0.1.1) adds
 [`.pome` as the default source extension](verification/pome-source-extension.md).
+
+[v0.1.2](https://github.com/puffball1567/pomeranian/releases/tag/v0.1.2)
+uses Koichiro v0.4.0 and KIR v2. See the [migration guide](koichiro-migration.md).

@@ -82,7 +82,7 @@ No bare-metal execution claim follows from that host check.
 
 Compiler success/rejection paths include forward/diamond resolution, matching
 and conflicting signatures, grouped types, capacity boundaries, cycles,
-capabilities and exact-shape checks. Kenbi precedes native compilation;
+capabilities and exact-shape checks. Koichiro precedes native compilation;
 ASan/UBSan and full Valgrind check native programs and the compiler. LSan needs
 a working independent leak control. Executed results are recorded in
-[compiler verification](kenbi-compiler-verification.md).
+[compiler verification](koichiro-compiler-verification.md).

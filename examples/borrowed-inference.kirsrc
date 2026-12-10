@@ -14,7 +14,7 @@ class Mapper {
 
 function result(): int64 {
   let mapper = new Mapper(box(0));
-  const values: [2]uint8 = [20, 22];
+  const values: uint8[2] = [20, 22];
   const copied = values.map(mapper.Identity);
   const total = copied.reduce(mapper.Sum, 0);
   return int64(total) + boxRead(mapper.owner) - 4;

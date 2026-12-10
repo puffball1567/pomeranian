@@ -92,4 +92,4 @@ from proof references, supplied/defaulted callbacks and void visits. Accepted
 and normally rejected compiler cases cover copy bounds, nullability, mutation,
 signature/type mismatches, TDZ and nested owning-record results. Actual modes,
 memory checks and regression results are recorded in
-[compiler verification](kenbi-compiler-verification.md).
+[compiler verification](koichiro-compiler-verification.md).

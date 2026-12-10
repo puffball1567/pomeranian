@@ -1,4 +1,4 @@
-function span<T extends number>(left: T, right: T): [2]T {
+function span<T extends number>(left: T, right: T): T[2] {
   return [min(left, right), max(left, right)]
 }
 

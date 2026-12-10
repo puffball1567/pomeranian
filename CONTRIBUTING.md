@@ -32,7 +32,7 @@ Identify separately licensed material and preserve its notices.
 - `kir`: IR validation, ownership analysis and backend emission.
 - `internal/sourcecompiler`, `internal/sourcecli`: source-generation orchestration.
 - `internal/cppbindings`, `internal/bindingcli`: explicit native declaration discovery.
-- `internal/kenbigate`, `internal/bootstrap`: shared pre-compilation checks and
+- `internal/koichirogate`, `internal/bootstrap`: shared pre-compilation checks and
   source-distribution bootstrap.
 - `internal/bundle`: build identities and implementation-input inventories.
 - `internal/distribution`: verified local source snapshots and archive encoding.
@@ -42,6 +42,8 @@ Identify separately licensed material and preserve its notices.
   streams/status and execution cleanup.
 - `internal/projectconfig`: explicit versioned project loading and validation;
   `internal/buildcli/project.go` resolves project settings into native options.
+- `internal/sourcepackages`, `internal/sourcepackagecli`: Git source packages,
+  version selection, lock files, installed snapshots and dependency commands.
 - `internal/checkcli`, `internal/nativebuild/check.go`: shared checked generation
   followed by native syntax analysis without linking or execution.
 - `internal/emitcli`, `internal/sourceartifact`: source profiles, protected inputs
@@ -55,25 +57,26 @@ Run the focused Go checks used by the fast CI job:
 
 ```sh
 go test -buildvcs=false ./internal/bootstrap ./internal/bundle \
-  ./internal/distribution ./internal/kenbigate \
+  ./internal/distribution ./internal/koichirogate \
   ./internal/buildcli ./internal/nativebuild \
   ./internal/runcli ./internal/nativerun \
   ./internal/projectconfig \
+  ./internal/sourcepackages ./internal/sourcepackagecli \
   ./internal/checkcli ./internal/emitcli ./internal/sourceartifact \
   ./internal/sourcecompiler ./internal/sourcecli ./internal/bindingcli \
   ./internal/cppbindings ./tools/pomec ./tools/pomeranian ./tools/pomeranian-bindings \
   ./tools/pomeranian-bootstrap ./tools/pomeranian-dist ./tools/coverage-report
 ```
 
-Native work requires an explicitly selected current-source Kenbi release build.
+Native work requires an explicitly selected current-source Koichiro release build.
 The frontend package runs the shared mandatory gate before compilation. Keep
 ownership, bounds and initialization enabled; never turn findings into skips or
 add unsafe vouches to force acceptance. Invalid static controls are analyzed,
 not executed.
 
 ```sh
-KIR_KENBI=<path-to-kenbi> go test -buildvcs=false ./internal/cppfrontendtest \
-  -run '^TestCPPFrontend(NativeStringArrays.*|Kenbi.*)$' -count=1 -v -timeout=30m
+KIR_KOICHIRO=<path-to-koichiro> go test -buildvcs=false ./internal/cppfrontendtest \
+  -run '^TestCPPFrontend(NativeStringArrays.*|Koichiro.*)$' -count=1 -v -timeout=30m
 ```
 
 Batch related changes and run their focused groups, followed by relevant
@@ -84,21 +87,21 @@ Use ASan/UBSan and full Valgrind on native ownership changes; unsupported LSan
 runtimes must be reported as skips without leak-free credit. Preserve historical
 verification records and add scoped new evidence with reproducible commands.
 
-### Kenbi updates
+### Koichiro updates
 
 At the start of compiler or checker integration work, compare the selected
-Kenbi checkout's commit and version with the
+Koichiro checkout's commit and version with the
 [latest verified baseline](docs/getting-started.md#requirements). Check for
 local source edits so the version string, commit and actual checker binary
-can be distinguished. Kenbi revisions can change without a version bump.
+can be distinguished. Koichiro revisions can change without a version bump.
 
 When the intended revision changes, review the changes to JSON reports,
-annotations, native borrow contracts and supported targets. Build Kenbi in
+annotations, native borrow contracts and supported targets. Build Koichiro in
 release mode from the intended source revision and pass that binary explicitly
 to Pomeranian. Recheck the frontend and the public command matrix, including
 rejection of Red, missing reports and unsafe vouches. Run relevant native-import
 tests when contracts change. Review new features against
-[Pomeranian's integration boundaries](docs/kenbi-configured-safety.md).
+[Pomeranian's integration boundaries](docs/koichiro-configured-safety.md).
 
 After verification passes, record the commit, reported version, checker SHA256,
 tested profiles and findings in a new record. Update the baseline link and
@@ -111,7 +114,7 @@ For the public source-distribution smoke matrix (Python 3 and Valgrind required)
 
 ```sh
 python3 scripts/verify-bootstrap.py --bundle build/pomeranian \
-  --kenbi "<path-to-kenbi>" --report build/release-smoke.json
+  --koichiro "<path-to-koichiro>" --report build/release-smoke.json
 ```
 
 It checks a relocated bundle and driver symlink, versions without native tools

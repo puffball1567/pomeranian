@@ -21,7 +21,7 @@ func TestCPPFrontendClassOperatorEffects(t *testing.T) {
 	if err := os.WriteFile(p, []byte(strings.TrimPrefix(string(header), "#pragma once\n")), 0600); err != nil {
 		t.Fatal(err)
 	}
-	checkNativeOwnerKenbi(t, p)
+	checkNativeOwnerKoichiro(t, p)
 	var functions []any
 	for i, symbol := range []string{"reset", "next", "count", "events"} {
 		result := kir.TypeU64

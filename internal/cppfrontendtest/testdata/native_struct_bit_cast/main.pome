@@ -1,0 +1,35 @@
+type Key = struct {
+  position: int16[2]
+  id: uint32
+}
+type Snapshot = struct {
+  key: Key
+  lanes: uint8[12]
+}
+type Words = struct alignas(4) { values: uint32[5] }
+type Bytes = uint8[20]
+
+function result(): uint64 {
+  const value: Snapshot = {
+    key: { position: [-2, 4660], id: 3735928559 },
+    lanes: [0, 255, 17, 34, 51, 68, 85, 102, 119, 136, 153, 170],
+  }
+  const bytes = bitCast<Bytes>(value)
+  const restored = bitCast<Snapshot>(bytes)
+  const words = bitCast<Words>(restored)
+  const roundTrip = bitCast<Bytes>(words)
+  const scalar = bitCast<uint64>(restored.key)
+  const key = bitCast<Key>(scalar)
+  const allOnes = bitCast<Key>(uint64(18446744073709551615))
+  if (key.position[0] != int16(-2) || key.position[1] != 4660 ||
+      key.id != 3735928559 || allOnes.position[0] != int16(-1) ||
+      allOnes.position[1] != int16(-1) || allOnes.id != 4294967295) {
+    return 0
+  }
+  let digest: uint64 = 0
+  for (let i: int64 = 0; i < bytes.length; i++) {
+    if (bytes[i] != roundTrip[i]) { return 0 }
+    digest += uint64(bytes[i]) * uint64(i + 1)
+  }
+  return digest
+}

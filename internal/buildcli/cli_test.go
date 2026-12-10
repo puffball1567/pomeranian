@@ -47,9 +47,9 @@ func TestBuildHelpAndInvalidInputs(t *testing.T) {
 }
 
 func TestRunSharesBuildOptionsAndSeparatesProgramArguments(t *testing.T) {
-	args := []string{"main.kirsrc", "-frontend", "checked", "-kenbi", "checker", "-O", "0", "-box-slots", "8", "-I", "with spaces", "-run-timeout", "1s", "--", "-o", "literal output", "--help", "$(literal)"}
+	args := []string{"main.kirsrc", "-frontend", "checked", "-koichiro", "checker", "-O", "0", "-box-slots", "8", "-I", "with spaces", "-run-timeout", "1s", "--", "-o", "literal output", "--help", "$(literal)"}
 	o, err := Parse("run", args, &bytes.Buffer{})
-	if err != nil || o.Native.Source.SourceFile != "main.kirsrc" || o.Native.Source.Frontend != "checked" || o.Native.Kenbi != "checker" || o.Native.Optimize != 0 || o.Native.Source.BoxSlots == nil || *o.Native.Source.BoxSlots != 8 || o.Native.Output != "" {
+	if err != nil || o.Native.Source.SourceFile != "main.kirsrc" || o.Native.Source.Frontend != "checked" || o.Native.Koichiro != "checker" || o.Native.Optimize != 0 || o.Native.Source.BoxSlots == nil || *o.Native.Source.BoxSlots != 8 || o.Native.Output != "" {
 		t.Fatal("run did not preserve build options", o, err)
 	}
 	if !reflect.DeepEqual(o.ProgramArgs, []string{"-o", "literal output", "--help", "$(literal)"}) || len(o.Native.IncludeDirs) != 1 || o.Native.IncludeDirs[0] != "with spaces" {

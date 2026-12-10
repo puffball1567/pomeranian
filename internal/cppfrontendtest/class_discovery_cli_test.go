@@ -11,7 +11,7 @@ import (
 )
 
 func TestCPPFrontendClassDiscoveryCLI(t *testing.T) {
-	checkClassDiscoveryKenbi(t)
+	checkClassDiscoveryKoichiro(t)
 	d := t.TempDir()
 	plan := filepath.Join(d, "selections.json")
 	if err := os.WriteFile(plan, classDiscoveryPlanJSON(t), 0600); err != nil {

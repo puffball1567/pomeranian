@@ -118,8 +118,8 @@ isolation, fixed arrays, nested fields, void and higher-order signatures, source
 modules, private dispatch and public interface values through native library
 APIs, invalid declarations and
 resource limits. The behavioral oracle is independently handwritten Go with
-real interface dispatch. Native programs are checked with Kenbi before target
+real interface dispatch. Native programs are checked with Koichiro before target
 compilation and run in the existing Clang/GCC sanitizer and Valgrind matrix.
 Compiler memory tests include accepted and normally rejected source inputs.
 Executed results and any runtime exclusions are recorded separately in
-`kenbi-compiler-verification.md`.
+`koichiro-compiler-verification.md`.

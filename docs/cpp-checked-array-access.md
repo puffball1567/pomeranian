@@ -4,8 +4,8 @@
 `Array<T>` values. Fixed-array results keep their fixed storage shape.
 
 ```ts
-function sample(index: int64): { ok: boolean, value: [2]int64 } {
-  const input: [2]int64 = [20, 22]
+function sample(index: int64): { ok: boolean, value: int64[2] } {
+  const input: int64[2] = [20, 22]
   return arrayWrite(input, index, 99)
 }
 ```
@@ -13,7 +13,7 @@ function sample(index: int64): { ok: boolean, value: [2]int64 } {
 | Fixed input operation | Result |
 | --- | --- |
 | `arrayRead(values, index)` | `{ok: boolean, value: T}` |
-| `arrayWrite(values, index, replacement)` | `{ok: boolean, value: [N]T}` |
+| `arrayWrite(values, index, replacement)` | `{ok: boolean, value: T[N]}` |
 
 An in-range read copies the selected element. A miss returns `ok: false` and
 the element's recursive default value: zero/false, an empty string/container,
@@ -54,7 +54,7 @@ An empty fixed array does not enable resource/capability storage.
 
 ```ts
 function lookup<T extends comparable, I extends integer>(
-  input: [3]T, index: I
+  input: T[3], index: I
 ): { ok: boolean, value: T } {
   return arrayRead(input, index)
 }
@@ -71,7 +71,7 @@ context:
 
 ```ts
 const read: {ok: boolean, value: uint8} = arrayRead([20, 22], 1)
-const write: {ok: boolean, value: [2]uint8} = arrayWrite([20, 22], 99, 7)
+const write: {ok: boolean, value: uint8[2]} = arrayWrite([20, 22], 99, 7)
 const empty: {ok: boolean, value: string} = arrayRead([], 0)
 ```
 
@@ -103,7 +103,7 @@ index constraints and copy proofs. Native output uses a signed/unsigned range
 predicate before indexing and preserves ordinary automatic value lifetimes.
 Existing direct indexing and `withElement` retain their separate contracts.
 
-See the [executed verification report](kenbi-compiler-verification.md) for
+See the [executed verification report](koichiro-compiler-verification.md) for
 handwritten-Go comparisons and compiler/runtime memory checks. These API
 additions extend partial plan goals; they do not establish full C++ syntax
 coverage or an exhaustive freestanding runtime.

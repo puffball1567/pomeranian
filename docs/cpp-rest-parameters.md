@@ -112,7 +112,7 @@ parameters absent from its supplied value arguments. Explicit generic calls,
 inferred calls, constrained forwarding, multiple parameters, generic factories
 in default expressions, recursion and private helpers behind ordinary source
 module/native scalar exports retain normal typed KIR/C++ template behavior.
-Defaults may copy earlier typed `T` values, construct `[N]T` from typed elements,
+Defaults may copy earlier typed `T` values, construct `T[N]` from typed elements,
 initialize an empty `Array<T>`, or use concrete typed parameters and initializers.
 
 Inference uses supplied arguments only. `emptyValues()` has no evidence for
@@ -180,7 +180,7 @@ The source differential tests compare generated C++ with handwritten Go
 variadic functions and explicit slice copies. Native trace fixtures check
 evaluation order, and limit/type tests require normal diagnostics without KIR
 output. Executed tool results are recorded in
-[compiler verification](kenbi-compiler-verification.md).
+[compiler verification](koichiro-compiler-verification.md).
 
 [Source static and instance methods](cpp-rest-methods.md) also support direct
 rest calls, including generic/default parameters and exact nongeneric overloads.

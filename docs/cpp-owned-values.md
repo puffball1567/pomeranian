@@ -288,7 +288,7 @@ KIR validation tests include `kir/owned_records_test.go` and
 `kir/owned_borrows_test.go`. Optional references additionally use
 `internal/cppfrontendtest/scalar_references*_test.go` and
 `kir/scalar_reference_test.go`. Results are recorded in
-`docs/kenbi-compiler-verification.md`.
+`docs/koichiro-compiler-verification.md`.
 
 ## Build-sized optional boxes
 
@@ -372,4 +372,4 @@ unsupported cases, compiler memory checks and an object-symbol check for heap
 or atomic lock-fallback dependencies. KIR and build-option checks are in
 `kir/bounded_boxes_test.go`, `internal/sourcecompiler/bounded_boxes_test.go` and
 `internal/sourcecli/bounded_boxes_test.go`. Executed outcomes are recorded in
-`docs/kenbi-compiler-verification.md`.
+`docs/koichiro-compiler-verification.md`.

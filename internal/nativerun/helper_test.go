@@ -2,7 +2,7 @@ package nativerun
 
 import (
 	"encoding/json"
-	"go-to-nim/internal/kenbigate"
+	"go-to-nim/internal/koichirogate"
 	"go-to-nim/kir"
 	"io"
 	"os"
@@ -51,28 +51,28 @@ func helper() int {
 		return 0
 	}
 	if len(args) > 1 && args[0] == "--format=json" {
-		control := strings.HasSuffix(args[1], "kenbi-positive.cpp")
+		control := strings.HasSuffix(args[1], "koichiro-positive.cpp")
 		phase := "check"
 		if control {
 			phase = "control"
 		}
 		record(phase)
-		scope := kenbigate.FileScope{File: args[1], Functions: 1, Axes: map[string]kenbigate.Axis{}}
+		scope := koichirogate.FileScope{File: args[1], Functions: 1, Axes: map[string]koichirogate.Axis{}}
 		for _, axis := range []string{"ownership", "bounds", "initialisation"} {
-			scope.Axes[axis] = kenbigate.Axis{Mode: "file", Checked: 1}
+			scope.Axes[axis] = koichirogate.Axis{Mode: "file", Checked: 1}
 		}
-		r := kenbigate.Report{Version: 1, Tool: "kenbi", Findings: []kenbigate.Finding{}, Scope: []kenbigate.FileScope{scope}, Coverage: kenbigate.Coverage{Red: new(int), UnsafeVouches: []any{}}}
+		r := koichirogate.Report{Version: 1, Tool: "koichiro", Findings: []koichirogate.Finding{}, Scope: []koichirogate.FileScope{scope}, Coverage: koichirogate.Coverage{Red: new(int), UnsafeVouches: []any{}}}
 		status := 0
 		if control {
 			for _, code := range []string{"DOUBLE_FREE", "UNVALIDATED_INDEX", "USE_OF_UNINITIALIZED", "UNUSED_MUST_USE"} {
-				r.Findings = append(r.Findings, kenbigate.Finding{Code: code, Severity: "error"})
+				r.Findings = append(r.Findings, koichirogate.Finding{Code: code, Severity: "error"})
 			}
 			for _, symbol := range []string{"gateMinimum", "gateOrder", "gateStrictOrder", "gateMaintained", "gateRelationStart", "gateFreshMinimum", "gateNarrowMinimum", "gateWideUnsigned", "gateEqualLeft", "gateEqualRight", "gateDefaultMinimum"} {
-				r.Findings = append(r.Findings, kenbigate.Finding{Code: "INVARIANT_NOT_MAINTAINED", Severity: "error", Message: "'" + symbol + "'"})
+				r.Findings = append(r.Findings, koichirogate.Finding{Code: "INVARIANT_NOT_MAINTAINED", Severity: "error", Message: "'" + symbol + "'"})
 			}
 			status = 1
 		} else if mode == "checker-fails" {
-			r.Findings = []kenbigate.Finding{{Code: "LEAK", Severity: "error"}}
+			r.Findings = []koichirogate.Finding{{Code: "LEAK", Severity: "error"}}
 		}
 		json.NewEncoder(os.Stdout).Encode(r)
 		return status

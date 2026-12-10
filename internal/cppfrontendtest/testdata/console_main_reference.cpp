@@ -10,6 +10,6 @@ int main() {
   std::cerr << "note\n" << std::flush;
 }
 
-// @kenbi
+// @koichiro
 // @spatial
 // @initcheck

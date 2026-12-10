@@ -2,9 +2,9 @@ package cppfrontendtest
 
 import "testing"
 
-const arraysSource = `function Change(a:[3]int64):[3]int64{a[0]=a[0]+7;return a;}
+const arraysSource = `function Change(a:int64[3]):int64[3]{a[0]=a[0]+7;return a;}
 function Evaluate(x:int64):int64{
- let a:[3]int64=[x,x+1,x+2];let b=a;b[1]=x*2;
+ let a:int64[3]=[x,x+1,x+2];let b=a;b[1]=x*2;
  const c=Change(b);let total=0;
  for(let i=0;i<len(a);i++){total+=a[i]+b[i]+c[i];}
  return total;
@@ -28,13 +28,13 @@ func TestCPPFrontendArraysDifferential(t *testing.T) {
 func TestCPPFrontendArraysRejections(t *testing.T) {
 	frontend := buildFrontend(t)
 	for _, body := range []string{
-		`let a:[2]int64=[1];return 0;`, `let a:[1]uint8=[256];return 0;`,
+		`let a:int64[2]=[1];return 0;`, `let a:uint8[1]=[256];return 0;`,
 		`let a=[1,true];return 0;`, `let a=[];return 0;`,
 		`let a=[1];return a[-1];`, `let a=[1];return a[1];`,
 		`let a=[1];return a[true];`, `return 1[0];`,
 		`let a=[1];a[0]=true;return 0;`, `const a=[1];a[0]=2;return 0;`,
 		`a[0]=2;let a=[1];return 0;`, `let a=[1];a[1]=2;return 0;`,
-		`let a:[4097]int8=[1];return 0;`, `let a:[2][2]int64=[[1,2],[3]];return 0;`,
+		`let a:int8[4097]=[1];return 0;`, `let a:int64[2][2]=[[1,2],[3]];return 0;`,
 		`return len(1);`, `return len();`, `let a=[1];return a<a?1:0;`,
 		`let a=[1];a[0]&&=true;return 0;`, `let a=[1];switch(a){default:return 0;}`,
 	} {

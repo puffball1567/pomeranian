@@ -1,7 +1,7 @@
 import cpp { CreateMove, CreateConst, ArrayU64Move, ArrayU64Const, Read } from "snapshots";
 
 function result(): int64 {
-  const input: [3]uint64 = [7, 11, 13];
+  const input: uint64[3] = [7, 11, 13];
   let value = CreateMove(input);
   const other = CreateConst(input);
   const first = ArrayU64Move(value, input);

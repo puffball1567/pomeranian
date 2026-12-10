@@ -13,7 +13,8 @@ import (
 
 // Version the planned denominator, not the number of successful test inputs.
 // Changing goals/IDs requires an explicit catalog revision and documentation.
-const backendCatalogVersion = 1
+// Version 2 updates the checker brand in the verified import goal.
+const backendCatalogVersion = 2
 
 type backendEvidence struct {
 	Path string `json:"path"`

@@ -1,4 +1,4 @@
-// @kenbi
+// @koichiro
 #include "owned_array_ranges.hpp"
 #include "owned_arrays.hpp"
 #include <stdexcept>
@@ -25,6 +25,6 @@ void check_owned_array_range(Expression& value) {
   value.text.clear();
 }
 }
-// @kenbi file-wide ownership checking; no declaration follows this marker.
+// @koichiro file-wide ownership checking; no declaration follows this marker.
 // @spatial
 // @initcheck

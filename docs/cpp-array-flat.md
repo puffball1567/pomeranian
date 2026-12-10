@@ -1,7 +1,7 @@
 # Array flattening
 
 `flat(array)` copies one nesting level into a new fixed array. An input of type
-`[N][M]T` produces `[N*M]T`, in row-major order.
+`T[N][M]` produces `T[N*M]`, in row-major order.
 
 `flat(array, depth)` repeats this operation for a compile-time integer depth in `1..7`.
 Typed module constants and [pure constant expressions](cpp-constant-bounds.md)
@@ -27,11 +27,11 @@ ascending index order, then flattens its fixed-array results by one level:
 
 ```ts
 const offset = 10;
-const pairs = flatMap([1, 2], (value: int64, index: int64): [2]int64 =>
+const pairs = flatMap([1, 2], (value: int64, index: int64): int64[2] =>
   [value + offset, index]); // [11, 0, 12, 1]
 ```
 
-The callback has an explicit `(element[, index: int64]) => [M]T` signature.
+The callback has an explicit `(element[, index: int64]) => T[M]` signature.
 It supports the same synchronous immutable `const` captures as `map`.
 Result elements may be integers, booleans, strings, records, fixed arrays or
 capture-free function pointers. Fixed callback result lengths are checked by their type.
@@ -47,7 +47,7 @@ null-call errors and traps are not suppressed by an empty final result.
 Discarding either builtin's result does not skip its input or callbacks.
 
 Empty dimensions require a concrete source type, for example
-`const rows: [2][0]int64 = [[], []];`. `flat(rows)` has type `[0]int64`.
+`const rows: int64[2][0] = [[], []];`. `flat(rows)` has type `int64[0]`.
 The result preserves the input leaf type: an expected narrow result type does
 not implicitly narrow an already typed source array. Existing rank-eight and
 4,096-storage-unit limits apply to input, intermediate mapped values and output.

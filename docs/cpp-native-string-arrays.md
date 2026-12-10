@@ -1,6 +1,6 @@
 # Native owning string arrays
 
-C++ `std::array<std::string, N>` maps to Pomeranian `[N]string`. Nested arrays
+C++ `std::array<std::string, N>` maps to Pomeranian `string[N]`. Nested arrays
 preserve their exact extents, and empty arrays are supported. Each source value
 owns its string bytes; neither an imported reference nor an input snapshot
 becomes a persistent source alias.
@@ -9,7 +9,7 @@ becomes a persistent source alias.
 import cpp { CreateMove, Read, ReplaceMove } from "strings";
 
 function result(): int64 {
-  const input: [2]string = ["hello", "world"];
+  const input: string[2] = ["hello", "world"];
   let owner = CreateMove(input);
   const saved = Read(owner);
   ReplaceMove(owner, ["changed", ""]);

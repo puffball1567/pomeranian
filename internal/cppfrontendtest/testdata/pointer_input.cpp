@@ -1,4 +1,4 @@
-// @kenbi
+// @koichiro
 #include "pointer_input.hpp"
 #define KIR_POINTER_INPUT_INSTANTIATE(T) \
  template T pointer_input::read<T>(const T*) noexcept; \

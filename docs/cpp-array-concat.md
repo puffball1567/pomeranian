@@ -25,8 +25,8 @@ literals, with each literal retaining its own length. Without such a context,
 later literal inputs use the first argument's element type:
 
 ```ts
-const bytes: [3]uint8 = concat([1], [2, 3]);
-const empty: [0]int64 = [];
+const bytes: uint8[3] = concat([1], [2, 3]);
+const empty: int64[0] = [];
 const values = concat([1], [], [2]);
 const stillEmpty = concat(empty, []);
 ```

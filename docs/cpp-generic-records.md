@@ -88,4 +88,4 @@ Sixteen additional native rows observe left-to-right record arguments and
 generic callback dispatch with trace `12354` and five calls; unreached paths
 make zero calls. Compiler acceptance/rejection cases and related layout,
 owning-record and separate-library regressions are recorded in
-[compiler verification](kenbi-compiler-verification.md).
+[compiler verification](koichiro-compiler-verification.md).

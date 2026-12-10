@@ -31,7 +31,7 @@ mutate these arguments. Violating the trusted contract remains unsafe.
 Supported values are the existing booleans, fixed-width integers and nested
 fixed arrays. Reference results, mutable references, raw pointers, foreign
 owners, arbitrary C++ classes and templates remain unsupported. This does not
-prove Kenbi-verified borrow contracts. The independent frontend now connects
+prove Koichiro-verified borrow contracts. The independent frontend now connects
 named `import cpp` through [explicit binding catalogs](cpp-binding-catalog.md). It also
 does not claim zero-copy access to caller storage; wrapper snapshot costs
 remain explicit. Contracts are serialized and included in the KIR digest.
@@ -64,5 +64,5 @@ introduced by constructing the view itself, but the wrapper's existing value
 snapshot remains: this does not claim zero-copy access to caller storage.
 The external function must not retain/copy the view for later use or cast away
 const to mutate elements. This obligation is still an explicit trusted contract,
-not a Kenbi-verified lifetime proof. Source import tests exercise empty, scalar
+not a Koichiro-verified lifetime proof. Source import tests exercise empty, scalar
 and nested-array views alongside existing const-reference calls.

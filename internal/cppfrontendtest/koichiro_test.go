@@ -1,0 +1,21 @@
+package cppfrontendtest
+
+import (
+	"context"
+	"go-to-nim/internal/koichirogate"
+	"os"
+	"path/filepath"
+	"testing"
+	"time"
+)
+
+func verifyFrontendKoichiro(dir string) (string, error) {
+	files, err := filepath.Glob("../../frontend/cpp/*.cpp")
+	if err != nil {
+		return "", err
+	}
+	ctx, cancel := context.WithTimeout(context.Background(), 10*time.Minute)
+	defer cancel()
+	return koichirogate.Verify(ctx, koichirogate.Options{Tool: os.Getenv("KIR_KOICHIRO"), Files: files, ClangFlags: []string{"-std=c++20", "-I../../frontend/cpp"}, WorkDir: dir})
+}
+func TestCPPFrontendKoichiro(t *testing.T) { t.Log(koichiroSummary) }

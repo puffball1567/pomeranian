@@ -29,7 +29,7 @@ func dynamicAlgorithmTraceModuleCPP(t *testing.T, m kir.Module) ([]byte, map[str
 	if err != nil {
 		t.Fatal(err)
 	}
-	const prefix = `// @kenbi
+	const prefix = `// @koichiro
 #include <cstdint>
 namespace algorithm_trace {
 inline std::uint64_t state = 0;

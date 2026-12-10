@@ -1,0 +1,15 @@
+import cpp { Make, Read, Advance, Finish, Present, Adjust } from "scores"
+
+function result(): int64 {
+  let score = Make(uint64(7))
+  const original = Read(score)
+  const current = Advance(score)
+  const present = Present(score)
+  const doubled = Finish(score)
+  const adjusted = Adjust(current)
+  if (original !== uint64(7) || current !== uint64(8) || !present ||
+      doubled !== uint64(16) || adjusted !== uint64(10)) {
+    return 0
+  }
+  return int64(original + current + doubled + adjusted) + (present ? 1 : 0)
+}

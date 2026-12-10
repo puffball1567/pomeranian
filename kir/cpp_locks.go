@@ -2,7 +2,7 @@ package kir
 
 import (
 	"fmt"
-	"go-to-nim/internal/kenbichecks"
+	"go-to-nim/internal/koichirochecks"
 	"reflect"
 )
 
@@ -18,10 +18,10 @@ type CPPGuardedField struct {
 }
 
 type CPPLockContract struct {
-	Classes []CPPLockClass         `json:"classes,omitempty"`
-	Order   *kenbichecks.LockOrder `json:"order,omitempty"`
-	Guarded *CPPGuardedField       `json:"guarded,omitempty"`
-	Handoff *CPPLockHandoff        `json:"handoff,omitempty"`
+	Classes []CPPLockClass            `json:"classes,omitempty"`
+	Order   *koichirochecks.LockOrder `json:"order,omitempty"`
+	Guarded *CPPGuardedField          `json:"guarded,omitempty"`
+	Handoff *CPPLockHandoff           `json:"handoff,omitempty"`
 }
 
 func (locks CPPLockContract) validate() error {
@@ -63,20 +63,20 @@ func validateCPPLockBindings(functions []Function) error {
 		}
 		key := adapter{f.ForeignCPP.Header, f.ForeignCPP.Symbol}
 		if previous, ok := requests[key]; ok && !reflect.DeepEqual(previous, f.CPPLocks) {
-			return fmt.Errorf("annotated imports of %s must agree on Kenbi lock contracts", key.symbol)
+			return fmt.Errorf("annotated imports of %s must agree on Koichiro lock contracts", key.symbol)
 		}
 		requests[key] = f.CPPLocks
 		if h := f.CPPLocks.Handoff; h != nil {
 			for _, helper := range h.helpers() {
 				if previous, ok := helpers[helper.Helper]; ok && previous != key {
-					return fmt.Errorf("Kenbi lock helper %s must belong to one native adapter in this translation unit", helper.Helper)
+					return fmt.Errorf("Koichiro lock helper %s must belong to one native adapter in this translation unit", helper.Helper)
 				}
 				helpers[helper.Helper] = key
 			}
 		}
 		for _, class := range f.CPPLocks.Classes {
 			if previous, ok := classes[class.Name]; ok && previous != key {
-				return fmt.Errorf("Kenbi lock class %s must identify one native mutex in this translation unit", class.Name)
+				return fmt.Errorf("Koichiro lock class %s must identify one native mutex in this translation unit", class.Name)
 			}
 			classes[class.Name] = key
 		}
@@ -84,8 +84,8 @@ func validateCPPLockBindings(functions []Function) error {
 	return nil
 }
 
-// KenbiLockOrders returns each declared order once for a generated unit.
-func (m Module) KenbiLockOrders() []kenbichecks.LockOrder {
+// KoichiroLockOrders returns each declared order once for a generated unit.
+func (m Module) KoichiroLockOrders() []koichirochecks.LockOrder {
 	return cppLockOrders(m.Functions)
 }
 
@@ -93,9 +93,9 @@ func (m Module) UsesNativeMutexes() bool {
 	return hasCPPLocks(m.Functions)
 }
 
-func cppLockOrders(functions []Function) []kenbichecks.LockOrder {
-	seen := make(map[kenbichecks.LockOrder]bool)
-	var orders []kenbichecks.LockOrder
+func cppLockOrders(functions []Function) []koichirochecks.LockOrder {
+	seen := make(map[koichirochecks.LockOrder]bool)
+	var orders []koichirochecks.LockOrder
 	for _, f := range functions {
 		if f.CPPLocks == nil || f.CPPLocks.Order == nil || seen[*f.CPPLocks.Order] {
 			continue

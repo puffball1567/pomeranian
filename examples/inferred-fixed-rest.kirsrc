@@ -1,7 +1,7 @@
 const collect=<T=string>(...values:Array<T>):Array<T>=>values;
 function result():int64{
-  const fixed:[2]int64=[20,22];
-  const empty:[0]int64=[];
+  const fixed:int64[2]=[20,22];
+  const empty:int64[0]=[];
   const copied=collect(...fixed);
   const typedEmpty:Array<int64>=collect(...empty);
   let changed=collect(...fixed);

@@ -5,14 +5,14 @@ function choose(value: int64): boolean {
   return value === 1
 }
 
-function fixedBytes(value: int64): [2]uint8 {
+function fixedBytes(value: int64): uint8[2] {
   console.log("fixed", value)
   return [17, 18]
 }
 
 function main(): void {
   const input: Array<int64> = [1, 2]
-  const saved: [2]uint8 = [7, 8]
+  const saved: uint8[2] = [7, 8]
   const extra: Array<uint8> = [9, 10]
   const fixed: Array<uint8> = input.flatMap(value =>
     choose(value) ? [42, ...fixedBytes(value)] : [43, ...saved])
@@ -37,9 +37,9 @@ function main(): void {
   })
   console.log(len(large), large.at(2048).value, large.at(2049).value, large.at(4097).value)
 
-  const leftRow: [1][2049]uint8 = [left]
-  const rightRow: [1][2049]uint8 = [right]
-  const nested: Array<[2049]uint8> = flatMap(once, value => concat(leftRow, rightRow))
+  const leftRow: uint8[1][2049] = [left]
+  const rightRow: uint8[1][2049] = [right]
+  const nested: Array<uint8[2049]> = flatMap(once, value => concat(leftRow, rightRow))
   const first = nested.at(0).value
   const last = nested.at(1).value
   console.log(len(nested), first[2048], last[2048])

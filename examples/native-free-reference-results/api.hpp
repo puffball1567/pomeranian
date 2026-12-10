@@ -1,5 +1,5 @@
 #pragma once
-// @kenbi
+// @koichiro
 #include <bit>
 #include <cstdint>
 #include <memory>
@@ -152,6 +152,6 @@ private:
  static const std::uint64_t& hidden(const Number& value) noexcept{return value.data().u64;}
 };
 }
-// @kenbi
+// @koichiro
 // @spatial
 // @initcheck

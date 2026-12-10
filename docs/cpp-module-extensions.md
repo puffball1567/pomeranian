@@ -79,7 +79,7 @@ does not enter KIR; checked generic functions, value parameters and ordinary
 calls remain the representation. Memory management is unchanged.
 
 Complete handwritten-Go comparisons, C++ clients, C ABI wrappers and compiler memory results
-are recorded in [compiler verification](kenbi-compiler-verification.md).
+are recorded in [compiler verification](koichiro-compiler-verification.md).
 
 [Saved rest methods](cpp-saved-rest-methods.md) support inferred const bindings,
 immutable aliases and local ordinary/optional calls without exposing general

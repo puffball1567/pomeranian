@@ -10,14 +10,14 @@ import (
 	"testing"
 )
 
-const arrayLibrarySource = `type Triple=[3]int64;
+const arrayLibrarySource = `type Triple=int64[3];
 export function Transform(a:Triple):Triple{a[0]+=1;a[1]*=3;a[2]-=2;return a;}
-export function Nested(a:[2][2]uint8):[2][2]uint8{a[0][0]+=1;a[1][1]+=2;return a;}
-export function Flags(a:[2]boolean):[2]boolean{a[0]=!a[0];return a;}
-export function Empty(a:[0]int64):[0]int64{return a;}
+export function Nested(a:uint8[2][2]):uint8[2][2]{a[0][0]+=1;a[1][1]+=2;return a;}
+export function Flags(a:boolean[2]):boolean[2]{a[0]=!a[0];return a;}
+export function Empty(a:int64[0]):int64[0]{return a;}
 export function WithDefault(a:Triple=[1,2,3]):Triple{return Transform(a);}
 export function DefaultResult():int64{return WithDefault()[1];}
-export function Bytes(a:[3]uint8):[3]uint8{return stringToBytes<3>(slice(stringFromBytes(a),1,3)+"!");}
+export function Bytes(a:uint8[3]):uint8[3]{return stringToBytes<3>(slice(stringFromBytes(a),1,3)+"!");}
 export c function ScalarAPI(x:int64):int64{return x;}`
 
 func TestCPPFrontendLibraryArraysDifferential(t *testing.T) {

@@ -62,7 +62,7 @@ func TestDeclaredDifferentialGoStatementCoverage(t *testing.T) {
 		t.Fatalf("Go syntax progress = %d supported/%d partial/%d unsupported, want 29/38/20", syntax.Supported, syntax.Partial, syntax.Unsupported)
 	}
 	backends := report.BackendProgress
-	if backends.CatalogVersion != 1 || len(backends.Targets) != 2 || backends.Targets[0].Total != 44 || backends.Targets[1].Total != 48 {
+	if backends.CatalogVersion != backendCatalogVersion || len(backends.Targets) != 2 || backends.Targets[0].Total != 44 || backends.Targets[1].Total != 48 {
 		t.Fatal("full coverage report lost separate Go/C++ planned capability denominators")
 	}
 	encoded, err := json.Marshal(report)

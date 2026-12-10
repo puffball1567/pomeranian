@@ -20,7 +20,7 @@ func foreignModule() Module {
 		name := "mix_" + string(typ)
 		m.Functions = append(m.Functions, Function{Name: name, Symbol: "kir_" + name, Result: typ,
 			Parameters: []Value{{Name: "a", Type: typ}, {Name: "b", Type: typ}},
-			ForeignCPP: &ForeignCPP{Header: "foreign_cpp.hpp", Symbol: "foreign_test::mix", Effects: "pure", NoThrow: true, Safety: "trusted", TrustReason: "Handwritten scalar fixture; not kenbi-verified."}})
+			ForeignCPP: &ForeignCPP{Header: "foreign_cpp.hpp", Symbol: "foreign_test::mix", Effects: "pure", NoThrow: true, Safety: "trusted", TrustReason: "Handwritten scalar fixture; not koichiro-verified."}})
 	}
 	m.Functions = append(m.Functions, Function{Name: "seed", Symbol: "kir_seed", Result: TypeU32,
 		ForeignCPP: &ForeignCPP{Header: "foreign_cpp.hpp", Symbol: "foreign_test::seed", Effects: "pure", NoThrow: true, Safety: "trusted", TrustReason: "Constant-return fixture."}})
@@ -112,7 +112,7 @@ func TestForeignCPPRoundtrip(t *testing.T) {
 	if bytes.Count(cpp, []byte("#include \"foreign_cpp.hpp\"")) != 1 {
 		t.Fatal("header not deduplicated")
 	}
-	if bytes.Count(cpp, []byte("not kenbi-verified:")) != 10 {
+	if bytes.Count(cpp, []byte("not koichiro-verified:")) != 10 {
 		t.Fatal("trusted boundary missing")
 	}
 	m.Functions[0].ForeignCPP.TrustReason = "audit\n#include <injected>\\"
@@ -213,7 +213,7 @@ func TestForeignCPPDifferential(t *testing.T) {
 		t.Fatal("oracle input count mismatch")
 	}
 	runForeignNativeMatrix(t, cpp, input.String(), want, "testdata/foreign_cpp.cpp")
-	t.Logf("720 inputs plus entry probe; 9 scalar overloads + nullary call; KIR %s; C++ sha256:%x; trusted=%d, kenbi not connected", summary.Digest, digest, summary.TrustedCPPCount)
+	t.Logf("720 inputs plus entry probe; 9 scalar overloads + nullary call; KIR %s; C++ sha256:%x; trusted=%d, koichiro not connected", summary.Digest, digest, summary.TrustedCPPCount)
 }
 
 func runForeignNativeMatrix(t *testing.T, cpp []byte, input string, want []byte, libraries ...string) {
@@ -268,7 +268,7 @@ func runForeignNativeMatrix(t *testing.T, cpp []byte, input string, want []byte,
 // leaks are rejected by the same pre-compilation gate as workload sources.
 func checkNativeLSanRuntime(t *testing.T, compiler string) {
 	t.Helper()
-	control := foreignCompile(t, compiler, []byte(`// @kenbi
+	control := foreignCompile(t, compiler, []byte(`// @koichiro
 #include <cstdlib>
 int main(){
  // @mem probe { free: free, owner: p }

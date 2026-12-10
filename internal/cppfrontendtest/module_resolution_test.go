@@ -11,24 +11,24 @@ import (
 
 const moduleResolutionSource = `
 type Packet={name:string;data:Row;ready:boolean};
-type Row=Later;type Later=[WIDTH]int64;
+type Row=Later;type Later=int64[WIDTH];
 type Count=LaterCount;type LaterCount=uint16;
 const ROW:Row=[3,-7,9];
 const WIDTH:Count=Count(BASE+1);
 const BASE:Count=2;
 const DEFAULT:Packet={data:ROW,name:"\0\xff",ready:true};
-const COPIES:[HEIGHT]Packet=repeat(DEFAULT,2);
+const COPIES:Packet[HEIGHT]=repeat(DEFAULT,2);
 const HEIGHT:int64=len(ROW)-1;
 const TEXT:string=COPIES[1].name;
 const TOTAL:int64=len(COPIES)*int64(WIDTH);
-type Bytes=[TOTAL]uint8;
+type Bytes=uint8[TOTAL];
 function Default(p:Packet=DEFAULT):Packet{p.data[0]+=1;return p;}
 function Evaluate(x:int64):string{
  let table=COPIES;table[0].data[1]+=x;table[1].name+=formatInteger(x);
  const saved=COPIES;
  const bytes:Bytes=[1,2,3,4,5,6];
  const read=(i:int64):int64=>ROW[i];
- {const WIDTH=9;const local:[WIDTH]int64=[4,5,6];return §${table[0].data[1]}|${table[1].name}|${saved[0].data[1]}|${TEXT}|${Default().data[0]}|${read(2)}|${bytes[5]}|${len(local)}|${WIDTH}§;}
+ {const WIDTH=9;const local:int64[WIDTH]=[4,5,6];return §${table[0].data[1]}|${table[1].name}|${saved[0].data[1]}|${TEXT}|${Default().data[0]}|${read(2)}|${bytes[5]}|${len(local)}|${WIDTH}§;}
 }function result():int64{return len(Evaluate(0));}`
 
 func TestCPPFrontendModuleResolutionDifferential(t *testing.T) {
@@ -52,10 +52,10 @@ func TestCPPFrontendModuleResolutionDifferential(t *testing.T) {
 }
 
 func TestCPPFrontendModuleResolutionFreestanding(t *testing.T) {
-	const source = `type Row=[WIDTH]int64;type Table=[HEIGHT]Row;
+	const source = `type Row=int64[WIDTH];type Table=Row[HEIGHT];
 const TABLE:Table=[ROW,ROW];const ROW:Row=[3,-7,9];
 const WIDTH:uint8=uint8(len(SEED));const HEIGHT:int64=len(ROW)-1;
-const SEED:[3]boolean=[true,false,true];const CHECK:boolean=SEED[0];
+const SEED:boolean[3]=[true,false,true];const CHECK:boolean=SEED[0];
 function Evaluate(x:int64):int64{staticAssert(CHECK);let table=TABLE;table[0][1]+=x;let sum:int64=0;for(const row of table){for(const n of row){sum+=n;}}return sum;}
 function result():int64{return Evaluate(5);}`
 	opts := sourcecompiler.Options{Frontend: buildFrontend(t), Emit: "kir", Freestanding: true, FreestandingMaxArrayElements: 16}
@@ -90,7 +90,7 @@ function result():int64{return Evaluate(5);}`
 }
 
 func TestCPPFrontendModuleResolutionDeclarationOrder(t *testing.T) {
-	declarations := []string{`type Row=[SIZE]int64;`, `const TABLE:Row=[4,7];`, `const SIZE:Count=Count(len(SEED));`, `type Count=uint8;`, `const SEED:[2]boolean=[true,false];`, `const VALUE:int64=TABLE[1];`}
+	declarations := []string{`type Row=int64[SIZE];`, `const TABLE:Row=[4,7];`, `const SIZE:Count=Count(len(SEED));`, `type Count=uint8;`, `const SEED:boolean[2]=[true,false];`, `const VALUE:int64=TABLE[1];`}
 	var visit func(int)
 	count := 0
 	visit = func(index int) {
@@ -122,9 +122,9 @@ func TestCPPFrontendModuleResolutionDeclarationOrder(t *testing.T) {
 func TestCPPFrontendModuleResolutionAlternatingChain(t *testing.T) {
 	var source strings.Builder
 	for i := 0; i < 256; i++ {
-		fmt.Fprintf(&source, "type T%d=[N%d]int64;const A%d:T%d=[%d];const N%d:int64=len(A%d);", i, i, i, i, i, i, i+1)
+		fmt.Fprintf(&source, "type T%d=int64[N%d];const A%d:T%d=[%d];const N%d:int64=len(A%d);", i, i, i, i, i, i, i+1)
 	}
-	source.WriteString(`const A256:[1]int64=[256];const RESULT:int64=A0[0]+int64(len(A255));function result():int64{return RESULT;}`)
+	source.WriteString(`const A256:int64[1]=[256];const RESULT:int64=A0[0]+int64(len(A255));function result():int64{return RESULT;}`)
 	data, d, err := invoke(t, buildFrontend(t), source.String())
 	if err != nil {
 		t.Fatalf("alternating type/value chain: %v %s", err, d)

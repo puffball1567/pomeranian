@@ -1,4 +1,4 @@
-// @kenbi
+// @koichiro
 #include "native_class_templates.hpp"
 #include "native_objects.hpp"
 #include "native_enums.hpp"
@@ -58,4 +58,4 @@ std::string native_class_template_type(const std::string& header, const std::str
 }
 // @spatial
 // @initcheck
-// @kenbi file-wide ownership checking; no declaration follows this marker.
+// @koichiro file-wide ownership checking; no declaration follows this marker.

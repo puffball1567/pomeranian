@@ -6,8 +6,8 @@ function flatten<T extends comparable>(rows: Array<Array<T>>): Array<T> {
 
 function result(): int64 {
   const chunks: Array<Array<int64>> = [[20], [], [22]]
-  const fixed: [2]Array<int64> = [[20], [22]]
-  const mixed: Array<[1]Array<int64>> = [[[20]], [[]], [[22]]]
+  const fixed: Array<int64>[2] = [[20], [22]]
+  const mixed: Array<Array<int64>[1]> = [[[20]], [[]], [[22]]]
   const copied = flat(mixed, DEPTH)
   const changed = arrayWrite(copied, 0, 99).value
   const fixedFlat = flat(fixed)

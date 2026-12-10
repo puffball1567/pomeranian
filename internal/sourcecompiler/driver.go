@@ -5,11 +5,14 @@ import (
 	"context"
 	"encoding/json"
 	"fmt"
+	"go-to-nim/internal/cppbindings"
 	"go-to-nim/internal/cppdefine"
-	"go-to-nim/internal/kenbichecks"
+	"go-to-nim/internal/koichirochecks"
+	"go-to-nim/internal/mmiogate"
 	"go-to-nim/kir"
 	"io"
 	"path/filepath"
+	"strings"
 )
 
 type Options struct {
@@ -19,20 +22,25 @@ type Options struct {
 	ModuleRoot                    string
 	Emit                          string
 	Library                       string
+	PackageProject                string
 	Header                        bool
 	CABIHeader                    bool
 	Executable                    bool
 	PointerBits                   int
 	DataModel                     string
 	CPPBindings                   string
+	CPPHeaders                    []cppbindings.AutomaticHeader
+	CPPClang                      string
 	CPPDefines                    []string
-	Kenbi                         string
-	KenbiChecks                   kenbichecks.Set
-	KenbiReviewLog                io.Writer
-	KenbiIncludeDirs              []string
-	KenbiTarget                   string
-	KenbiSysroot                  string
+	Koichiro                      string
+	KoichiroChecks                koichirochecks.Set
+	KoichiroReviewLog             io.Writer
+	KoichiroIncludeDirs           []string
+	KoichiroTarget                string
+	KoichiroSysroot               string
 	Freestanding                  bool
+	MMIOMap                       string
+	MMIOAssumption                string
 	FreestandingMaxArrayElements  uint64
 	FreestandingMaxRecordFields   uint64
 	FreestandingMaxCallDepth      uint64
@@ -48,6 +56,9 @@ func (o Options) Validate() error {
 	}
 	if o.ModuleRoot != "" && o.SourceFile == "" {
 		return fmt.Errorf("-module-root requires a source filename")
+	}
+	if len(o.CPPHeaders) != 0 && o.SourceFile == "" {
+		return fmt.Errorf("automatic C++ imports require a source filename")
 	}
 	bits, err := kir.DataModelPointerBits(o.DataModel)
 	if err != nil {
@@ -74,8 +85,11 @@ func (o Options) Validate() error {
 	if o.Executable && (o.Library != "" || o.Emit != "cpp") {
 		return fmt.Errorf("-executable requires -emit cpp without -library")
 	}
-	if o.Freestanding && (o.Library != "" || o.Executable || o.CPPBindings != "") {
+	if o.Freestanding && (o.Library != "" || o.Executable || o.CPPBindings != "" || len(o.CPPHeaders) != 0) {
 		return fmt.Errorf("-freestanding requires a standalone core without -library, -executable or -cpp-bindings")
+	}
+	if (o.MMIOMap != "" || o.MMIOAssumption != "") && (!o.Freestanding || strings.TrimSpace(o.MMIOAssumption) == "" || o.MMIOMap == "") {
+		return fmt.Errorf("MMIO requires -freestanding, -mmio-map and -mmio-assumption")
 	}
 	if o.FreestandingMaxArrayElements != 0 && !o.Freestanding {
 		return fmt.Errorf("-freestanding-max-array-elements requires -freestanding")
@@ -111,7 +125,7 @@ func Generate(ctx context.Context, o Options, input io.Reader) ([]byte, error) {
 	if err != nil {
 		return nil, err
 	}
-	if module.NeedsSourceKenbi() {
+	if module.NeedsSourceKoichiro() {
 		return emitVerifiedSource(ctx, o, module)
 	}
 	return Emit(o, module)
@@ -127,32 +141,35 @@ func GenerateChecked(ctx context.Context, o Options, input io.Reader) ([]byte, e
 }
 
 type Implementation struct {
-	CPP               []byte
-	Checks            kenbichecks.Set
-	ReviewNotes       []string
-	LockOrders        []kenbichecks.LockOrder
-	LockRequirements  []kenbichecks.LockRequirement
-	ReallocCount      int
-	UnsafeReviewCount int
-	NativeMutexes     bool
-	MoveContracts     int
-	OwnsContracts     int
-	OverlayContracts  int
-	ContractPackages  []kenbichecks.ContractPackage
-	BoxCopy           bool
-	BoxMem            bool
-	BoxAllocator      bool
-	FreesParameters   int
-	BoxAdoptionIDs    []string
-	BoxFinallyIDs     []string
-	BoxEscapeIDs      []string
-	BoxMove           bool
-	BoxRAII           bool
-	CallTargetSets    int
-	BackwardLoops     int
-	TerminalPaths     int
-	VariantPayloads   []string
-	ArrayArenas       []kenbichecks.ArenaUse
+	CPP                        []byte
+	Checks                     koichirochecks.Set
+	ReviewNotes                []string
+	LockOrders                 []koichirochecks.LockOrder
+	LockRequirements           []koichirochecks.LockRequirement
+	ReallocCount               int
+	UnsafeReviewCount          int
+	NativeThreads              bool
+	FreestandingAtomics        bool
+	FreestandingAggregateAudit string
+	MMIO                       *mmiogate.Input
+	MoveContracts              int
+	OwnsContracts              int
+	OverlayContracts           int
+	ContractPackages           []koichirochecks.ContractPackage
+	BoxCopy                    bool
+	BoxMem                     bool
+	BoxAllocator               bool
+	FreesParameters            int
+	BoxAdoptionIDs             []string
+	BoxFinallyIDs              []string
+	BoxEscapeIDs               []string
+	BoxMove                    bool
+	BoxRAII                    bool
+	CallTargetSets             int
+	BackwardLoops              int
+	TerminalPaths              int
+	VariantPayloads            []string
+	ArrayArenas                []koichirochecks.ArenaUse
 }
 
 // GenerateForNativeCheck prepares an implementation for the mandatory native
@@ -165,32 +182,68 @@ func GenerateForNativeCheck(ctx context.Context, o Options) (Implementation, err
 	if err != nil {
 		return Implementation{}, err
 	}
-	checks, err := module.SourceKenbiChecks()
+	return nativeImplementation(o, module)
+}
+
+// GenerateLibraryForNativeCheck emits both artifacts from one resolved module.
+// The caller must verify the implementation before building or publishing it.
+func GenerateLibraryForNativeCheck(ctx context.Context, o Options) (Implementation, []byte, error) {
+	if o.Library == "" || o.Emit != "cpp" || o.Header || o.CABIHeader {
+		return Implementation{}, nil, fmt.Errorf("packaging requires C++ library implementation output")
+	}
+	module, err := loadModule(ctx, o, nil)
+	if err != nil {
+		return Implementation{}, nil, err
+	}
+	implementation, err := nativeImplementation(o, module)
+	if err != nil {
+		return Implementation{}, nil, err
+	}
+	o.Header = true
+	header, err := Emit(o, module)
+	return implementation, header, err
+}
+
+func nativeImplementation(o Options, module kir.Module) (Implementation, error) {
+	checks, err := module.SourceKoichiroChecks()
 	if err != nil {
 		return Implementation{}, err
 	}
-	cpp, err := Emit(o, module)
-	moves, owns := module.KenbiOwnershipContractCounts()
-	return Implementation{CPP: cpp, Checks: checks, ReviewNotes: module.KenbiReviewNotes(), LockOrders: module.KenbiLockOrders(),
-		NativeMutexes: module.UsesNativeMutexes(), LockRequirements: module.KenbiLockRequirements(),
-		ReallocCount:      module.KenbiReallocCount(),
-		UnsafeReviewCount: module.KenbiUnsafeReviewCount(),
-		MoveContracts:     moves, OwnsContracts: owns, OverlayContracts: module.KenbiOwnershipOverlayCount(),
-		ContractPackages: module.KenbiContractPackages(), BoxCopy: module.HasKenbiBoxCopy(),
-		BoxMem: module.HasKenbiBoxMem(), BoxAllocator: module.HasKenbiBoxAllocator(),
-		FreesParameters: module.KenbiFreesCount(), BoxAdoptionIDs: module.KenbiBoxAdoptionIDs(),
-		BoxFinallyIDs: module.KenbiBoxFinallyIDs(), BoxEscapeIDs: module.KenbiBoxEscapeIDs(),
-		BoxMove: module.HasKenbiBoxMove(), BoxRAII: module.HasKenbiBoxRAII(),
-		CallTargetSets: module.KenbiCallsCount(), BackwardLoops: module.KenbiBackwardLoopCount(),
-		TerminalPaths: module.KenbiTerminalCount(), VariantPayloads: module.KenbiVariantPayloads(),
-		ArrayArenas: module.KenbiArrayArenas()}, err
+	cpp, err := emit(o, module, true)
+	if err != nil {
+		return Implementation{}, err
+	}
+	var mmio *mmiogate.Input
+	if module.UsesMMIO() {
+		mmio, err = loadMMIO(o, module)
+		if err != nil {
+			return Implementation{}, err
+		}
+	}
+	moves, owns := module.KoichiroOwnershipContractCounts()
+	return Implementation{CPP: cpp, Checks: checks, ReviewNotes: module.KoichiroReviewNotes(), LockOrders: module.KoichiroLockOrders(),
+		NativeThreads: module.RequiresNativeThreads(), LockRequirements: module.KoichiroLockRequirements(),
+		FreestandingAtomics:        o.Freestanding && module.UsesAtomics(),
+		FreestandingAggregateAudit: freestandingAggregateAudit(module, o.Freestanding),
+		MMIO:                       mmio,
+		ReallocCount:               module.KoichiroReallocCount(),
+		UnsafeReviewCount:          module.KoichiroUnsafeReviewCount(),
+		MoveContracts:              moves, OwnsContracts: owns, OverlayContracts: module.KoichiroOwnershipOverlayCount(),
+		ContractPackages: module.KoichiroContractPackages(), BoxCopy: module.HasKoichiroBoxCopy(),
+		BoxMem: module.HasKoichiroBoxMem(), BoxAllocator: module.HasKoichiroBoxAllocator(),
+		FreesParameters: module.KoichiroFreesCount(), BoxAdoptionIDs: module.KoichiroBoxAdoptionIDs(),
+		BoxFinallyIDs: module.KoichiroBoxFinallyIDs(), BoxEscapeIDs: module.KoichiroBoxEscapeIDs(),
+		BoxMove: module.HasKoichiroBoxMove(), BoxRAII: module.HasKoichiroBoxRAII(),
+		CallTargetSets: module.KoichiroCallsCount(), BackwardLoops: module.KoichiroBackwardLoopCount(),
+		TerminalPaths: module.KoichiroTerminalCount(), VariantPayloads: module.KoichiroVariantPayloads(),
+		ArrayArenas: module.KoichiroArrayArenas()}, err
 }
 
 func loadModule(ctx context.Context, o Options, input io.Reader) (kir.Module, error) {
 	if err := o.Validate(); err != nil {
 		return kir.Module{}, err
 	}
-	catalog, err := readBindings(o.CPPBindings)
+	catalog, err := loadBindings(ctx, o)
 	if err != nil {
 		return kir.Module{}, err
 	}
@@ -213,11 +266,11 @@ func loadModule(ctx context.Context, o Options, input io.Reader) (kir.Module, er
 	if o.CPPBindings != "" {
 		root = filepath.Dir(o.CPPBindings)
 	}
-	module, err = kir.VerifyCPPImports(ctx, module, kir.CPPVerificationOptions{Kenbi: o.Kenbi, IncludeRoot: root})
+	module, err = kir.VerifyCPPImports(ctx, module, kir.CPPVerificationOptions{Koichiro: o.Koichiro, IncludeRoot: root})
 	if err != nil {
 		return kir.Module{}, fmt.Errorf("C++ import verification: %w", err)
 	}
-	module, err = withKenbiChecks(module, o.KenbiChecks)
+	module, err = withKoichiroChecks(module, o.KoichiroChecks)
 	if err != nil {
 		return kir.Module{}, err
 	}
@@ -229,6 +282,10 @@ func loadModule(ctx context.Context, o Options, input io.Reader) (kir.Module, er
 
 // Emit validates the requested mode even when called without the process driver.
 func Emit(o Options, module kir.Module) ([]byte, error) {
+	return emit(o, module, false)
+}
+
+func emit(o Options, module kir.Module, native bool) ([]byte, error) {
 	if err := o.Validate(); err != nil {
 		return nil, err
 	}
@@ -249,12 +306,15 @@ func Emit(o Options, module kir.Module) ([]byte, error) {
 	if err != nil {
 		return nil, err
 	}
-	module, err = withKenbiChecks(module, o.KenbiChecks)
+	module, err = withKoichiroChecks(module, o.KoichiroChecks)
 	if err != nil {
 		return nil, err
 	}
 	if err := kir.Validate(module); err != nil {
 		return nil, err
+	}
+	if module.UsesMMIO() && (!native || !o.Freestanding || o.MMIOMap == "" || o.MMIOAssumption == "") {
+		return nil, fmt.Errorf("MMIO requires pomec build -c -freestanding with -mmio-map and -mmio-assumption")
 	}
 	if o.Freestanding {
 		if err := validateFreestandingCore(module, freestandingLimits{o.FreestandingMaxArrayElements, o.FreestandingMaxRecordFields}); err != nil {
@@ -295,6 +355,9 @@ func Emit(o Options, module kir.Module) ([]byte, error) {
 	}
 	if o.Executable {
 		return kir.EmitExecutable(module, kir.BackendCPP)
+	}
+	if o.Freestanding {
+		return kir.EmitFreestandingCPP(module)
 	}
 	return kir.EmitCPP(module)
 }

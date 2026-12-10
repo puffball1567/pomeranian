@@ -1,4 +1,4 @@
-// @kenbi
+// @koichiro
 #include "syntax.hpp"
 #include "default_invariants.hpp"
 #include "strings.hpp"
@@ -16,6 +16,8 @@
 #include "owned_arrays.hpp"
 #include "native_objects.hpp"
 #include "native_enums.hpp"
+#include "native_unions.hpp"
+#include "native_structs.hpp"
 #include "bounded_boxes.hpp"
 #include "shared_boxes.hpp"
 #include "tasks.hpp"
@@ -23,6 +25,8 @@
 #include "source_errors.hpp"
 #include "deferred_calls.hpp"
 #include "safe_references.hpp"
+#include "atomic_operations.hpp"
+#include "shared_atomics.hpp"
 #include <algorithm>
 #include <map>
 #include <stdexcept>
@@ -59,7 +63,8 @@ std::string ir_type(const std::string& type) {
     if (type.rfind(source, 0) == 0) return "parameter:" + type.substr(source.size());
   return type;
 }
-std::string expression_json(const Expression& expr, const std::map<std::string,std::string>& symbols) {
+std::string expression_json(const Expression& expr, const std::map<std::string,std::string>& symbols,
+                            const std::string& statement_operation = {}) {
   if (expr.kind == "discarded-owner-call")
     throw std::runtime_error("discarded owning call requires a discarded statement");
   std::string out = "{\"type\":" + quote(ir_type(expr.type)) + ",\"op\":";
@@ -81,6 +86,8 @@ std::string expression_json(const Expression& expr, const std::map<std::string,s
   if (expr.kind == "literal" || expr.kind == "floating-literal" || expr.kind == "typed-constant" || expr.kind == "boolean") return out + "\"constant\",\"value\":" + quote(expr.text) + "}";
   if (expr.kind == "name") return out + "\"variable\",\"name\":" + quote(expr.text) + "}";
   if (expr.kind == "bit-cast" || expr.kind == "static-assert" || expr.kind == "runtime-assert" || expr.kind.rfind("bytes-", 0) == 0) return out + quote(expr.kind) + ",\"arguments\":[" + expression_json(expr.arguments.at(0), symbols) + "]}";
+  if (atomic_query(expr.kind))
+    return out + quote(expr.kind) + ",\"typeArguments\":[" + quote(ir_type(expr.type_arguments.at(0))) + "]}";
   if (expr.kind == "layout-size" || expr.kind == "layout-align" || expr.kind == "layout-offset") {
     out += quote(expr.kind) + ",\"typeArguments\":[" + quote(ir_type(expr.text)) + "]";
     if (expr.kind == "layout-offset") {
@@ -91,10 +98,16 @@ std::string expression_json(const Expression& expr, const std::map<std::string,s
     return out + "}";
   }
   if (expr.kind == "record-field") out += "\"record-field\",\"name\":" + quote(expr.text);
+  else if (expr.kind.rfind("native-union-", 0) == 0 || (expr.kind.starts_with("native-struct-") && expr.kind != "native-struct-new")) {
+    out += quote(expr.kind);
+    if (!expr.text.empty()) out += ",\"name\":" + quote(expr.text);
+    if (!statement_operation.empty() && (expr.kind == "native-struct-write" || expr.kind == "native-struct-array-write"))
+      out += ",\"operator\":" + quote(statement_operation);
+  }
   else if (expr.kind.rfind("tuple-", 0) == 0) out += quote(expr.kind);
   else if (expr.kind == "record-merge") out += "\"record-merge\"";
-  else if (expr.kind == "record-new") {
-    out += "\"record-new\",\"fields\":[";
+  else if (expr.kind == "record-new" || expr.kind == "native-struct-new") {
+    out += quote(expr.kind) + ",\"fields\":[";
     for (std::size_t i = 0; i < expr.fields.size(); ++i) { if (i != 0) out += ","; out += quote(expr.fields.at(i)); }
     out += "]";
   }
@@ -113,6 +126,13 @@ std::string expression_json(const Expression& expr, const std::map<std::string,s
   else if (expr.kind.rfind("ref-", 0) == 0) out += quote(expr.kind);
   else if (expr.kind.rfind("bounded-", 0) == 0) out += quote(expr.kind);
   else if (expr.kind.rfind("console-", 0) == 0) out += quote(expr.kind);
+  else if (expr.kind == "mmio-read" || expr.kind == "mmio-write") out += quote(expr.kind);
+  else if (expr.kind.rfind("union-", 0) == 0) out += quote(expr.kind);
+  else if (expr.kind == "atomic-new" || expr.kind == "atomic-nil" || expr.kind == "atomic-has" ||
+           expr.kind == "atomic-notify-one" || expr.kind == "atomic-notify-all") out += quote(expr.kind);
+  else if (expr.kind.starts_with("atomic-compare-exchange")) {
+    out += quote(expr.kind) + ",\"operator\":" + quote(expr.text) + ",\"value\":" + quote(expr.fields.at(0));
+  }
   else if (expr.kind == "convert") out += "\"convert\",\"target\":" + quote(ir_type(expr.text));
   else if (expr.kind == "owned-new" || expr.kind == "owned-read" || expr.kind == "owned-write" || expr.kind == "select" || expr.kind == "indirect-call" || expr.kind == "optional-call" || expr.kind == "function-nil" || expr.kind == "function-isnil" || expr.kind == "function-coalesce" || expr.kind.rfind("sequence-", 0) == 0 || expr.kind.rfind("string-", 0) == 0 || expr.kind.rfind("array-", 0) == 0 || expr.kind.rfind("dynamic-", 0) == 0 || expr.kind.rfind("map-", 0) == 0 || expr.kind.rfind("integer-", 0) == 0 || expr.kind.rfind("checked-", 0) == 0 || expr.kind.rfind("saturating-", 0) == 0) out += quote(expr.kind);
   else out += quote(expr.kind) + ",\"operator\":" + quote(expr.text);
@@ -134,7 +154,7 @@ std::string statements_json(const std::vector<Statement>& body, const std::map<s
     if (s.kind == "try") out += "{\"op\":\"try\",\"name\":" + quote(s.name) + ",\"type\":\"i64\",\"body\":" + statements_json(s.body, symbols) + ",\"else\":" + statements_json(s.alternative, symbols) + "}";
     else if (s.kind == "block") out += "{\"op\":\"block\",\"body\":" + statements_json(s.body, symbols) + "}";
     else if (s.kind == "trap" || s.kind == "break" || s.kind == "continue" || (s.kind == "return" && s.value.kind.empty())) out += "{\"op\":" + quote(s.kind) +
-      (s.kenbi_goto_noreturn ? ",\"kenbiGotoNoreturn\":true}" : "}");
+      (s.koichiro_goto_noreturn ? ",\"koichiroGotoNoreturn\":true}" : "}");
     else if (s.kind == "switch") {
       out += "{\"op\":\"switch\",\"value\":" + expression_json(s.value, symbols) + ",\"cases\":[";
       bool first_case = true;
@@ -148,7 +168,7 @@ std::string statements_json(const std::vector<Statement>& body, const std::map<s
     }
     else if (s.kind == "while") out += "{\"op\":\"while\",\"condition\":" + expression_json(s.value, symbols) +
       (s.loop_body_start == 0 ? "" : ",\"loopBodyStart\":" + std::to_string(s.loop_body_start)) +
-      (s.kenbi_goto_backward ? ",\"kenbiGotoBackward\":true" : "") +
+      (s.koichiro_goto_backward ? ",\"koichiroGotoBackward\":true" : "") +
       ",\"body\":" + statements_json(s.body, symbols) + "}";
     else if (s.kind == "if") out += "{\"op\":\"if\",\"condition\":" + expression_json(s.value, symbols) +
       ",\"then\":" + statements_json(s.body, symbols) + ",\"else\":" + statements_json(s.alternative, symbols) + "}";
@@ -159,10 +179,11 @@ std::string statements_json(const std::vector<Statement>& body, const std::map<s
     }
     else {
       const auto op = (s.kind == "let" || s.kind == "const") ? "declare" : s.kind;
-      out += "{\"op\":" + quote(op) + ",\"value\":" + expression_json(s.value, symbols);
+      out += "{\"op\":" + quote(op);
+      if (!s.value.kind.empty()) out += ",\"value\":" + expression_json(s.value, symbols, s.operation);
       if (!s.name.empty()) out += ",\"name\":" + quote(s.name);
       if (!s.type.empty()) out += ",\"type\":" + quote(ir_type(s.type));
-      if (s.kind == "const" && (!task_element(s.type).empty() || shared_reference_type(s.type) || !bounded_box_element(s.type).empty() || native_object_type(s.type) || !owned_value_element(s.type).empty() || !owned_array_payload(s.type).empty() || owned_record_type(s.type) || !reference_element(s.type).empty()))
+      if (s.kind == "const" && (native_struct_type(s.type) || native_union_type(s.type) || !shared_atomic_element(s.type).empty() || !task_element(s.type).empty() || shared_reference_type(s.type) || !bounded_box_element(s.type).empty() || native_object_type(s.type) || !owned_value_element(s.type).empty() || !owned_array_payload(s.type).empty() || owned_record_type(s.type) || !reference_element(s.type).empty()))
         out += ",\"readOnly\":true";
       if (s.kind == "array-set" || s.kind == "array-update") {
         if (s.indices.empty()) out += ",\"index\":" + expression_json(s.index, symbols);
@@ -184,22 +205,22 @@ std::string statements_json(const std::vector<Statement>& body, const std::map<s
       }
       if (s.kind == "array-update" || s.kind == "value-update") out += ",\"operator\":" + quote(s.operation);
       if (s.maintains_invariant) out += ",\"maintainsInvariant\":true";
-      if (s.kenbi_copy) out += ",\"kenbiCopy\":true";
-      if (s.kenbi_mem) out += ",\"kenbiMem\":true";
-      if (s.kenbi_allocator) out += ",\"kenbiAllocator\":true";
-      if (s.kenbi_move) out += ",\"kenbiMove\":true";
-      if (s.kenbi_adopts) out += ",\"kenbiAdopts\":true";
-      if (s.kenbi_goto_finally) out += ",\"kenbiGotoFinally\":true";
-      if (s.kenbi_goto_noreturn) out += ",\"kenbiGotoNoreturn\":true";
-      if (s.kenbi_variant) out += ",\"kenbiVariant\":true";
-      if (s.kenbi_escapes) out += ",\"kenbiEscapes\":true";
-      if (s.kenbi_arena) out += ",\"kenbiArena\":true";
-      if (s.kenbi_arena_alloc) out += ",\"kenbiArenaAlloc\":true";
-      if (!s.kenbi_call_targets.empty()) {
-        out += ",\"kenbiCalls\":[";
-        for (std::size_t i = 0; i < s.kenbi_call_targets.size(); ++i) {
+      if (s.koichiro_copy) out += ",\"koichiroCopy\":true";
+      if (s.koichiro_mem) out += ",\"koichiroMem\":true";
+      if (s.koichiro_allocator) out += ",\"koichiroAllocator\":true";
+      if (s.koichiro_move) out += ",\"koichiroMove\":true";
+      if (s.koichiro_adopts) out += ",\"koichiroAdopts\":true";
+      if (s.koichiro_goto_finally) out += ",\"koichiroGotoFinally\":true";
+      if (s.koichiro_goto_noreturn) out += ",\"koichiroGotoNoreturn\":true";
+      if (s.koichiro_variant) out += ",\"koichiroVariant\":true";
+      if (s.koichiro_escapes) out += ",\"koichiroEscapes\":true";
+      if (s.koichiro_arena) out += ",\"koichiroArena\":true";
+      if (s.koichiro_arena_alloc) out += ",\"koichiroArenaAlloc\":true";
+      if (!s.koichiro_call_targets.empty()) {
+        out += ",\"koichiroCalls\":[";
+        for (std::size_t i = 0; i < s.koichiro_call_targets.size(); ++i) {
           if (i != 0) out += ",";
-          out += quote(symbols.at(s.kenbi_call_targets[i].text));
+          out += quote(symbols.at(s.koichiro_call_targets[i].text));
         }
         out += "]";
       }
@@ -231,10 +252,10 @@ std::string lower(std::vector<Function> functions, const std::string& entry, uns
   std::map<std::string,std::string> symbols;
   std::size_t ordinal = 0;
   for (const auto& fn : functions) symbols.emplace(fn.name, "source_fn_" + std::to_string(ordinal++));
-  std::string out = "{\"version\":1,\"name\":\"source\",\"entry\":" + quote(entry.empty() ? "" : symbols.at(entry));
+  std::string out = "{\"version\":2,\"name\":\"source\",\"entry\":" + quote(entry.empty() ? "" : symbols.at(entry));
   bool foreign = false;
   for (const auto& fn : functions) foreign = foreign || !fn.foreign_cpp.empty();
-  if (foreign || functions_use_native_enums(functions) || functions_use_source_errors(functions) || functions_use_strings(functions) || functions_use_dynamic_arrays(functions) || functions_use_maps(functions) || functions_use_owned_values(functions) || functions_use_shared_boxes(functions) || functions_use_tasks(functions) || functions_use_channels(functions)) out += ",\"memory\":\"hosted\"";
+  if (foreign || functions_use_native_enums(functions) || functions_use_source_errors(functions) || functions_use_strings(functions) || functions_use_dynamic_arrays(functions) || functions_use_maps(functions) || functions_use_owned_values(functions) || functions_use_shared_boxes(functions) || functions_use_tasks(functions) || functions_use_synchronized_storage(functions)) out += ",\"memory\":\"hosted\"";
   if (pointer_bits != 0) out += ",\"pointerBits\":" + std::to_string(pointer_bits);
   if (!data_model.empty()) {
     if (data_model != "ilp32" && data_model != "lp64" && data_model != "llp64") throw std::runtime_error("unsupported C++ data model");
@@ -296,24 +317,24 @@ std::string lower(std::vector<Function> functions, const std::string& entry, uns
       }
       out += "}";
     }
-    if (fn.require_kenbi) out += fn.foreign_cpp.empty() ? ",\"sourceKenbi\":true" : ",\"requireKenbi\":true";
-    if (!fn.kenbi_review.empty()) out += ",\"kenbiReview\":" + quote(fn.kenbi_review);
-    if (fn.kenbi_box_raii) out += ",\"kenbiBoxRAII\":true";
-    if (fn.kenbi_owns_result) out += ",\"kenbiOwnsResult\":true";
-    if (!fn.kenbi_frees.empty()) {
-      out += ",\"kenbiFrees\":[";
+    if (fn.require_koichiro) out += fn.foreign_cpp.empty() ? ",\"sourceKoichiro\":true" : ",\"requireKoichiro\":true";
+    if (!fn.koichiro_review.empty()) out += ",\"koichiroReview\":" + quote(fn.koichiro_review);
+    if (fn.koichiro_box_raii) out += ",\"koichiroBoxRAII\":true";
+    if (fn.koichiro_owns_result) out += ",\"koichiroOwnsResult\":true";
+    if (!fn.koichiro_frees.empty()) {
+      out += ",\"koichiroFrees\":[";
       bool first_free = true;
-      for (const auto& name : fn.kenbi_frees) {
+      for (const auto& name : fn.koichiro_frees) {
         if (!first_free) out += ",";
         first_free = false;
         out += quote(name);
       }
       out += "]";
     }
-    if (fn.kenbi_ownership_overlay) out += ",\"kenbiOwnershipOverlay\":true";
-    const auto& package = fn.kenbi_contract_package;
+    if (fn.koichiro_ownership_overlay) out += ",\"koichiroOwnershipOverlay\":true";
+    const auto& package = fn.koichiro_contract_package;
     if (!package.name.empty()) {
-      out += ",\"kenbiContractPackage\":{\"name\":" + quote(package.name) + ",\"version\":" + quote(package.version) + ",\"requires\":[";
+      out += ",\"koichiroContractPackage\":{\"name\":" + quote(package.name) + ",\"version\":" + quote(package.version) + ",\"requires\":[";
       bool first_requirement = true;
       for (const auto& [name, value] : package.requires_definitions) {
         if (!first_requirement) out += ",";
@@ -322,10 +343,10 @@ std::string lower(std::vector<Function> functions, const std::string& entry, uns
       }
       out += "]}";
     }
-    if (!fn.kenbi_moves.empty()) {
-      out += ",\"kenbiMoves\":[";
+    if (!fn.koichiro_moves.empty()) {
+      out += ",\"koichiroMoves\":[";
       bool first_move = true;
-      for (const auto& name : fn.kenbi_moves) {
+      for (const auto& name : fn.koichiro_moves) {
         if (!first_move) out += ",";
         first_move = false;
         out += quote(name);
@@ -388,6 +409,12 @@ std::string lower(std::vector<Function> functions, const std::string& entry, uns
     }
     if (!fn.cpp_annotations.unsafe_release.empty())
       out += ",\"cppUnsafeRelease\":" + quote(fn.cpp_annotations.unsafe_release);
+    const auto& refcount = fn.cpp_annotations.refcounted;
+    if (!refcount.type.empty()) {
+      out += ",\"cppRefcounted\":{\"type\":" + quote(refcount.type) +
+          ",\"count\":" + quote(refcount.count) + ",\"retain\":" + quote(refcount.retain) +
+          ",\"release\":" + quote(refcount.release) + ",\"destroy\":" + quote(refcount.destroy) + "}";
+    }
     if (!fn.cpp_annotations.returns_into.empty()) out += ",\"cppReturnsInto\":" + quote(fn.cpp_annotations.returns_into);
     if (!fn.cpp_annotations.nonnull.empty()) out += ",\"cppNonnull\":" + quote(fn.cpp_annotations.nonnull);
     if (fn.cpp_annotations.nullable) out += ",\"cppNullable\":true";
@@ -401,10 +428,10 @@ std::string lower(std::vector<Function> functions, const std::string& entry, uns
       }
       out += "}";
     }
-    if (!fn.kenbi_checks.empty()) {
-      out += ",\"kenbiChecks\":[";
+    if (!fn.koichiro_checks.empty()) {
+      out += ",\"koichiroChecks\":[";
       bool first_check = true;
-      for (const auto& check : fn.kenbi_checks) {
+      for (const auto& check : fn.koichiro_checks) {
         if (!first_check) out += ",";
         first_check = false;
         out += quote(check);

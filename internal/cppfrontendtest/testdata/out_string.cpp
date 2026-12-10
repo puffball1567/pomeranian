@@ -1,4 +1,4 @@
-// @kenbi
+// @koichiro
 #include "out_string.hpp"
 
 namespace out_string {

@@ -1,18 +1,18 @@
 package kir
 
 import (
-	"go-to-nim/internal/kenbichecks"
+	"go-to-nim/internal/koichirochecks"
 	"slices"
 	"strings"
 	"testing"
 )
 
-func TestKenbiArenaModesSurviveKIRTransport(t *testing.T) {
+func TestKoichiroArenaModesSurviveKIRTransport(t *testing.T) {
 	typ := DynamicArrayType(TypeI64)
 	literal := Expression{Op: "dynamic-new", Type: typ, Arguments: []Expression{{Op: "constant", Type: TypeI64, Value: "42"}}}
 	direct := ownedDeclare("left", literal)
 	wrapped := ownedDeclare("right", literal)
-	direct.KenbiArena, wrapped.KenbiArenaAlloc = true, true
+	direct.KoichiroArena, wrapped.KoichiroArenaAlloc = true, true
 	m := Module{Version: Version, Name: "array_arena", Memory: MemoryHosted, Entry: "entry", Functions: []Function{{
 		Name: "Entry", Symbol: "entry", Result: TypeI64, ExportC: true, Body: []Statement{
 			direct, wrapped, ownedReturn(Expression{Op: "constant", Type: TypeI64, Value: "42"}),
@@ -26,8 +26,8 @@ func TestKenbiArenaModesSurviveKIRTransport(t *testing.T) {
 	if err != nil {
 		t.Fatal(err)
 	}
-	want := []kenbichecks.ArenaUse{{Payload: "i64", Direct: true, Wrapped: true}}
-	if !decoded.NeedsSourceKenbi() || !slices.Equal(decoded.KenbiArrayArenas(), want) {
+	want := []koichirochecks.ArenaUse{{Payload: "i64", Direct: true, Wrapped: true}}
+	if !decoded.NeedsSourceKoichiro() || !slices.Equal(decoded.KoichiroArrayArenas(), want) {
 		t.Fatal("serialized KIR lost an arena allocation mode")
 	}
 	code, err := EmitCPP(decoded)
@@ -41,7 +41,7 @@ func TestKenbiArenaModesSurviveKIRTransport(t *testing.T) {
 		t.Fatal("two modes must share one arena family and keep distinct construction paths")
 	}
 	m.Functions[0].Body[0].Value = &Expression{Op: "constant", Type: TypeI64, Value: "42"}
-	if err := Validate(m); err == nil || !strings.Contains(err.Error(), "Kenbi arena annotations require") {
+	if err := Validate(m); err == nil || !strings.Contains(err.Error(), "Koichiro arena annotations require") {
 		t.Fatalf("accepted an arena annotation on a nonliteral: %v", err)
 	}
 }

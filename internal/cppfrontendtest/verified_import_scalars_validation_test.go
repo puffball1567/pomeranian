@@ -38,9 +38,9 @@ func TestCPPFrontendVerifiedImportScalarArgumentsRejections(t *testing.T) {
 			catalog := verifiedScalarCatalog(t)
 			change(t, catalog)
 			// Unused annotated imports retain their verification obligations.
-			source := `// @kenbi
+			source := `// @koichiro
 import cpp {Weighted} from "output";function result():int64{return 0;}`
-			out, err := generateCPPImport(t, source, sourcecompiler.Options{Emit: "cpp", CPPBindings: catalog, Kenbi: os.Getenv("KIR_KENBI")})
+			out, err := generateCPPImport(t, source, sourcecompiler.Options{Emit: "cpp", CPPBindings: catalog, Koichiro: os.Getenv("KIR_KOICHIRO")})
 			if err == nil || len(out) != 0 {
 				t.Fatal("invalid scalar borrow import emitted an artifact", err)
 			}

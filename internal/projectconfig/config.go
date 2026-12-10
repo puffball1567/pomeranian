@@ -3,8 +3,9 @@ package projectconfig
 
 import (
 	"fmt"
+	"go-to-nim/internal/cppbindings"
 	"go-to-nim/internal/cppdefine"
-	"go-to-nim/internal/kenbichecks"
+	"go-to-nim/internal/koichirochecks"
 	"path/filepath"
 	"strings"
 	"time"
@@ -12,28 +13,38 @@ import (
 
 type Tools struct {
 	Frontend *string `json:"frontend,omitempty"`
-	Kenbi    *string `json:"kenbi,omitempty"`
+	Koichiro *string `json:"koichiro,omitempty"`
 	CXX      *string `json:"cxx,omitempty"`
 }
 
+type Package struct {
+	Name          *string  `json:"name,omitempty"`
+	Output        *string  `json:"output,omitempty"`
+	VcpkgManifest *string  `json:"vcpkgManifest,omitempty"`
+	Dependencies  []string `json:"dependencies,omitempty"`
+}
+
 type Config struct {
-	Version      int      `json:"version"`
-	Target       *string  `json:"target,omitempty"`
-	Entry        *string  `json:"entry,omitempty"`
-	Output       *string  `json:"output,omitempty"`
-	ModuleRoot   *string  `json:"moduleRoot,omitempty"`
-	CPPBindings  *string  `json:"cppBindings,omitempty"`
-	CPPDefines   []string `json:"cppDefines,omitempty"`
-	KenbiChecks  []string `json:"kenbiChecks,omitempty"`
-	IncludeDirs  []string `json:"includeDirs,omitempty"`
-	LibraryDirs  []string `json:"libraryDirs,omitempty"`
-	Libraries    []string `json:"libraries,omitempty"`
-	Optimization *int     `json:"optimization,omitempty"`
-	BoxSlots     *uint32  `json:"boxSlots,omitempty"`
-	BuildTimeout *string  `json:"buildTimeout,omitempty"`
-	RunTimeout   *string  `json:"runTimeout,omitempty"`
-	Tools        Tools    `json:"tools,omitempty"`
-	Path         string   `json:"-"`
+	Version        int                           `json:"version"`
+	Target         *string                       `json:"target,omitempty"`
+	Entry          *string                       `json:"entry,omitempty"`
+	Output         *string                       `json:"output,omitempty"`
+	ModuleRoot     *string                       `json:"moduleRoot,omitempty"`
+	CPPBindings    *string                       `json:"cppBindings,omitempty"`
+	CPPHeaders     []cppbindings.AutomaticHeader `json:"cppHeaders,omitempty"`
+	CPPDefines     []string                      `json:"cppDefines,omitempty"`
+	KoichiroChecks []string                      `json:"koichiroChecks,omitempty"`
+	IncludeDirs    []string                      `json:"includeDirs,omitempty"`
+	LibraryDirs    []string                      `json:"libraryDirs,omitempty"`
+	Libraries      []string                      `json:"libraries,omitempty"`
+	Optimization   *int                          `json:"optimization,omitempty"`
+	BoxSlots       *uint32                       `json:"boxSlots,omitempty"`
+	BuildTimeout   *string                       `json:"buildTimeout,omitempty"`
+	RunTimeout     *string                       `json:"runTimeout,omitempty"`
+	SourceRegistry *string                       `json:"sourceRegistry,omitempty"`
+	Tools          Tools                         `json:"tools,omitempty"`
+	Package        *Package                      `json:"package,omitempty"`
+	Path           string                        `json:"-"`
 }
 
 func (c Config) validate() error {
@@ -43,15 +54,25 @@ func (c Config) validate() error {
 	if c.Target != nil && *c.Target != "linux-x86_64" {
 		return fmt.Errorf("unsupported project target %q; native projects currently support linux-x86_64", *c.Target)
 	}
-	if _, err := kenbichecks.Parse(c.KenbiChecks); err != nil {
+	if _, err := koichirochecks.Parse(c.KoichiroChecks); err != nil {
 		return err
 	}
 	if _, err := cppdefine.Parse(c.CPPDefines); err != nil {
 		return err
 	}
-	for _, value := range []*string{c.Entry, c.Output, c.ModuleRoot, c.CPPBindings, c.Tools.Frontend, c.Tools.Kenbi, c.Tools.CXX} {
+	if err := cppbindings.ValidateAutomaticHeaders(c.CPPHeaders); err != nil {
+		return err
+	}
+	for _, value := range []*string{c.Entry, c.Output, c.ModuleRoot, c.CPPBindings, c.SourceRegistry, c.Tools.Frontend, c.Tools.Koichiro, c.Tools.CXX} {
 		if value != nil && (strings.TrimSpace(*value) == "" || strings.ContainsRune(*value, 0)) {
 			return fmt.Errorf("project paths/tool names must be nonempty and contain no NUL")
+		}
+	}
+	if c.Package != nil {
+		for _, value := range []*string{c.Package.Name, c.Package.Output, c.Package.VcpkgManifest} {
+			if value != nil && (strings.TrimSpace(*value) == "" || strings.ContainsRune(*value, 0)) {
+				return fmt.Errorf("package names and paths must be nonempty and contain no NUL")
+			}
 		}
 	}
 	for _, values := range [][]string{c.IncludeDirs, c.LibraryDirs, c.Libraries} {

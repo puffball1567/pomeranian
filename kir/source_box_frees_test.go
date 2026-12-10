@@ -5,11 +5,11 @@ import (
 	"testing"
 )
 
-func TestKenbiFreesConsumesAtCallAndKeepsOwnerAvailableForRelease(t *testing.T) {
+func TestKoichiroFreesConsumesAtCallAndKeepsOwnerAvailableForRelease(t *testing.T) {
 	owner := OwnedScalarType(TypeI64)
 	value := Expression{Op: "constant", Type: TypeI64, Value: "42"}
 	release := Function{Name: "Finish", Symbol: "finish", Result: TypeI64,
-		Parameters: []Value{{Name: "owner", Type: owner}}, KenbiFrees: []string{"owner"},
+		Parameters: []Value{{Name: "owner", Type: owner}}, KoichiroFrees: []string{"owner"},
 		Body: []Statement{ownedReturn(ownedRead(ownedVar("owner", owner)))}}
 	entry := Function{Name: "Entry", Symbol: "entry", Result: TypeI64, ExportC: true,
 		Body: []Statement{ownedReturn(ownedCall(release.Symbol, TypeI64, ownedNew(value)))}}
@@ -22,7 +22,7 @@ func TestKenbiFreesConsumesAtCallAndKeepsOwnerAvailableForRelease(t *testing.T) 
 	if err != nil {
 		t.Fatal(err)
 	}
-	if !m.NeedsSourceKenbi() || !strings.Contains(string(code), "kir_box_release_p0{p0}") ||
+	if !m.NeedsSourceKoichiro() || !strings.Contains(string(code), "kir_box_release_p0{p0}") ||
 		!strings.Contains(string(code), "// @frees(payload)") {
 		t.Fatal("missing the scope guard or checked release")
 	}

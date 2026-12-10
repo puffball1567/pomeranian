@@ -62,18 +62,18 @@ func testDynamicSpliceLibrary(t *testing.T) {
 	if strings.Contains(string(artifact.Header), "vector") || strings.Contains(string(cabi), "vector") {
 		t.Fatal("private dynamic storage escaped public headers")
 	}
-	client := `// @kenbi
+	client := `// @koichiro
 #include "library.hpp"
 #include "cabi.h"
 #include <iostream>
 int main(){std::uint64_t seed;std::uint32_t n;std::int64_t start,count;while(std::cin>>seed>>n>>start>>count)std::cout<<splice_api::Run(seed,n,start,count)<<' '<<runC(seed,n,start,count)<<'\n';}`
 	dir := t.TempDir()
-	for name, data := range map[string][]byte{"library.cpp": append([]byte("// @kenbi\n"), artifact.Source...), "library.hpp": artifact.Header, "cabi.h": cabi, "client.cpp": []byte(client)} {
+	for name, data := range map[string][]byte{"library.cpp": append([]byte("// @koichiro\n"), artifact.Source...), "library.hpp": artifact.Header, "cabi.h": cabi, "client.cpp": []byte(client)} {
 		if err := os.WriteFile(filepath.Join(dir, name), data, 0600); err != nil {
 			t.Fatal(err)
 		}
 	}
-	checkNativeOwnerKenbi(t, filepath.Join(dir, "library.cpp"), filepath.Join(dir, "client.cpp"))
+	checkNativeOwnerKoichiro(t, filepath.Join(dir, "library.cpp"), filepath.Join(dir, "client.cpp"))
 	var input, want strings.Builder
 	rows := spliceInputs()
 	for _, row := range rows {

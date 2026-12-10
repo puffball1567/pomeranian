@@ -11,10 +11,10 @@ func TestCPPNonnullBufferProfile(t *testing.T) {
 	if err := validateCPPBorrowProfile(f); err != nil {
 		t.Fatal(err)
 	}
-	if !(Module{Functions: []Function{f}}).NeedsSourceKenbi() {
+	if !(Module{Functions: []Function{f}}).NeedsSourceKoichiro() {
 		t.Fatal("annotated wrapper did not require a source check")
 	}
-	f.kenbiBorrow = &cppBorrowProof{binding: cppBorrowBinding(f)}
+	f.koichiroBorrow = &cppBorrowProof{binding: cppBorrowBinding(f)}
 	f.CPPNonnull = ""
 	if validateCPPBorrowProof(f) == nil {
 		t.Fatal("removing @nonnull retained the previous proof")

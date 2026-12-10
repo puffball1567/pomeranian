@@ -2454,7 +2454,7 @@ of invalid arithmetic inputs, not general Go panic/recover compatibility in
 C++. That historical run disabled core dumps for expected traps. Current tests
 require dedicated normal observer exits rather than hardware faults, without
 core-dump suppression; see
-[non-faulting guard verification](kenbi-compiler-verification.md#non-faulting-native-guard-and-failure-event-verification).
+[non-faulting guard verification](koichiro-compiler-verification.md#non-faulting-native-guard-and-failure-event-verification).
 Adding unused probe
 functions also exposed a build failure under `-Werror=unused-function`; internal
 generated functions now carry `[[maybe_unused]]`, retaining validation and

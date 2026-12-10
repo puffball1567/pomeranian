@@ -69,6 +69,6 @@ cross-target execution.
 `TestCPPFrontendModuleReexports` checks complete result values against
 independent handwritten Go, transport and declaration identity, explicit
 separate C++/C library wrappers, scalar freestanding-profile composition and
-compiler success/rejection cleanup. Kenbi gates C++ compilation; ASan/UBSan and
+compiler success/rejection cleanup. Koichiro gates C++ compilation; ASan/UBSan and
 Valgrind check compiler and generated-program paths. Executed evidence and LSan
-availability are recorded in [compiler verification](kenbi-compiler-verification.md).
+availability are recorded in [compiler verification](koichiro-compiler-verification.md).

@@ -55,7 +55,7 @@ func TestCPPSourceReachPlan(t *testing.T) {
 		}
 	}
 	markdown := formatCPPSourceReachPlan(steps)
-	for _, phrase := range []string{"not currently supported", "Kenbi before C++", "Valgrind", "100% complete coverage"} {
+	for _, phrase := range []string{"not currently supported", "Koichiro before C++", "Valgrind", "100% complete coverage"} {
 		if !strings.Contains(markdown, phrase) {
 			t.Fatalf("missing planning/safety distinction %q", phrase)
 		}

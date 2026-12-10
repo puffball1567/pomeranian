@@ -6,7 +6,8 @@ import (
 	"flag"
 	"fmt"
 	"go-to-nim/internal/buildinfo"
-	"go-to-nim/internal/kenbigate"
+	"go-to-nim/internal/koichirogate"
+	"go-to-nim/internal/projectconfig"
 	"go-to-nim/internal/sourcecompiler"
 	"io"
 	"os"
@@ -23,12 +24,12 @@ func Run(name string, args []string, stdin io.Reader, stdout, stderr io.Writer) 
 	boxSlots := flags.Int("box-slots", -1, "optional scalar-owner pool capacity, 0..4096; no total-heap bound")
 	flags.StringVar(&o.Frontend, "frontend", "", "checked C++ frontend; defaults to the sibling pomeranian-frontend")
 	FormatFlags(flags, &o, "cpp or kir")
-	KenbiChecksFlag(flags, &o)
+	KoichiroChecksFlag(flags, &o)
 	CPPDefinesFlag(flags, &o)
 	flags.StringVar(&o.CPPBindings, "cpp-bindings", "", "explicit trusted C++ binding catalog JSON")
-	flags.StringVar(&o.Kenbi, "kenbi", os.Getenv("KIR_KENBI"), "Kenbi release executable required before publishing output")
-	flags.Func("I", "native include directory for Kenbi (repeatable)", func(dir string) error {
-		o.KenbiIncludeDirs = append(o.KenbiIncludeDirs, dir)
+	flags.StringVar(&o.Koichiro, "koichiro", os.Getenv("KIR_KOICHIRO"), "Koichiro release executable (defaults to the installed selection or koichiro on PATH)")
+	flags.Func("I", "native include directory for Koichiro (repeatable)", func(dir string) error {
+		o.KoichiroIncludeDirs = append(o.KoichiroIncludeDirs, dir)
 		return nil
 	})
 	flags.StringVar(&o.ModuleRoot, "module-root", "", "allowed source module root; defaults to the entry file directory")
@@ -49,8 +50,11 @@ func Run(name string, args []string, stdin io.Reader, stdout, stderr io.Writer) 
 	if flags.NArg() > 1 {
 		return fmt.Errorf("accepts one source file or stdin")
 	}
-	boxSlotsSelected := false
-	flags.Visit(func(f *flag.Flag) { boxSlotsSelected = boxSlotsSelected || f.Name == "box-slots" })
+	boxSlotsSelected, koichiroSelected := false, false
+	flags.Visit(func(f *flag.Flag) {
+		boxSlotsSelected = boxSlotsSelected || f.Name == "box-slots"
+		koichiroSelected = koichiroSelected || f.Name == "koichiro"
+	})
 	if boxSlotsSelected {
 		if *boxSlots < 0 || *boxSlots > 4096 {
 			return fmt.Errorf("-box-slots must be 0..4096")
@@ -67,9 +71,14 @@ func Run(name string, args []string, stdin io.Reader, stdout, stderr io.Writer) 
 	if err := o.Validate(); err != nil {
 		return err
 	}
+	if !koichiroSelected && o.Koichiro == "" {
+		if _, err := projectconfig.FillToolDefaults(&o.Koichiro, nil); err != nil {
+			return err
+		}
+	}
 	ctx, cancel := context.WithTimeout(context.Background(), *timeout)
 	defer cancel()
-	o.KenbiReviewLog = stderr
+	o.KoichiroReviewLog = stderr
 	data, err := sourcecompiler.GenerateChecked(ctx, o, stdin)
 	if err != nil {
 		return err
@@ -77,7 +86,7 @@ func Run(name string, args []string, stdin io.Reader, stdout, stderr io.Writer) 
 	if o.Emit == "cpp" && !o.Header && !o.CABIHeader {
 		// File-wide opt-ins configure subsequent analysis; these comments do
 		// not certify the generated program or replace running the checker.
-		if _, err = io.WriteString(stdout, kenbigate.ImplementationOptIns); err != nil {
+		if _, err = io.WriteString(stdout, koichirogate.ImplementationOptIns); err != nil {
 			return err
 		}
 	}

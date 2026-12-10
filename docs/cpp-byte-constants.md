@@ -43,4 +43,4 @@ Tests compare 128 integer-endian expressions and 21 string/array expressions
 with runtime operations and handwritten Go, including all 256 byte values,
 width extrema, 4096-byte results, rejected growth, copies and freestanding use.
 Memory checks and executed results appear in
-[compiler verification](kenbi-compiler-verification.md).
+[compiler verification](koichiro-compiler-verification.md).

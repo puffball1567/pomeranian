@@ -109,7 +109,7 @@ Go through named, anonymous-function and anonymous-arrow defaults, including
 component record fields, NUL/non-ASCII strings, callbacks, private defining-file
 defaults, combined/type imports and default forwarding. Separate C++/C clients,
 a scalar freestanding profile and compiler success/rejection cleanup are also
-checked. Kenbi gates C++ compilation; ASan/UBSan and Valgrind exercise compiler
-and generated programs. See [executed verification](kenbi-compiler-verification.md)
+checked. Koichiro gates C++ compilation; ASan/UBSan and Valgrind exercise compiler
+and generated programs. See [executed verification](koichiro-compiler-verification.md)
 for results and LSan availability. Host-native checks do not establish
 bare-metal or cross-target execution.

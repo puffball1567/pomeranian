@@ -1,18 +1,18 @@
 import * as console from "std/console"
 
-function pair(value: int64): [2]int64 {
+function pair(value: int64): int64[2] {
   return [value, value + 1]
 }
 
-function pair(value: uint8): [2]uint8 {
+function pair(value: uint8): uint8[2] {
   return [value, 255]
 }
 
-function copies<T>(value: T): [2]T {
+function copies<T>(value: T): T[2] {
   return [value, value]
 }
 
-function input(): [2]int64 {
+function input(): int64[2] {
   console.log("input")
   return [3, 4]
 }
@@ -22,12 +22,12 @@ function choose(): boolean {
   return true
 }
 
-function withIndex(value: int64, index: int64): [1]int64 {
+function withIndex(value: int64, index: int64): int64[1] {
   console.log("item", value, index)
   return [value + index]
 }
 
-function other(value: int64, index: int64): [1]int64 {
+function other(value: int64, index: int64): int64[1] {
   return [value - index]
 }
 
@@ -40,14 +40,14 @@ function retrieve(): (value: int64) => Array<string> {
   return words
 }
 
-function discard(value: int64): [0]int64 {
+function discard(value: int64): int64[0] {
   console.log("discard", value)
   return []
 }
 
 class Counter {
   state: Box<int64>;
-  update(value: int64): [2]int64 {
+  update(value: int64): int64[2] {
     const previous = boxRead(this.state)
     boxWrite(this.state, value)
     return [previous, value]
@@ -58,7 +58,7 @@ function main(): void {
   const numbered: Array<int64> = input().flatMap(choose() ? withIndex : other)
   console.log(numbered.at(0).value, numbered.at(1).value)
 
-  const bytes: [2]uint8 = [2, 3]
+  const bytes: uint8[2] = [2, 3]
   const repeated: Array<uint8> = flatMap(bytes, copies)
   const overloaded: Array<uint8> = flatMap(bytes, pair)
   const saved = other
@@ -74,7 +74,7 @@ function main(): void {
   const final = before(0)
   console.log(counters.at(0).value, counters.at(2).value, final[0])
 
-  const empty: [0]int64 = []
+  const empty: int64[0] = []
   const none: Array<int64> = flatMap(empty, discard)
   const skipped: Array<int64> = flatMap([7], discard)
   const fixed = flatMap([1, 2], pair)

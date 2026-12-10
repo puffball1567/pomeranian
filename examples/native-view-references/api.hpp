@@ -1,5 +1,5 @@
 #pragma once
-// @kenbi
+// @koichiro
 #include <cstdint>
 #include <memory>
 #include <string>
@@ -69,6 +69,6 @@ inline View& throwing(){return stored_view;}
 inline void mutable_view(View&) noexcept{}
 inline void volatile_view(volatile View&&) noexcept{}
 }
-// @kenbi
+// @koichiro
 // @spatial
 // @initcheck

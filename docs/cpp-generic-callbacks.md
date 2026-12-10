@@ -113,7 +113,7 @@ Sixteen separate effect rows check trace `1231543687` with ten calls on reached
 paths and zero calls otherwise. Twenty-six compiler inputs cover six accepted
 graphs and twenty normally rejected cases. KIR tests independently check
 recursive substitution, declaration scope, constraints and typed-use traversal.
-Kenbi precedes native compilation; ASan/UBSan and full Valgrind cover generated
+Koichiro precedes native compilation; ASan/UBSan and full Valgrind cover generated
 programs and compiler success/rejection paths. LSan requires its independent
 leak control to work. Executed modes and availability are recorded in
-[compiler verification](kenbi-compiler-verification.md).
+[compiler verification](koichiro-compiler-verification.md).

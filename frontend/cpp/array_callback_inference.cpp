@@ -1,4 +1,4 @@
-// @kenbi
+// @koichiro
 #include "array_callback_inference.hpp"
 #include "array_callback_specialization.hpp"
 #include "array_method_callbacks.hpp"
@@ -32,4 +32,4 @@ void infer_array_callback_arguments(Expression& value, const checking::Scope& sc
 }
 // @spatial
 // @initcheck
-// @kenbi file-wide ownership checking; no declaration follows this marker.
+// @koichiro file-wide ownership checking; no declaration follows this marker.

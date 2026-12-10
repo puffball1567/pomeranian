@@ -1,4 +1,4 @@
-// @kenbi
+// @koichiro
 #include "constant_strings.hpp"
 #include "records.hpp"
 #include "scalar_types.hpp"

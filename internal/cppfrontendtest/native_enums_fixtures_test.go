@@ -32,7 +32,7 @@ func nativeEnumCatalog(t *testing.T) string {
 	if err = os.WriteFile(unit, []byte(strings.ReplaceAll(string(b), "#pragma once\n", "")), 0600); err != nil {
 		t.Fatal(err)
 	}
-	checkNativeOwnerKenbi(t, unit)
+	checkNativeOwnerKoichiro(t, unit)
 	var functions []any
 	add := func(name, symbol string, params []kir.Value, result kir.Type, passing, mode []string, stateful bool) {
 		if params == nil {

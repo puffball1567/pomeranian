@@ -2,7 +2,7 @@ package kir
 
 import "fmt"
 
-// A closed worker graph admits copied data and synchronized channel capabilities,
+// A closed worker graph admits copied data and synchronized capabilities,
 // not borrowed references, native mutable state or nested tasks. Checked after all
 // ordinary KIR bodies, including unreachable branches, have been validated.
 func validateTaskWorkers(module Module, functions map[string]Function) error {
@@ -28,7 +28,7 @@ func validateTaskWorkers(module Module, functions map[string]Function) error {
 		}
 		for _, p := range f.Parameters {
 			if !taskWorkerValue(p.Type) || p.Ownership != OwnershipValue {
-				return fmt.Errorf("task worker parameters must be copied data or synchronized channels: %s", f.Name)
+				return fmt.Errorf("task worker parameters must be copied data or synchronized handles: %s", f.Name)
 			}
 		}
 		var failure error
@@ -39,7 +39,7 @@ func validateTaskWorkers(module Module, functions map[string]Function) error {
 					failure = fmt.Errorf("task workers cannot terminate the process explicitly: %s", f.Name)
 				}
 				if s.Type != "" && !taskWorkerValue(s.Type) {
-					failure = fmt.Errorf("task worker locals require copied data or synchronized channels: %s", f.Name)
+					failure = fmt.Errorf("task worker locals require copied data or synchronized handles: %s", f.Name)
 				}
 				for _, nested := range statementBodies(s) {
 					body(nested)
@@ -52,7 +52,10 @@ func validateTaskWorkers(module Module, functions map[string]Function) error {
 				return
 			}
 			if e.Type != TypeVoid && e.Type != TypeConstBool && e.Type != TypeConstInt && !taskWorkerValue(e.Type) {
-				failure = fmt.Errorf("task worker expressions require copied data or synchronized channels: %s", f.Name)
+				failure = fmt.Errorf("task worker expressions require copied data or synchronized handles: %s", f.Name)
+				return
+			}
+			if atomicOperation(e.Op) {
 				return
 			}
 			switch e.Op {

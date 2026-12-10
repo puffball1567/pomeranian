@@ -1,4 +1,4 @@
-// Package cppdefine handles the object-like definitions shared by Kenbi and C++ compilation.
+// Package cppdefine handles the object-like definitions shared by Koichiro and C++ compilation.
 package cppdefine
 
 import (

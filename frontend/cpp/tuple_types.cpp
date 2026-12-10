@@ -1,4 +1,4 @@
-// @kenbi
+// @koichiro
 #include "tuple_types.hpp"
 #include "records.hpp"
 #include "constant_bounds.hpp"
@@ -41,7 +41,7 @@ std::string tuple_field_name(std::size_t index) {
 }
 }
 
-// @kenbi file-wide ownership checking; no declaration follows this marker.
+// @koichiro file-wide ownership checking; no declaration follows this marker.
 
 // @spatial
 // @initcheck

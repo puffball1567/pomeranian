@@ -39,7 +39,7 @@ diagnostic. Application execution budgets remain unchanged.
 The optional locks and tagged-union axes remain off in this frontend setup.
 Null checking is part of ordinary Kenbi analysis and uses nullable/nonnull
 contracts where declared. Configured effects, MMIO, transitive stack and other
-low-level checks retain their [separate adoption boundaries](../kenbi-configured-safety.md).
+low-level checks retain their [separate adoption boundaries](../koichiro-configured-safety.md).
 Generated application/client units retain their existing ownership gate before
 native compilation; this change does not enable the new frontend axes on every
 generated or imported source. KIR checks and runtime instrumentation remain

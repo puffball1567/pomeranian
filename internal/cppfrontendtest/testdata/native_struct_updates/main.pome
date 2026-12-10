@@ -1,0 +1,46 @@
+import * as console from "std/console";
+
+type Cell = struct { count: uint32; rate: float32; };
+type Frame = struct { grid: Cell[2][2]; samples: uint16[3]; signedValue: int16; total: uint64; };
+
+function amount(): uint32 { console.log(801); return 5; }
+function row(): int64 { console.log(802); return 1; }
+function column(): uint64 { console.log(803); return 0; }
+function increment(): uint16 { console.log(804); return 4; }
+function slot(): int64 { console.log(805); return 1; }
+
+function result(): uint64 {
+  let frame: Frame = { grid: [[], [{ count: 12, rate: 4.0 }]], samples: [3, 9, 14], signedValue: -19 };
+  frame.grid[row()][column()].count += amount();
+  ++frame.grid[1][0].count;
+  frame.grid[1][0].count--;
+  frame.grid[1][0].count -= 2;
+  frame.grid[1][0].count *= 3;
+  frame.grid[1][0].count /= 5;
+  frame.grid[1][0].count %= 4;
+  frame.grid[1][0].count &= 7;
+  frame.grid[1][0].count |= 8;
+  frame.grid[1][0].count ^= 2;
+  frame.grid[1][0].count <<= 2 as uint8;
+  frame.grid[1][0].count >>= 1;
+  frame.samples[slot()] += increment();
+  frame.samples[2] ^= 3;
+  frame.grid[1][0].rate *= 2.0;
+  frame.grid[1][0].rate /= 4.0;
+  frame.grid[1][0].rate += 1.5;
+  frame.grid[1][0].rate -= 0.5;
+  frame.signedValue %= 5;
+  frame.signedValue >>= 1;
+  frame.total = 18446744073709551615;
+  frame.total++;
+  frame.total += 17;
+  let rate: uint64 = 0;
+  if (frame.grid[1][0].rate == 3.0) { rate = 3; }
+  console.log(frame.grid[1][0].count);
+  console.log(frame.samples[1]);
+  console.log(frame.samples[2]);
+  console.log(frame.grid[1][0].rate);
+  console.log(frame.signedValue);
+  console.log(frame.total);
+  return (frame.grid[1][0].count as uint64) + (frame.samples[1] as uint64) + (frame.samples[2] as uint64) + rate + frame.total;
+}

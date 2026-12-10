@@ -1,4 +1,4 @@
-// @kenbi
+// @koichiro
 #include "namespace_data_tokens.hpp"
 #include "type_aliases.hpp"
 #include "terminators.hpp"
@@ -33,4 +33,4 @@ std::size_t namespace_data_end(const std::vector<Token>& tokens, std::size_t sta
 }
 // @spatial
 // @initcheck
-// @kenbi
+// @koichiro

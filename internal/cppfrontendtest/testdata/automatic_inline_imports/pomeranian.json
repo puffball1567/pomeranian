@@ -1,0 +1,19 @@
+{
+  "version": 1,
+  "entry": "main.pome",
+  "includeDirs": ["."],
+  "cppHeaders": [
+    {
+      "name": "vendor",
+      "header": "api.hpp",
+      "namespace": "vendor",
+      "trustReason": "Reviewed this fixture's value-only C++ functions."
+    },
+    {
+      "name": "vendor-math",
+      "header": "api.hpp",
+      "namespace": "vendor::math",
+      "trustReason": "Reviewed this fixture's value-only C++ functions."
+    }
+  ]
+}

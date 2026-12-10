@@ -52,7 +52,7 @@ export c function signed_value(value:float32):int64{return tryInteger<int64>(val
 	if err != nil {
 		t.Fatal(err)
 	}
-	client := `// @kenbi
+	client := `// @koichiro
 #include "library.hpp"
 #include "cabi.h"
 #include <bit>
@@ -61,12 +61,12 @@ int main(){std::uint64_t a;std::uint32_t b;while(std::cin>>a>>b){
  const auto r=conversion::Unsigned(std::bit_cast<double>(a));const float value=std::bit_cast<float>(b);
  std::cout<<r.ok<<' '<<r.value<<' '<<int(signed_ok(value))<<' '<<signed_value(value)<<'\n';}}`
 	dir := t.TempDir()
-	for name, value := range map[string][]byte{"library.cpp": append([]byte("// @kenbi\n"), artifact.Source...), "library.hpp": artifact.Header, "cabi.h": cabi, "client.cpp": []byte(client)} {
+	for name, value := range map[string][]byte{"library.cpp": append([]byte("// @koichiro\n"), artifact.Source...), "library.hpp": artifact.Header, "cabi.h": cabi, "client.cpp": []byte(client)} {
 		if err := os.WriteFile(filepath.Join(dir, name), value, 0600); err != nil {
 			t.Fatal(err)
 		}
 	}
-	checkNativeOwnerKenbi(t, filepath.Join(dir, "library.cpp"), filepath.Join(dir, "client.cpp"))
+	checkNativeOwnerKoichiro(t, filepath.Join(dir, "library.cpp"), filepath.Join(dir, "client.cpp"))
 	var input, want strings.Builder
 	for _, v := range floatingIntegerInputs() {
 		fmt.Fprintln(&input, v.wide, v.narrow)

@@ -1,4 +1,4 @@
-// @kenbi
+// @koichiro
 #include "optional_pointer.h"
 #include <stddef.h>
 #include <stdio.h>

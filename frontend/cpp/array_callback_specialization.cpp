@@ -1,4 +1,4 @@
-// @kenbi
+// @koichiro
 #include "array_callback_specialization.hpp"
 #include "arrays.hpp"
 #include "dynamic_arrays.hpp"
@@ -73,4 +73,4 @@ void infer_array_callback_specialization(Expression& value,
 }
 // @spatial
 // @initcheck
-// @kenbi file-wide ownership checking; no declaration follows this marker.
+// @koichiro file-wide ownership checking; no declaration follows this marker.

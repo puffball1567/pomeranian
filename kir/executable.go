@@ -47,14 +47,14 @@ func EmitExecutable(module Module, backend Backend) ([]byte, error) {
 			symbols[f.Symbol] = fmt.Sprintf("kir_executable_%d", i)
 		}
 		executable = renameExecutableSymbols(executable, symbols)
-		code, err := emitCPPModule(executable)
+		code, err := emitCPPModule(executable, false)
 		if err != nil {
 			return nil, err
 		}
 		expression := executable.Entry + "()"
 		if entryType == TypeVoid {
 			driver := "\nint main(){" + expression + "; return 0;}\n"
-			return appendSourceKenbiChecks(executable, append(code, driver...))
+			return appendSourceKoichiroChecks(executable, append(code, driver...))
 		}
 		format, argument := "%lld", "static_cast<long long>("+expression+")"
 		switch entryType {
@@ -68,7 +68,7 @@ func EmitExecutable(module Module, backend Backend) ([]byte, error) {
 			format, argument = "%llu", "static_cast<unsigned long long>("+expression+")"
 		}
 		driver := fmt.Sprintf("\n#include <cstdio>\nint main(){return std::printf(%q,%s)<0 ? 1 : 0;}\n", format+"\n", argument)
-		return appendSourceKenbiChecks(executable, append(code, driver...))
+		return appendSourceKoichiroChecks(executable, append(code, driver...))
 	default:
 		return nil, fmt.Errorf("executable output requires go or cpp, got %q", backend)
 	}
@@ -96,9 +96,9 @@ func renameExecutableSymbols(m Module, symbols map[string]string) Module {
 		body = append([]Statement(nil), body...)
 		for i := range body {
 			s := &body[i]
-			s.KenbiCalls = append([]string(nil), s.KenbiCalls...)
-			for j, name := range s.KenbiCalls {
-				s.KenbiCalls[j] = symbols[name]
+			s.KoichiroCalls = append([]string(nil), s.KoichiroCalls...)
+			for j, name := range s.KoichiroCalls {
+				s.KoichiroCalls[j] = symbols[name]
 			}
 			*s = mapStatementExpressions(*s, expression)
 			s.Then, s.Else, s.Body = statements(s.Then), statements(s.Else), statements(s.Body)

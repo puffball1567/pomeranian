@@ -5,7 +5,7 @@ function At<T extends comparable, I extends integer>(values: Array<T>, index: I,
 }
 
 function Evaluate(index: int64): void {
-  const fixed: [3]uint8 = [0, 20, 22]
+  const fixed: uint8[3] = [0, 20, 22]
   const values: Array<string> = ["owned value 01234567890123456789", ""]
   const table = new Map<string, Array<string>>().set("present", values)
   const chosen = table.getOr(index % 2 == 0 ? "present" : "missing", ["fallback"])
@@ -45,7 +45,7 @@ function result(): int64 {
   }
   Evaluate(-9223372036854775808)
   Evaluate(9223372036854775807)
-  const empty: [0]uint8 = []
+  const empty: uint8[0] = []
   Trace(uint64(empty.atOr(0, 255)))
   Trace(uint64("Z".readOr(uint64(18446744073709551615), 129)))
   Trace(uint64(Source().atOr(Index(-1), Default())))
