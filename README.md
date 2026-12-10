@@ -17,7 +17,7 @@ See the [project workflow](docs/workflow-commands.md) for project setup, tests,
 formatting, C++ bindings, dependencies and native artifacts.
 
 ```ts
-function sum(values: [4]int64): int64 {
+function sum(values: int64[4]): int64 {
   let total: int64 = 0;
   for (const value of values) {
     total += value;
