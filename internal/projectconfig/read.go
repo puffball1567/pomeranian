@@ -15,10 +15,12 @@ const MaxBytes = 1 << 20
 // Typed decoding subsequently checks which object may contain each field.
 var fieldNames = map[string]bool{
 	"version": true, "target": true, "entry": true, "output": true,
-	"moduleRoot": true, "cppBindings": true, "cppDefines": true, "kenbiChecks": true, "includeDirs": true,
+	"moduleRoot": true, "cppBindings": true, "cppDefines": true, "koichiroChecks": true, "includeDirs": true,
+	"cppHeaders": true, "header": true, "namespace": true, "trustReason": true,
 	"libraryDirs": true, "libraries": true, "optimization": true,
-	"boxSlots": true, "buildTimeout": true, "runTimeout": true,
-	"tools": true, "frontend": true, "kenbi": true, "cxx": true,
+	"boxSlots": true, "buildTimeout": true, "runTimeout": true, "sourceRegistry": true,
+	"tools": true, "frontend": true, "koichiro": true, "cxx": true,
+	"package": true, "name": true, "vcpkgManifest": true, "dependencies": true,
 }
 
 func Read(path string) (Config, error) {

@@ -1,9 +1,9 @@
 package kir
 
-// HasKenbiBoxRAII reports an explicit request to check the generated Box type.
-func (m Module) HasKenbiBoxRAII() bool {
+// HasKoichiroBoxRAII reports an explicit request to check the generated Box type.
+func (m Module) HasKoichiroBoxRAII() bool {
 	for _, f := range m.Functions {
-		if f.KenbiBoxRAII {
+		if f.KoichiroBoxRAII {
 			return true
 		}
 	}

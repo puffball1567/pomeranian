@@ -14,7 +14,7 @@ import (
 	"testing"
 )
 
-const verifiedImportSource = `// @kenbi
+const verifiedImportSource = `// @koichiro
 import cpp {Sum, Xor, Empty} from "output";
 function Evaluate(n:int64):int64{
  const input=[n,n+1,n-3,n*2];const sum=Sum(input);const bits=Xor(input);
@@ -49,7 +49,7 @@ func verifiedHeader(t *testing.T) []byte {
 
 func verifiedSourceModule(t *testing.T, source string, options sourcecompiler.Options) kir.Module {
 	t.Helper()
-	options.Kenbi = os.Getenv("KIR_KENBI")
+	options.Koichiro = os.Getenv("KIR_KOICHIRO")
 	options.Emit = "kir"
 	data, err := generateCPPImport(t, source, options)
 	if err != nil {
@@ -64,7 +64,7 @@ func verifiedSourceModule(t *testing.T, source string, options sourcecompiler.Op
 	if err = json.Unmarshal(data, &m); err != nil {
 		t.Fatal(err)
 	}
-	m, err = kir.VerifyCPPImports(context.Background(), m, kir.CPPVerificationOptions{Kenbi: options.Kenbi, IncludeRoot: filepath.Dir(options.CPPBindings)})
+	m, err = kir.VerifyCPPImports(context.Background(), m, kir.CPPVerificationOptions{Koichiro: options.Koichiro, IncludeRoot: filepath.Dir(options.CPPBindings)})
 	if err != nil {
 		t.Fatal(err)
 	}
@@ -104,10 +104,10 @@ func TestCPPFrontendVerifiedImportDifferential(t *testing.T) {
 	if err != nil {
 		t.Fatal(err)
 	}
-	if strings.Count(string(cpp), "Kenbi verified borrow:") != 3 {
+	if strings.Count(string(cpp), "Koichiro verified borrow:") != 3 {
 		t.Fatal("missing auditable verification markers")
 	}
-	if strings.Contains(string(cpp), `#include "verified_borrow.hpp"`) || !strings.Contains(string(cpp), "Frozen Kenbi-checked header:") {
+	if strings.Contains(string(cpp), `#include "verified_borrow.hpp"`) || !strings.Contains(string(cpp), "Frozen Koichiro-checked header:") {
 		t.Fatal("emitter reopened a replaceable native header")
 	}
 	cpp = []byte(strings.ReplaceAll(string(cpp), `#include "verified_borrow.hpp"`, strings.TrimPrefix(string(header), "#pragma once\n")))
@@ -156,12 +156,12 @@ func TestCPPFrontendVerifiedImportSyntaxMemory(t *testing.T) {
 	checkFrontendCompilerMemoryCases(t, []compilerMemoryCase{
 		{`// @unknown
 import cpp {Sum} from "output";function result():int64{return 0;}`, true},
-		{`// @kenbi
+		{`// @koichiro
 function result():int64{return 0;}`, false},
-		{`// @kenbi
+		{`// @koichiro
 import {Sum} from "./other";function result():int64{return 0;}`, true},
 		{`function result():int64{
-// @kenbi
+// @koichiro
 import cpp {Sum} from "output";return 0;}`, true},
 	})
 }

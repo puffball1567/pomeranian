@@ -220,13 +220,13 @@ suite type-checks rejection fixtures and differentially executes handwritten Go
 and generated Nim against independent fixture oracles:
 
 ```sh
-KIR_KENBI=<path-to-kenbi-executable> go test ./...
+KIR_KOICHIRO=<path-to-koichiro-executable> go test ./...
 ```
 
-The C++ frontend tests require the explicitly selected kenbi checker to pass
+The C++ frontend tests require the explicitly selected koichiro checker to pass
 file-wide ownership, bounds and initialisation checks before any C++ compilation
 or execution; see
-[compiler verification](kenbi-compiler-verification.md).
+[compiler verification](koichiro-compiler-verification.md).
 
 P1 ownership-manifest validation, named-struct pointer lowering, policy-checked
 `[]byte` buffers with composite literals, two/three-index slicing, overlap-safe built-in `copy`, and byte-element/slice-spread/raw-string-spread `append`, bounded maps with scalar or fixed-array keys, scalar value-copy and opaque-handle C ABI

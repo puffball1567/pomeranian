@@ -14,7 +14,7 @@ Native functions that also return an integer or C++ boolean status use separate
 | Contract | Source result | Native parameters appended after explicit inputs | Native result |
 | --- | --- | --- | --- |
 | `out-value` | Fixed-width integer or C++ boolean T | `T*` | `void` |
-| `out-buffer` | Fixed array `[N]T` | `T*`, `size_t` element capacity | `void` |
+| `out-buffer` | Fixed array `T[N]` | `T*`, `size_t` element capacity | `void` |
 
 For example, an existing C API can declare:
 
@@ -95,7 +95,7 @@ scalar/buffer outputs use [explicit field passing modes](cpp-foreign-output-pass
 parameters. The native function must not retain or release the output pointer,
 write beyond capacity, or use it after return. These remain reviewed external
 contract obligations; the current binding catalog does not prove external bodies
-or turn `trusted` into Kenbi verification. The generated local storage eliminates
+or turn `trusted` into Koichiro verification. The generated local storage eliminates
 user-managed allocation/release, not all possible defects in native code.
 
 This increment does not enable source pointer syntax, in-place mutation of
@@ -106,4 +106,4 @@ every scalar slot, and makes no unmeasured zero-copy or performance claim.
 Tests cover all integer widths in C and C++, concrete templates, partial/unwritten
 outputs, zero/4096 capacities, input/output composition, copies, call counts and
 ordering. Native signature rejection, catalog/serialization contracts and memory
-checks are recorded in [compiler verification](kenbi-compiler-verification.md).
+checks are recorded in [compiler verification](koichiro-compiler-verification.md).

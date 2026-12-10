@@ -34,7 +34,7 @@ func validateCPPNativeAxis(data []byte, path, directive, axis string) error {
 		}
 	}
 	if err := json.Unmarshal(data, &r); err != nil {
-		return fmt.Errorf("invalid Kenbi %s scope: %w", axis, err)
+		return fmt.Errorf("invalid Koichiro %s scope: %w", axis, err)
 	}
 	if len(r.Scope) == 1 {
 		file := r.Scope[0]
@@ -44,5 +44,5 @@ func validateCPPNativeAxis(data []byte, path, directive, axis string) error {
 			return nil
 		}
 	}
-	return fmt.Errorf("%s requires file-wide Kenbi %s verification of the native adapter", directive, axis)
+	return fmt.Errorf("%s requires file-wide Koichiro %s verification of the native adapter", directive, axis)
 }

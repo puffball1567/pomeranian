@@ -65,6 +65,12 @@ identity, receiver constness, reference qualification, accessibility, deletion
 and `noexcept`. Discovery rejects private/deleted/throwing declarations before
 returning a usable catalog. Overloaded receiver forms require signature selection.
 
+Live discovery evaluates `noexcept(condition)` through the exact pointer
+check under the supplied target and preprocessor definitions. A different
+receiver overload with a nonthrowing specification cannot satisfy the check.
+Use the same `-D` definitions for discovery and build.
+[Computed conversion verification](verification/computed-conversion-noexcept-discovery.md)
+
 ## Ownership and safety
 
 Readonly calls borrow; mutable calls require writable source bindings. Both
@@ -76,7 +82,7 @@ count or manual source release API is introduced.
 
 Imports are named calls, not implicit source coercions. A trusted declaration
 contract is not an implementation safety proof: native fixtures and generated
-programs still pass Kenbi before native compilation. Standard-library use can
+programs still pass Koichiro before native compilation. Standard-library use can
 bind the real operator directly; the executed matrix includes C++20
 `std::chrono::month::operator unsigned()` through the canonical `u32` target,
 without a custom native header or forwarding function.

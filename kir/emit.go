@@ -18,6 +18,9 @@ func EmitGo(module Module, packageName string) ([]byte, error) {
 }
 
 func emitGoModule(module Module, packageName string) ([]byte, error) {
+	if moduleUsesType(module, isNativeStruct) {
+		return nil, fmt.Errorf("native struct layout requires the C++ target")
+	}
 	if moduleUsesType(module, isOwnedArray) {
 		return nil, fmt.Errorf("owning Box arrays require the C++ target")
 	}

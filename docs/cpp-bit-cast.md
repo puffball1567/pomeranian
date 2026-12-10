@@ -11,11 +11,12 @@ function result(): int64 {
 }
 ```
 
-Supported types are signed/unsigned 8/16/32/64-bit integers and fixed uint8 arrays
-of length 1, 2, 4 or 8. Source and destination sizes must match. Aliases of these
-types are accepted. Boolean, records, callbacks, pointers, nested arrays and other
-array lengths are rejected. Byte literals in array operands need an explicit
-uint8 type; this is not an implicit numeric conversion or byte-array coercion.
+Supported types include signed and unsigned 8-, 16-, 32- and 64-bit integers,
+`float32`, `float64`, and fixed `uint8` arrays of length 1, 2, 4 or 8.
+Aliases are supported. The source and destination must have the same size.
+A boolean source can expose its representation on targets with a unique
+one-byte boolean representation. A boolean result requires a boolean source.
+Byte literals in an array operand need an explicit `uint8` type.
 
 The operand runs exactly once. The result is an independent value, not an alias
 or pointer into the operand. C++ emission uses `std::bit_cast`; its size and
@@ -29,6 +30,6 @@ arrange bytes or use shifts/masks. Ordinary integer casts
 retain their existing numeric conversion semantics. Retained Go emission rejects
 the KIR bit-cast operation rather than silently substituting a different layout.
 
-Native tests compare byte manipulation and 8/16/32/64-bit roundtrips with
-independently written Go using the native byte order. This does not establish
-cross-target compatibility or permission for arbitrary object reinterpretation.
+Native parity tests compare floating-point bit patterns, individual bytes
+and boolean representations with handwritten C++.
+[Low-level C++ parity audit](cpp-parity-audit.md)

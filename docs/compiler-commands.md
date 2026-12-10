@@ -3,7 +3,7 @@
 The canonical compiler command is `pomec`. See the
 [project workflow](workflow-commands.md) for setup, testing, formatting,
 dependencies, object files and assembly. Command help and version queries
-work without the frontend, Kenbi or Clang on PATH:
+work without the frontend, Koichiro or Clang on PATH:
 
 ```sh
 pomec help
@@ -17,9 +17,10 @@ version-query behavior. The legacy source-generation flag interface remains
 available. Use [getting started](getting-started.md) to build a matching driver
 and frontend before source processing.
 
-Every compiling command generates C++, then runs Kenbi before publishing
-an artifact or invoking native compilation. Select Kenbi with `-kenbi`,
-`KIR_KENBI`, or the project tool setting. The driver requires an affirmative
+Every compiling command generates C++, then runs Koichiro before publishing
+an artifact or invoking native compilation. The compiler uses the Koichiro path
+saved during setup, with [tool overrides](project-files.md#fields-and-precedence)
+available. The driver requires an affirmative
 report for ownership, bounds and initialization with `coverage.red = 0`.
 Findings, unsafe vouches, incomplete reports and failed checker runs stop the
 command.
@@ -27,14 +28,14 @@ command.
 ## Checking without an executable
 
 ```sh
-pomec check -kenbi "<path-to-kenbi>" main.kirsrc
-pomec check -project pomec.json -kenbi "<path-to-kenbi>"
-pomec check -library sample -kenbi "<path-to-kenbi>" library.kirsrc
+pomec check main.pome
+pomec check -project pomec.json
+pomec check -library sample library.pome
 ```
 
 `check` processes the program entry/import graph or an exported library root.
 It runs frontend syntax/type checking, KIR validation and C++ generation, then
-the mandatory Kenbi positive controls and generated-unit checks. Only after
+the mandatory Koichiro positive controls and generated-unit checks. Only after
 those pass does Clang run `-fsyntax-only`, with no object, executable, linking
 or program execution. Temporary files are removed on success or failure.
 Success diagnostics go to stderr; stdout is empty.
@@ -47,7 +48,7 @@ are not check flags. Configured link settings are not used to resolve libraries;
 missing native symbols/library binaries can still fail at a later link step.
 The configured persistent build output is left untouched.
 
-`check` and `build` share one checked-generation path. Their Kenbi analysis
+`check` and `build` share one checked-generation path. Their Koichiro analysis
 uses the same C++ standard, optimization selection and explicit include paths
 as native compilation/syntax analysis, including optimization-dependent
 preprocessor conditions. No verification-bypass option is provided.
@@ -55,9 +56,8 @@ preprocessor conditions. No verification-bypass option is provided.
 ## Source and header emission
 
 ```sh
-export KIR_KENBI="<path-to-kenbi>"
-pomec emit -executable -o build/main.cpp main.kirsrc
-pomec emit -emit kir -o build/main.kir.json main.kirsrc
+pomec emit -executable -o build/main.cpp main.pome
+pomec emit -emit kir -o build/main.kir.json main.pome
 pomec emit -project pomec.json -executable -o build/main.cpp
 ```
 
@@ -70,9 +70,9 @@ progress goes to stderr.
 Library and C ABI headers use the same flags as the existing source driver:
 
 ```sh
-pomec emit -library sample -o build/sample.cpp library.kirsrc
-pomec emit -library sample -header -o build/sample.hpp library.kirsrc
-pomec emit -library sample -cabi-header -o build/sample.h library.kirsrc
+pomec emit -library sample -o build/sample.cpp library.pome
+pomec emit -library sample -header -o build/sample.hpp library.pome
+pomec emit -library sample -cabi-header -o build/sample.h library.pome
 ```
 
 The source must select `export c` declarations for C ABI header emission.
@@ -83,8 +83,8 @@ run the appropriate native gate with the intended options.
 
 `emit` verifies a generated implementation before returning C++, KIR or
 headers, including source without annotations. It also fulfills
-[source annotation](source-kenbi-annotations.md) and `@kenbi` import
-obligations. Assembly invokes Clang after the native Kenbi gate.
+[source annotation](source-koichiro-annotations.md) and `@koichiro` import
+obligations. Assembly invokes Clang after the native Koichiro gate.
 Project entry, module/binding settings, checker, scalar-owner capacity and
 deadline are shared. The persistent build output is ignored. Native linker and
 optimization settings do not optimize emitted source. Explicit source flags
@@ -120,7 +120,7 @@ behavior, artifact identities and native regression results.
 ```sh
 python3 scripts/verify-compiler-commands.py --driver build/pomeranian/pomec \
   --bindings build/pomeranian/pomeranian-bindings \
-  --kenbi "<path-to-kenbi>" --report build/compiler-commands.json
+  --koichiro "<path-to-koichiro>" --report build/compiler-commands.json
 ```
 
 The matrix checks program/library checking, file/stdout/legacy equality for

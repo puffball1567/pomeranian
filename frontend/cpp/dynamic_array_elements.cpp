@@ -1,4 +1,4 @@
-// @kenbi
+// @koichiro
 #include "dynamic_array_elements.hpp"
 #include "scalar_types.hpp"
 #include "floating_point.hpp"

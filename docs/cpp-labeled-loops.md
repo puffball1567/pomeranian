@@ -73,4 +73,4 @@ scoping. A native call-count fixture checks condition/update calls, while
 heap-backed string temporaries and aggregates exercise cleanup on crossed scopes.
 Freestanding and hosted programs run under sanitizers and Valgrind; compiler
 memory tests cover normal generation and label diagnostics. Executed results
-are recorded in [compiler verification](kenbi-compiler-verification.md).
+are recorded in [compiler verification](koichiro-compiler-verification.md).

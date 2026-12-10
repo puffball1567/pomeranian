@@ -15,7 +15,7 @@ import (
 )
 
 func enumMapKeyChecked(cpp []byte) []byte {
-	return append(cpp, []byte("\n// @kenbi\n// @spatial\n// @initcheck\n")...)
+	return append(cpp, []byte("\n// @koichiro\n// @spatial\n// @initcheck\n")...)
 }
 
 func TestCPPFrontendEnumMapKeysCLI(t *testing.T) {
@@ -28,7 +28,7 @@ func TestCPPFrontendEnumMapKeysCLI(t *testing.T) {
 	if err = os.WriteFile(unit, []byte(strings.ReplaceAll(string(header), "#pragma once\n", "")), 0600); err != nil {
 		t.Fatal(err)
 	}
-	checkNativeOwnerKenbi(t, unit)
+	checkNativeOwnerKoichiro(t, unit)
 	var output, diagnostic bytes.Buffer
 	if err = sourcecli.Run("pomeranian", []string{"-I", "../../examples/native-enum-map-keys", "-frontend", buildFrontend(t), "-executable", "../../examples/native-enum-map-keys/main.kirsrc"}, nil, &output, &diagnostic); err != nil {
 		t.Fatal(err, diagnostic.String())
@@ -46,7 +46,7 @@ func TestCPPFrontendEnumMapKeysNativePolicy(t *testing.T) {
 	if err = os.WriteFile(unit, []byte(strings.ReplaceAll(string(header), "#pragma once\n", "")), 0600); err != nil {
 		t.Fatal(err)
 	}
-	checkNativeOwnerKenbi(t, unit)
+	checkNativeOwnerKoichiro(t, unit)
 	source := `type E=CppEnum<"native_enum_key_policy.hpp","key_policy_fixture::Key",uint16>;function result():int64{const a=enumFromValue<E>(uint16(1));const b=enumFromValue<E>(uint16(65535));const zero=enumFromValue<E>(uint16(0));let m=new Map<E,string>();m=mapSet(m,a,"answer");m=mapSet(m,b,"other");const frozen=m;m=mapSet(m,a,"changed");const keys=toSorted(mapKeys(frozen));if(len(m)!=2||mapGet(frozen,a).value!="answer"||mapGet(m,b).value!="other"||mapHas(m,zero)){return -1;}if(enumValue(arrayRead(keys,1).value)!=uint16(65535)){return -2;}return 42;}`
 	b, err := sourcecompiler.Generate(context.Background(), sourcecompiler.Options{Frontend: buildFrontend(t), Emit: "cpp", Executable: true}, strings.NewReader(source))
 	if err != nil {
@@ -96,22 +96,22 @@ export function Evaluate(x:uint16,y:uint16):[6]uint64{return Score(x,y);}export 
 			t.Fatal("private enum map policy leaked", forbidden)
 		}
 	}
-	client := `// @kenbi
+	client := `// @koichiro
 #include "library.hpp"
 #include "cabi.h"
 #include <iostream>
 int main(){std::uint64_t x,y;while(std::cin>>x>>y){const auto a=static_cast<std::uint16_t>(x),b=static_cast<std::uint16_t>(y);std::cout<<keyCount(a,b)<<' ';for(auto v:enum_keys::Evaluate(a,b))std::cout<<v<<' ';std::cout<<'\n';}}
-// @kenbi
+// @koichiro
 // @spatial
 // @initcheck
 `
 	d := t.TempDir()
-	for name, data := range map[string][]byte{"library.cpp": enumMapKeyChecked(append([]byte("// @kenbi\n"), a.Source...)), "library.hpp": a.Header, "cabi.h": c, "client.cpp": []byte(client)} {
+	for name, data := range map[string][]byte{"library.cpp": enumMapKeyChecked(append([]byte("// @koichiro\n"), a.Source...)), "library.hpp": a.Header, "cabi.h": c, "client.cpp": []byte(client)} {
 		if err = os.WriteFile(filepath.Join(d, name), data, 0600); err != nil {
 			t.Fatal(err)
 		}
 	}
-	checkNativeOwnerKenbiFlags(t, []string{"-Itestdata", "-I" + d}, filepath.Join(d, "library.cpp"), filepath.Join(d, "client.cpp"))
+	checkNativeOwnerKoichiroFlags(t, []string{"-Itestdata", "-I" + d}, filepath.Join(d, "library.cpp"), filepath.Join(d, "client.cpp"))
 	var input, want strings.Builder
 	for _, v := range taskDataInputs() {
 		x, y := uint16(v.x), uint16(v.y)

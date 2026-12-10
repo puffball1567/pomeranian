@@ -644,7 +644,7 @@ policy change is introduced.
 
 ## Executable slice
 
-- One-dimensional fixed scalar arrays: `[N]T` types, literals, checked reads
+- One-dimensional fixed scalar arrays: `T[N]` types, literals, checked reads
   and writes, `len`, value copies, parameters and results.
 - Optional trailing commas in nonempty parameter, call and integer-conversion
   lists; missing arguments, repeated commas and general comma expressions remain
@@ -733,7 +733,7 @@ compiler's memory; no explicit allocation or deallocation API is used.
 Build with CMake, or run the integrated checks from the repository root:
 
 ```sh
-KIR_KENBI=<path-to-kenbi-executable> go test -buildvcs=false ./internal/cppfrontendtest -count=1 -v
+KIR_KOICHIRO=<path-to-koichiro-executable> go test -buildvcs=false ./internal/cppfrontendtest -count=1 -v
 ```
 
 The suite builds the C++ frontend, checks emitted KIR and generated native
@@ -743,7 +743,7 @@ directories. ASan leak detection is disabled; Valgrind is a separate leak check.
 The standalone LSan test requires a positive control that detects an intentional
 32-byte leak. A ptrace restriction produces a skip, not leak-free evidence.
 
-Kenbi markers are enabled on each implementation translation unit. A clean
+Koichiro markers are enabled on each implementation translation unit. A clean
 diagnostic list is not sufficient evidence when coverage reports zero relevant
 functions; full safety coverage must not be claimed from that result.
 
@@ -756,16 +756,16 @@ differential corpus. Valgrind initially could not read the compiler's default
 debug information; the verification build uses DWARF 4 and the rerun passed.
 This run did not execute the full repository regression or standalone LSan.
 
-Kenbi was run over all five implementation translation units with C++20 flags,
+Koichiro was run over all five implementation translation units with C++20 flags,
 both using the available binary and a freshly built local source version.
 Both reported no findings and `memoryFunctions: 0`, `verified: 0`,
 `coveragePct: 0`. No unsafe suppressions were reported. This result does not
 establish memory-safety coverage of the compiler's STL-backed value AST.
 
 These counters are retained as historical tool output, not evidence of a
-kenbi defect. Current development accepts correctly configured, error-free
-kenbi runs; only confirmed false positives are reported upstream. See the
-[static-check acceptance policy](kenbi-compiler-verification.md).
+koichiro defect. Current development accepts correctly configured, error-free
+koichiro runs; only confirmed false positives are reported upstream. See the
+[static-check acceptance policy](koichiro-compiler-verification.md).
 
 ## Control-flow slice verification
 
@@ -792,7 +792,7 @@ the instrumented frontend completed the control-flow input and const-assignment
 error path without leak reports. Temporary binaries and private build caches
 were removed after both runs.
 
-A fresh kenbi source build again reported no findings and zero memory-function
+A fresh koichiro source build again reported no findings and zero memory-function
 coverage for the implementation units. Counters are recorded as reported by
 the checker; they do not suspend development under the acceptance policy.
 
@@ -816,7 +816,7 @@ together with the existing 205-input workload, 611 inputs match independent
 handwritten Go at O0 and O2 with UBSan. The new workload checks boolean parameter
 mutation, caller value preservation, cross-type shadowing and sibling scopes.
 
-Kenbi was built from the local source and run with the implementation units and
+Koichiro was built from the local source and run with the implementation units and
 C++20 flags; the check and double-free positive control passed, satisfying the
 static-check gate. Frontend ASan/UBSan and Valgrind also passed with the expanded
 workload. LSan was initially skipped due to a ptrace restriction on its positive
@@ -849,7 +849,7 @@ checker/cache builds: 814 differential inputs across three workloads, 12
 native-result fixtures and 50 rejection fixtures. The new rejection cases
 cover out-of-loop jumps, unreachable statements after jumps, body-local names
 escaping a loop, invalid conditions and missing returns after possibly empty
-loops. Kenbi passed on all implementation units with the intended C++20 flags.
+loops. Koichiro passed on all implementation units with the intended C++20 flags.
 Frontend ASan/UBSan and Valgrind passed with the loop workload. LSan was initially
 skipped because its positive control encountered a ptrace restriction; this is
 not counted as a successful leak check. No whole-repository regression was run.
@@ -881,7 +881,7 @@ const writes, out-of-scope initializer variables and invalid types are rejected.
 
 The complete C++ frontend test package passed in 115.577 seconds excluding
 checker/cache builds: 1,017 differential inputs across four workloads, 16
-native-result fixtures and 61 rejection fixtures. Kenbi checked all six
+native-result fixtures and 61 rejection fixtures. Koichiro checked all six
 implementation translation units and passed, including its double-free positive
 control. Frontend ASan/UBSan and Valgrind passed with the for-loop workload.
 Standalone LSan was initially skipped because of a ptrace restriction; that
@@ -927,9 +927,9 @@ or constitute a percentage of the full planned language.
 
 The frontend regression passed in 48.753 seconds, including 3,453 differential
 inputs at O0/O2 with UBSan, 19 native-result fixtures, 74 source rejections and
-four explicit arithmetic-trap cases. Kenbi passed before compilation for all
+four explicit arithmetic-trap cases. Koichiro passed before compilation for all
 seven implementation translation units; frontend ASan/UBSan and Valgrind also
-passed. See [verification results](kenbi-compiler-verification.md) for the
+passed. See [verification results](koichiro-compiler-verification.md) for the
 separate LSan status and scope of these checks. No whole-repository regression
 was run for this source-frontend-only increment.
 
@@ -977,9 +977,9 @@ execution lives in `trap_test.go` rather than being duplicated per feature.
 
 The complete frontend regression passed in 46.346 seconds: 3,656 differential
 inputs at O0/O2 with UBSan, 23 native-result fixtures, 93 source rejections and
-ten runtime-trap cases. Kenbi passed before compilation; frontend ASan/UBSan
+ten runtime-trap cases. Koichiro passed before compilation; frontend ASan/UBSan
 and Valgrind passed with the new workload. Separate LSan results are recorded
-in [compiler verification](kenbi-compiler-verification.md). KIR validation and
+in [compiler verification](koichiro-compiler-verification.md). KIR validation and
 C++ emission still use the retained Go implementation.
 
 ## Conditional value expressions
@@ -1022,9 +1022,9 @@ selection from accidental eager evaluation even when returned values coincide.
 The frontend regression passed in 54.754 seconds (3,859 differential inputs,
 29 native fixtures, 106 rejections and 13 trap cases). The focused KIR regression
 passed in 17.276 seconds, including the new stateful select matrix and existing
-foreign-effect, function-value and min/max matrices. Kenbi ran before C++
+foreign-effect, function-value and min/max matrices. Koichiro ran before C++
 compilation. ASan, UBSan and Valgrind passed; separate unrestricted LSan checks
-also passed. See [verification results](kenbi-compiler-verification.md) for
+also passed. See [verification results](koichiro-compiler-verification.md) for
 counts, positive controls and test scope.
 
 ## Post-test loops
@@ -1069,9 +1069,9 @@ cases check condition execution after normal completion and continue.
 
 The complete frontend regression passed in 50.508 seconds: 4,062 differential
 inputs at O0/O2 with UBSan, 36 native fixtures, 119 rejections and 15 trap cases.
-Kenbi passed before compilation for all eight implementation translation units.
+Koichiro passed before compilation for all eight implementation translation units.
 Frontend ASan/UBSan and Valgrind passed; see
-[compiler verification](kenbi-compiler-verification.md) for the standalone LSan
+[compiler verification](koichiro-compiler-verification.md) for the standalone LSan
 result and the scope of the verification. The retained KIR backend was not
 changed by this frontend-only lowering.
 
@@ -1139,10 +1139,10 @@ matrix, not 100% coverage of the language or every integer value.
 
 The full frontend package passed in 84.272 seconds, including the new 16,488
 scalar-result comparisons and the prior 4,062 results, plus 44 native fixtures,
-135 rejections and 15 trap cases. Kenbi ran before compilation for all nine
+135 rejections and 15 trap cases. Koichiro ran before compilation for all nine
 implementation translation units. Frontend ASan/UBSan and Valgrind passed;
 the separate LSan result is recorded in
-[compiler verification](kenbi-compiler-verification.md). No KIR backend change
+[compiler verification](koichiro-compiler-verification.md). No KIR backend change
 was needed for the new integer types or conversions.
 
 ## Integer spelling and prefix updates
@@ -1189,9 +1189,9 @@ emitting an artifact.
 The full frontend regression passed in 60.180 seconds, including the 336
 normalization cases, 4,265 ordinary workload results and 16,488 fixed-width
 matrix results, plus 50 native fixtures, 161 rejections and 15 trap cases.
-Kenbi passed before compilation for all ten implementation translation units.
+Koichiro passed before compilation for all ten implementation translation units.
 Frontend ASan/UBSan and Valgrind passed; the standalone LSan result is recorded
-in [compiler verification](kenbi-compiler-verification.md).
+in [compiler verification](koichiro-compiler-verification.md).
 
 ## Declaration lists and for-clause action lists
 
@@ -1235,9 +1235,9 @@ fixtures verify execution of later initializers and later for-clause actions.
 The complete frontend regression passed in 66.599 seconds: 4,468 ordinary
 workload results and 16,488 fixed-width matrix results at O0/O2 with UBSan,
 336 normalization cases, 56 native fixtures, 179 rejections and 18 trap cases.
-Kenbi passed before compilation; frontend ASan/UBSan and Valgrind passed.
+Koichiro passed before compilation; frontend ASan/UBSan and Valgrind passed.
 The separate LSan result is recorded in
-[compiler verification](kenbi-compiler-verification.md). This parser expansion
+[compiler verification](koichiro-compiler-verification.md). This parser expansion
 uses existing KIR declarations and ordered statement lists; no backend change
 was required.
 
@@ -1291,10 +1291,10 @@ deliberate traps cover invalid cases and execution of subject/label/body calls.
 
 The complete frontend package passed in 114.530 seconds, including 4,671
 ordinary workload results and 16,488 fixed-width matrix results at O0/O2 with
-UBSan, 63 native fixtures, 194 rejections and 21 trap cases. Kenbi passed before
+UBSan, 63 native fixtures, 194 rejections and 21 trap cases. Koichiro passed before
 compilation for all eleven implementation translation units. Frontend ASan/UBSan
 and Valgrind passed; separate LSan and focused switch results are recorded in
-[compiler verification](kenbi-compiler-verification.md).
+[compiler verification](koichiro-compiler-verification.md).
 
 ## Strict equality and logical assignment
 
@@ -1439,21 +1439,22 @@ outside this profile. Feature tests are isolated in
 ## Fixed scalar arrays
 
 ```ts
-function replaceFirst(values: [3]int64): [3]int64 {
+function replaceFirst(values: int64[3]): int64[3] {
   values[0] = 42;
   return values;
 }
 function result(): int64 {
-  let original: [3]int64 = [1, 2, 3];
+  let original: int64[3] = [1, 2, 3];
   const changed = replaceFirst(original);
   return original[0] + changed[0] + len(original);
 }
 ```
 
-The `[N]T` spelling follows the retained Kinmokusei bridge. This slice accepts
-lengths 0..4096 and up to eight dimensions of integer/boolean elements, including scalar
-element aliases. The length is a literal; the limit is a frontend storage
-guard, not a complete target stack budget. Empty literals require an annotation.
+Use `T[N]` for fixed-length array types. Existing prefix `[N]T` source can
+still be read by the compiler. This slice accepts lengths 0..4096 and up to
+eight dimensions of integer or boolean elements, including scalar aliases.
+Lengths may use checked constant expressions. The limit guards frontend
+storage. Empty literals require an annotation.
 Unannotated nonempty literals require matching element types and do not perform
 general bidirectional type inference. Annotated literals contextually check
 every element and require the exact declared length.
@@ -2074,9 +2075,9 @@ goals or changing the original 48-goal denominator.
 The earlier source-usability slice added inferred `int64`/`boolean` locals,
 `else if` and the canonical minimum-int64 literal. The eight native-result cases
 and 205-input handwritten Go differential test passed, together with the prior
-27 rejection cases and dynamic safety checks. Kenbi is now integrated into the
+27 rejection cases and dynamic safety checks. Koichiro is now integrated into the
 test package with a deliberate double-free positive control; see
-[compiler static verification](kenbi-compiler-verification.md) for execution
+[compiler static verification](koichiro-compiler-verification.md) for execution
 instructions, exact results and the current acceptance policy.
 
 1. Extend source differential tests and implement further scalar/value operations
@@ -2084,9 +2085,9 @@ instructions, exact results and the current acceptance policy.
 2. Move typed KIR construction, validation and scalar C++ emission into C++,
    retaining cross-implementation differential tests.
 3. Migrate modules, structural values and function components by capability.
-4. Connect kenbi contracts and block-level checking, with explicit reporting of
+4. Connect koichiro contracts and block-level checking, with explicit reporting of
    verified coverage and trusted boundaries. Do not map checked manual blocks
-   to kenbi diagnostic suppression.
+   to koichiro diagnostic suppression.
 5. Move an early compiler component into the new source language to test actual
    migration cost before the compiler grows substantially.
 

@@ -18,7 +18,7 @@ func arrayCallbackOverloadFiles() map[string]string {
 export function Identity(v:$T):$T{return v;}
 export function Indexed(v:$T,i:int64):$T{return v;}
 export function Odd(v:$T,i:int64):boolean{return i%2!=0;}
-export function Pair(v:$T):[2]$T{return [v,v];}
+export function Pair(v:$T):$T[2]{return [v,v];}
 export function Many(v:$T):Array<$T>{return [v,v];}
 export function Compare(a:$T,b:$T):int64{return 0;}
 export function ReverseKey(v:$T,i:int64):int64{return -i;}
@@ -30,7 +30,7 @@ export function Touch(v:$T):void{}
 	}
 	// Unrelated function/aggregate and invalid-index overloads must not supply
 	// context or become a candidate merely because their name is shared.
-	core.WriteString(`export function Identity(v:[2]int64):[2]int64{return v;}
+	core.WriteString(`export function Identity(v:int64[2]):int64[2]{return v;}
 export function Identity(v:(n:int64)=>int64):(n:int64)=>int64{return v;}
 export function Indexed(v:int64,i:uint8):int64{return v;}
 `)

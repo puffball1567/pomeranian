@@ -78,7 +78,7 @@ exposes an otherwise private native class cannot yet become an owner, because
 the catalog emits the canonical class name. That case rejects explicitly.
 
 The native nothrow move/destruction requirements, reviewed effect/non-retention
-contracts and mandatory Kenbi verification remain in force. Access extraction
+contracts and mandatory Koichiro verification remain in force. Access extraction
 and alias resolution do not certify an imported implementation's safety.
 
 See [executed verification](verification/native-nested-classes.md).

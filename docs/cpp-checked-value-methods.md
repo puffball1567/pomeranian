@@ -244,4 +244,4 @@ compatibility.
 These methods expand usable scopes in existing partial goals. Method counts
 are source mappings, not percentages of all C++/TS APIs or overall completion.
 See [the progress checklist](cpp-source-progress.md) and
-[executed verification results](kenbi-compiler-verification.md).
+[executed verification results](koichiro-compiler-verification.md).

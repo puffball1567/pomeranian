@@ -113,13 +113,13 @@ func checkTemplateOutput(t *testing.T, source string, oracle func(int64) string,
 		t.Fatal(err)
 	}
 	cpp = append(cpp, []byte("\n#include <iostream>\nint main(){std::int64_t x;while(std::cin>>x){const auto text="+symbol+"(x);for(unsigned char c:text)std::cout<<\"0123456789abcdef\"[c>>4]<<\"0123456789abcdef\"[c&15];std::cout<<'\\n';}}\n")...)
-	cpp = append([]byte("// @kenbi\n"), cpp...)
+	cpp = append([]byte("// @koichiro\n"), cpp...)
 	dir := t.TempDir()
 	path := filepath.Join(dir, "template.cpp")
 	if err := os.WriteFile(path, cpp, 0600); err != nil {
 		t.Fatal(err)
 	}
-	checkNativeOwnerKenbiFlags(t, []string{"-Itestdata"}, path)
+	checkNativeOwnerKoichiroFlags(t, []string{"-Itestdata"}, path)
 	values := []int64{-9223372036854775808, 9223372036854775807, -128, 127, -32768, 32767, -2147483648, 2147483647, 255, 65535, 4294967295}
 	for x := int64(-100); x <= 100; x++ {
 		values = append(values, x)

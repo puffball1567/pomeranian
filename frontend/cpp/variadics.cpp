@@ -1,4 +1,4 @@
-// @kenbi
+// @koichiro
 #include "variadics.hpp"
 #include "dynamic_arrays.hpp"
 #include <stdexcept>

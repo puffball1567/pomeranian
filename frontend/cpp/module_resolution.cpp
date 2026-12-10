@@ -1,4 +1,4 @@
-// @kenbi
+// @koichiro
 #include "module_resolution.hpp"
 #include "module_constants.hpp"
 #include "terminators.hpp"
@@ -49,7 +49,7 @@ Declarations collect(const std::vector<Token>& tokens, std::set<std::string>& ru
         // the declaration's parser still validates completeness.
         const bool next_declaration = item.text == "type" || item.text == "const" ||
             item.text == "function" || item.text == "import" || item.text == "export" ||
-            item.kenbi_target != std::string::npos;
+            item.koichiro_target != std::string::npos;
         if (i > start && closing.empty() && implicit_terminator(tokens, i) &&
             (item.text.empty() || next_declaration)) {
           declaration.push_back(Token{"", item.offset});
@@ -79,11 +79,12 @@ AliasModule resolve_module_declarations(const std::vector<Token>& tokens, unsign
     const std::set<std::string>& class_names, const std::set<std::string>& imported_names,
     const std::map<std::string, Expression>& imported_constants,
     const std::map<std::string, std::string>& imported_types, const SourceNamespaces& namespaces,
-    const std::map<std::string, std::string>& declaration_scopes) {
+    const std::map<std::string, std::string>& declaration_scopes, const std::string& native_struct_scope) {
   std::set<std::string> runtime_names;
   const auto declarations = collect(tokens, runtime_names);
   for (const auto& name : imported_names) if (!imported_types.count(name)) runtime_names.insert(name);
   auto module = resolve_type_aliases({Token{"", 0}}, pointer_bits, data_model, imported_constants, {}, {}, imported_types, namespaces);
+  module.native_struct_scope = native_struct_scope;
   module.class_names = class_names;
   module.class_qualifiers = class_qualifiers_from_tokens(tokens, class_names);
   module.runtime_names = std::move(runtime_names);
@@ -145,7 +146,8 @@ AliasModule resolve_module_declarations(const std::vector<Token>& tokens, unsign
     }
   }
   // Validate and strip all original alias declarations with concrete values.
-  return resolve_type_aliases(tokens, pointer_bits, data_model, module.constants, module.runtime_names, class_names, imported_types, namespaces, declaration_scopes);
+  return resolve_type_aliases(tokens, pointer_bits, data_model, module.constants, module.runtime_names, class_names,
+      imported_types, namespaces, declaration_scopes, native_struct_scope);
 }
 }
 

@@ -1,4 +1,4 @@
-// @kenbi
+// @koichiro
 #include "syntax.hpp"
 #include <set>
 #include <stdexcept>

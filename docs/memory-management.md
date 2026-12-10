@@ -473,9 +473,9 @@ type. Its operations do not silently clone Box allocations. See
 [owned arrays](cpp-owned-arrays.md) for checked access, evaluation order and
 replacement-on-failure semantics.
 
-## Minimal Unsafe and kenbi integration policy
+## Minimal Unsafe and koichiro integration policy
 
-Implementation should exercise Kenbi-supported native ownership mechanisms
+Implementation should exercise Koichiro-supported native ownership mechanisms
 before imposing a source restriction. Move-only storage, inferred borrows and
 RAII can be implemented and verified directly; an unconnected frontend or KIR
 path is implementation backlog, rather than evidence that the native mechanism
@@ -490,7 +490,7 @@ Low-level operations requiring externally established safety conditions
 user-authored boundaries for external C++ libraries. Foreign-library integration
 cannot always be hidden inside compiler/runtime implementations; an explicit
 source-level Unsafe boundary is allowed where the library contract requires it.
-Kenbi already gates compiler C++ and native verification in this project.
+Koichiro already gates compiler C++ and native verification in this project.
 Supported native ownership mechanisms should use those checks directly.
 General user-source Unsafe/manual regions and target-specific boundary contracts
 still require concrete frontend integration; those remaining connections are
@@ -498,7 +498,7 @@ implementation work, not permanent limits on the language design.
 
 The intended [external C++ library experience](kir.md#external-c-library-experience)
 is ordinary Kinmokusei-style imports and calls. The default practice is to attach
-safety-contract annotations to the C++ library, check them with kenbi and let the
+safety-contract annotations to the C++ library, check them with koichiro and let the
 compiler consume those contracts. Application users should not repeat those
 annotations or manually implement resource management at each call. Required
 foreign metadata and Unsafe implementation details belong in reusable library
@@ -530,11 +530,11 @@ Unsafe acceptable merely because another checker is available:
   A performance justification needs comparative evidence, not an assumption that
   raw operations are faster. Reuse, narrow or remove existing Unsafe where possible.
 
-Unsafe operations are not permission to suppress kenbi findings with `@unsafe`.
+Unsafe operations are not permission to suppress koichiro findings with `@unsafe`.
 Checker exclusions are a separate, explicit trusted boundary, not verified code;
 missing checks, skipped AST bodies and zero diagnostics do not establish safety.
-Planned kenbi capabilities must remain distinct from executed verification.
-Go differential tests and the native-safety matrix below remain required; kenbi
+Planned koichiro capabilities must remain distinct from executed verification.
+Go differential tests and the native-safety matrix below remain required; koichiro
 does not replace them or authorize changing observable results. Integrating the
 checker must not silently relax existing KIR ownership restrictions.
 
@@ -542,7 +542,7 @@ K5a's first native foreign-call implementation is an explicit trusted boundary:
 hosted metadata, scalar values, declared pure/nothrow effects, `safety: "trusted"`
 and a recorded reason. Native compilation checks the header signature and
 `noexcept`, not body safety or purity. `trustedCPPCount` reports imported
-declarations, not verified functions. This is not kenbi integration or an
+declarations, not verified functions. This is not koichiro integration or an
 automatic source-level Unsafe policy. Foreign owner/deleter integration remains
 pending; the existing automatic memory-management policy is unchanged.
 
@@ -577,11 +577,19 @@ may be skipped only when its compiler/runtime is unavailable or the execution
 environment prevents that sanitizer from operating; the published result must
 identify the skip rather than presenting it as a pass.
 
-TSan is not yet a required gate because the accepted profiles do not permit
-goroutines, channels, or a shared ownership arena. It becomes mandatory when a
-future profile introduces shared-memory concurrency.
+Hosted task, channel and shared atomic fixtures also run ThreadSanitizer
+after an independent race-detection control. Reports identify execution
+environments that cannot run the control. See
+[shared atomic verification](verification/atomic-operations.md#hosted-shared-atomic-storage).
 
 ## Performance boundary of automatic management
+
+An `Atomic<T>` handle shares one native atomic object. Construction allocates
+one state on the verified hosted toolchain. Copying the handle preserves the
+object's lifetime, and operations on an existing binding use that state
+directly without making another handle copy. The final copy releases the
+state automatically. [Shared atomic storage](cpp-atomics.md#shared-atomic-storage)
+documents blocking and target limits.
 
 The `std/text` module returns ordinary owning strings, cut-result records and
 `Array<string>` values, not views or shared backing storage. Its trim operations

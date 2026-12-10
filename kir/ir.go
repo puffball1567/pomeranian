@@ -3,14 +3,16 @@
 package kir
 
 import (
+	"bytes"
 	"crypto/sha256"
 	"encoding/hex"
 	"encoding/json"
 	"fmt"
-	"go-to-nim/internal/kenbichecks"
+	"go-to-nim/internal/koichirochecks"
+	"io"
 )
 
-const Version uint32 = 1
+const Version uint32 = 2
 
 type Backend string
 
@@ -55,8 +57,8 @@ type Module struct {
 	Exports     []Export    `json:"exports,omitempty"`
 	Functions   []Function  `json:"functions"`
 	Intrinsics  []Intrinsic `json:"intrinsics,omitempty"`
-	// KenbiChecks carries project-wide requirements across KIR transport.
-	KenbiChecks []string `json:"kenbiChecks,omitempty"`
+	// KoichiroChecks carries project-wide requirements across KIR transport.
+	KoichiroChecks []string `json:"koichiroChecks,omitempty"`
 	// Memory is backend metadata, selected by the build/front end, not user
 	// memory management. The empty contract permits no concrete allocation.
 	Memory MemoryPolicy `json:"memory,omitempty"`
@@ -90,9 +92,9 @@ type Function struct {
 	// Throws is the checked escaping source-error effect. Foreign exception
 	// contracts remain separate and are not inferred from this flag.
 	Throws bool `json:"throws,omitempty"`
-	// RequireKenbi is an unresolved obligation after JSON transport. Only a
+	// RequireKoichiro is an unresolved obligation after JSON transport. Only a
 	// fresh verifier run can attach the process-local, binding-specific proof.
-	RequireKenbi bool `json:"requireKenbi,omitempty"`
+	RequireKoichiro bool `json:"requireKoichiro,omitempty"`
 	// CPPCountedBy supplies the names of the native pointer/count parameters.
 	CPPCountedBy     *CPPCountedBy        `json:"cppCountedBy,omitempty"`
 	CPPUnique        string               `json:"cppUnique,omitempty"`
@@ -104,25 +106,26 @@ type Function struct {
 	CPPJump          *CPPJumpContract     `json:"cppJump,omitempty"`
 	CPPRealloc       *CPPReallocContract  `json:"cppRealloc,omitempty"`
 	CPPDistinct      *CPPDistinctContract `json:"cppDistinct,omitempty"`
+	CPPRefcounted    *CPPRefcountContract `json:"cppRefcounted,omitempty"`
 	CPPUnsafeRelease string               `json:"cppUnsafeRelease,omitempty"`
-	// SourceKenbi requests verification of the generated C++ translation unit.
-	SourceKenbi bool `json:"sourceKenbi,omitempty"`
-	// KenbiChecks requests additional file-wide checks on generated C++.
-	KenbiChecks []string `json:"kenbiChecks,omitempty"`
+	// SourceKoichiro requests verification of the generated C++ translation unit.
+	SourceKoichiro bool `json:"sourceKoichiro,omitempty"`
+	// KoichiroChecks requests additional file-wide checks on generated C++.
+	KoichiroChecks []string `json:"koichiroChecks,omitempty"`
 	// The source function contracts survive renaming and JSON transport.
-	KenbiReview           string                       `json:"kenbiReview,omitempty"`
-	KenbiBoxRAII          bool                         `json:"kenbiBoxRAII,omitempty"`
-	KenbiMoves            []string                     `json:"kenbiMoves,omitempty"`
-	KenbiFrees            []string                     `json:"kenbiFrees,omitempty"`
-	KenbiOwnershipOverlay bool                         `json:"kenbiOwnershipOverlay,omitempty"`
-	KenbiContractPackage  *kenbichecks.ContractPackage `json:"kenbiContractPackage,omitempty"`
-	KenbiOwnsResult       bool                         `json:"kenbiOwnsResult,omitempty"`
-	MustUseResult         bool                         `json:"mustUseResult,omitempty"`
-	NoSourceThrow         bool                         `json:"noSourceThrow,omitempty"`
-	ParameterMinimums     map[string]string            `json:"parameterMinimums,omitempty"`
-	ParameterOrders       map[string]ParameterOrder    `json:"parameterOrders,omitempty"`
-	ReferenceEffects      map[string]ReferenceEffect   `json:"referenceEffects,omitempty"`
-	kenbiBorrow           *cppBorrowProof
+	KoichiroReview           string                          `json:"koichiroReview,omitempty"`
+	KoichiroBoxRAII          bool                            `json:"koichiroBoxRAII,omitempty"`
+	KoichiroMoves            []string                        `json:"koichiroMoves,omitempty"`
+	KoichiroFrees            []string                        `json:"koichiroFrees,omitempty"`
+	KoichiroOwnershipOverlay bool                            `json:"koichiroOwnershipOverlay,omitempty"`
+	KoichiroContractPackage  *koichirochecks.ContractPackage `json:"koichiroContractPackage,omitempty"`
+	KoichiroOwnsResult       bool                            `json:"koichiroOwnsResult,omitempty"`
+	MustUseResult            bool                            `json:"mustUseResult,omitempty"`
+	NoSourceThrow            bool                            `json:"noSourceThrow,omitempty"`
+	ParameterMinimums        map[string]string               `json:"parameterMinimums,omitempty"`
+	ParameterOrders          map[string]ParameterOrder       `json:"parameterOrders,omitempty"`
+	ReferenceEffects         map[string]ReferenceEffect      `json:"referenceEffects,omitempty"`
+	koichiroBorrow           *cppBorrowProof
 }
 
 // ParameterOrder constrains the named parameter to be below Upper, or equal
@@ -183,21 +186,21 @@ const (
 )
 
 type Statement struct {
-	// MaintainsInvariant requests a Kenbi preservation check on an assignment.
-	MaintainsInvariant bool     `json:"maintainsInvariant,omitempty"`
-	KenbiCopy          bool     `json:"kenbiCopy,omitempty"`
-	KenbiMem           bool     `json:"kenbiMem,omitempty"`
-	KenbiAllocator     bool     `json:"kenbiAllocator,omitempty"`
-	KenbiMove          bool     `json:"kenbiMove,omitempty"`
-	KenbiAdopts        bool     `json:"kenbiAdopts,omitempty"`
-	KenbiGotoFinally   bool     `json:"kenbiGotoFinally,omitempty"`
-	KenbiGotoNoreturn  bool     `json:"kenbiGotoNoreturn,omitempty"`
-	KenbiVariant       bool     `json:"kenbiVariant,omitempty"`
-	KenbiEscapes       bool     `json:"kenbiEscapes,omitempty"`
-	KenbiArena         bool     `json:"kenbiArena,omitempty"`
-	KenbiArenaAlloc    bool     `json:"kenbiArenaAlloc,omitempty"`
-	KenbiGotoBackward  bool     `json:"kenbiGotoBackward,omitempty"`
-	KenbiCalls         []string `json:"kenbiCalls,omitempty"`
+	// MaintainsInvariant requests a Koichiro preservation check on an assignment.
+	MaintainsInvariant   bool     `json:"maintainsInvariant,omitempty"`
+	KoichiroCopy         bool     `json:"koichiroCopy,omitempty"`
+	KoichiroMem          bool     `json:"koichiroMem,omitempty"`
+	KoichiroAllocator    bool     `json:"koichiroAllocator,omitempty"`
+	KoichiroMove         bool     `json:"koichiroMove,omitempty"`
+	KoichiroAdopts       bool     `json:"koichiroAdopts,omitempty"`
+	KoichiroGotoFinally  bool     `json:"koichiroGotoFinally,omitempty"`
+	KoichiroGotoNoreturn bool     `json:"koichiroGotoNoreturn,omitempty"`
+	KoichiroVariant      bool     `json:"koichiroVariant,omitempty"`
+	KoichiroEscapes      bool     `json:"koichiroEscapes,omitempty"`
+	KoichiroArena        bool     `json:"koichiroArena,omitempty"`
+	KoichiroArenaAlloc   bool     `json:"koichiroArenaAlloc,omitempty"`
+	KoichiroGotoBackward bool     `json:"koichiroGotoBackward,omitempty"`
+	KoichiroCalls        []string `json:"koichiroCalls,omitempty"`
 	// ReadOnly prevents mutation/rebinding through this local binding, not
 	// transfer into a new owner. It is valid only on declarations.
 	ReadOnly      bool         `json:"readOnly,omitempty"`
@@ -309,8 +312,13 @@ func Encode(module Module) ([]byte, Summary, error) {
 
 func Decode(encoded []byte) (Module, error) {
 	var module Module
-	if err := json.Unmarshal(encoded, &module); err != nil {
+	decoder := json.NewDecoder(bytes.NewReader(encoded))
+	decoder.DisallowUnknownFields()
+	if err := decoder.Decode(&module); err != nil {
 		return Module{}, fmt.Errorf("decode KIR: %w", err)
+	}
+	if err := decoder.Decode(new(json.RawMessage)); err != io.EOF {
+		return Module{}, fmt.Errorf("decode KIR: expected a single JSON document")
 	}
 	if err := Validate(module); err != nil {
 		return Module{}, err

@@ -1,6 +1,6 @@
 package kir
 
-import "go-to-nim/internal/kenbichecks"
+import "go-to-nim/internal/koichirochecks"
 
 const cppPrelude = `// Code generated from KIR. DO NOT EDIT.
 #include <bit>
@@ -75,7 +75,7 @@ template <typename T> static constexpr T kir_not(T value) noexcept { return kir_
 // @invalidates()
 extern "C" void __builtin_trap();
 // @invalidates()
-` + kenbichecks.TerminalPrimitive + `
+` + koichirochecks.TerminalPrimitive + `
 
 // @invalidates()
 template <typename T>

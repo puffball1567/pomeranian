@@ -2,7 +2,7 @@ function retain<T extends comparable>(callback: (value: T) => T): (value: T) => 
   return callback
 }
 
-function empty<T extends comparable, F = (value: T) => T>(seed: T): [0]F {
+function empty<T extends comparable, F = (value: T) => T>(seed: T): F[0] {
   return []
 }
 

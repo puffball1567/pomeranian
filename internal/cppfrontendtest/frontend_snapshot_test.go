@@ -11,7 +11,7 @@ import (
 )
 
 // Explicit, task-local reuse is only for ordinary builds. TestMain still runs
-// its current-source Kenbi gate; instrumented builds never use this snapshot.
+// its current-source Koichiro gate; instrumented builds never use this snapshot.
 // Fingerprints check recency/integrity, not artifact authenticity or build proof.
 type frontendSnapshot struct {
 	Version  int               `json:"version"`

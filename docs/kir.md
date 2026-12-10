@@ -10,7 +10,7 @@ The first implemented path is:
 ```text
 checked fixed-width Go source
   -> freestanding semantic inventory
-  -> KIR version 1
+  -> KIR version 2
      -> Go source
      -> C++20 source -> freestanding object
 ```
@@ -137,9 +137,12 @@ not sufficient. Comparative release-mode runtime/memory/latency measurements,
 compiler-time scaling, and sanitizer verification remain distinct evidence.
 See [memory-management.md](memory-management.md#performance-boundary-of-automatic-management).
 
-## Version 1 executable model
+## Version 2 executable model
 
-KIR version 1 represents:
+Version 2 carries the [Koichiro checker field names](koichiro-migration.md)
+and rejects unknown fields. Regenerate version 1 artifacts from source.
+
+KIR version 2 represents:
 
 - `bool` and signed/unsigned 8/16/32/64-bit scalar types;
 - recursive fixed-length value arrays with those nine scalar leaf types;
@@ -403,7 +406,7 @@ merely an escape hatch for handwritten FFI wrappers. Users must not routinely
 write C ABI wrappers or Unsafe blocks for each imported library or call.
 
 The default integration practice is to annotate the C++ library's safety
-contracts, check them with kenbi, and consume the checked contracts from ordinary
+contracts, check them with koichiro, and consume the checked contracts from ordinary
 Kinmokusei imports. Ownership, borrowing and deleter annotations belong to the
 library/binding integration and are reused by callers, rather than repeated at
 each call. The compiler uses those contracts for type mapping and automatic
@@ -442,11 +445,11 @@ or runtime support provided by merely choosing the syntax.
 2. Resolve the annotated library and capture callable/type contracts, including
    ownership, borrowing, nullability and deleter associations where relevant.
    `@owns(ret)` alone does not identify which destructor/deleter to call.
-3. Connect kenbi evidence to the actual library revision, annotations, headers,
+3. Connect koichiro evidence to the actual library revision, annotations, headers,
    target and effective compile options. Require parse success and coverage of
    the relevant declarations/bodies, and retain trusted-boundary information.
    A zero exit code, absent findings, or an unbound `verified` flag is not enough.
-   The evidence exchange format requires coordination with kenbi; it is not an
+   The evidence exchange format requires coordination with koichiro; it is not an
    existing public API or permission to trust input-provided proof claims.
 4. Lower resolved foreign operations into explicit KIR declarations/calls with
    their contracts, keeping C++ native linkage distinct from the optional C ABI
@@ -469,7 +472,7 @@ Keep currently unsupported cases explicit until that slice is connected.
 KIR now accepts an optional `Function.foreignCPP` declaration with `header`,
 qualified `symbol`, `effects: "pure"` (or K5b's `"stateful"`), `noThrow: true`, `safety: "trusted"` and
 a nonempty `trustReason`. These are integration metadata, not source-level
-Unsafe syntax or a kenbi certificate. The function has no KIR body, no type
+Unsafe syntax or a koichiro certificate. The function has no KIR body, no type
 parameters and no C export; it cannot be the entry. Arguments are fixed-width
 scalar values (eight integer types and bool) or recursive fixed-array values;
 the result is a scalar, a fixed-array value or `void`.
@@ -492,7 +495,7 @@ prove that an external library is heap-free or suitable for strict targets.
 K5a initially admitted only pure calls; K5b adds ordered stateful scalar calls
 as described below. Purity and body safety are assumptions of the explicit trust
 boundary, **not** established by the function-pointer type check. `verified`
-is rejected as a safety value while kenbi evidence is unconnected. The encoding
+is rejected as a safety value while koichiro evidence is unconnected. The encoding
 summary exposes `trustedCPPCount`; generated wrappers also identify this trust.
 The KIR digest binds declaration metadata, not the contents of external headers,
 libraries or their build options. Dependency/evidence binding remains pending.
@@ -501,7 +504,7 @@ Go emission rejects these declarations with a C ABI integration diagnostic;
 there is no fabricated Go fallback. Neither checked-Go nor Kinmokusei source
 imports are connected, and `import cpp` is still planned syntax. Foreign owners,
 methods, class lifetimes, general template arguments, exception translation,
-automatic annotations and kenbi integration remain later increments. Existing
+automatic annotations and koichiro integration remain later increments. Existing
 modules without foreign declarations retain their serialized/emitted shape.
 See [verification-results.md](verification-results.md#k5a-trusted-scalar-foreign-c-calls)
 for the separately compiled library, handwritten Go oracle and rejection gates.
@@ -512,7 +515,7 @@ Foreign scalar declarations now also accept `effects: "stateful"`, including
 operations that read mutable external state without writing it. `pure` must not
 be used merely to mean "does not allocate" or "does not write". Both modes still
 require hosted metadata, `noThrow: true` and an explicit trusted reason; neither
-is a kenbi body-verification claim.
+is a koichiro body-verification claim.
 
 A compile-time call-graph fixed point propagates possible stateful foreign calls
 through local functions, including recursive groups. If an expression has
@@ -544,17 +547,17 @@ independent handwritten Go, checking the result, final external state, rolling
 tests cover recursive effect propagation in both declaration orders, direct/
 hidden owner and generic rejection, and pure-owner positive controls. See
 [verification-results.md](verification-results.md#k5b-ordered-stateful-foreign-c-calls).
-This does not connect `import cpp`, Go C ABI lowering, or kenbi evidence.
+This does not connect `import cpp`, Go C ABI lowering, or koichiro evidence.
 
 ## Automatic C++ ownership
 
 Unsafe is permitted where necessary, including user-authored external C++
-bindings, with planned kenbi static checks. It must remain localized and expose
+bindings, with planned koichiro static checks. It must remain localized and expose
 safe interfaces where their contracts can be enforced; not every foreign
 operation can be hidden inside the runtime. Avoid spreading Unsafe blocks,
 manual release or lifetime bookkeeping into routine Kinmokusei programming.
 See the
-[minimal Unsafe policy](memory-management.md#minimal-unsafe-and-kenbi-integration-policy)
+[minimal Unsafe policy](memory-management.md#minimal-unsafe-and-koichiro-integration-policy)
 for the contract, evidence requirements and distinction between planned and
 implemented checker support.
 

@@ -28,7 +28,7 @@ func TestCPPBorrowScalarArgumentsProfile(t *testing.T) {
 		t.Fatalf("native signature: got %v want %v", got, want)
 	}
 	// Both scalar identity and expanded-argument order are part of the proof.
-	f.kenbiBorrow = &cppBorrowProof{binding: cppBorrowBinding(f)}
+	f.koichiroBorrow = &cppBorrowProof{binding: cppBorrowBinding(f)}
 	if err := validateCPPBorrowProof(f); err != nil {
 		t.Fatal(err)
 	}
@@ -75,9 +75,9 @@ func TestCPPBorrowScalarArgumentsProfile(t *testing.T) {
 }
 
 func TestCPPBorrowScalarArgumentsActualVerifier(t *testing.T) {
-	tool := os.Getenv("KIR_KENBI")
+	tool := os.Getenv("KIR_KOICHIRO")
 	if tool == "" {
-		t.Skip("explicit Kenbi executable required")
+		t.Skip("explicit Koichiro executable required")
 	}
 	header, err := os.ReadFile("../internal/cppfrontendtest/testdata/verified_scalar_borrow.hpp")
 	if err != nil {
@@ -90,7 +90,7 @@ func TestCPPBorrowScalarArgumentsActualVerifier(t *testing.T) {
 	}
 	f := cppBorrowScalarFunction()
 	m := Module{Version: Version, Name: "scalarBorrow", Memory: MemoryHosted, Entry: "entry", Functions: []Function{f, {Name: "Entry", Symbol: "entry", ExportC: true, Result: TypeI64, Body: []Statement{ownedReturn(Expression{Op: "constant", Type: TypeI64, Value: "1"})}}}}
-	o := CPPVerificationOptions{Kenbi: tool, IncludeRoot: dir}
+	o := CPPVerificationOptions{Koichiro: tool, IncludeRoot: dir}
 	checked, err := VerifyCPPImports(context.Background(), m, o)
 	if err != nil {
 		t.Fatal(err)

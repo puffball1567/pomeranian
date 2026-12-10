@@ -1,4 +1,4 @@
-// @kenbi
+// @koichiro
 #pragma once
 #include <cstdint>
 #include <functional>
@@ -16,6 +16,6 @@ template <> struct equal_to<key_policy_fixture::Key> {
   bool operator()(key_policy_fixture::Key, key_policy_fixture::Key) const = delete;
 };
 }
-// @kenbi
+// @koichiro
 // @spatial
 // @initcheck

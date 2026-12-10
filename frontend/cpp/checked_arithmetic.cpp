@@ -1,4 +1,4 @@
-// @kenbi
+// @koichiro
 #include "checked_arithmetic.hpp"
 #include "records.hpp"
 #include "scalar_types.hpp"

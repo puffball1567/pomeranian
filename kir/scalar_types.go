@@ -29,7 +29,7 @@ func validBinary(expression Expression) bool {
 			return false
 		}
 	}
-	if isChannel(left) || isChannel(right) {
+	if synchronizedCapability(left) || synchronizedCapability(right) {
 		return false
 	}
 	if isTask(left) || isTask(right) || isSharedHandle(left) || isSharedHandle(right) {
@@ -145,6 +145,9 @@ func functionTypeParameters(function Function) map[string]bool {
 }
 
 func validFunctionType(typ Type, parameters map[string]bool) bool {
+	if isTaggedUnion(typ) || isNativeUnion(typ) || isNativeStruct(typ) {
+		return true
+	}
 	if slots, result, ok := FunctionInfo(typ); ok {
 		for _, slot := range slots {
 			if !validFunctionType(slot, parameters) {
@@ -153,7 +156,7 @@ func validFunctionType(typ Type, parameters map[string]bool) bool {
 		}
 		return result == TypeVoid || validFunctionType(result, parameters)
 	}
-	if isChannel(typ) {
+	if synchronizedCapability(typ) {
 		return true
 	}
 	if key, value, ok := MapInfo(typ); ok {

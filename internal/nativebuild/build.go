@@ -2,6 +2,8 @@ package nativebuild
 
 import (
 	"context"
+	"fmt"
+	"go-to-nim/internal/freestandingaudit"
 	"io"
 	"os"
 	"path/filepath"
@@ -43,11 +45,21 @@ func Build(ctx context.Context, o Options, log io.Writer) error {
 			args = append(args, "-l"+name)
 		}
 	}
-	if err = compile(ctx, o.CXX, stage, checked, binary, args, log); err != nil {
+	if checked.mmio != nil {
+		err = compileMMIO(ctx, o.CXX, stage, checked, binary, log)
+	} else {
+		err = compile(ctx, o.CXX, stage, checked, binary, args, log)
+	}
+	if err != nil {
 		return err
 	}
 	if err = validateArtifact(binary, o.Object); err != nil {
 		return err
+	}
+	if checked.freestandingAudit != "" {
+		if _, err := freestandingaudit.Inspect(binary, "EM_X86_64", ""); err != nil {
+			return fmt.Errorf("freestanding %s object audit: %w", checked.freestandingAudit, err)
+		}
 	}
 	if err = ctx.Err(); err != nil {
 		return err

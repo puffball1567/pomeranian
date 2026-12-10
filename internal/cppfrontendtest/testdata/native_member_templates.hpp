@@ -1,5 +1,5 @@
 #pragma once
-// @kenbi
+// @koichiro
 #include <array>
 #include <cstdint>
 #include <string>
@@ -46,6 +46,6 @@ public:
  template<class U> U unavailable() const & noexcept=delete;
 };
 }
-// @kenbi
+// @koichiro
 // @spatial
 // @initcheck

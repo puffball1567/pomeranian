@@ -59,15 +59,15 @@ func TestCPPFrontendNativeObjectsSignatures(t *testing.T) {
 			}
 			// Each mutated header is checked before asking a C++ compiler to parse it.
 			probe := filepath.Join(dir, "probe.cpp")
-			if err := os.WriteFile(probe, []byte("// @kenbi\n#include \"native_counter.hpp\"\n"), 0600); err != nil {
+			if err := os.WriteFile(probe, []byte("// @koichiro\n#include \"native_counter.hpp\"\n"), 0600); err != nil {
 				t.Fatal(err)
 			}
-			out, err := exec.Command(os.Getenv("KIR_KENBI"), "--format=json", probe, "--", "-std=c++20").Output()
+			out, err := exec.Command(os.Getenv("KIR_KOICHIRO"), "--format=json", probe, "--", "-std=c++20").Output()
 			var report struct {
 				Findings []json.RawMessage `json:"findings"`
 			}
 			if err != nil || json.Unmarshal(out, &report) != nil || report.Findings == nil || len(report.Findings) != 0 {
-				t.Fatalf("signature Kenbi gate: %v %s", err, out)
+				t.Fatalf("signature Koichiro gate: %v %s", err, out)
 			}
 			ctx, cancel := context.WithTimeout(context.Background(), time.Minute)
 			defer cancel()

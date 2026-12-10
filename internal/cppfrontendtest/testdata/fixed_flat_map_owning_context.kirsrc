@@ -5,7 +5,7 @@ function decide(value: int64): boolean {
   return value !== 0
 }
 
-function take(value: int64): [2]uint8 {
+function take(value: int64): uint8[2] {
   console.log("take", value)
   return [41, 42]
 }
@@ -20,7 +20,7 @@ function main(): void {
   const chosen: Array<uint8> = input.flatMap(value => decide(value) ? take(value) : load(value))
   console.log(len(chosen), chosen.at(0).value, chosen.at(1).value, chosen.at(4).value)
 
-  const saved: [1]uint8 = [9]
+  const saved: uint8[1] = [9]
   const same: Array<uint8> = flatMap(input, (value: int64, index: int64) => {
     if (index === 0) { return saved }
     return value === 1 ? [42] : [43]
@@ -33,7 +33,7 @@ function main(): void {
   const spread: Array<string> = input.flatMap(value => value === 1 ? ["prefix", ...words] : [...words, "suffix"])
   console.log(len(spread), spread.at(0).value, spread.at(2).value, spread.at(5).value)
 
-  const empty: [0]int64 = []
+  const empty: int64[0] = []
   const none: Array<uint8> = flatMap(empty, value => take(value))
   const many: Array<uint8> = flatMap(repeat(1, 2049), value => value === 1 ? [1, 2] : [3, 4])
   console.log(len(none), len(many), many.at(4097).value)

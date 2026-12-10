@@ -22,6 +22,16 @@ func emitCPPExpressionWithEffects(expression Expression, bindings map[string]str
 	if expression.Op == "optional-call" {
 		return emitCPPOptionalCall(expression, bindings, functions, effects)
 	}
+	if expression.Op == "native-struct-new" {
+		return emitCPPNativeStructInitializer(expression, func(arg Expression) (string, error) {
+			return emitCPPExpressionWithEffects(arg, bindings, functions, effects)
+		})
+	}
+	if nativeStructOperation(expression.Op) {
+		return emitCPPNativeStructPath(expression, func(arg Expression) (string, error) {
+			return emitCPPExpressionWithEffects(arg, bindings, functions, effects)
+		})
+	}
 	if needsCPPStableOwnerCallArguments(expression, functions, effects) || needsCPPCallArguments(expression) {
 		return emitCPPCallArguments(expression, bindings, functions, effects)
 	}
@@ -83,6 +93,18 @@ func emitCPPExpressionWithEffects(expression Expression, bindings map[string]str
 }
 
 func emitCPPExpressionOperation(expression Expression, bindings map[string]string, functions map[string]Function, arguments []string) (string, error) {
+	if atomicOperation(expression.Op) {
+		return emitCPPAtomic(expression, arguments), nil
+	}
+	if mmioOperation(expression.Op) {
+		return emitCPPMMIO(expression, arguments), nil
+	}
+	if taggedUnionOperation(expression.Op) {
+		return emitCPPTaggedUnion(expression, arguments[0]), nil
+	}
+	if nativeUnionOperation(expression.Op) {
+		return emitCPPNativeUnion(expression, arguments), nil
+	}
 	switch expression.Op {
 	case "console-write":
 		return "kir_console_write(" + strings.Join(arguments, ", ") + ")", nil
@@ -395,7 +417,7 @@ func cppCoerce(target, source Type, value string) string {
 	}
 	if contractInteger(target) && source == TypeConstInt {
 		// C++20 defines the same modular integer conversion. A builtin cast lets
-		// Kenbi see the literal in argument contracts and their guarding checks.
+		// Koichiro see the literal in argument contracts and their guarding checks.
 		return "static_cast<" + cppType(target) + ">(" + value + ")"
 	}
 	if isFloating(target) {
@@ -408,11 +430,23 @@ func cppCoerce(target, source Type, value string) string {
 }
 
 func cppType(typ Type) string {
+	if isNativeStruct(typ) {
+		return cppNativeStructName(typ)
+	}
+	if isNativeUnion(typ) {
+		return cppNativeUnionName(typ)
+	}
+	if first, second, ok := TaggedUnionInfo(typ); ok {
+		return "kir_tagged_union<" + cppType(first) + ", " + cppType(second) + ">"
+	}
 	if _, symbol, _, ok := NativeEnumInfo(typ); ok {
 		return symbol
 	}
 	if element, ok := channelElement(typ); ok {
 		return "std::shared_ptr<kir_channel_state<" + cppType(element) + ">>"
+	}
+	if element, ok := sharedAtomicElement(typ); ok {
+		return "std::shared_ptr<std::atomic<" + cppType(element) + ">>"
 	}
 	if element, ok := taskElement(typ); ok {
 		return "std::shared_future<" + cppType(element) + ">"

@@ -28,7 +28,7 @@ func InferOwnership(module Module) Module {
 			parameter.Ownership = OwnershipValue
 			if isOwnershipBearing(parameter.Type) {
 				if !parameter.NoConsume && isOwnedScalar(parameter.Type) &&
-					(slices.Contains(function.KenbiMoves, parameter.Name) || slices.Contains(function.KenbiFrees, parameter.Name)) {
+					(slices.Contains(function.KoichiroMoves, parameter.Name) || slices.Contains(function.KoichiroFrees, parameter.Name)) {
 					parameter.Ownership = OwnershipConsume
 					continue
 				}

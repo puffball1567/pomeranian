@@ -7,7 +7,7 @@ array. The source retains its original values and order.
 const values = [10, 2, -3, 2];
 const ascending = toSorted(values); // [-3, 2, 2, 10]
 const descending = toReversed(ascending); // [10, 2, 2, -3]
-const bytes: [3]uint8 = toSorted([255, 0, 10]);
+const bytes: uint8[3] = toSorted([255, 0, 10]);
 ```
 
 Supported elements are fixed-width integers, booleans and owning byte strings.
@@ -18,7 +18,7 @@ embedded NUL bytes and bytes above 127. There is no locale or Unicode collation.
 
 The result preserves the exact element type and length. Expected types provide
 context for narrow literals and empty arrays, for example
-`const empty: [0]int64 = toSorted([]);`. Zero-length and singleton inputs are
+`const empty: int64[0] = toSorted([]);`. Zero-length and singleton inputs are
 valid. Duplicates are retained. Existing source limits, including the maximum
 of 4,096 elements, apply.
 
@@ -55,7 +55,7 @@ returns an integer, boolean or string key. It can optionally accept the original
 ```ts
 type Row = { score: int64, id: int64 };
 const offset = 10;
-const rows: [3]Row = [
+const rows: Row[3] = [
   { score: 2, id: 0 }, { score: 1, id: 1 }, { score: 2, id: 2 }
 ];
 const sorted = toSortedBy(rows, (row: Row): int64 => row.score + offset);

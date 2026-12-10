@@ -23,7 +23,7 @@ function Evaluate(index: int64): void {
   TraceBytes(text);
   TraceBytes(originalText);
 
-  let fixed: [2]string = ["left-01234567890123456789", "right-01234567890123456789"];
+  let fixed: string[2] = ["left-01234567890123456789", "right-01234567890123456789"];
   fixed = arrayWrite(fixed, index, "changed").value;
   TraceBytes(fixed[0]);
   TraceBytes(fixed[1]);

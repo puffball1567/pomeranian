@@ -95,4 +95,4 @@ casts, identity, discarded conversion and a typed-default call. Twenty-one
 accepted/rejected compiler inputs receive memory checks. The native suite
 requests Clang O0/O2 UBSan, GCC UBSan, ASan/UBSan, LSan subject to an independent
 runtime control and full Valgrind, with float-cast-overflow instrumentation.
-See [executed results](kenbi-compiler-verification.md).
+See [executed results](koichiro-compiler-verification.md).

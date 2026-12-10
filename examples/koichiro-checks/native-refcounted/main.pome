@@ -1,0 +1,19 @@
+// @counted_by(input: count)
+// @refcounted NativeBuffer { count: refs, retain: retain_buffer, release: release_buffer, destroy: destroy_buffer }
+import cpp { Read as read } from "buffers"
+
+// @counted_by(input: count)
+// @refcounted NativeBuffer { count: refs, retain: retain_buffer, release: release_buffer, destroy: destroy_buffer }
+import cpp { ReadOne } from "buffers"
+
+// @counted_by(input: count)
+// @refcounted NativeBuffer { count: refs, retain: retain_buffer, release: release_buffer, destroy: destroy_buffer }
+import cpp { ReadEmpty } from "buffers"
+
+function result(): uint64 {
+  const zero: uint64 = 0
+  if (ReadOne([13]) != zero || ReadEmpty([]) != zero) {
+    return zero
+  }
+  return read([42, 99])
+}

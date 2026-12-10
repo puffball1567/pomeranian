@@ -7,7 +7,7 @@ import (
 )
 
 // ForeignCPP describes a resolved native function or object operation, not raw source text.
-// Ordinary imports are trusted boundaries. A Function's RequireKenbi obligation
+// Ordinary imports are trusted boundaries. A Function's RequireKoichiro obligation
 // can add the narrower, process-local checked borrow profile; it does not turn
 // every field below into a whole-API verification claim.
 // Nonthrowing value calls and explicit string boundaries may be pure or
@@ -96,7 +96,7 @@ func validateForeignCPP(module Module, function Function) error {
 		return fail("requires pure or stateful effects and a nonthrowing contract")
 	}
 	if f.Safety != "trusted" || strings.TrimSpace(f.TrustReason) == "" {
-		return fail("requires an explicit trusted reason; kenbi verification is not connected")
+		return fail("requires an explicit trusted reason; koichiro verification is not connected")
 	}
 	if !validForeignHeader(f.Header) {
 		return fail("invalid relative header name")
@@ -258,17 +258,21 @@ func cppForeignBody(function Function) string {
 	}
 	nativeTypes, nativeArgs = cppForeignArgumentOrder(f.NativeArgumentOrder, nativeTypes, nativeArgs)
 	resultType, resultBody := cppForeignResult(function, "kir_target("+strings.Join(nativeArgs, ", ")+")")
+	pointerType := resultType + " (*)(" + strings.Join(nativeTypes, ", ") + ")"
+	address := "&::" + cppForeignTarget(f)
 	exceptionSpec := " noexcept"
+	check := cppNativeNoexceptCheck(pointerType, address, "kir_target")
 	if f.LanguageLinkage == "c" {
 		exceptionSpec = ""
+		check = ""
 	}
-	trust := "  // Trusted external contract, not kenbi-verified: "
-	if function.RequireKenbi {
+	trust := "  // Trusted external contract, not koichiro-verified: "
+	if function.RequireKoichiro {
 		trust = "  // Other native assumptions, not whole-API verification: "
 	}
 	return cppBorrowComment(function) + trust + strconv.Quote(f.TrustReason) + "\n" +
-		"  using kir_target_type = " + resultType + " (*)(" + strings.Join(nativeTypes, ", ") + ")" + exceptionSpec + ";\n" +
-		"  constexpr kir_target_type kir_target = static_cast<kir_target_type>(&::" + cppForeignTarget(f) + ");\n" +
-		guards.String() +
+		"  using kir_target_type = " + pointerType + exceptionSpec + ";\n" +
+		"  constexpr kir_target_type kir_target = static_cast<kir_target_type>(" + address + ");\n" +
+		check + guards.String() +
 		resultBody
 }

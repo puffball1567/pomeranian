@@ -54,7 +54,7 @@ func classDiscoveryPlan() cppbindings.DiscoveryPlan {
 
 func classDiscoveryCatalog(t *testing.T) string {
 	t.Helper()
-	checkClassDiscoveryKenbi(t)
+	checkClassDiscoveryKoichiro(t)
 	p := classDiscoveryPlan()
 	b, err := cppbindings.Discover(context.Background(), p, cppbindings.DiscoveryOptions{IncludeDirs: []string{"testdata"}})
 	if err != nil {
@@ -79,7 +79,7 @@ func classDiscoveryCatalog(t *testing.T) string {
 	return path
 }
 
-func checkClassDiscoveryKenbi(t *testing.T) {
+func checkClassDiscoveryKoichiro(t *testing.T) {
 	t.Helper()
 	b, err := os.ReadFile("testdata/discovered_counter.hpp")
 	if err != nil {
@@ -89,7 +89,7 @@ func checkClassDiscoveryKenbi(t *testing.T) {
 	if err = os.WriteFile(path, []byte(strings.ReplaceAll(string(b), "#pragma once\n", "")), 0600); err != nil {
 		t.Fatal(err)
 	}
-	checkNativeOwnerKenbi(t, path)
+	checkNativeOwnerKoichiro(t, path)
 }
 
 func classDiscoveryPlanJSON(t *testing.T) []byte {

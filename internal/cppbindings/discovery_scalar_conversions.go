@@ -36,7 +36,7 @@ func (x discoveryIndex) scalarConversionCandidates(owner, member string) []disco
 			if c.owner != owner || c.node.Kind != "CXXConversionDecl" {
 				continue
 			}
-			result, _, _, _, err := discoveryMemberType(c.node.Type.Qual)
+			result, _, _, _, err := discoveryMemberType(c.node.Type.Qual, x.verifyComputedNoexcept)
 			if err != nil {
 				continue
 			}

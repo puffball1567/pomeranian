@@ -83,4 +83,4 @@ void consumers, aliases, arrows and coexistence with a scalar C API.
 The test runs at O0/O2 with UBSan, ASan/UBSan, standalone LSan and Valgrind.
 Negative tests retain the ABI boundary, and compiler memory tests cover both
 successful library generation and rejection cleanup. See the executed
-[verification results](kenbi-compiler-verification.md).
+[verification results](koichiro-compiler-verification.md).

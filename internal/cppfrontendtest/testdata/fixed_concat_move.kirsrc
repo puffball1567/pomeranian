@@ -1,17 +1,17 @@
 import * as console from "std/console"
 
-function part(value: int64): [1]string {
+function part(value: int64): string[1] {
   console.log("part", value)
   return ["produced-012345678901234567890-" + formatInteger(value)]
 }
 
-function emptyPart(value: int64): [0]string {
+function emptyPart(value: int64): string[0] {
   console.log("empty", value)
   return []
 }
 
 function main(): void {
-  const saved: [2]string = ["saved-first-012345678901234567890", "saved-second-012345678901234567890"]
+  const saved: string[2] = ["saved-first-012345678901234567890", "saved-second-012345678901234567890"]
   const joined = concat(saved, part(1)).concat(part(2))
   console.log(len(joined), joined[0], joined[1], joined[2], joined[3], saved[0])
 

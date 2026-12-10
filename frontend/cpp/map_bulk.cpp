@@ -1,4 +1,4 @@
-// @kenbi
+// @koichiro
 #include "map_bulk.hpp"
 #include "maps.hpp"
 #include "dynamic_arrays.hpp"

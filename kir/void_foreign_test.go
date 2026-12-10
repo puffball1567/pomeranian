@@ -20,7 +20,7 @@ func foreignVoidModule() Module {
 		typ   Type
 		arity int
 	}{{"reset", TypeVoid, 1}, {"record", TypeVoid, 2}, {"mark", TypeU32, 1}, {"peek", TypeU32, 0}} {
-		f := Function{Name: "Foreign_" + spec.name, Symbol: "v_" + spec.name, Result: spec.typ, ForeignCPP: &ForeignCPP{Header: "void_calls.hpp", Symbol: "void_calls::" + spec.name, Effects: "stateful", NoThrow: true, Safety: "trusted", TrustReason: "Independent scalar/void test library; not kenbi-verified."}}
+		f := Function{Name: "Foreign_" + spec.name, Symbol: "v_" + spec.name, Result: spec.typ, ForeignCPP: &ForeignCPP{Header: "void_calls.hpp", Symbol: "void_calls::" + spec.name, Effects: "stateful", NoThrow: true, Safety: "trusted", TrustReason: "Independent scalar/void test library; not koichiro-verified."}}
 		for i := 0; i < spec.arity; i++ {
 			f.Parameters = append(f.Parameters, Value{Name: fmt.Sprint("p", i), Type: TypeU32})
 		}

@@ -1,5 +1,5 @@
 #pragma once
-// @kenbi
+// @koichiro
 #include <cstdint>
 #include <utility>
 namespace native_receivers {
@@ -42,4 +42,4 @@ public:
 }
 // @spatial
 // @initcheck
-// @kenbi
+// @koichiro

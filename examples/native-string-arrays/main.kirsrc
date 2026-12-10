@@ -1,6 +1,6 @@
 import cpp {CreateMove, Read, ReplaceMove} from "strings";
 function result(): int64 {
-  const input: [2]string = ["hello", "world"];
+  const input: string[2] = ["hello", "world"];
   let owner = CreateMove(input);
   const saved = Read(owner);
   ReplaceMove(owner, ["changed", ""]);

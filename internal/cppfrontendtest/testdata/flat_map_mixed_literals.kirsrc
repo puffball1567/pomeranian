@@ -11,7 +11,7 @@ function main(): void {
   console.log(len(mixed), mixed.at(0).value, mixed.at(1).value, mixed.at(2).value,
     mixed.at(3).value, mixed.at(4).value, mixed.at(5).value)
 
-  const typed: [1]uint8 = [9]
+  const typed: uint8[1] = [9]
   const joined = input.flatMap(value => value === 0 ? [7, typed[0]] : [8])
   console.log(len(joined), joined.at(0).value, joined.at(1).value, joined.at(2).value)
 

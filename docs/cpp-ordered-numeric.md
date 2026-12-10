@@ -94,4 +94,4 @@ type/operation/forwarding cases are checked before native execution.
 The suite requests Clang O0/O2 UBSan, GCC UBSan, ASan/UBSan, LSan subject to an
 independent runtime control, and full Valgrind. Accepted and rejected compiler
 inputs receive separate memory checks. Executed results and tool limitations
-are recorded in [the verification report](kenbi-compiler-verification.md).
+are recorded in [the verification report](koichiro-compiler-verification.md).

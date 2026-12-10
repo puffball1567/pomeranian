@@ -41,7 +41,7 @@ int main(){std::uint64_t x,y;while(std::cin>>x>>y){const auto created=free_ops::
 			t.Fatal(err)
 		}
 	}
-	checkNativeOwnerKenbiFlags(t, []string{"-I" + dir, "-I" + nativeFreeOperatorDirectory}, filepath.Join(dir, "library.cpp"), filepath.Join(dir, "client.cpp"))
+	checkNativeOwnerKoichiroFlags(t, []string{"-I" + dir, "-I" + nativeFreeOperatorDirectory}, filepath.Join(dir, "library.cpp"), filepath.Join(dir, "client.cpp"))
 	var input, want strings.Builder
 	for _, p := range nestedStorageInputs() {
 		x, y := uint64(p[0]), uint64(p[1])

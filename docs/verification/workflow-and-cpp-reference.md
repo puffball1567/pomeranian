@@ -81,6 +81,6 @@ python3 scripts/verify-workflow-commands.py --driver build/pomec-workflow/pomec 
 ```
 
 See the [workflow guide](../workflow-commands.md) for commands, the
-[source annotation guide](../source-kenbi-annotations.md) for the supported
+[source annotation guide](../source-koichiro-annotations.md) for the supported
 syntax, and the [source candidate guide](../source-distribution.md) for the
 release smoke invocation.

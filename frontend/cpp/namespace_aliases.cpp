@@ -1,4 +1,4 @@
-// @kenbi
+// @koichiro
 #include "namespace_aliases.hpp"
 #include "terminators.hpp"
 #include "type_aliases.hpp"
@@ -60,4 +60,4 @@ NamespaceAliases collect_namespace_aliases(const std::vector<Token>& tokens) {
 }
 // @spatial
 // @initcheck
-// @kenbi
+// @koichiro

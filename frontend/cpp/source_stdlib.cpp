@@ -1,4 +1,4 @@
-// @kenbi
+// @koichiro
 #include "source_stdlib.hpp"
 #include <stdexcept>
 

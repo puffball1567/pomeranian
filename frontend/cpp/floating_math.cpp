@@ -1,4 +1,4 @@
-// @kenbi
+// @koichiro
 #include "floating_math.hpp"
 #include "floating_point.hpp"
 #include "scalar_types.hpp"

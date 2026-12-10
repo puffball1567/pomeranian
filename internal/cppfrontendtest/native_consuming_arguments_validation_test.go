@@ -43,7 +43,7 @@ func TestCPPFrontendNativeConsumingArgumentDiscovery(t *testing.T) {
 	if err := os.WriteFile(unit, h[len("#pragma once\n"):], 0600); err != nil {
 		t.Fatal(err)
 	}
-	checkNativeOwnerKenbi(t, unit)
+	checkNativeOwnerKoichiro(t, unit)
 	p := cppbindings.DiscoveryPlan{Version: 1, Library: "parcel", Header: "parcel.hpp"}
 	for i, s := range []string{"example::make", "example::take_value", "example::take_rvalue", "example::take_const"} {
 		p.Functions = append(p.Functions, cppbindings.DiscoverySelection{Name: []string{"Make", "Take", "TakeRvalue", "TakeConst"}[i], Symbol: s, NoEscape: true, TrustReason: "Reviewed owned native parameters and synchronous non-retaining rvalue references."})
@@ -109,7 +109,7 @@ func TestCPPFrontendNativeConsumingArgumentSignatureGuards(t *testing.T) {
 		if err := os.WriteFile(unit, enumMapKeyChecked(cpp), 0600); err != nil {
 			t.Fatal(err)
 		}
-		out, err := exec.Command(os.Getenv("KIR_KENBI"), "--format=json", unit, "--", "-std=c++20", "-Itestdata").Output()
+		out, err := exec.Command(os.Getenv("KIR_KOICHIRO"), "--format=json", unit, "--", "-std=c++20", "-Itestdata").Output()
 		var r struct {
 			Findings []struct {
 				Code string `json:"code"`

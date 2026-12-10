@@ -2,35 +2,35 @@ package kir
 
 import (
 	"fmt"
-	"go-to-nim/internal/kenbichecks"
+	"go-to-nim/internal/koichirochecks"
 	"slices"
 	"strings"
 )
 
-func kenbiArrayArenaPayload(s Statement) (Type, bool) {
+func koichiroArrayArenaPayload(s Statement) (Type, bool) {
 	if s.Op != "declare" || s.Value == nil || s.Value.Op != "dynamic-new" || s.Type != s.Value.Type ||
-		s.KenbiCopy || s.KenbiMem || s.KenbiAllocator || s.KenbiMove || s.KenbiAdopts ||
-		s.KenbiGotoFinally || s.KenbiGotoBackward || s.KenbiGotoNoreturn || s.KenbiVariant ||
-		s.KenbiEscapes || len(s.KenbiCalls) != 0 {
+		s.KoichiroCopy || s.KoichiroMem || s.KoichiroAllocator || s.KoichiroMove || s.KoichiroAdopts ||
+		s.KoichiroGotoFinally || s.KoichiroGotoBackward || s.KoichiroGotoNoreturn || s.KoichiroVariant ||
+		s.KoichiroEscapes || len(s.KoichiroCalls) != 0 {
 		return "", false
 	}
 	payload, ok := DynamicArrayInfo(s.Type)
 	return payload, ok && payload != TypeBool && managedScalarPayload(payload)
 }
 
-// KenbiArrayArenas reports the concrete arena factories in the generated unit.
-func (m Module) KenbiArrayArenas() []kenbichecks.ArenaUse {
-	uses := map[string]kenbichecks.ArenaUse{}
+// KoichiroArrayArenas reports the concrete arena factories in the generated unit.
+func (m Module) KoichiroArrayArenas() []koichirochecks.ArenaUse {
+	uses := map[string]koichirochecks.ArenaUse{}
 	var visit func([]Statement)
 	visit = func(body []Statement) {
 		for _, s := range body {
-			if s.KenbiArena || s.KenbiArenaAlloc {
-				if t, ok := kenbiArrayArenaPayload(s); ok {
+			if s.KoichiroArena || s.KoichiroArenaAlloc {
+				if t, ok := koichiroArrayArenaPayload(s); ok {
 					name := string(t)
 					use := uses[name]
 					use.Payload = name
-					use.Direct = use.Direct || !s.KenbiArenaAlloc
-					use.Wrapped = use.Wrapped || s.KenbiArenaAlloc
+					use.Direct = use.Direct || !s.KoichiroArenaAlloc
+					use.Wrapped = use.Wrapped || s.KoichiroArenaAlloc
 					uses[name] = use
 				}
 			}
@@ -42,15 +42,15 @@ func (m Module) KenbiArrayArenas() []kenbichecks.ArenaUse {
 	for _, f := range m.Functions {
 		visit(f.Body)
 	}
-	var result []kenbichecks.ArenaUse
+	var result []koichirochecks.ArenaUse
 	for _, use := range uses {
 		result = append(result, use)
 	}
-	slices.SortFunc(result, func(a, b kenbichecks.ArenaUse) int { return strings.Compare(a.Payload, b.Payload) })
+	slices.SortFunc(result, func(a, b koichirochecks.ArenaUse) int { return strings.Compare(a.Payload, b.Payload) })
 	return result
 }
 
-func cppKenbiArrayArena(use kenbichecks.ArenaUse) string {
+func cppKoichiroArrayArena(use koichirochecks.ArenaUse) string {
 	var code strings.Builder
 	typ := cppType(Type(use.Payload))
 	fmt.Fprintf(&code, `
@@ -85,22 +85,22 @@ static %[2]s* kir_borrow_array_region_%[1]s(kir_array_region_header_%[1]s* regio
 `, use.Payload, typ)
 	}
 	if use.Direct {
-		code.WriteString(cppKenbiArrayRegionBuilder(use.Payload, typ, false))
+		code.WriteString(cppKoichiroArrayRegionBuilder(use.Payload, typ, false))
 	}
 	if use.Wrapped {
-		code.WriteString(cppKenbiArrayRegionBuilder(use.Payload, typ, true))
+		code.WriteString(cppKoichiroArrayRegionBuilder(use.Payload, typ, true))
 	}
 	return code.String()
 }
 
-func cppKenbiArrayRegionName(payload string, wrapped bool) string {
+func cppKoichiroArrayRegionName(payload string, wrapped bool) string {
 	if wrapped {
 		return "kir_build_borrowed_array_region_" + payload
 	}
 	return "kir_build_array_region_" + payload
 }
 
-func cppKenbiArrayRegionBuilder(payload, typ string, wrapped bool) string {
+func cppKoichiroArrayRegionBuilder(payload, typ string, wrapped bool) string {
 	allocate := "kir_slot_array_region_"
 	if wrapped {
 		allocate = "kir_borrow_array_region_"
@@ -119,7 +119,7 @@ static std::vector<%[2]s> %[3]s(std::initializer_list<%[2]s> input) noexcept {
   kir_end_array_region_%[1]s(region);
   return values;
 }
-`, payload, typ, cppKenbiArrayRegionName(payload, wrapped), allocate)
+`, payload, typ, cppKoichiroArrayRegionName(payload, wrapped), allocate)
 }
 
 func emitCPPArrayArena(wrapped bool, expression Expression, bindings map[string]string, functions map[string]Function, effects map[string]bool) (string, error) {
@@ -134,5 +134,5 @@ func emitCPPArrayArena(wrapped bool, expression Expression, bindings map[string]
 	}
 	// C++ list initialization evaluates each element exactly once in order.
 	return "([&]() noexcept -> " + cppType(expression.Type) + " { return " +
-		cppKenbiArrayRegionName(string(payload), wrapped) + "({" + strings.Join(arguments, ", ") + "}); }())", nil
+		cppKoichiroArrayRegionName(string(payload), wrapped) + "({" + strings.Join(arguments, ", ") + "}); }())", nil
 }

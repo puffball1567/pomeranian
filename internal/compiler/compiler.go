@@ -177,11 +177,11 @@ func compileDirWithOutput(dir string, targetProfile *TargetProfile, output sourc
 		}
 		freestandingIR = encoded
 		freestandingIRSummary = &summary
-		// KIR v1 is a scalar executable slice. Existing aggregate-capable Nim
+		// The KIR path is a scalar executable slice. Existing aggregate-capable Nim
 		// builds retain their prior path until the KIR aggregate model lands.
 		loweredKIR, kirErr := lowerKIR(module)
 		if kirErr != nil && output == sourceOutputKIR {
-			return Result{}, []Diagnostic{{Reason: fmt.Sprintf("direct-C++ backend requires source accepted by the KIR version 1 scalar profile: %v", kirErr)}}
+			return Result{}, []Diagnostic{{Reason: fmt.Sprintf("direct-C++ backend requires source accepted by the KIR scalar profile: %v", kirErr)}}
 		}
 		if kirErr == nil {
 			var summaryValue kinir.Summary

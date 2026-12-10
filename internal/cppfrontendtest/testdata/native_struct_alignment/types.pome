@@ -1,0 +1,17 @@
+const CacheLine: int64 = 1 << 6
+const MemberBoundary: uint16 = 4 * 4
+
+export type Packet = struct alignas(CacheLine) {
+  tag: uint8
+  items: uint16[2] alignas(MemberBoundary)
+  count: uint32
+}
+
+export type Frame = struct {
+  prefix: uint8
+  packets: Packet[2]
+  tail: uint8 alignas(32)
+}
+
+export type Empty = struct alignas(32) {}
+export type Ordinary = struct alignas(0) { value: uint64 alignas(0) }

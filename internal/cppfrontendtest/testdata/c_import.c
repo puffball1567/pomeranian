@@ -1,4 +1,4 @@
-// @kenbi
+// @koichiro
 #include "c_import.h"
 
 /* This fixture deliberately requires C11 compilation, not C++ parsing. */

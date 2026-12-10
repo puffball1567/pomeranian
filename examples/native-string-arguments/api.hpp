@@ -1,5 +1,5 @@
 #pragma once
-// @kenbi
+// @koichiro
 #include <cstdint>
 #include <memory>
 #include <string>
@@ -48,6 +48,6 @@ inline const Bytes& replace(Text& owner,Bytes&& input) noexcept{return owner.rep
 inline const Bytes& replace(Text& owner,Frozen&& input) noexcept{return owner.replace(std::move(input));}
 inline View replace(Text& owner,const View& input) noexcept{return owner.replace(input);}
 }
-// @kenbi
+// @koichiro
 // @spatial
 // @initcheck

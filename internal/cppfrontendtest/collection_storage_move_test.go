@@ -31,7 +31,7 @@ func TestCPPFrontendCollectionStorageMoves(t *testing.T) {
 		t.Fatal(err)
 	}
 	const oracle = "testdata/collection_storage_move_reference.cpp"
-	checkNativeOwnerKenbi(t, oracle)
+	checkNativeOwnerKoichiro(t, oracle)
 	ctx, cancel := context.WithTimeout(context.Background(), time.Minute)
 	defer cancel()
 	binary := filepath.Join(t.TempDir(), "reference")

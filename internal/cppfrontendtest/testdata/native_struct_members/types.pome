@@ -1,0 +1,9 @@
+export type ZHeader = struct { mode: uint8; stamp: uint64; };
+export type ZMeta = struct { header: ZHeader; valid: boolean; sample: float32; };
+export type AFrame = struct { code: uint8; meta: ZMeta; spare: ZHeader; };
+
+export function rewrite(frame: AFrame, stamp: uint64): AFrame {
+  frame.meta.header.stamp = stamp;
+  frame.meta.valid = true;
+  return frame;
+}

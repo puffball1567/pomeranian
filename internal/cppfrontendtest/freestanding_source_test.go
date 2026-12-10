@@ -70,7 +70,7 @@ func checkFreestandingDifferential(t *testing.T, cpp []byte, function string, or
 
 func checkFreestandingInputs(t *testing.T, cpp []byte, function string, oracle func(int64) int64, values []int64) {
 	t.Helper()
-	checkedCPP := append([]byte("// @kenbi\n"), cpp...)
+	checkedCPP := append([]byte("// @koichiro\n"), cpp...)
 	dir := t.TempDir()
 	path := filepath.Join(dir, "core.cpp")
 	if err := os.WriteFile(path, checkedCPP, 0600); err != nil {
@@ -78,7 +78,7 @@ func checkFreestandingInputs(t *testing.T, cpp []byte, function string, oracle f
 	}
 	object := filepath.Join(dir, "core.o")
 	coreFlags := []string{"-std=c++20", "-ffreestanding", "-fno-builtin", "-fno-stack-protector", "-fno-exceptions", "-fno-rtti", "-Wall", "-Wextra", "-Werror"}
-	checkNativeOwnerKenbiFlags(t, coreFlags, path)
+	checkNativeOwnerKoichiroFlags(t, coreFlags, path)
 	objectArgs := append(append([]string{}, coreFlags...), "-O2", "-c", path, "-o", object)
 	if output, err := exec.Command("clang++", objectArgs...).CombinedOutput(); err != nil {
 		t.Fatalf("freestanding object: %v %s", err, output)
@@ -91,7 +91,7 @@ func checkFreestandingInputs(t *testing.T, cpp []byte, function string, oracle f
 	if err := os.WriteFile(comparison, append(append([]byte(nil), checkedCPP...), []byte(program)...), 0600); err != nil {
 		t.Fatal(err)
 	}
-	checkNativeOwnerKenbiFlags(t, []string{"-fno-builtin", "-fno-stack-protector", "-fno-exceptions", "-fno-rtti"}, comparison)
+	checkNativeOwnerKoichiroFlags(t, []string{"-fno-builtin", "-fno-stack-protector", "-fno-exceptions", "-fno-rtti"}, comparison)
 	var input, want strings.Builder
 	for _, x := range values {
 		fmt.Fprintln(&input, x)

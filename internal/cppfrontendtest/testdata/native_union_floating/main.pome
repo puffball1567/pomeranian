@@ -1,0 +1,29 @@
+type Sample = union alignas(32) {
+  narrow: float32
+  wide: float64
+  code: uint64
+}
+
+function result(): uint64 {
+  const empty: Sample = {}
+  let sample: Sample = { narrow: bitCast<float32>(uint32(0x80000000)) }
+  const snapshot = sample
+  sample.wide = bitCast<float64>(uint64(0x7ff8000000001234))
+  let peer: Sample
+  peer = sample
+  sample.code = 29
+
+  let checks: uint64 = 0
+  if (bitCast<uint32>(empty.narrow) === uint32(0)) { checks += 1 }
+  if (bitCast<uint32>(snapshot.narrow) === uint32(0x80000000)) { checks += 2 }
+  if (bitCast<uint64>(peer.wide) === uint64(0x7ff8000000001234)) { checks += 4 }
+  try {
+    peer.wide = 0.5
+    throw 8
+  } catch (code) {
+    if (peer.wide === 0.5) { checks += uint64(code) }
+  }
+  if (peer.wide === 0.5) { checks += 16 }
+  return checks * 10000 + sample.code + uint64(sizeOf<Sample>()) * 100 +
+    uint64(alignOf<Sample>()) + uint64(offsetOf<Sample>(wide))
+}

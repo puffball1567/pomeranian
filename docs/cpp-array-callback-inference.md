@@ -6,7 +6,7 @@ complete types, and generated C++ uses ordinary checked specializations.
 
 ```typescript
 function identity<T>(value: T): T { return value; }
-function duplicate<T>(value: T): [2]T { return [value, value]; }
+function duplicate<T>(value: T): T[2] { return [value, value]; }
 function sum<T extends integer>(total: T, value: T): T { return total + value; }
 
 const values: Array<int64> = [7, 14];

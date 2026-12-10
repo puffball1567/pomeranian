@@ -1,4 +1,4 @@
-// @kenbi
+// @koichiro
 #include "maps.hpp"
 #include "dynamic_array_elements.hpp"
 #include "scalar_types.hpp"
@@ -54,6 +54,6 @@ std::string map_type(const std::string& key, const std::string& value) {
 }
 }
 
-// @kenbi
+// @koichiro
 // @spatial
 // @initcheck

@@ -9,7 +9,7 @@ function Encode(values: Numbers): uint64 {
 
 function Compare(a: int64, b: int64): void {
   const left: Numbers = [a, a, b, 0, b + 2];
-  const right: [5]int64 = [b, 0, 7, a + 1, b];
+  const right: int64[5] = [b, 0, 7, a + 1, b];
   Trace(Encode(left.distinct()));
   Trace(Encode(left["union"](right)));
   Trace(Encode(left.intersection(right)));
@@ -30,7 +30,7 @@ function Subtract<K extends integer>(left: Array<K>, right: Array<K>): Array<K> 
 }
 
 function Shapes(): void {
-  const fixed: [4]int64 = [4, 1, 4, 2];
+  const fixed: int64[4] = [4, 1, 4, 2];
   Trace(Encode(arrayDistinct(fixed)));
   Trace(Encode(arrayUnion(fixed, [2, 0])));
   Trace(Encode(arrayIntersection(fixed, [2, 4])));
@@ -47,7 +47,7 @@ function Shapes(): void {
   for (const n of Unique(numbers)) { Trace(uint64(n)); }
   for (const n of Subtract(numbers, omit)) { Trace(uint64(n)); }
   const bits: Array<boolean> = [false, true, false, true];
-  const fixedBits: [3]boolean = [true, true, true];
+  const fixedBits: boolean[3] = [true, true, true];
   for (const bit of bits.union(fixedBits)) { Trace(bit ? uint64(1) : uint64(0)); }
   for (const bit of bits.difference(fixedBits)) { Trace(bit ? uint64(1) : uint64(0)); }
   for (const bit of bits.intersection(fixedBits)) { Trace(bit ? uint64(1) : uint64(0)); }
@@ -62,7 +62,7 @@ function Strings(): void {
   const a = "a\0\xff-01234567890123456789";
   const b = "a\0\x80-01234567890123456789";
   const text: Array<string> = [a, b, a, "", b];
-  const right: [4]string = [b, b, "tail", ""];
+  const right: string[4] = [b, b, "tail", ""];
   Bytes(text.distinct());
   Bytes(text.union(right));
   Bytes(text.intersection(right));
@@ -70,7 +70,7 @@ function Strings(): void {
   Bytes(text.distinctBy((word: string): int64 => word.length));
   Bytes(text);
 
-  const rows: [4]Array<string> = [[a], [b], [], ["first", "last"]];
+  const rows: Array<string>[4] = [[a], [b], [], ["first", "last"]];
   const unique = rows.distinctBy((row: Array<string>): int64 => row.length);
   Trace(uint64(unique.length));
   TraceBytes(unique.atOr(0, []).atOr(0, ""));
@@ -90,7 +90,7 @@ class PreviousKey {
 
 function Borrowed(): void {
   let key = new PreviousKey(box(1));
-  const values: [4]int64 = [2, 3, 2, 3];
+  const values: int64[4] = [2, 3, 2, 3];
   Trace(Encode(values.distinctBy(key.Take)));
   Trace(uint64(key.Current()));
 }

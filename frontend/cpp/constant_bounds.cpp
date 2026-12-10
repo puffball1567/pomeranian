@@ -1,4 +1,4 @@
-// @kenbi
+// @koichiro
 #include "constant_bounds.hpp"
 #include "constant_intrinsics.hpp"
 #include "constant_checked.hpp"
@@ -54,6 +54,6 @@ unsigned constant_bound(Expression& value, unsigned minimum, unsigned maximum) {
 }
 }
 
-// @kenbi file-wide ownership checking; no declaration follows this marker.
+// @koichiro file-wide ownership checking; no declaration follows this marker.
 // @spatial
 // @initcheck

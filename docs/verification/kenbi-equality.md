@@ -32,7 +32,7 @@ workflow regressions passed. The run used
 Linux amd64, Clang 14.0.0 and Valgrind 3.18.1. The checker SHA256 was
 `fe7fdfea72c3e82b832e20672d5cdafa6a8c7a659d574ec79ac3cac42bca5d2c`.
 See the [JSON report](kenbi-equality.json) for the cases and tool hashes,
-and the [source guide](../source-kenbi-annotations.md) for the syntax.
+and the [source guide](../source-koichiro-annotations.md) for the syntax.
 
 ```sh
 python3 scripts/verify-kenbi-equality.py \

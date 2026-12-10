@@ -37,7 +37,7 @@ unit tests also passed.
 
 See the [JSON record](kenbi-reference-contracts.json) for the input and tool
 hashes, exact results and test cases. See the
-[source guide](../source-kenbi-annotations.md#array-reference-contracts)
+[source guide](../source-koichiro-annotations.md#array-reference-contracts)
 for syntax and supported parameter types.
 
 ```sh

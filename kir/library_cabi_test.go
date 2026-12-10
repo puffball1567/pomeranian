@@ -13,7 +13,7 @@ func TestLibraryCABIContract(t *testing.T) {
 	if err != nil {
 		t.Fatal(err)
 	}
-	if !strings.Contains(string(a.Source), `extern "C"`) || !strings.Contains(string(a.Header), "namespace api") {
+	if !strings.Contains(string(a.Source), `extern "C" std::int64_t answer() noexcept`) || !strings.Contains(string(a.Header), "namespace api") {
 		t.Fatal("missing dual exports")
 	}
 	h, err := EmitCABIHeader(m)

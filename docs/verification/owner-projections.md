@@ -131,7 +131,7 @@ The frontend reports `memoryFunctions=0, verified=0` for modeled ownership-flow
 counters. Clean configured checking is the development acceptance gate, not
 a whole-compiler static memory-safety proof. Null checking is part of ordinary
 analysis; optional locks/tagged unions/configured low-level properties retain
-their [adoption boundaries](../kenbi-configured-safety.md). Dynamic tools provide
+their [adoption boundaries](../koichiro-configured-safety.md). Dynamic tools provide
 separate evidence for exercised paths.
 
 Host tools: Clang 14.0.0, GCC 11.4.0, Go 1.26.10, Nim 2.2.10 and Valgrind 3.18.1

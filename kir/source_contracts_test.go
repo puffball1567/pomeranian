@@ -8,7 +8,7 @@ import (
 
 func TestSourceFunctionContractsInTransportedKIR(t *testing.T) {
 	const transport = `{
-	  "version":1, "name":"contracts", "entry":"result", "memory":"hosted",
+	  "version":2, "name":"contracts", "entry":"result", "memory":"hosted",
 	  "functions":[
 	    {"name":"get", "symbol":"get", "result":"i64", "mustUseResult":true,
 	     "parameterMinimums":{"n":"2"}, "parameters":[{"name":"n", "type":"i64", "ownership":"value"}],
@@ -30,7 +30,7 @@ func TestSourceFunctionContractsInTransportedKIR(t *testing.T) {
 			t.Fatalf("missing generated contract %q", want)
 		}
 	}
-	if !m.NeedsSourceKenbi() {
+	if !m.NeedsSourceKoichiro() {
 		t.Fatal("KIR lost its verification requirement")
 	}
 	for _, tc := range []struct{ previous, next, diagnostic string }{

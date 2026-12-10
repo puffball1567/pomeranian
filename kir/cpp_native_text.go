@@ -69,12 +69,12 @@ func findCPPNativeFunction(code, symbol string) (cppNativeFunction, error) {
 		}
 		end := cppNativeBodyEnd(code, match[1]-1)
 		if def.end != 0 || end < 0 {
-			return cppNativeFunction{}, fmt.Errorf("Kenbi annotation requires one inline noexcept definition of %s", symbol)
+			return cppNativeFunction{}, fmt.Errorf("Koichiro annotation requires one inline noexcept definition of %s", symbol)
 		}
 		def = cppNativeFunction{match[0], match[1], end, strings.TrimSpace(code[match[0]:match[2]]), code[match[4]:match[5]]}
 	}
 	if def.end == 0 {
-		return def, fmt.Errorf("Kenbi annotation requires an inline noexcept definition of %s", symbol)
+		return def, fmt.Errorf("Koichiro annotation requires an inline noexcept definition of %s", symbol)
 	}
 	return def, nil
 }

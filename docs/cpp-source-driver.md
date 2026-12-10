@@ -18,9 +18,9 @@ builds both public CLIs and a matching `pomeranian-frontend`. The driver selects
 that sibling automatically when `-frontend` is omitted; an explicit selection
 still takes precedence, and an unrelated frontend on `PATH` is not substituted.
 `-version` prints the distribution version without processing source or needing
-a frontend. The driver runs Kenbi on the generated C++ implementation before
-returning any artifact. Select the checker with `-kenbi` or set
-`KIR_KENBI=<path-to-kenbi>` before using the commands below. C++ implementations
+a frontend. The driver runs Koichiro on the generated C++ implementation before
+returning any artifact. Select the checker with `-koichiro` or set
+`KIR_KOICHIRO=<path-to-koichiro>` before using the commands below. C++ implementations
 retain the file-wide ownership, bounds and initialization annotations used
 for the check. KIR JSON and public headers retain their own formats.
 
@@ -29,8 +29,8 @@ Its help is available through `build/bin/pomec -h`. The examples below use `go r
 so they do not require an installed driver. Existing `.kirsrc` fixtures remain
 valid; this naming update does not choose a public source-file extension.
 
-Run Kenbi with the intended C++ implementation files and flags before building
-the frontend, as described in [compiler verification](kenbi-compiler-verification.md).
+Run Koichiro with the intended C++ implementation files and flags before building
+the frontend, as described in [compiler verification](koichiro-compiler-verification.md).
 The source-generation interface never builds that frontend, runs generated code,
 or silently invokes another frontend. The separate `build` and `run` commands
 orchestrate checked native compilation/execution. Supplying a frontend binary
@@ -54,9 +54,9 @@ go run -buildvcs=false ./tools/pomec \
   -frontend "<path-to-checked-frontend>" -executable program.kirsrc
 ```
 
-Use `-emit kir` for validated, normalized KIR. Required Kenbi imports retain
+Use `-emit kir` for validated, normalized KIR. Required Koichiro imports retain
 their verification obligation in JSON, not a reusable proof; see
-[verified imports](cpp-verified-imports.md) for `// @kenbi` and `-kenbi`.
+[verified imports](cpp-verified-imports.md) for `// @koichiro` and `-koichiro`.
 With no source filename, or with `-`, the driver reads standard input. Exactly
 one entry source file is accepted. With a filename the C++ frontend resolves
 [named source imports](cpp-source-overview.md#source-modules), including typed
@@ -101,7 +101,7 @@ go run -buildvcs=false ./tools/pomec \
 A C++ consumer includes `sample.hpp` and calls `sample::add(39, 2)` or
 `sample::positive(1)`. Compile the consumer and generated implementation with a
 compatible C++20 toolchain. The source driver's target options apply to
-Kenbi's analysis. Use a native build command when compiling or linking artifacts.
+Koichiro's analysis. Use a native build command when compiling or linking artifacts.
 
 `-library` enables the frontend's explicit export mode; no `result` entry is
 required. `-header` requires C++ library output. `-executable` cannot be combined
@@ -123,7 +123,7 @@ or `-emit kir`. See [selected C ABI exports](cpp-source-cabi.md).
 Input is limited to 1 MiB, frontend KIR output to 64 MiB, and frontend diagnostics
 to 1 MiB. `-timeout` sets the generation and verification deadline (30 seconds by
 default) and must be positive. The command buffers and verifies before writing
-its result, so frontend, validation or Kenbi failures produce no artifact bytes
+its result, so frontend, validation or Koichiro failures produce no artifact bytes
 on stdout. Errors
 go to stderr with a nonzero exit. Shell redirection can still truncate an existing
 destination before the command starts; use new destinations when preserving

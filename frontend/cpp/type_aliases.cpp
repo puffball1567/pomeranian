@@ -1,4 +1,4 @@
-// @kenbi
+// @koichiro
 #include "type_aliases.hpp"
 #include "namespace_lookup.hpp"
 #include "native_enums.hpp"
@@ -8,8 +8,12 @@
 #include "native_class_templates.hpp"
 #include "bounded_boxes.hpp"
 #include "shared_boxes.hpp"
+#include "tagged_unions.hpp"
+#include "native_unions.hpp"
+#include "native_structs.hpp"
 #include "tasks.hpp"
 #include "channels.hpp"
+#include "shared_atomics.hpp"
 #include "strings.hpp"
 #include "safe_references.hpp"
 #include "arrays.hpp"
@@ -29,6 +33,8 @@
 
 namespace source_frontend {
 namespace {
+using AlignmentClauses = std::vector<std::vector<Token>>;
+
 struct AliasDefinition {
   struct Part {
     std::string kind, text;
@@ -36,6 +42,7 @@ struct AliasDefinition {
     std::vector<std::string> fields = {};
     std::vector<Token> extent = {};
     std::vector<NativeClassTemplateArgument> template_arguments = {};
+    std::vector<AlignmentClauses> alignments = {};
   };
   std::vector<Part> parts;
   std::vector<std::string> dependencies;
@@ -47,7 +54,7 @@ bool alias_identifier(const std::string& name) {
   if (!letter(name.front())) return false;
   for (char c : name) if (!letter(c) && !(c >= '0' && c <= '9')) return false;
   const std::set<std::string> reserved = {"type", "function", "void", "return", "const", "let", "if", "else", "true", "false", "for", "while", "do", "switch", "case", "default", "break", "continue"};
-  return name != "CppValue" && name != "Channel" && name != "Task" && name != "interface" && name != "SharedBox" && name != "WeakBox" && name != "BoundedBox" && name != "CppEnum" && name != "CppObject" && name != "Box" && name != "Ref" && name != "Array" && name != "Map" && name != "trap" && name != "null" && source_scalar_type(name).empty() && !reserved.count(name);
+  return name != "CppValue" && name != "Union" && name != "Channel" && name != "Task" && name != "interface" && name != "SharedBox" && name != "WeakBox" && name != "BoundedBox" && name != "CppEnum" && name != "CppObject" && name != "Box" && name != "Ref" && name != "Array" && name != "Map" && name != "trap" && name != "null" && source_scalar_type(name).empty() && !reserved.count(name);
 }
 class AliasTypeParser {
   const std::vector<Token>& tokens;
@@ -61,21 +68,47 @@ class AliasTypeParser {
   void expect(const std::string& token) {
     if (!take(token)) throw std::runtime_error("expected '" + token + "' in type alias");
   }
+  AlignmentClauses alignment_clauses() {
+    AlignmentClauses clauses;
+    while (peek() == "alignas" && (!tokens.at(position).line_break_before ||
+        (position + 1 < tokens.size() && tokens.at(position + 1).text == "("))) {
+      expect("alignas");
+      expect("(");
+      clauses.push_back(extent_tokens(tokens, position, ")", "alignas"));
+    }
+    return clauses;
+  }
 public:
   AliasTypeParser(const std::vector<Token>& input, std::size_t& cursor, AliasDefinition& output)
     : tokens(input), position(cursor), definition(output) {}
   void parse(unsigned depth = 0, bool allow_void = false) {
-    primary(depth, allow_void);
+    postfix(depth, allow_void);
     unsigned operands = 1;
     while (take("&")) {
       if (++operands > 32) throw std::runtime_error("record intersection exceeds 32 operands");
-      primary(depth, false);
+      postfix(depth, false);
       definition.parts.push_back({"intersection", "", 0});
     }
   }
+  void postfix(unsigned depth, bool allow_void) {
+    primary(depth, allow_void);
+    auto extents = fixed_array_suffixes(tokens, position);
+    // T[A][B] has A rows of B elements. Materialize the inside type first.
+    for (auto it = extents.rbegin(); it != extents.rend(); ++it)
+      definition.parts.push_back({"array", "", 0, {}, std::move(*it)});
+  }
   void primary(unsigned depth, bool allow_void) {
     if (depth > 32) throw std::runtime_error("type nesting limit exceeded");
-    if(take("Channel")) {
+    const bool native_union = peek() == "union" && position + 1 < tokens.size() &&
+        (tokens.at(position + 1).text == "{" || tokens.at(position + 1).text == "alignas");
+    const bool native_struct = peek() == "struct" && position + 1 < tokens.size() &&
+        (tokens.at(position + 1).text == "{" || tokens.at(position + 1).text == "alignas");
+    if (take("Atomic")) {
+      expect("<"); parse(depth + 1); expect(">"); definition.parts.push_back({"atomic", "", 0});
+    } else if (take("Union")) {
+      expect("<"); parse(depth + 1); expect(","); parse(depth + 1); expect(">");
+      definition.parts.push_back({"union", "", 0});
+    } else if(take("Channel")) {
       expect("<"); parse(depth+1); expect(">"); definition.parts.push_back({"channel","",0});
     } else if (take("Task")) {
       expect("<"); parse(depth + 1); expect(">");
@@ -125,19 +158,31 @@ public:
     } else if (take("Array")) {
       expect("<"); parse(depth + 1); expect(">");
       definition.parts.push_back({"dynamic", "", 0});
-    } else if (take("{")) {
+    } else if (peek() == "{" || native_union || native_struct) {
+      std::vector<AlignmentClauses> alignments;
+      if (native_union) expect("union");
+      if (native_struct) {
+        if (depth != 0 || !definition.parts.empty()) throw std::runtime_error("native struct requires a named type declaration");
+        expect("struct");
+      }
+      if (native_struct || native_union) alignments.push_back(alignment_clauses());
+      expect("{");
       std::vector<std::string> fields;
       if (!take("}")) {
         do {
           const auto name = record_source_field(peek());
           ++position; expect(":"); parse(depth + 1); fields.push_back(name);
+          if (native_struct || native_union) alignments.push_back(alignment_clauses());
           if (fields.size() > 64) throw std::runtime_error("record field limit exceeded");
           if (take("}")) break;
           if (!take(",") && !take(";") && !implicit_terminator(tokens, position))
             throw std::runtime_error("expected record member separator in type alias");
         } while (!take("}"));
       }
-      definition.parts.push_back({"record", "", fields.size(), fields});
+      const auto kind = native_union ? "native-union" : native_struct ? "native-struct" : "record";
+      AliasDefinition::Part part{kind, "", fields.size(), std::move(fields)};
+      part.alignments = std::move(alignments);
+      definition.parts.push_back(std::move(part));
     } else if (peek() == "[" && tuple_type_ahead(tokens, position)) {
       expect("[");
       std::vector<std::string> fields;
@@ -182,7 +227,8 @@ public:
     }
   }
 };
-std::string materialize(const AliasDefinition& definition, const AliasModule& module, const std::string& namespace_scope) {
+std::string materialize(const AliasDefinition& definition, const AliasModule& module,
+    const std::string& namespace_scope, const std::string& name) {
   std::vector<std::string> values;
   for (const auto& part : definition.parts) {
     if (part.kind == "name") {
@@ -192,6 +238,11 @@ std::string materialize(const AliasDefinition& definition, const AliasModule& mo
     } else if (part.kind == "intersection") {
       const auto right = values.back(); values.pop_back();
       values.back() = intersect_record_types(values.back(), right);
+    } else if (part.kind == "atomic") {
+      values.back() = shared_atomic_type(values.back());
+    } else if (part.kind == "union") {
+      const auto second = values.back(); values.pop_back();
+      values.back() = tagged_union_type(values.back(), second);
     } else if(part.kind=="channel") {
       values.back()=channel_type(values.back());
     } else if (part.kind == "task") {
@@ -219,11 +270,21 @@ std::string materialize(const AliasDefinition& definition, const AliasModule& mo
       values.back() = dynamic_array_type(values.back());
     } else if (part.kind == "array") {
       values.back() = array_type(constant_extent(part.extent, module, 1, namespace_scope), values.back());
-    } else if (part.kind == "record") {
+    } else if (part.kind == "record" || part.kind == "native-union" || part.kind == "native-struct") {
       const auto first = values.size() - part.count;
       RecordFields fields;
       for (std::size_t i = 0; i < part.count; ++i) fields.emplace_back(part.fields.at(i), values.at(first + i));
-      const auto type = record_type(fields); values.resize(first); values.push_back(type);
+      std::string type;
+      if (part.kind == "native-struct" || part.kind == "native-union") {
+        std::vector<std::string> alignments;
+        for (const auto& clauses : part.alignments)
+          alignments.push_back(constant_alignment(clauses, module, namespace_scope));
+        type = part.kind == "native-struct" ? native_struct_type(module.native_struct_scope + name, fields, alignments)
+                                           : native_union_type(fields, alignments);
+      } else {
+        type = record_type(fields);
+      }
+      values.resize(first); values.push_back(type);
     } else {
       const auto first = values.size() - part.count - 1;
       std::vector<std::string> parameters;
@@ -255,16 +316,17 @@ std::string resolve_alias_declaration(const std::vector<Token>& tokens, const Al
     const auto name = namespace_member_name(dependency, module.namespaces, namespace_scope);
     if (!module.types.count(name)) throw ModuleDependency(false, name);
   }
-  const auto type = materialize(definition, module, namespace_scope);
+  const auto type = materialize(definition, module, namespace_scope, tokens.at(1).text);
   return module.class_names.count(tokens.at(1).text) ? class_type(tokens.at(1).text, type) : type;
 }
 AliasModule resolve_type_aliases(const std::vector<Token>& tokens, unsigned pointer_bits, const std::string& data_model,
                                  const std::map<std::string, Expression>& constants,
                                  const std::set<std::string>& runtime_names, const std::set<std::string>& class_names,
                                  const std::map<std::string, std::string>& imported_types, const SourceNamespaces& namespaces,
-                                 const std::map<std::string, std::string>& declaration_scopes) {
+                                 const std::map<std::string, std::string>& declaration_scopes, const std::string& native_struct_scope) {
   AliasModule module;
   module.namespaces = namespaces;
+  module.native_struct_scope = native_struct_scope;
   for (const auto& [name, type] : imported_types) {
     if (!source_alias_identifier(name) || name == "isize" || name == "usize" || name == "uintptr" ||
         name == "c_int" || name == "c_uint" || name == "c_long" || name == "c_ulong")
@@ -336,7 +398,7 @@ AliasModule resolve_type_aliases(const std::vector<Token>& tokens, unsigned poin
         if (!module.types.count(dependency)) work.emplace_back(dependency, 0);
       } else {
         try {
-          const auto type = materialize(found->second, module, namespace_scope);
+          const auto type = materialize(found->second, module, namespace_scope, name);
           module.types.emplace(name, class_names.count(name) ? class_type(name, type) : type);
           visiting.erase(name); work.pop_back();
         } catch (const ModuleDependency& request) {

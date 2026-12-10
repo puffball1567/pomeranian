@@ -93,19 +93,19 @@ func TestCPPFrontendDeferredCallsLibrary(t *testing.T) {
 		t.Fatal(err)
 	}
 	implementation := strings.ReplaceAll(string(artifact.Source), `#include "deferred_trace.hpp"`, strings.TrimPrefix(string(trace), "#pragma once\n"))
-	client := `// @kenbi
+	client := `// @koichiro
 #include "library.hpp"
 #include "cabi.h"
 #include "deferred_trace.hpp"
 #include <iostream>
 int main(){std::int64_t n;while(std::cin>>n){deferred_fixture::hash=0;deferred_fixture::count=0;auto a=sample::Run(n);std::cout<<a<<' '<<deferred_fixture::hash<<' '<<deferred_fixture::count<<'\n';deferred_fixture::hash=0;deferred_fixture::count=0;auto b=runC(n);std::cout<<b<<' '<<deferred_fixture::hash<<' '<<deferred_fixture::count<<'\n';}}`
 	dir := t.TempDir()
-	for name, data := range map[string][]byte{"library.cpp": []byte("// @kenbi\n" + implementation), "library.hpp": artifact.Header, "cabi.h": header, "deferred_trace.hpp": trace, "client.cpp": []byte(client)} {
+	for name, data := range map[string][]byte{"library.cpp": []byte("// @koichiro\n" + implementation), "library.hpp": artifact.Header, "cabi.h": header, "deferred_trace.hpp": trace, "client.cpp": []byte(client)} {
 		if err := os.WriteFile(filepath.Join(dir, name), data, 0600); err != nil {
 			t.Fatal(err)
 		}
 	}
-	checkNativeOwnerKenbi(t, filepath.Join(dir, "library.cpp"), filepath.Join(dir, "client.cpp"))
+	checkNativeOwnerKoichiro(t, filepath.Join(dir, "library.cpp"), filepath.Join(dir, "client.cpp"))
 	var input, want strings.Builder
 	for _, n := range []int64{-999, -5, -1, 0, 1, 5, 999} {
 		fmt.Fprintln(&input, n)

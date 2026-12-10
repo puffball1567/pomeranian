@@ -2,7 +2,7 @@ import * as console from "std/console"
 
 function main(): void {
   const input: Array<int64> = [0, 1, 2]
-  const byteChunk: [1]uint8 = [4]
+  const byteChunk: uint8[1] = [4]
   const bytes = input.flatMap(value => value === 0 ? [5] : (value === 1 ? [6, 7] : byteChunk))
   console.log(len(bytes), bytes.at(0).value, bytes.at(1).value, bytes.at(2).value, bytes.at(3).value)
 
@@ -10,7 +10,7 @@ function main(): void {
   console.log(len(fixed), fixed[0], fixed[1])
 
   const boxes: Array<Box<int64>> = [box(0), box(1), box(2)]
-  const signedChunk: [1]int8 = [-9]
+  const signedChunk: int8[1] = [-9]
   const signed = boxes.flatMap(value => {
     switch (value) {
       case 0: return [-128]
@@ -29,7 +29,7 @@ function main(): void {
   })
   console.log(len(wide), wide.at(0).value, wide.at(1).value)
 
-  const floatChunk: [1]float32 = [1.25]
+  const floatChunk: float32[1] = [1.25]
   const floats = input.flatMap(value => value === 0 ? [2.5, 3] : (value === 1 ? [] : floatChunk))
   console.log(len(floats), floats.at(0).value === float32(2.5),
     floats.at(1).value === float32(3), floats.at(2).value === float32(1.25))

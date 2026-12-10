@@ -1,4 +1,4 @@
-// @kenbi
+// @koichiro
 #include "source_namespaces.hpp"
 #include "namespace_lookup.hpp"
 #include <stdexcept>
@@ -62,7 +62,7 @@ void check_source_namespace_bindings(const std::vector<Function>& functions, con
 }
 }
 
-// @kenbi file-wide ownership checking; no declaration follows this marker.
+// @koichiro file-wide ownership checking; no declaration follows this marker.
 
 // @spatial
 // @initcheck

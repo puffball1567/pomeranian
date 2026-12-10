@@ -103,10 +103,10 @@ accepted graphs and eighteen normally rejected cases, including range errors,
 typed-value mismatches, missing earlier evidence, unsupported implicit
 conversion and universal-body checks.
 
-Kenbi precedes native compilation. Generated programs and compiler inputs use
+Koichiro precedes native compilation. Generated programs and compiler inputs use
 ASan/UBSan and full Valgrind; LSan requires an independent working leak control.
 Executed modes, durations and availability are recorded in
-[compiler verification](kenbi-compiler-verification.md). This expands the source
+[compiler verification](koichiro-compiler-verification.md). This expands the source
 frontend's partial goals; constructed-KIR backend capabilities are unchanged.
 
 [Array algorithms](cpp-array-callback-inference.md) also provide operand evidence to named generic callbacks; their results are derived after specialization rather than guessed from the desired output type.

@@ -19,7 +19,7 @@ no implicit result conversion or overload relaxation is introduced.
 
 `until-copy` promises that the complete returned byte range remains readable
 and is not concurrently modified until the generated wrapper finishes copying.
-This promise is trusted, not inferred or Kenbi-verified. The mode does not repair
+This promise is trusted, not inferred or Koichiro-verified. The mode does not repair
 a dangling view. A view into a native local or a destroyed by-value parameter
 violates the contract and is not made safe by immediate copying.
 

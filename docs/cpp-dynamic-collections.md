@@ -83,7 +83,7 @@ freestanding profile.
 ## Aggregate element values
 
 ```ts
-type Item = { data: [2]int64, text: string }
+type Item = { data: int64[2], text: string }
 function sample(): Array<Item> {
   const original: Array<Item> = [
     { data: [4, 2], text: "first" },
@@ -95,7 +95,7 @@ function sample(): Array<Item> {
 ```
 
 Structural record fields and fixed-array elements may recursively contain the
-twelve scalar/string families. `Array<[2]string>` and an array of records with
+twelve scalar/string families. `Array<string[2]>` and an array of records with
 fixed-array fields own their complete payload, including every string. Reads,
 copies, transforms and checked extraction return values, never aliases into a
 vector. A failed read/extraction defaults each leaf recursively. A failed write
@@ -497,7 +497,7 @@ function nonemptyTwice(values: Array<string>): Array<string> {
 }
 
 function duplicate(values: Array<int64>): Array<int64> {
-  return flatMap(values, (value: int64): [2]int64 => [value, value]);
+  return flatMap(values, (value: int64): int64[2] => [value, value]);
 }
 ```
 
@@ -635,7 +635,7 @@ The independent Go reference makes explicit copies and checks signed bounds
 before addition; it does not reproduce the C++ unsigned-magnitude algorithm.
 Seeded random rows and explicit boundary/IEEE/string cases cover empty arrays,
 extreme positions, booleans, NaNs and signed zero. Tool execution and limitations
-are recorded in [the verification log](kenbi-compiler-verification.md).
+are recorded in [the verification log](koichiro-compiler-verification.md).
 
 [Arrays of Box owners](cpp-owned-arrays.md) additionally provide a move-only
 path with checked payload access and owner-preserving transforms.

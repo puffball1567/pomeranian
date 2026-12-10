@@ -1,0 +1,26 @@
+function result(): uint32 {
+  staticAssert(atomicRequiredAlignment<uint32>() <= alignOf<uint32>());
+  let value: uint32 = 0;
+  atomicStore(value, 3, "release");
+  const beforeOr = atomicFetchOr(value, 4, "acq_rel");
+  const beforeAnd = atomicFetchAnd(value, 5, "relaxed");
+  const beforeXor = atomicFetchXor(value, 3, "seq_cst");
+  const beforeAdd = atomicFetchAdd(value, 9, "acq_rel");
+  const beforeSub = atomicFetchSub(value, 2, "relaxed");
+  const beforeExchange = atomicExchange(value, 17, "acq_rel");
+  const first = atomicCompareExchange(value, 17, 42, "acq_rel", "acquire");
+  const second = atomicCompareExchangeWeak(value, 17, 0, "release");
+  let expected: uint32 = 17;
+  const third = atomicCompareExchangeRef(value, expected, 99);
+  atomicThreadFence("seq_cst");
+  atomicSignalFence("acquire");
+  let ready: boolean = false;
+  atomicStore(ready, true, "release");
+  if (!(beforeOr == 3 && beforeAnd == 7 && beforeXor == 5 &&
+        beforeAdd == 6 && beforeSub == 15 && beforeExchange == 13 &&
+        first.exchanged && first.observed == 17 && !second.exchanged &&
+        second.observed == 42 && !third && expected == 42 && atomicLoad(ready, "acquire"))) {
+    return 0;
+  }
+  return atomicLoad(value, "consume");
+}

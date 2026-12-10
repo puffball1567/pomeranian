@@ -43,7 +43,7 @@ func TestCPPFrontendNativeReceiverDiscovery(t *testing.T) {
 	if err := os.WriteFile(probe, []byte(strings.TrimPrefix(string(h), "#pragma once\n")), 0600); err != nil {
 		t.Fatal(err)
 	}
-	checkNativeOwnerKenbi(t, probe)
+	checkNativeOwnerKoichiro(t, probe)
 	p := cppbindings.DiscoveryPlan{Version: 1, Header: "native_receivers.hpp", Library: "counter", Functions: []cppbindings.DiscoverySelection{{Name: "Create", Symbol: "native_receivers::Counter::Counter", NoEscape: true, TrustReason: "Reviewed inline scalar owner."}}}
 	for i, s := range []struct{ q, receiver string }{{"&", "const"}, {"&", "mutable"}, {"&&", "mutable"}, {"&&", "const"}} {
 		p.Functions = append(p.Functions, cppbindings.DiscoverySelection{Name: []string{"Read", "Change", "Finish", "FinishConst"}[i], Symbol: "native_receivers::Counter::select", NoEscape: true, TrustReason: "Reviewed synchronous scalar result and no retention.", Signature: &cppbindings.DiscoverySignature{Result: kir.TypeU64, Receiver: s.receiver, ReceiverQualifier: s.q}})
@@ -113,7 +113,7 @@ func TestCPPFrontendNativeReceiverSignatureGuards(t *testing.T) {
 		if err := os.WriteFile(unit, enumMapKeyChecked(data), 0600); err != nil {
 			t.Fatal(err)
 		}
-		out, err := exec.Command(os.Getenv("KIR_KENBI"), "--format=json", unit, "--", "-std=c++20", "-Itestdata").Output()
+		out, err := exec.Command(os.Getenv("KIR_KOICHIRO"), "--format=json", unit, "--", "-std=c++20", "-Itestdata").Output()
 		var report struct {
 			Findings []struct {
 				Code string `json:"code"`

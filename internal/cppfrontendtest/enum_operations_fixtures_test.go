@@ -63,7 +63,7 @@ func enumOperationsCatalog(t *testing.T) string {
 	if err = os.WriteFile(unit, []byte(strings.ReplaceAll(string(header), "#pragma once\n", "")), 0600); err != nil {
 		t.Fatal(err)
 	}
-	checkNativeOwnerKenbiFlags(t, []string{"-Itestdata"}, unit)
+	checkNativeOwnerKoichiroFlags(t, []string{"-Itestdata"}, unit)
 	p := enumOperationsPlan()
 	b, err := cppbindings.Discover(context.Background(), p, cppbindings.DiscoveryOptions{IncludeDirs: []string{"testdata"}})
 	if err != nil {

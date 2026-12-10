@@ -2,8 +2,8 @@
 
 `sizeOf<Type>()` returns the generated C++ type's size in bytes;
 `alignOf<Type>()` returns its alignment in bytes. Both return `int64` values.
-`offsetOf<Record>(field.path)` returns a named field's byte offset from the
-outer record's start, also as `int64`.
+`offsetOf<Type>(field.path)` returns a named member's byte offset from the
+record, native struct or native union's start, also as `int64`.
 
 ```ts
 type Packet = { count: int64, ready: boolean };
@@ -25,7 +25,9 @@ function result(): int64 {
 Offset paths are field names, not runtime expressions. They may traverse nested
 value records; the final field may itself be an array or record. Intermediate
 array indices, pointer dereferences, missing fields and empty paths are rejected.
-The generated expression sums `offsetof` values for the checked record fields.
+The generated expression sums `offsetof` values for the checked members.
+For a native scalar union, `offsetOf<Payload>(member)` returns the offset of
+that member in the shared storage. This type query can name any declared member.
 No record instance is created or accessed. Ordinary calls named `offsetOf(...)`
 still resolve as user functions.
 
@@ -47,6 +49,7 @@ operations instead of substituting potentially different Go layouts.
 
 Results include padding and follow generated representation, not source field
 order or serialized size. Record fields use the existing canonical ordering.
+A [native struct](cpp-native-structs.md) preserves its declared field order.
 An empty record or zero-length std::array is a C++ object with nonzero size;
 zero-length std::array alignment also need not equal its element alignment.
 Do not infer Go/JavaScript sizes or C-array equivalence. Values may differ across

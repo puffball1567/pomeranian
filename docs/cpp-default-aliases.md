@@ -91,4 +91,4 @@ signed-boundary/omission rows, including lexical shadows, a same-named
 parameter, nested aliases and void calls. Six accepted and sixteen normally
 rejected compiler inputs exercise both ordinary diagnostics and native memory
 checks. Actual run modes, regressions and results are recorded in
-[compiler verification](kenbi-compiler-verification.md).
+[compiler verification](koichiro-compiler-verification.md).

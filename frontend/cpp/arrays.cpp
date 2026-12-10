@@ -1,7 +1,8 @@
-// @kenbi
+// @koichiro
 #include "arrays.hpp"
 #include "tuple_spread.hpp"
 #include "native_enums.hpp"
+#include "native_structs.hpp"
 #include "dynamic_arrays.hpp"
 #include "dynamic_concat.hpp"
 #include "maps.hpp"
@@ -35,7 +36,9 @@ std::string array_type(const std::string& length, const std::string& element) {
   const bool generic_leaf = leaf.rfind("parameter:", 0) == 0 || leaf.rfind("parameter-integer:", 0) == 0 || leaf.rfind("parameter-signed-integer:", 0) == 0 || leaf.rfind("parameter-unsigned-integer:", 0) == 0 || leaf.rfind("parameter-comparable:", 0) == 0 || leaf.rfind("parameter-ordered:", 0) == 0 || leaf.rfind("parameter-number:", 0) == 0 || leaf.rfind("parameter-floating:", 0) == 0;
   if (!owned_array_payload(leaf).empty()) throw std::runtime_error("fixed arrays of move-only dynamic arrays require a move-storage contract");
   if (owned_record_type(leaf)) throw std::runtime_error("arrays of owning records are not supported yet");
-  if (!generic_leaf && !native_enum_type(leaf) && !numeric_type(leaf) && !complex_type(leaf) && leaf != "bool" && leaf != "string" && !is_function_type(leaf) && !record_type_name(leaf) && dynamic_array_element(leaf).empty() && map_shape(leaf).first.empty()) throw std::runtime_error("array requires concrete or generic value leaf elements");
+  if (!generic_leaf && !native_enum_type(leaf) && !native_struct_type(leaf) && !numeric_type(leaf) && !complex_type(leaf) && leaf != "bool" && leaf != "string" && !is_function_type(leaf) && !record_type_name(leaf) && dynamic_array_element(leaf).empty() && map_shape(leaf).first.empty()) throw std::runtime_error("array requires concrete or generic value leaf elements");
+  if (native_struct_type(leaf) && native_struct_storage_units(leaf) > 4096 / budget)
+    throw std::runtime_error("native array shape exceeds 4096 storage units");
   const auto type = "array:" + std::to_string(size) + ":" + element;
   value_storage_units(type); return type;
 }

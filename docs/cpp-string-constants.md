@@ -94,4 +94,4 @@ dependency chains. Compiler-memory checks include both successful generation
 and rejection cleanup.
 
 Executed configurations and results are recorded in
-[compiler verification](kenbi-compiler-verification.md).
+[compiler verification](koichiro-compiler-verification.md).

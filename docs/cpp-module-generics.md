@@ -89,6 +89,6 @@ NUL/non-ASCII strings, fixed/dynamic arrays, constraints, defaults and rest call
 Separate C++/C clients exercise concrete wrappers around generic dependencies
 and concrete string/record/array instantiations. Compiler success/rejection
 paths, stable KIR transport and defining-function identity are checked alongside
-Kenbi before compilation, ASan/UBSan and Valgrind. See
-[executed verification](kenbi-compiler-verification.md) for measured results and
+Koichiro before compilation, ASan/UBSan and Valgrind. See
+[executed verification](koichiro-compiler-verification.md) for measured results and
 LSan availability.

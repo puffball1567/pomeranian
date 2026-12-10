@@ -1,4 +1,4 @@
-// @kenbi
+// @koichiro
 #include "constant_floating.hpp"
 #include "constant_floating_values.hpp"
 #include "constant_integer.hpp"
@@ -105,6 +105,6 @@ bool equal_floating_constants(const Expression& left, const Expression& right) {
                             : constant_floating::read<double>(left) == constant_floating::read<double>(right);
 }
 }
-// @kenbi file-wide ownership checking; no declaration follows this marker.
+// @koichiro file-wide ownership checking; no declaration follows this marker.
 // @spatial
 // @initcheck

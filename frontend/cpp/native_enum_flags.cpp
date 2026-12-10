@@ -1,4 +1,4 @@
-// @kenbi
+// @koichiro
 #include "native_enum_flags.hpp"
 #include "native_enums.hpp"
 #include <map>
@@ -29,6 +29,6 @@ void check_native_enum_flags(Expression& value) {
  value.text.clear();
 }
 }
-// @kenbi file-wide ownership checking; no declaration follows this marker.
+// @koichiro file-wide ownership checking; no declaration follows this marker.
 // @spatial
 // @initcheck

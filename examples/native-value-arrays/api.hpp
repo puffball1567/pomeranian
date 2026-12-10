@@ -1,5 +1,5 @@
 #pragma once
-// @kenbi
+// @koichiro
 #include <array>
 #include <bit>
 #include <cstdint>
@@ -120,6 +120,6 @@ public:
  static Words copy(const Grid& value) noexcept{return value.data().u64;}
 };
 }
-// @kenbi
+// @koichiro
 // @spatial
 // @initcheck

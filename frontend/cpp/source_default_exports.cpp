@@ -1,4 +1,4 @@
-// @kenbi
+// @koichiro
 #include "source_default_exports.hpp"
 #include "type_aliases.hpp"
 #include "terminators.hpp"
@@ -37,8 +37,8 @@ SourceDefaultExport extract_source_default_export(std::vector<Token> tokens) {
         function.line_break_before = function.line_break_before || token.line_break_before;
         // The lowered function replaces the annotated export token.
         for (auto comment = out.tokens.rbegin(); comment != out.tokens.rend() &&
-             comment->kenbi_target == token.offset; ++comment)
-          comment->kenbi_target = function.offset;
+             comment->koichiro_target == token.offset; ++comment)
+          comment->koichiro_target = function.offset;
         out.tokens.push_back(std::move(function));
         if (start + 1 < tokens.size() && (tokens.at(start + 1).text == "(" || tokens.at(start + 1).text == "<")) {
           out.local = anonymous_name(tokens);

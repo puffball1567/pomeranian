@@ -80,8 +80,8 @@ a failing generated program.
 under two explicit-clause orders, checks origin-sensitive diamond/ambiguity
 rules, type filtering and private visibility, separate C++/C clients and a
 restricted fixed-array freestanding profile. Compiler-memory inputs include
-the accepted 4096-name boundary and rejected 4097-name case. Kenbi gates C++
+the accepted 4096-name boundary and rejected 4097-name case. Koichiro gates C++
 compilation; ASan/UBSan and Valgrind check compiler and generated programs.
-See [executed verification](kenbi-compiler-verification.md) for results and LSan
+See [executed verification](koichiro-compiler-verification.md) for results and LSan
 availability. Host-native profile checks do not establish bare-metal or
 cross-target execution.

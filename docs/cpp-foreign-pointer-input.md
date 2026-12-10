@@ -9,9 +9,9 @@ result copy. No source pointer syntax, allocation or user release is required.
 | --- | --- | --- |
 | `value-const-pointer` | Integer `T` | `const T*`, always nonnull |
 | `optional-value-const-pointer` | `{present: boolean; value: T}` | `const T*`, null when `present` is false |
-| `array-const-pointer` | `[N]T` | `const T*`, null when `N` is zero |
-| `optional-array-const-pointer` | `{present: boolean; value: [N]T}` | `const T*`, null only when absent |
-| `optional-array-const-buffer` | `{present: boolean; value: [N]T}` | `const T*`, then `std::size_t` element count |
+| `array-const-pointer` | `T[N]` | `const T*`, null when `N` is zero |
+| `optional-array-const-pointer` | `{present: boolean; value: T[N]}` | `const T*`, null only when absent |
+| `optional-array-const-buffer` | `{present: boolean; value: T[N]}` | `const T*`, then `std::size_t` element count |
 
 `T` is a signed/unsigned 8/16/32/64-bit integer. Arrays are flat, with 0 through
 4096 elements. The optional record must have exactly the two fields shown.
@@ -118,5 +118,5 @@ The wrapper introduces no mandatory heap allocation. Scalar/optional inputs
 have bounded value-copy cost; array snapshots may cost work proportional to
 their extent, subject to ordinary C++ optimization. This is not a zero-copy or
 measured performance claim. Runtime pointer length/provenance and external
-contract correctness are not automatically verified by Kenbi through these
-bindings. See [executed verification](kenbi-compiler-verification.md).
+contract correctness are not automatically verified by Koichiro through these
+bindings. See [executed verification](koichiro-compiler-verification.md).

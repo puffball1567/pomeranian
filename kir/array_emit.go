@@ -59,10 +59,14 @@ func emitCPPArraySet(s Statement, bindings map[string]string, functions map[stri
 		return "", err
 	}
 	element := arrayWriteElement(s)
-	// Assignment stages the index expression and RHS before the store's bounds
-	// check. The RHS must not disappear when the final destination is invalid.
+	rhs := padding + "  " + cppType(element) + " kir_value = " + cppCoerce(element, s.Value.Type, value) + ";\n"
+	if nativeStructArrayValue(s.Type) {
+		// C++ aggregate replacement evaluates the RHS before selecting the slot.
+		staging = rhs + staging
+	} else {
+		staging += rhs
+	}
 	return padding + "{\n" + staging +
-		padding + "  " + cppType(element) + " kir_value = " + cppCoerce(element, s.Value.Type, value) + ";\n" +
 		padding + "  " + target + " = kir_value;\n" + padding + "}\n", nil
 }
 
@@ -75,7 +79,9 @@ static inline bool kir_array_in_range(const std::array<T, N>&, I index) noexcept
   if constexpr (std::is_signed_v<I>) { if (index < 0) return false; }
   return static_cast<std::uint64_t>(index) < N;
 }
+`
 
+const cppHostedArrayAccess = `
 template <typename T, std::size_t N, typename I>
 static inline T& kir_array_at(std::array<T, N>& value, I index) noexcept {
   if constexpr (std::is_signed_v<I>) {

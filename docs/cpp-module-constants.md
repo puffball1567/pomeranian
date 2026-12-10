@@ -68,9 +68,9 @@ require hosted memory when present in runtime values.
 `TestCPPFrontendModuleConstants` checks transport, rejection diagnostics,
 complete-value comparisons with independent handwritten Go, separate C++/C
 library clients and a scalar freestanding-profile program. Compiler and generated
-program memory checks use Kenbi before C++ compilation, ASan/UBSan and Valgrind.
+program memory checks use Koichiro before C++ compilation, ASan/UBSan and Valgrind.
 Executed results and any unavailable sanitizer modes are recorded in
-[compiler verification](kenbi-compiler-verification.md).
+[compiler verification](koichiro-compiler-verification.md).
 
 [Floating constants](cpp-floating-constants.md) add width-preserving arithmetic,
 comparisons, scalar representation casts, conversions and classification.

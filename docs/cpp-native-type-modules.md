@@ -92,7 +92,7 @@ this profile. General `Box`/reference/source-class aliases, generic/recursive
 aliases, arbitrary native layouts and retaining native references are not
 enabled. Ordinary storage/callback restrictions and the 32-level exported-type
 nesting limit remain in force. Type publication does not infer native effects,
-non-retention or Kenbi proof and does not add a freestanding native type profile.
+non-retention or Koichiro proof and does not add a freestanding native type profile.
 
 See [verification](verification/native-type-modules.md) for the 33-alias,
 nine-module corpus, handwritten Go comparisons, rejected programs, native ABI

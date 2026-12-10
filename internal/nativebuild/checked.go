@@ -4,15 +4,17 @@ import (
 	"context"
 	"fmt"
 	"go-to-nim/internal/bundle"
-	"go-to-nim/internal/kenbigate"
+	"go-to-nim/internal/koichirogate"
 	"go-to-nim/internal/sourcecompiler"
 	"io"
 	"path/filepath"
 )
 
 type checkedUnit struct {
-	path, digest string
-	flags        []string
+	path, digest      string
+	flags             []string
+	freestandingAudit string
+	mmio              *checkedUnit
 }
 
 func checkSource(ctx context.Context, o Options, work string, log io.Writer) (checkedUnit, error) {
@@ -24,8 +26,19 @@ func checkSource(ctx context.Context, o Options, work string, log io.Writer) (ch
 		}
 		return unit, err
 	}
+	if implementation.MMIO != nil && !o.Object {
+		return unit, fmt.Errorf("MMIO requires a checked object build")
+	}
 	unit.path = filepath.Join(work, "program.cpp")
-	if err = kenbigate.WriteImplementation(unit.path, implementation.CPP); err != nil {
+	switch {
+	case implementation.MMIO != nil:
+		unit.freestandingAudit = "MMIO"
+	case implementation.FreestandingAtomics:
+		unit.freestandingAudit = "atomic"
+	case implementation.FreestandingAggregateAudit != "":
+		unit.freestandingAudit = implementation.FreestandingAggregateAudit
+	}
+	if err = koichirogate.WriteImplementation(unit.path, implementation.CPP); err != nil {
 		return unit, err
 	}
 	unit.digest, err = bundle.Digest(unit.path)
@@ -33,17 +46,33 @@ func checkSource(ctx context.Context, o Options, work string, log io.Writer) (ch
 		return unit, err
 	}
 	unit.flags = append([]string{"-std=c++20", fmt.Sprintf("-O%d", o.Optimize)}, o.Source.CPPDefinitionFlags()...)
-	if implementation.NativeMutexes {
+	if implementation.NativeThreads {
 		unit.flags = append(unit.flags, "-pthread")
 	}
 	if o.Source.Freestanding {
 		unit.flags = append(unit.flags, "-ffreestanding")
 	}
+	if unit.freestandingAudit != "" {
+		unit.flags = append(unit.flags, "-fno-exceptions")
+	}
 	for _, dir := range o.IncludeDirs {
 		unit.flags = append(unit.flags, "-I"+dir)
 	}
-	summary, err := kenbigate.Verify(ctx, kenbigate.Options{
-		Tool: o.Kenbi, Files: []string{unit.path}, WorkDir: work, ClangFlags: unit.flags, Checks: implementation.Checks,
+	if err = verifyImplementation(ctx, implementation, o.Koichiro, unit.path, work, "", unit.flags, log); err != nil {
+		return unit, err
+	}
+	if implementation.MMIO != nil {
+		unit.mmio, err = checkMMIO(ctx, o, work, *implementation.MMIO, log)
+		if err != nil {
+			return unit, err
+		}
+	}
+	return unit, unchanged(unit.path, unit.digest)
+}
+
+func verifyImplementation(ctx context.Context, implementation sourcecompiler.Implementation, checker, path, work, compileCommands string, flags []string, log io.Writer) error {
+	summary, err := koichirogate.Verify(ctx, koichirogate.Options{
+		Tool: checker, Files: []string{path}, WorkDir: work, ClangFlags: flags, CompileCommands: compileCommands, Checks: implementation.Checks,
 		ReviewNotes: implementation.ReviewNotes, ReviewLog: log,
 		LockOrders:        implementation.LockOrders,
 		LockRequirements:  implementation.LockRequirements,
@@ -70,21 +99,18 @@ func checkSource(ctx context.Context, o Options, work string, log io.Writer) (ch
 	})
 	if err != nil {
 		if ctx.Err() != nil {
-			return unit, fmt.Errorf("native verification: %w", ctx.Err())
+			return fmt.Errorf("native verification: %w", ctx.Err())
 		}
-		return unit, err
-	}
-	if err = unchanged(unit.path, unit.digest); err != nil {
-		return unit, err
+		return err
 	}
 	_, err = fmt.Fprintln(log, summary)
-	return unit, err
+	return err
 }
 
 func unchanged(path, digest string) error {
 	current, err := bundle.Digest(path)
 	if err != nil || current != digest {
-		return fmt.Errorf("generated C++ changed during verification/build")
+		return fmt.Errorf("generated translation unit changed during verification/build: %s", filepath.Base(path))
 	}
 	return nil
 }

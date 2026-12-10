@@ -1,4 +1,4 @@
-// @kenbi
+// @koichiro
 #include "dynamic_algorithms.hpp"
 #include "array_buckets.hpp"
 #include "dynamic_arrays.hpp"

@@ -684,15 +684,15 @@ func runGeneratedCPP(t *testing.T, source []byte, expected string) {
 	sourcePath := filepath.Join(dir, "generated.cpp")
 	harnessPath := filepath.Join(dir, "harness.cpp")
 	binary := filepath.Join(dir, "check")
-	source = append([]byte("// @kenbi\n"), source...)
+	source = append([]byte("// @koichiro\n"), source...)
 	if err := os.WriteFile(sourcePath, source, 0o600); err != nil {
 		t.Fatal(err)
 	}
-	harness := "// @kenbi\n#include <cstdint>\nextern \"C\" std::uint32_t kir_result() noexcept;\nint main() { return kir_result() == " + expected + "U ? 0 : 1; }\n"
+	harness := "// @koichiro\n#include <cstdint>\nextern \"C\" std::uint32_t kir_result() noexcept;\nint main() { return kir_result() == " + expected + "U ? 0 : 1; }\n"
 	if err := os.WriteFile(harnessPath, []byte(harness), 0o600); err != nil {
 		t.Fatal(err)
 	}
-	checkGeneratedCPPTestKenbi(t, sourcePath, harnessPath)
+	checkGeneratedCPPTestKoichiro(t, sourcePath, harnessPath)
 	compile := exec.Command(cpp, "-std=c++20", "-Wall", "-Wextra", "-Werror", sourcePath, harnessPath, "-o", binary)
 	if output, err := compile.CombinedOutput(); err != nil {
 		t.Fatalf("generated C++ failed: %v\n%s\n%s", err, output, source)

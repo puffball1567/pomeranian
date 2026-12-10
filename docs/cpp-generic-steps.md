@@ -85,4 +85,4 @@ Sixteen reached/unreached effect rows check indexed updates as trace 12,
 mixed paths as 1234 and for updates as 1112. Twenty accepted/rejected compiler
 inputs receive memory checks. The suite requests Clang O0/O2 UBSan, GCC UBSan,
 ASan/UBSan, LSan subject to an independent runtime control and full Valgrind.
-See [executed results](kenbi-compiler-verification.md).
+See [executed results](koichiro-compiler-verification.md).

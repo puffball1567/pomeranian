@@ -44,9 +44,9 @@ func ownerArgumentCatalog(t *testing.T) string {
 		t.Fatal(err)
 	}
 	probe := filepath.Join(t.TempDir(), "trace.cpp")
-	if err := os.WriteFile(probe, []byte("// @kenbi\n#include \"owner_argument_trace.hpp\"\n// @kenbi\n"), 0600); err != nil {
+	if err := os.WriteFile(probe, []byte("// @koichiro\n#include \"owner_argument_trace.hpp\"\n// @koichiro\n"), 0600); err != nil {
 		t.Fatal(err)
 	}
-	checkNativeOwnerKenbiFlags(t, []string{"-Itestdata"}, probe)
+	checkNativeOwnerKoichiroFlags(t, []string{"-Itestdata"}, probe)
 	return path
 }

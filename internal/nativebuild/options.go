@@ -1,4 +1,4 @@
-// Package nativebuild builds a hosted executable after mandatory Kenbi checks.
+// Package nativebuild builds a hosted executable after mandatory Koichiro checks.
 package nativebuild
 
 import (
@@ -15,7 +15,7 @@ type Options struct {
 	Source          sourcecompiler.Options
 	Object          bool
 	Output          string
-	Kenbi           string
+	Koichiro        string
 	CXX             string
 	Optimize        int
 	IncludeDirs     []string
@@ -30,8 +30,8 @@ func (o *Options) prepare(build, assembly bool) error {
 	if runtime.GOOS != "linux" || runtime.GOARCH != "amd64" {
 		return fmt.Errorf("native build currently requires Linux x86_64; use source generation for other targets")
 	}
-	if (build && o.Output == "") || o.Source.SourceFile == "" || o.Kenbi == "" {
-		return fmt.Errorf("native commands require a source filename and -kenbi or KIR_KENBI; build also requires -o")
+	if (build && o.Output == "") || o.Source.SourceFile == "" || o.Koichiro == "" {
+		return fmt.Errorf("native commands require a source filename and -koichiro or KIR_KOICHIRO; build also requires -o")
 	}
 	if !build && !assembly && o.Output != "" {
 		return fmt.Errorf("check does not accept an output executable")
@@ -52,7 +52,7 @@ func (o *Options) prepare(build, assembly bool) error {
 	if o.CXX == "" {
 		o.CXX = "clang++"
 	}
-	for _, tool := range []*string{&o.Source.Frontend, &o.Kenbi, &o.CXX} {
+	for _, tool := range []*string{&o.Source.Frontend, &o.Koichiro, &o.CXX} {
 		path, err := exec.LookPath(*tool)
 		if err != nil {
 			return fmt.Errorf("native build tool: %w", err)
@@ -62,7 +62,7 @@ func (o *Options) prepare(build, assembly bool) error {
 			return err
 		}
 	}
-	for _, path := range []*string{&o.Source.SourceFile, &o.Source.CPPBindings, &o.Source.ModuleRoot, &o.Output} {
+	for _, path := range []*string{&o.Source.SourceFile, &o.Source.CPPBindings, &o.Source.MMIOMap, &o.Source.ModuleRoot, &o.Output} {
 		if *path != "" {
 			absolute, err := filepath.Abs(*path)
 			if err != nil {
@@ -85,7 +85,11 @@ func (o *Options) prepare(build, assembly bool) error {
 			return fmt.Errorf("invalid native library name %q", name)
 		}
 	}
-	o.Source.Kenbi = o.Kenbi
+	o.Source.Koichiro = o.Koichiro
+	o.Source.CPPClang = o.CXX
+	if len(o.Source.CPPHeaders) != 0 {
+		o.Source.KoichiroIncludeDirs = o.IncludeDirs
+	}
 	return o.Source.Validate()
 }
 

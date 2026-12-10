@@ -18,7 +18,7 @@ also remain available through the native namespace. Helpers and default-argument
 adapters remain private. C callers must provide all parameters; defaults apply
 only to calls in source code.
 
-With an existing Kenbi-checked frontend executable:
+With an existing Koichiro-checked frontend executable:
 
 ```sh
 go run ./tools/kir-source -frontend ./build/kir-source -library sample api.kirsrc > api.cpp

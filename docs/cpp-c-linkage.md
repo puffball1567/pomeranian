@@ -81,4 +81,4 @@ discovery, macros/inline API import and dependency building remain separate work
 Tests combine separately compiled C11 functions and a C++ template in one program,
 compare with handwritten Go, reject native signature mismatches, preserve C++
 `noexcept` checks, and cover serialization/catalog isolation and compiler cleanup.
-Executed results appear in [compiler verification](kenbi-compiler-verification.md).
+Executed results appear in [compiler verification](koichiro-compiler-verification.md).

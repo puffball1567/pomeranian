@@ -1,4 +1,4 @@
-// @kenbi
+// @koichiro
 #include "class_static_setters.hpp"
 #include "class_static_methods.hpp"
 #include "class_static_getters.hpp"
@@ -76,4 +76,4 @@ void lower_class_static_write(Statement& statement, const checking::Scope& scope
 }
 // @spatial
 // @initcheck
-// @kenbi
+// @koichiro

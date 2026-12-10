@@ -77,18 +77,18 @@ func TestCPPFrontendDynamicIterationLibrary(t *testing.T) {
 	if strings.Contains(string(artifact.Header), "vector") || strings.Contains(string(cabi), "vector") {
 		t.Fatal("private array leaked through public headers")
 	}
-	client := `// @kenbi
+	client := `// @koichiro
 #include "library.hpp"
 #include "cabi.h"
 #include <iostream>
 int main(){std::uint64_t seed;std::uint32_t n;while(std::cin>>seed>>n)std::cout<<iteration::Run(seed,n)<<' '<<runC(seed,n)<<'\n';}`
 	dir := t.TempDir()
-	for name, bytes := range map[string][]byte{"library.cpp": append([]byte("// @kenbi\n"), artifact.Source...), "library.hpp": artifact.Header, "cabi.h": cabi, "client.cpp": []byte(client)} {
+	for name, bytes := range map[string][]byte{"library.cpp": append([]byte("// @koichiro\n"), artifact.Source...), "library.hpp": artifact.Header, "cabi.h": cabi, "client.cpp": []byte(client)} {
 		if err := os.WriteFile(filepath.Join(dir, name), bytes, 0600); err != nil {
 			t.Fatal(err)
 		}
 	}
-	checkNativeOwnerKenbi(t, filepath.Join(dir, "library.cpp"), filepath.Join(dir, "client.cpp"))
+	checkNativeOwnerKoichiro(t, filepath.Join(dir, "library.cpp"), filepath.Join(dir, "client.cpp"))
 	var input, want strings.Builder
 	for _, row := range collectionInputs() {
 		fmt.Fprintln(&input, row.seed, row.n)

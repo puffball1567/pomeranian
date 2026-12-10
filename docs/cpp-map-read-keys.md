@@ -23,4 +23,4 @@ declaration restored, keeping all source operations identical. Both programs
 must return the handwritten-Go result and pass full Valgrind. Allocation
 savings depend on key sizes, compiler optimization and the standard library;
 they are not a general throughput or worst-case-time claim. See the
-[executed verification](kenbi-compiler-verification.md) for measured results.
+[executed verification](koichiro-compiler-verification.md) for measured results.

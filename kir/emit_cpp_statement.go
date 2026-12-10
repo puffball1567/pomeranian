@@ -31,8 +31,8 @@ func emitCPPStatements(function Function, statements []Statement, bindings map[s
 			}
 			output.WriteString(code)
 		case "trap":
-			if statement.KenbiGotoNoreturn {
-				output.WriteString(emitCPPKenbiTerminal(function.Symbol, localIndex, padding))
+			if statement.KoichiroGotoNoreturn {
+				output.WriteString(emitCPPKoichiroTerminal(function.Symbol, localIndex, padding))
 			} else {
 				output.WriteString(padding + "kir_trap();\n")
 			}
@@ -83,19 +83,19 @@ func emitCPPStatements(function Function, statements []Statement, bindings map[s
 				return "", err
 			}
 			condition = cppControlCondition(*statement.Condition, condition)
-			if statement.KenbiGotoBackward {
-				output.WriteString(cppKenbiBackwardLoop(padding, condition, body))
+			if statement.KoichiroGotoBackward {
+				output.WriteString(cppKoichiroBackwardLoop(padding, condition, body))
 			} else {
 				output.WriteString(padding + "while (" + condition + ") {\n" + body + padding + "}\n")
 			}
 		case "discard":
-			if statement.KenbiGotoNoreturn {
+			if statement.KoichiroGotoNoreturn {
 				condition, err := emitCPPExpressionWithEffects(statement.Value.Arguments[0], reads, functions, foreignEffects)
 				if err != nil {
 					return "", err
 				}
 				output.WriteString(padding + "if (!(" + condition + ")) {\n")
-				output.WriteString(emitCPPKenbiTerminal(function.Symbol, localIndex, padding+"  "))
+				output.WriteString(emitCPPKoichiroTerminal(function.Symbol, localIndex, padding+"  "))
 				output.WriteString(padding + "}\n")
 				continue
 			}
@@ -103,7 +103,11 @@ func emitCPPStatements(function Function, statements []Statement, bindings map[s
 			if err != nil {
 				return "", err
 			}
-			output.WriteString(padding + "(void)(" + value + ");\n")
+			if statement.Value.Op == "native-union-write" || nativeStructWrite(statement.Value.Op) {
+				output.WriteString(padding + value + ";\n")
+			} else {
+				output.WriteString(padding + "(void)(" + value + ");\n")
+			}
 		case "block":
 			body, err := emitCPPStatements(function, statement.Body, copyNames(bindings), copyTypes(bindingTypes), functions, localIndex, indent+1, foreignEffects, proof)
 			if err != nil {
@@ -116,33 +120,56 @@ func emitCPPStatements(function Function, statements []Statement, bindings map[s
 			bindings[statement.Name] = name
 			bindingTypes[statement.Name] = statement.Type
 			reads[statement.Name] = cppContractRead(name, statement.Type, proof.writes[statement.Name])
+			if fields, ok := NativeUnionFields(statement.Type); ok &&
+				(statement.Value == nil || statement.Value.Op == "native-union-value-init" ||
+					statement.Value.Op == "native-union-new") {
+				output.WriteString(padding + "[[maybe_unused]] " + cppType(statement.Type) + " " + name + ";\n")
+				if statement.Value == nil {
+					continue
+				}
+				// Start the scalar member's lifetime directly. Aggregate initialization
+				// may clear padding with memset, including for named over-aligned values.
+				member, value := fields[0].Name, "0"
+				if statement.Value.Op == "native-union-new" {
+					member = statement.Value.Name
+					var err error
+					value, err = emitCPPStatementValue(statement, statement.Value.Arguments[0], reads, functions, foreignEffects)
+					if err != nil {
+						return "", err
+					}
+				} else if fields[0].Type == TypeBool {
+					value = "false"
+				}
+				output.WriteString(padding + name + "." + member + " = " + value + ";\n")
+				continue
+			}
 			value := cppType(statement.Type) + "(0)"
 			if isArray(statement.Type) || isRecord(statement.Type) {
 				value = cppType(statement.Type) + "{}"
 			}
 			if statement.Value != nil {
 				initializer := *statement.Value
-				if statement.KenbiCopy {
+				if statement.KoichiroCopy {
 					initializer = initializer.Arguments[0].Arguments[0]
 				}
-				if statement.KenbiMem || statement.KenbiAllocator || statement.KenbiEscapes {
+				if statement.KoichiroMem || statement.KoichiroAllocator || statement.KoichiroEscapes {
 					initializer = initializer.Arguments[0]
 				}
 				generated, err := emitCPPStatementValue(statement, initializer, reads, functions, foreignEffects)
 				if err != nil {
 					return "", err
 				}
-				if statement.KenbiCopy {
+				if statement.KoichiroCopy {
 					generated = "(" + generated + ").kir_checked_box_copy()"
 				}
-				if statement.KenbiMem || statement.KenbiAllocator || statement.KenbiEscapes {
+				if statement.KoichiroMem || statement.KoichiroAllocator || statement.KoichiroEscapes {
 					element, _ := ownedScalarElement(statement.Type)
 					payload := cppCoerce(element, initializer.Type, generated)
 					factory := cppType(statement.Type) + "::kir_checked_box_allocate"
 					switch {
-					case statement.KenbiAllocator:
+					case statement.KoichiroAllocator:
 						factory = cppType(statement.Type) + "::kir_checked_box_family"
-					case statement.KenbiEscapes:
+					case statement.KoichiroEscapes:
 						factory = "kir_box_from_escape_" + boxAdoptionID(element)
 					}
 					generated = factory + "(" + payload + ")"
@@ -158,11 +185,15 @@ func emitCPPStatements(function Function, statements []Statement, bindings map[s
 			// Source bindings (including destructured loop elements) may be
 			// intentionally unused. Preserve initialization and RAII lifetime;
 			// make that intent explicit, as for generated function parameters.
-			if len(statement.KenbiCalls) != 0 {
-				output.WriteString(padding + cppCallTargetsComment(statement.KenbiCalls) + "\n")
+			if len(statement.KoichiroCalls) != 0 {
+				output.WriteString(padding + cppCallTargetsComment(statement.KoichiroCalls) + "\n")
 			}
-			output.WriteString(padding + "[[maybe_unused]] " + cppType(statement.Type) + " " + name + " = " + value + ";")
-			if statement.KenbiMove {
+			declarationType := cppType(statement.Type)
+			if statement.ReadOnly && isNativeStruct(statement.Type) {
+				declarationType = "const " + declarationType
+			}
+			output.WriteString(padding + "[[maybe_unused]] " + declarationType + " " + name + " = " + value + ";")
+			if statement.KoichiroMove {
 				output.WriteString(" // @move")
 			}
 			output.WriteByte('\n')
@@ -189,7 +220,7 @@ func emitCPPStatements(function Function, statements []Statement, bindings map[s
 			if statement.MaintainsInvariant {
 				output.WriteString(" // @maintains")
 			}
-			if statement.KenbiMove {
+			if statement.KoichiroMove {
 				output.WriteString(" // @move")
 			}
 			output.WriteByte('\n')
@@ -227,8 +258,8 @@ func emitCPPStatements(function Function, statements []Statement, bindings map[s
 				return "", err
 			}
 			value = cppCoerce(function.Result, statement.Value.Type, value)
-			if function.KenbiOwnsResult && statement.Value.Op != "variable" {
-				// Kenbi tracks the named RAII result through the return.
+			if function.KoichiroOwnsResult && statement.Value.Op != "variable" {
+				// Koichiro tracks the named RAII result through the return.
 				name := fmt.Sprintf("kir_owned_result_%d", *localIndex)
 				*localIndex++
 				output.WriteString(padding + cppType(function.Result) + " " + name + " = " + value + ";\n")

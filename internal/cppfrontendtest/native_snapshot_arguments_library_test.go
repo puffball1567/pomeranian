@@ -36,7 +36,7 @@ int main(){std::uint64_t x,y;while(std::cin>>x>>y){const auto r=native_snapshot_
 			t.Fatal(err)
 		}
 	}
-	checkNativeOwnerKenbiFlags(t, []string{"-I" + d, "-I" + nativeSnapshotArgumentDirectory}, filepath.Join(d, "library.cpp"), filepath.Join(d, "client.cpp"))
+	checkNativeOwnerKoichiroFlags(t, []string{"-I" + d, "-I" + nativeSnapshotArgumentDirectory}, filepath.Join(d, "library.cpp"), filepath.Join(d, "client.cpp"))
 	var input, want strings.Builder
 	for _, p := range snapshotArgumentInputs() {
 		x, y := p[0], p[1]

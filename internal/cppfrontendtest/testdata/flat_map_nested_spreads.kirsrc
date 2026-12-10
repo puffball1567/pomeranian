@@ -1,6 +1,6 @@
 import * as console from "std/console"
 
-function fixedPart(value: int64): [1]uint8 {
+function fixedPart(value: int64): uint8[1] {
   console.log("fixed", value)
   return [uint8(value + 10)]
 }
@@ -28,7 +28,7 @@ function main(): void {
   console.log(len(fixed), fixed[0], fixed[1], fixed[2], fixed[3])
 
   const owners: Array<Box<int64>> = [box(0), box(1), box(2)]
-  const prefix: [1]int8 = [-7]
+  const prefix: int8[1] = [-7]
   const boxed = owners.flatMap(value => {
     if (value === 0) { return [] }
     if (value === 1) { return [...[...prefix, -128]] }
@@ -37,7 +37,7 @@ function main(): void {
   const total = arrayBoxReduce(owners, (sum: int64, value: int64) => sum + value, 0)
   console.log(len(boxed), boxed.at(0).value, boxed.at(1).value, boxed.at(2).value, total)
 
-  const tail: [1]uint64 = [10]
+  const tail: uint64[1] = [10]
   const wide = input.flatMap(value => value === 0 ? [...[18446744073709551615]] : tail)
   console.log(len(wide), wide.at(0).value, wide.at(1).value)
 

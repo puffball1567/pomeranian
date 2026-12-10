@@ -111,7 +111,7 @@ and the [moved-state walk](../kir/ownership_validate.go) validates each runtime 
 [Value selection emission](../kir/conditional_expression.go) exposes mutually
 exclusive Box paths through structured `if/else` statements. Boolean short circuit
 and conditionals without Box operands retain their native operator representation.
-The [Kenbi reproducer](verification/kenbi-lazy-owner-expression.md) records the
+The [Koichiro reproducer](verification/kenbi-lazy-owner-expression.md) records the
 wrapped-owner conditional-expression false positive and the checked structured form.
 
 Tests compare complete values and mutation traces with handwritten Go, including

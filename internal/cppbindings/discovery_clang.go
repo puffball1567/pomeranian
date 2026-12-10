@@ -4,6 +4,7 @@ import (
 	"bytes"
 	"context"
 	"fmt"
+	"go-to-nim/internal/cppdefine"
 	"strings"
 	"time"
 )
@@ -13,6 +14,7 @@ type DiscoveryOptions struct {
 	IncludeDirs []string
 	Target      string
 	Sysroot     string
+	Defines     []string
 }
 
 // Discover invokes Clang for declarations only; it does not produce native
@@ -27,6 +29,13 @@ func Discover(ctx context.Context, p DiscoveryPlan, o DiscoveryOptions) ([]byte,
 	ctx, cancel := context.WithTimeout(ctx, 2*time.Minute)
 	defer cancel()
 	args := []string{"-x", "c++", "-std=c++20", "-fsyntax-only", "-Xclang", "-ast-dump=json"}
+	defines, err := cppdefine.Parse(o.Defines)
+	if err != nil {
+		return nil, err
+	}
+	for _, define := range defines {
+		args = append(args, "-D"+define.String())
+	}
 	for _, dir := range o.IncludeDirs {
 		if dir == "" || strings.ContainsRune(dir, 0) {
 			return nil, fmt.Errorf("invalid include directory")
@@ -44,7 +53,7 @@ func Discover(ctx context.Context, p DiscoveryPlan, o DiscoveryOptions) ([]byte,
 	if err != nil {
 		return nil, err
 	}
-	catalog, err := GenerateDiscoveredCatalog(bytes.NewReader(ast), p)
+	catalog, err := generateDiscoveredCatalog(bytes.NewReader(ast), p, true)
 	if err != nil {
 		return nil, err
 	}

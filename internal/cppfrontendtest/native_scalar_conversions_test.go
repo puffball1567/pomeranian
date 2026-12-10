@@ -70,6 +70,6 @@ int main(){std::uint64_t x;while(std::cin>>x){const auto r=%s(x);const auto& wor
 	}
 	checkMapNativeModes(t, enumMapKeyChecked(append(cpp, driver...)), input.String(), want.String(), []string{"O0", "O2", "gcc", "asan", "lsan", "valgrind"}, "-I"+scalarConversionDirectory)
 	if !t.Failed() {
-		t.Logf("%d complete rows / %d scalar, float-bit and lifetime values match handwritten Go per completed native mode", len(nestedStorageInputs()), 17*len(nestedStorageInputs()))
+		t.Logf("%d complete rows / %d scalar, float-bit and lifetime values match handwritten C++ per completed native mode", len(nestedStorageInputs()), 17*len(nestedStorageInputs()))
 	}
 }

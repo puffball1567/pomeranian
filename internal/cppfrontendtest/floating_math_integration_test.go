@@ -45,7 +45,7 @@ export c function narrow(a:float32,b:float32):float32{return max(floor(a),trunc(
 	if err != nil {
 		t.Fatal(err)
 	}
-	client := `// @kenbi
+	client := `// @koichiro
 #include "library.hpp"
 #include "cabi.h"
 #include <bit>
@@ -57,12 +57,12 @@ int main(){std::uint64_t a,b;std::uint32_t c,d;while(std::cin>>a>>b>>c>>d){
  std::cout<<(std::isnan(wide)?std::uint64_t{0x7ff8000000000000}:std::bit_cast<std::uint64_t>(wide))<<' '
  <<(std::isnan(small)?std::uint32_t{0x7fc00000}:std::bit_cast<std::uint32_t>(small))<<'\n';}}`
 	dir := t.TempDir()
-	for name, value := range map[string][]byte{"library.cpp": append([]byte("// @kenbi\n"), artifact.Source...), "library.hpp": artifact.Header, "cabi.h": cabi, "client.cpp": []byte(client)} {
+	for name, value := range map[string][]byte{"library.cpp": append([]byte("// @koichiro\n"), artifact.Source...), "library.hpp": artifact.Header, "cabi.h": cabi, "client.cpp": []byte(client)} {
 		if err := os.WriteFile(filepath.Join(dir, name), value, 0600); err != nil {
 			t.Fatal(err)
 		}
 	}
-	checkNativeOwnerKenbi(t, filepath.Join(dir, "library.cpp"), filepath.Join(dir, "client.cpp"))
+	checkNativeOwnerKoichiro(t, filepath.Join(dir, "library.cpp"), filepath.Join(dir, "client.cpp"))
 	var input, want strings.Builder
 	for _, v := range floatingMathInputs() {
 		fmt.Fprintln(&input, v.a, v.b, v.c, v.d)

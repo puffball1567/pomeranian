@@ -101,11 +101,11 @@ The source record is wrapper-owned storage, **not a native struct ABI import**.
 `outputFields` is rejected on other result modes. There is no mandatory heap
 allocation for output storage, but initialization and value-copy costs remain;
 this is not a zero-cost performance claim. Reviewed catalog contracts remain
-trusted, not automatically Kenbi-verified external implementations.
+trusted, not automatically Koichiro-verified external implementations.
 
 Mixed scalar/buffer outputs and arbitrary output positions use the explicit
 contracts linked above. Nullable/optional output
 pointers, in-place caller mutation, native class ownership and automatic header
-discovery remain separate work. See [verification results](kenbi-compiler-verification.md)
+discovery remain separate work. See [verification results](koichiro-compiler-verification.md)
 for contract matrices, exact-signature rejection, handwritten-Go comparisons and
 memory checks.

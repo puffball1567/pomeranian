@@ -1,0 +1,4 @@
+function result(): uint32 {
+  mmioWrite<uint32>(0x40001000, 42);
+  return mmioRead<uint32>(0x40001004);
+}

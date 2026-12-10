@@ -1,4 +1,4 @@
-// @kenbi
+// @koichiro
 #pragma once
 #include <cstdint>
 
@@ -8,4 +8,4 @@ inline Mode echo(Mode value) noexcept { return value; }
 }
 // @spatial
 // @initcheck
-// @kenbi
+// @koichiro

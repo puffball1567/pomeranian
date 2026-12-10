@@ -1,0 +1,51 @@
+type Payload = union { ticks: uint64; valid: boolean }
+
+function result(): uint64 {
+  return unionSwitchProbe(0) + unionSwitchProbe(1) + unionSwitchProbe(2) +
+    unionSwitchProbe(3) + unionSwitchProbe(4) + continueFromSwitch()
+}
+
+function unionSwitchProbe(key: uint64): uint64 {
+  let value: Payload = { valid: true }
+  let input: Payload = { ticks: 3 }
+  switch (key) {
+    case 0:
+      input.ticks = 11
+    case 1:
+      value.ticks = input.ticks + 7
+      if (key === 0) { { break } }
+      value.ticks = value.ticks + 4
+      break
+    case 2:
+      while (value.valid) { value.valid = false; break }
+      switch (input.ticks) { case 3: break }
+      value.ticks = 33
+      break
+    case 3:
+      value.valid = false
+      return 43
+    default:
+      value.ticks = 55
+  }
+  const snapshot = value
+  if (key === 1) {
+    value.valid = false
+    return snapshot.ticks + 100
+  }
+  return value.ticks + 1
+}
+
+function continueFromSwitch(): uint64 {
+  let index: uint64 = 0
+  let total: uint64 = 0
+  while (index < 3) {
+    let payload: Payload = { valid: true }
+    index = index + 1
+    switch (index) {
+      case 1: continue
+      default: payload.ticks = index
+    }
+    total = total + payload.ticks
+  }
+  return total
+}

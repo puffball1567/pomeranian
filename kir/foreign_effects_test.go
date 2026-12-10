@@ -42,7 +42,7 @@ func foreignEffectsModule() Module {
 	}{
 		{"reset", TypeU32, 1, "stateful"}, {"step", TypeU32, 1, "stateful"}, {"predicate", TypeBool, 1, "stateful"}, {"combine", TypeU32, 2, "pure"}, {"peek", TypeU32, 0, "stateful"},
 	} {
-		f := Function{Name: spec.name, Symbol: "effect_" + spec.name, Result: spec.result, ForeignCPP: &ForeignCPP{Header: "foreign_effects.hpp", Symbol: "foreign_effects::" + spec.name, Effects: spec.effects, NoThrow: true, Safety: "trusted", TrustReason: "Handwritten state/trace fixture; not kenbi-verified."}}
+		f := Function{Name: spec.name, Symbol: "effect_" + spec.name, Result: spec.result, ForeignCPP: &ForeignCPP{Header: "foreign_effects.hpp", Symbol: "foreign_effects::" + spec.name, Effects: spec.effects, NoThrow: true, Safety: "trusted", TrustReason: "Handwritten state/trace fixture; not koichiro-verified."}}
 		for i := 0; i < spec.arity; i++ {
 			f.Parameters = append(f.Parameters, Value{Name: fmt.Sprintf("a%d", i), Type: TypeU32})
 		}

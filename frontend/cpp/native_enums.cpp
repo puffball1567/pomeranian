@@ -1,4 +1,4 @@
-// @kenbi
+// @koichiro
 #include "native_enums.hpp"
 #include "native_objects.hpp"
 #include "function_types.hpp"
@@ -63,4 +63,4 @@ bool functions_use_native_enums(const std::vector<Function>& functions) {
 }
 // @spatial
 // @initcheck
-// @kenbi
+// @koichiro

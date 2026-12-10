@@ -70,7 +70,7 @@ method references are separate work. Native
 variadic imports/exports and arrow/getter rest declarations remain rejected.
 
 Complete handwritten-Go comparisons and static/native memory checks are
-recorded in [compiler verification](kenbi-compiler-verification.md).
+recorded in [compiler verification](koichiro-compiler-verification.md).
 
 [Generic extension methods](cpp-generic-extensions.md) also support direct rest
 calls with receiver-based type inference.

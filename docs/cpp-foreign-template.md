@@ -62,7 +62,7 @@ Mixed type and constant arguments use the structured
 Template-template arguments and arbitrary class/record type
 arguments and arbitrary native type names remain unsupported. Native concepts
 are checked by C++ rather than interpreted by KIR. An explicit trusted
-contract and successful Kenbi checks are not a proof for every possible
+contract and successful Koichiro checks are not a proof for every possible
 specialization.
 
 Tests cover catalog transport and clone isolation, KIR serialization/digests,

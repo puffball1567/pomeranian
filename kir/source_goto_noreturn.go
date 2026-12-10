@@ -2,24 +2,24 @@ package kir
 
 import (
 	"fmt"
-	"go-to-nim/internal/kenbichecks"
+	"go-to-nim/internal/koichirochecks"
 )
 
-func validKenbiTerminal(s Statement) bool {
-	if s.KenbiAdopts || s.KenbiGotoFinally || s.KenbiGotoBackward ||
-		s.KenbiCopy || s.KenbiMem || s.KenbiAllocator || s.KenbiMove || len(s.KenbiCalls) != 0 {
+func validKoichiroTerminal(s Statement) bool {
+	if s.KoichiroAdopts || s.KoichiroGotoFinally || s.KoichiroGotoBackward ||
+		s.KoichiroCopy || s.KoichiroMem || s.KoichiroAllocator || s.KoichiroMove || len(s.KoichiroCalls) != 0 {
 		return false
 	}
 	return s.Op == "trap" || s.Op == "discard" && s.Value != nil && s.Value.Op == "runtime-assert"
 }
 
-// KenbiTerminalCount counts compiler-owned labeled fail-stop paths.
-func (m Module) KenbiTerminalCount() int {
+// KoichiroTerminalCount counts compiler-owned labeled fail-stop paths.
+func (m Module) KoichiroTerminalCount() int {
 	var visit func([]Statement) int
 	visit = func(body []Statement) int {
 		count := 0
 		for _, s := range body {
-			if s.KenbiGotoNoreturn {
+			if s.KoichiroGotoNoreturn {
 				count++
 			}
 			for _, nested := range statementBodies(s) {
@@ -37,9 +37,9 @@ func (m Module) KenbiTerminalCount() int {
 
 // A jump within the terminal's own lexical scope preserves trap semantics.
 // A jump to a shared function-tail label could run destructors on the way.
-func emitCPPKenbiTerminal(symbol string, localIndex *int, padding string) string {
-	label := fmt.Sprintf("%s%x_%d", kenbichecks.TerminalLabelPrefix, symbol, *localIndex)
+func emitCPPKoichiroTerminal(symbol string, localIndex *int, padding string) string {
+	label := fmt.Sprintf("%s%x_%d", koichirochecks.TerminalLabelPrefix, symbol, *localIndex)
 	*localIndex++
 	return fmt.Sprintf("%[1]sgoto %[2]s;\n%[1]s// @goto_noreturn\n%[1]s%[2]s:\n%[1]s%[3]s\n",
-		padding, label, kenbichecks.TerminalCall)
+		padding, label, koichirochecks.TerminalCall)
 }

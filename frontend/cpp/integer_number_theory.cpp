@@ -1,4 +1,4 @@
-// @kenbi
+// @koichiro
 #include "integer_number_theory.hpp"
 #include "scalar_types.hpp"
 #include "records.hpp"

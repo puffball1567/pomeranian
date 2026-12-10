@@ -49,10 +49,10 @@ function Matrix(): void {
 }
 
 function Shapes(): void {
-  const left: [3]int64 = [13, 21, 34];
+  const left: int64[3] = [13, 21, 34];
   const right: Flags = [false, true, true, false];
   Report(left["zip"](right));
-  const fixed: [2]boolean = [true, false];
+  const fixed: boolean[2] = [true, false];
   const values: Numbers = [7, 10];
   const full = arrayZipExact(values, fixed);
   Flag(full.ok);
@@ -74,7 +74,7 @@ function Shapes(): void {
 function OwningValues(): void {
   const binary = "key\0\xff-01234567890123456789";
   const words: Array<string> = [binary, "balanced", "ignored"];
-  const rows: [2]Numbers = [[1, 2], [3, 4]];
+  const rows: Numbers[2] = [[1, 2], [3, 4]];
   const paired = words.zip(rows);
   const split = arrayUnzip(paired);
   const changed = split.right.atOr(0, []).write(0, 42).value;
@@ -84,7 +84,7 @@ function OwningValues(): void {
   Trace(Encode(rows[0]));
   Trace(Encode(paired.unzip().right.atOr(0, [])));
 
-  const keys: [2]string = [binary, "short"];
+  const keys: string[2] = [binary, "short"];
   const counts: Numbers = [7, 9];
   const dict = mapFromPairs(keys.zip(counts));
   const parts = dict.pairs().unzip();

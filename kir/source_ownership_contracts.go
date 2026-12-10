@@ -6,9 +6,9 @@ import (
 	"strings"
 )
 
-func validateKenbiOwnershipContracts(f Function, exports []Export) error {
-	if len(f.KenbiMoves) == 0 && !f.KenbiOwnsResult {
-		if f.KenbiOwnershipOverlay {
+func validateKoichiroOwnershipContracts(f Function, exports []Export) error {
+	if len(f.KoichiroMoves) == 0 && !f.KoichiroOwnsResult {
+		if f.KoichiroOwnershipOverlay {
 			return fmt.Errorf("KIR function %s: @contract requires an ownership clause", f.Name)
 		}
 		return nil
@@ -16,19 +16,19 @@ func validateKenbiOwnershipContracts(f Function, exports []Export) error {
 	if f.ForeignCPP != nil || f.ExportC || len(f.TypeParameters) != 0 ||
 		slices.ContainsFunc(exports, func(e Export) bool { return e.Symbol == f.Symbol }) {
 		directive := "@moves"
-		if f.KenbiOwnsResult {
+		if f.KoichiroOwnsResult {
 			directive = "@owns"
 		}
-		if f.KenbiOwnershipOverlay {
+		if f.KoichiroOwnershipOverlay {
 			directive = "@contract"
 		}
 		return fmt.Errorf("KIR function %s: %s requires a private nongeneric source function", f.Name, directive)
 	}
-	if f.KenbiOwnsResult && !isOwnedScalar(f.Result) {
+	if f.KoichiroOwnsResult && !isOwnedScalar(f.Result) {
 		return fmt.Errorf("KIR function %s: @owns requires a Box result", f.Name)
 	}
-	seen := make(map[string]bool, len(f.KenbiMoves))
-	for _, name := range f.KenbiMoves {
+	seen := make(map[string]bool, len(f.KoichiroMoves))
+	for _, name := range f.KoichiroMoves {
 		if seen[name] {
 			return fmt.Errorf("KIR function %s: duplicate @moves parameter: %s", f.Name, name)
 		}
@@ -46,26 +46,26 @@ func validateKenbiOwnershipContracts(f Function, exports []Export) error {
 }
 
 func cppOwnershipDefinition(f Function, header string) string {
-	if len(f.KenbiMoves) == 0 && !f.KenbiOwnsResult {
+	if len(f.KoichiroMoves) == 0 && !f.KoichiroOwnsResult {
 		return header
 	}
-	// Kenbi associates the markers with the function on this physical line.
+	// Koichiro associates the markers with the function on this physical line.
 	// Put every marker beside the definition, after the other contracts.
 	line := strings.LastIndexByte(header, '\n') + 1
-	if f.KenbiOwnershipOverlay {
+	if f.KoichiroOwnershipOverlay {
 		contracts := cppOwnershipOverlay(f)
-		if f.KenbiContractPackage != nil {
-			contracts = f.KenbiContractPackage.CPPComment() + "\n" + contracts
+		if f.KoichiroContractPackage != nil {
+			contracts = f.KoichiroContractPackage.CPPComment() + "\n" + contracts
 		}
 		return header[:line] + contracts + "\n" + header[line:]
 	}
 	var result strings.Builder
 	result.WriteString(header[:line])
-	if f.KenbiOwnsResult {
+	if f.KoichiroOwnsResult {
 		result.WriteString("/* @owns */ ")
 	}
 	for index, parameter := range f.Parameters {
-		if slices.Contains(f.KenbiMoves, parameter.Name) {
+		if slices.Contains(f.KoichiroMoves, parameter.Name) {
 			fmt.Fprintf(&result, "/* @moves(p%d) */ ", index)
 		}
 	}
@@ -75,11 +75,11 @@ func cppOwnershipDefinition(f Function, header string) string {
 
 func cppOwnershipOverlay(f Function) string {
 	var clauses, moves []string
-	if f.KenbiOwnsResult {
+	if f.KoichiroOwnsResult {
 		clauses = append(clauses, "owns")
 	}
 	for index, parameter := range f.Parameters {
-		if slices.Contains(f.KenbiMoves, parameter.Name) {
+		if slices.Contains(f.KoichiroMoves, parameter.Name) {
 			moves = append(moves, fmt.Sprintf("p%d", index))
 		}
 	}
@@ -89,24 +89,24 @@ func cppOwnershipOverlay(f Function) string {
 	return "// @contract " + f.Symbol + " { " + strings.Join(clauses, ", ") + " }"
 }
 
-// KenbiOwnershipContractCounts returns the expected move and result contracts
+// KoichiroOwnershipContractCounts returns the expected move and result contracts
 // in the generated translation unit.
-func (m Module) KenbiOwnershipContractCounts() (moves, owns int) {
+func (m Module) KoichiroOwnershipContractCounts() (moves, owns int) {
 	for _, f := range m.Functions {
-		moves += len(f.KenbiMoves)
-		if f.KenbiOwnsResult {
+		moves += len(f.KoichiroMoves)
+		if f.KoichiroOwnsResult {
 			owns++
 		}
 	}
 	return moves, owns
 }
 
-// KenbiOwnershipOverlayCount counts obligations emitted through named contracts.
-func (m Module) KenbiOwnershipOverlayCount() (count int) {
+// KoichiroOwnershipOverlayCount counts obligations emitted through named contracts.
+func (m Module) KoichiroOwnershipOverlayCount() (count int) {
 	for _, f := range m.Functions {
-		if f.KenbiOwnershipOverlay {
-			count += len(f.KenbiMoves)
-			if f.KenbiOwnsResult {
+		if f.KoichiroOwnershipOverlay {
+			count += len(f.KoichiroMoves)
+			if f.KoichiroOwnsResult {
 				count++
 			}
 		}

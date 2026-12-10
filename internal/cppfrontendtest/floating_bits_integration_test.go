@@ -49,18 +49,18 @@ export c function encode32(value:float32):uint32{return bitCast<uint32>(value);}
 	if err != nil {
 		t.Fatal(err)
 	}
-	client := `// @kenbi
+	client := `// @koichiro
 #include "library.hpp"
 #include "cabi.h"
 #include <iostream>
 int main(){std::uint64_t a;std::uint32_t b;while(std::cin>>a>>b)std::cout<<codec::Encode64(codec::Decode64(a))<<' '<<encode32(decode32(b))<<'\n';}`
 	dir := t.TempDir()
-	for name, value := range map[string][]byte{"library.cpp": append([]byte("// @kenbi\n"), artifact.Source...), "library.hpp": artifact.Header, "cabi.h": cabi, "client.cpp": []byte(client)} {
+	for name, value := range map[string][]byte{"library.cpp": append([]byte("// @koichiro\n"), artifact.Source...), "library.hpp": artifact.Header, "cabi.h": cabi, "client.cpp": []byte(client)} {
 		if err := os.WriteFile(filepath.Join(dir, name), value, 0600); err != nil {
 			t.Fatal(err)
 		}
 	}
-	checkNativeOwnerKenbi(t, filepath.Join(dir, "library.cpp"), filepath.Join(dir, "client.cpp"))
+	checkNativeOwnerKoichiro(t, filepath.Join(dir, "library.cpp"), filepath.Join(dir, "client.cpp"))
 	var input, want strings.Builder
 	for _, value := range floatingClassificationInputs() {
 		fmt.Fprintln(&input, value.wide, value.narrow)

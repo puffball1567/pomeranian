@@ -1,4 +1,4 @@
-// @kenbi
+// @koichiro
 #include "owned_arrays.hpp"
 #include "owned_array_clones.hpp"
 #include "owned_array_splice.hpp"
@@ -107,6 +107,6 @@ void check_owned_array_access(Expression& value) {
   value.text.clear();
 }
 }
-// @kenbi file-wide ownership checking; no declaration follows this marker.
+// @koichiro file-wide ownership checking; no declaration follows this marker.
 // @spatial
 // @initcheck

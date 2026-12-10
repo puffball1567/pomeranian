@@ -1,4 +1,4 @@
-// @kenbi
+// @koichiro
 #include "generic_arrows.hpp"
 #include "generic_types.hpp"
 
@@ -20,7 +20,7 @@ void forward_arrow_type_parameters(Expression& reference, const Function& functi
 }
 }
 
-// @kenbi file-wide ownership checking; no declaration follows this marker.
+// @koichiro file-wide ownership checking; no declaration follows this marker.
 
 // @spatial
 // @initcheck

@@ -40,9 +40,9 @@ func TestCPPListSnapshotAndProof(t *testing.T) {
 	}
 
 	evidence := *f.CPPList
-	f.kenbiBorrow = &cppBorrowProof{binding: cppBorrowBinding(f), evidence: CPPBorrowEvidence{List: &evidence}}
+	f.koichiroBorrow = &cppBorrowProof{binding: cppBorrowBinding(f), evidence: CPPBorrowEvidence{List: &evidence}}
 	module := Module{Functions: []Function{f}}
-	if !module.NeedsSourceKenbi() {
+	if !module.NeedsSourceKoichiro() {
 		t.Fatal("the list contract must require a generated-source check")
 	}
 	records, err := CPPImportEvidence(module)
@@ -50,7 +50,7 @@ func TestCPPListSnapshotAndProof(t *testing.T) {
 		t.Fatalf("wrong list evidence: %v %v", records, err)
 	}
 	records[0].List.Link = "different"
-	if f.kenbiBorrow.evidence.List.Link != "tail" {
+	if f.koichiroBorrow.evidence.List.Link != "tail" {
 		t.Fatal("an evidence response can mutate private evidence")
 	}
 	f.CPPList.Link = "different"

@@ -5,7 +5,7 @@ function choose(value: int64): boolean {
   return value === 0
 }
 
-function finish(value: int64): [1]string {
+function finish(value: int64): string[1] {
   console.log("finish", value)
   return ["done"]
 }
@@ -22,7 +22,7 @@ function main(): void {
   console.log(len(wrapped), wrapped.at(0).value, wrapped.at(1).value)
 
   const boxes: Array<Box<int64>> = [box(0), box(1)]
-  const flags: [1]boolean = [true]
+  const flags: boolean[1] = [true]
   const boxed = boxes.flatMap(value => choose(value) ? concat([], []) : flags)
   const total = arrayBoxReduce(boxes, (sum: int64, value: int64) => sum + value, 0)
   console.log(len(boxed), boxed.at(0).value, total)

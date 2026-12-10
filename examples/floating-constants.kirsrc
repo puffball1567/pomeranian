@@ -1,9 +1,9 @@
 const RATE: float32 = 0.25;
 const STEP: float32 = RATE * float32(4);
 const NEGATIVE_ZERO: float64 = -0.0;
-const SCALE: [2]float32 = [STEP, STEP + float32(1)];
+const SCALE: float32[2] = [STEP, STEP + float32(1)];
 const SIZE: int64 = isFinite(STEP) ? 2 : 0;
-type Row = [SIZE]int64;
+type Row = int64[SIZE];
 function result(): int64 {
   const values: Row = [20, 22];
   return signBit(NEGATIVE_ZERO) && SCALE[1] == float32(2)

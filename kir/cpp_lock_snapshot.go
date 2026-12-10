@@ -31,7 +31,7 @@ func cppLockSnapshot(source string, functions []Function) (string, error) {
 	for _, token := range cppBorrowComments.FindAllString(source, -1) {
 		if (strings.HasPrefix(token, "//") || strings.HasPrefix(token, "/*")) &&
 			cppLockDirective.MatchString(strings.TrimSpace(token[2:])) {
-			return "", fmt.Errorf("declare the Kenbi lock annotations at the C++ import or in its native header")
+			return "", fmt.Errorf("declare the Koichiro lock annotations at the C++ import or in its native header")
 		}
 	}
 	targets, err := cppLockTargets(source, functions)
@@ -75,7 +75,7 @@ func cppLockTargets(source string, functions []Function) ([]cppLockTarget, error
 		start := match[1]
 		end := cppNativeBodyEnd(code, start-1)
 		if seen[symbol] || end < 0 {
-			return nil, fmt.Errorf("Kenbi lock annotations require one complete native definition of %s", symbol)
+			return nil, fmt.Errorf("Koichiro lock annotations require one complete native definition of %s", symbol)
 		}
 		seen[symbol] = true
 		target := cppLockTarget{contract: contract, symbol: symbol}
@@ -89,7 +89,7 @@ func cppLockTargets(source string, functions []Function) ([]cppLockTarget, error
 		targets = append(targets, target)
 	}
 	if len(targets) != len(selected) {
-		return nil, fmt.Errorf("Kenbi lock annotations require a named inline noexcept native definition")
+		return nil, fmt.Errorf("Koichiro lock annotations require a named inline noexcept native definition")
 	}
 	return targets, nil
 }

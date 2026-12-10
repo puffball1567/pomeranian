@@ -1,4 +1,4 @@
-// @kenbi
+// @koichiro
 #include "map_initialization.hpp"
 #include "maps.hpp"
 #include "map_entries.hpp"

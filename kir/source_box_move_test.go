@@ -5,13 +5,13 @@ import (
 	"testing"
 )
 
-func TestKenbiBoxMoveChecksTheDeclarationAndAssignment(t *testing.T) {
+func TestKoichiroBoxMoveChecksTheDeclarationAndAssignment(t *testing.T) {
 	typ := OwnedScalarType(TypeI64)
 	source := ownedVar("source", typ)
 	declare := ownedDeclare("saved", source)
-	declare.KenbiMove = true
+	declare.KoichiroMove = true
 	assign := ownedAssign("destination", ownedVar("saved", typ))
-	assign.KenbiMove = true
+	assign.KoichiroMove = true
 	m := Module{Version: Version, Name: "box_move", Memory: MemoryHosted, Entry: "entry", Functions: []Function{{
 		Name: "Entry", Symbol: "entry", Result: TypeI64, ExportC: true,
 		Body: []Statement{
@@ -26,7 +26,7 @@ func TestKenbiBoxMoveChecksTheDeclarationAndAssignment(t *testing.T) {
 	if err != nil {
 		t.Fatal(err)
 	}
-	if !m.NeedsSourceKenbi() || !strings.Contains(string(code), "// @raii(kir_owned_scalar)") ||
+	if !m.NeedsSourceKoichiro() || !strings.Contains(string(code), "// @raii(kir_owned_scalar)") ||
 		strings.Count(string(code), "); // @move\n") != 2 {
 		t.Fatal("lost a move marker or its ownership verification request")
 	}

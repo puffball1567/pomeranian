@@ -1,4 +1,4 @@
-// @kenbi
+// @koichiro
 #include "classes.hpp"
 #include "class_initialization_exits.hpp"
 
@@ -20,6 +20,6 @@ bool constructor_abandoned_initialization(const Statement& statement,
 }
 }
 
-// @kenbi
+// @koichiro
 // @spatial
 // @initcheck

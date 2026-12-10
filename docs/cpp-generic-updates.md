@@ -86,4 +86,4 @@ The suite requests Clang O0/O2 UBSan, GCC UBSan, ASan/UBSan, LSan subject to an
 independent runtime control and full Valgrind. Twenty accepted/rejected source
 inputs receive separate compiler memory checks. Runtime integer divisors are
 guarded and shift counts stay nonnegative; no intentional native crash is used
-as evidence. See [executed verification](kenbi-compiler-verification.md).
+as evidence. See [executed verification](koichiro-compiler-verification.md).

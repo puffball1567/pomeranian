@@ -1,13 +1,13 @@
 import * as console from "std/console"
 
-function take(value: int64): [2]uint8 {
+function take(value: int64): uint8[2] {
   console.log("take", value)
   return [41, 42]
 }
 
 function main(): void {
   const input: Array<int64> = [0, 1, 2]
-  const small: [1]uint8 = [9]
+  const small: uint8[1] = [9]
   const large: Array<uint8> = [7, 8]
   const mixed: Array<uint8> = input.flatMap(value => {
     if (value === 0) { return [] }
@@ -39,7 +39,7 @@ function main(): void {
 
   const owners: Array<Box<int64>> = [box(0), box(1), box(2)]
   const label = "captured string with independent storage"
-  const fixedWords: [1]string = [label]
+  const fixedWords: string[1] = [label]
   const owningWords: Array<string> = [label, "tail"]
   const words: Array<string> = owners.flatMap((value: int64) => {
     if (value === 0) { return fixedWords }

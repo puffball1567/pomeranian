@@ -53,7 +53,6 @@ func TestVoidRejectsValueContexts(t *testing.T) {
 		name string
 		edit func(*Module)
 	}{
-		{"entry", func(m *Module) { m.Entry = "empty"; m.Functions[0].ExportC = true }},
 		{"parameter", func(m *Module) { m.Functions[0].Parameters = []Value{{Name: "x", Type: TypeVoid}} }},
 		{"local", func(m *Module) { m.Functions[0].Body = []Statement{ownedDeclare("x", v)} }},
 		{"value return in void", func(m *Module) { m.Functions[0].Body = []Statement{ownedReturn(effectConstant(1))} }},

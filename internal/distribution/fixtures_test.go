@@ -22,7 +22,7 @@ func fixture(t *testing.T) (Options, bundle.Manifest) {
 		}
 	}
 	dir := t.TempDir()
-	m := bundle.Manifest{Schema: 1, Product: "Pomeranian", Version: "0.1.0-dev", Host: "linux/amd64", FrontendFlags: []string{"-std=c++20"}, KenbiSummary: "checked", Artifacts: map[string]string{}, Tools: map[string]string{"go": strings.Repeat("1", 64), "cxx": strings.Repeat("2", 64), "kenbi": strings.Repeat("3", 64)}}
+	m := bundle.Manifest{Schema: 1, Product: "Pomeranian", Version: "0.1.0-dev", Host: "linux/amd64", FrontendFlags: []string{"-std=c++20"}, KoichiroSummary: "checked", Artifacts: map[string]string{}, Tools: map[string]string{"go": strings.Repeat("1", 64), "cxx": strings.Repeat("2", 64), "koichiro": strings.Repeat("3", 64)}}
 	var err error
 	m.SourceFiles, err = bundle.SourceDigests(root)
 	if err != nil {
@@ -50,7 +50,7 @@ func validSmoke(t *testing.T, root string, m bundle.Manifest, manifestHash strin
 	scope := checkerScope{Functions: 2, Modeled: 1, Verified: 1, Axes: []string{"ownership", "bounds", "initialisation"}}
 	report := smokeReport{Schema: 3, BuildManifest: manifestHash, Version: m.Version, Profile: "linux/amd64-clang-libstdc++", Artifacts: m.Artifacts, Tools: m.Tools, SourceFiles: sources, NativeHeader: scope, Reference: scope, Diagnostics: map[string]string{"invalidSource": "rejected-no-artifact", "missingFrontend": "rejected-no-artifact"}}
 	for _, item := range []struct{ name, source string }{{"quickstart", "examples/quickstart/main.kirsrc"}, {"modules", "examples/quickstart/modules.kirsrc"}, {"native-strings", "examples/native-string-arrays/main.kirsrc"}} {
-		e := example{Name: item.name, Source: item.source, CPP: strings.Repeat("a", 64), CPPStdout: "42\n", Kenbi: scope}
+		e := example{Name: item.name, Source: item.source, CPP: strings.Repeat("a", 64), CPPStdout: "42\n", Koichiro: scope}
 		for _, mode := range []string{"O0", "O2", "asan-O0", "asan-O2", "valgrind-O0", "valgrind-O2"} {
 			run := execution{Mode: mode, Stdout: "42\n"}
 			if strings.HasPrefix(mode, "valgrind") {

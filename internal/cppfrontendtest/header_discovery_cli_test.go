@@ -14,7 +14,7 @@ import (
 )
 
 func TestCPPFrontendHeaderDiscoveryCLI(t *testing.T) {
-	checkDiscoveryHeadersKenbi(t)
+	checkDiscoveryHeadersKoichiro(t)
 	d := t.TempDir()
 	p := headerDiscoveryPlan()
 	p.Functions = p.Functions[11:12]

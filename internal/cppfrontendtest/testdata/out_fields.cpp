@@ -1,4 +1,4 @@
-// @kenbi
+// @koichiro
 #include "out_fields.hpp"
 #define KIR_FIELDS_INSTANTIATE(T) \
  template void out_fields::fields<T>(T, std::int32_t, T*, std::uint64_t*) noexcept; \

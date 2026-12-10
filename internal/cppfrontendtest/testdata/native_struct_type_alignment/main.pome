@@ -1,0 +1,12 @@
+import type { Packet } from "./types.pome"
+
+function result(): uint64 {
+  staticAssert(alignOf<Packet>() == 32)
+  staticAssert(sizeOf<Packet>() == 32)
+  staticAssert(offsetOf<Packet>(words) == alignOf<uint64>())
+  staticAssert(offsetOf<Packet>(words[1]) == offsetOf<Packet>(words) + sizeOf<uint16>())
+
+  const packet: Packet = { tag: 7, words: [3, 52] }
+  return uint64(alignOf<Packet>() + sizeOf<Packet>() + offsetOf<Packet>(words[1])) +
+    uint64(packet.tag) + uint64(packet.words[1])
+}

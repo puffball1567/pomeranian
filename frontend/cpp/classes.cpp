@@ -1,4 +1,4 @@
-// @kenbi
+// @koichiro
 #include "classes.hpp"
 #include "class_operators.hpp"
 #include "class_factories.hpp"

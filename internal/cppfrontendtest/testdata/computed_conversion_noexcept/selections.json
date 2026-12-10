@@ -1,0 +1,46 @@
+{
+  "version": 1,
+  "library": "scores",
+  "header": "api.hpp",
+  "functions": [
+    {
+      "name": "Make",
+      "symbol": "computed_conversion::ScoreAlias::ScoreAlias",
+      "noEscape": true,
+      "trustReason": "Creates a score with independent inline storage."
+    },
+    {
+      "name": "Read",
+      "symbol": "computed_conversion::ScoreAlias::operator std::uint64_t",
+      "signature": {"parameters": [], "result": "u64", "receiver": "const", "receiverQualifier": "&"},
+      "noEscape": true,
+      "trustReason": "Copies the score without retaining its address."
+    },
+    {
+      "name": "Advance",
+      "symbol": "computed_conversion::ScoreAlias::operator std::uint64_t",
+      "signature": {"parameters": [], "result": "u64", "receiver": "mutable", "receiverQualifier": "&"},
+      "noEscape": true,
+      "trustReason": "Increments the score in place and returns a copy."
+    },
+    {
+      "name": "Finish",
+      "symbol": "computed_conversion::ScoreAlias::operator std::uint64_t",
+      "signature": {"parameters": [], "result": "u64", "receiver": "mutable", "receiverQualifier": "&&"},
+      "noEscape": true,
+      "trustReason": "Reads the consumed score before its automatic destruction."
+    },
+    {
+      "name": "Present",
+      "symbol": "computed_conversion::ScoreAlias::operator bool",
+      "signature": {"parameters": [], "result": "bool", "receiver": "const", "receiverQualifier": "&"},
+      "noEscape": true,
+      "trustReason": "Tests presence without retaining the receiver."
+    },
+    {
+      "name": "Adjust",
+      "symbol": "computed_conversion::adjust",
+      "trustReason": "Adds a constant to its by-value argument."
+    }
+  ]
+}

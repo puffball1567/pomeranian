@@ -33,3 +33,51 @@ func cppSurfaceVersion3Baseline() *cppSurfaceBaseline {
 		{Layer: "high-level", Partial: 18},
 	}}
 }
+
+// Version 5 records the first independently usable atomic operations.
+func cppSurfaceVersion4Baseline() *cppSurfaceBaseline {
+	return &cppSurfaceBaseline{Version: 4, Total: 55, Fingerprint: "9615a75627c80e91a26197e4e072108c64ea14150e5af5c2135976088682e0e5", Summary: []cppSurfaceSummary{
+		{Layer: "low-level", Supported: 6, Partial: 24, Unsupported: 7},
+		{Layer: "high-level", Partial: 18},
+	}}
+}
+
+// Version 6 records fixed-address MMIO while retaining the existing goal.
+func cppSurfaceVersion5Baseline() *cppSurfaceBaseline {
+	return &cppSurfaceBaseline{Version: 5, Total: 55, Fingerprint: "4c6517ab971f5de665d53d00b15e98617cbf7b92c6c2bb94f83765bc94387aad", Summary: []cppSurfaceSummary{
+		{Layer: "low-level", Supported: 6, Partial: 25, Unsupported: 6},
+		{Layer: "high-level", Partial: 18},
+	}}
+}
+
+// Version 7 records the first checked source union while retaining its goal.
+func cppSurfaceVersion6Baseline() *cppSurfaceBaseline {
+	return &cppSurfaceBaseline{Version: 6, Total: 55, Fingerprint: "f2e2dc4fa5a9b3fa4ad82ade80b638de70941df4945049b01bf329dca183f64c", Summary: []cppSurfaceSummary{
+		{Layer: "low-level", Supported: 6, Partial: 26, Unsupported: 5},
+		{Layer: "high-level", Partial: 18},
+	}}
+}
+
+// Version 8 corrects the union classification and records the tagged API.
+func cppSurfaceVersion7Baseline() *cppSurfaceBaseline {
+	return &cppSurfaceBaseline{Version: 7, Total: 55, Fingerprint: "6f2d13f50da418ff2de274587b058e1934f046e300a6e60bd06e37a77ed54ba6", Summary: []cppSurfaceSummary{
+		{Layer: "low-level", Supported: 6, Partial: 27, Unsupported: 4},
+		{Layer: "high-level", Partial: 18},
+	}}
+}
+
+// Version 9 documents the postfix fixed-array spelling on the same inventory.
+func cppSurfaceVersion8Baseline() *cppSurfaceBaseline {
+	return &cppSurfaceBaseline{Version: 8, Total: 56, Fingerprint: "fc016e310590e9ee8ff12fdf2ef3d2ac584eb6956b5267ceffe8a27862aca0c1", Summary: []cppSurfaceSummary{
+		{Layer: "low-level", Supported: 6, Partial: 27, Unsupported: 4},
+		{Layer: "high-level", Partial: 19},
+	}}
+}
+
+// Version 10 updates the checker name and opt-in spelling.
+func cppSurfaceVersion9Baseline() *cppSurfaceBaseline {
+	return &cppSurfaceBaseline{Version: 9, Total: 56, Fingerprint: "16474316116d9740662b7be407365e690b69c1e617bf6a478efe90c242f125bf", Summary: []cppSurfaceSummary{
+		{Layer: "low-level", Supported: 6, Partial: 27, Unsupported: 4},
+		{Layer: "high-level", Partial: 19},
+	}}
+}

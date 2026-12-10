@@ -4,8 +4,8 @@ function factory<T extends comparable>(): (value: T) => T {
   return identity<T>
 }
 
-function copyPair<T extends comparable>(values: [2]T): [2]T {
-  const copy: (items: [2]T) => [2]T = identity
+function copyPair<T extends comparable>(values: T[2]): T[2] {
+  const copy: (items: T[2]) => T[2] = identity
   return copy(values)
 }
 

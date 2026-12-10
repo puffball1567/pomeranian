@@ -72,4 +72,4 @@ Verification is implemented by `TestCPPFrontendTypeDelimiters`, including
 compact/trivia-separated KIR equivalence, handwritten Go observations, all eight
 integer widths, original diagnostic offsets and compiler/generated-program
 memory checks. See the dated executed results in
-[the verification record](kenbi-compiler-verification.md).
+[the verification record](koichiro-compiler-verification.md).

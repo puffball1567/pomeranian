@@ -1,0 +1,25 @@
+import { rewrite } from "./types.pome";
+import type { AFrame as Frame, ZHeader as Header } from "./types.pome";
+
+function result(): uint64 {
+  const original: Frame = {
+    code: 254,
+    meta: { header: { mode: 3, stamp: uint64(18446744073709551615) }, sample: float32(-1.25) },
+  };
+  let updated = rewrite(original, uint64(23));
+  const empty: Frame = {};
+  if (empty.meta.valid || empty.meta.header.stamp != uint64(0) || empty.meta.sample != float32(0) ||
+      original.meta.valid || original.meta.header.stamp != uint64(18446744073709551615) ||
+      !updated.meta.valid || updated.meta.sample != float32(-1.25)) {
+    return 0;
+  }
+  updated.spare = updated.meta.header;
+  updated.meta.header.mode = uint8(9);
+  const saved: Header = updated.meta.header;
+  updated.meta.header = { stamp: uint64(2) };
+  const temporary = rewrite({ meta: { header: { stamp: uint64(77) } } }, uint64(19)).meta.header.stamp;
+  return uint64(updated.code) + uint64(updated.spare.mode) + updated.spare.stamp +
+    uint64(saved.mode) + saved.stamp + updated.meta.header.stamp + temporary +
+    uint64(sizeOf<Frame>()) + uint64(alignOf<Frame>()) +
+    uint64(offsetOf<Frame>(meta.header.stamp)) + uint64(offsetOf<Frame>(spare.mode));
+}

@@ -56,7 +56,7 @@ func wholeOwnerCallArgument(e Expression) bool {
 }
 
 func independentOwnerCallValue(e Expression) bool {
-	return !isOwnershipBearing(e.Type) && !isScalarRef(e.Type) && !isChannel(e.Type) &&
+	return !isOwnershipBearing(e.Type) && !isScalarRef(e.Type) && !synchronizedCapability(e.Type) &&
 		conditionalBoxArgument(e) && stableOwnerValueOperand(e)
 }
 

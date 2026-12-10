@@ -229,11 +229,11 @@ source infix/ADL lookup remains separate work.
 | --- | --- | --- |
 | Native type identity and discovery | Closed class templates, aliases, native layouts and canonical identity | Real headers, native signature checks, separate clients and target profiles |
 | References and value categories | Distinct const/mutable/rvalue references, aliases and lifetime roots | Identity-preserving calls, valid mutation/moves, rejection of escapes and conflicting aliases |
-| Raw pointers and layouts | Typed pointer operations and casts in explicitly verified low-level regions | Mandatory fresh Kenbi checks, counted extents/layout contracts, bounds and lifetime rejection cases |
+| Raw pointers and layouts | Typed pointer operations and casts in explicitly verified low-level regions | Mandatory fresh Koichiro checks, counted extents/layout contracts, bounds and lifetime rejection cases |
 | Classes and destruction | Base/derived construction, upcasts, virtual dispatch and special-member effects | Native behavior and destructor traces, ownership transfers and safe unwinding |
 | Unions and operators | Active-member lifetimes, explicit operators and conversion rules | Native-equivalent selection, initialization and tagged-union verification |
 | Namespaces and compile-time operations | Source declarations/name lookup and checked constant functions | Qualified/local lookup, declaration composition and native compile-time assertions |
-| Atomics and device access | Explicit memory orders, access widths, volatile/MMIO and target contracts | Configured Kenbi checks, concurrency tests where applicable and target-specific evidence |
+| Atomics and device access | Explicit memory orders, access widths, volatile/MMIO and target contracts | Configured Koichiro checks, concurrency tests where applicable and target-specific evidence |
 
 Detailed source syntax and KIR contracts are specified with each implementation.
 These areas have different prerequisites and may advance together. A convenience
@@ -244,7 +244,7 @@ it unlocks. Memory-safety fixes and regressions remain priorities in every layer
 
 Ordinary code uses automatic ownership, borrowing and destruction. Exceptional
 manual operations require an explicit low-level region with fresh mandatory
-Kenbi verification and suitable contracts/configuration. Unverified regions or
+Koichiro verification and suitable contracts/configuration. Unverified regions or
 tool failures cannot silently compile as a supported safe profile. General
 source manual regions are still unimplemented.
 

@@ -14,7 +14,7 @@ func cppSharedBoxSourceEvidence() []backendEvidence {
 	}, cppEnumLifetimeEvidence()...)
 }
 
-const cppSharedBoxScope = "Automatically shared immutable integer/boolean/float32/float64/scoped-native-enum SharedBox<T> and WeakBox<T> handles. Nullable construction, strong/weak copies, identity comparisons (including distinct expired control blocks), checked scalar snapshots, automatic last-strong/last-weak cleanup, read-borrowed and rebound value parameters, returned shared aliases/expired observers, lexical scopes, if/else, conditional copies and checked loop/switch control lifetimes compose. Scalar-only payloads structurally prevent strong cycles. Generated read/identity/function seams carry Kenbi borrow contracts; actual source allocation, aliases, expiration, module imports and private ownership behind scalar library APIs are tested against a handwritten Go logical-lifetime model with native memory checks."
+const cppSharedBoxScope = "Automatically shared immutable integer/boolean/float32/float64/scoped-native-enum SharedBox<T> and WeakBox<T> handles. Nullable construction, strong/weak copies, identity comparisons (including distinct expired control blocks), checked scalar snapshots, automatic last-strong/last-weak cleanup, read-borrowed and rebound value parameters, returned shared aliases/expired observers, lexical scopes, if/else, conditional copies and checked loop/switch control lifetimes compose. Scalar-only payloads structurally prevent strong cycles. Generated read/identity/function seams carry Koichiro borrow contracts; actual source allocation, aliases, expiration, module imports and private ownership behind scalar library APIs are tested against a handwritten Go logical-lifetime model with native memory checks."
 const cppSharedBoxRemaining = "General graph/aggregate payloads and cycle collection, shared mutable state, owner aggregate/container storage, shared callbacks/captures/generic specializations, native/public owner ABI and bounded/freestanding shared allocation profiles. Reference counting is opt-in through these types, not a default cost or a hard-real-time guarantee."
 
 func connectCPPBackendSharedBoxes(rows []backendCapability) {
@@ -26,7 +26,7 @@ func connectCPPBackendSharedBoxes(rows []backendCapability) {
 		rows[i].Scope = cppSharedBoxScope
 		rows[i].Remaining = "Retained Kinmokusei bridge/Go emission; " + cppSharedBoxRemaining
 		rows[i].Implementation = []string{"kir/shared_boxes.go", "kir/control_values.go", "kir/owned.go", "kir/ownership.go", "kir/validate_expression.go", "kir/validate.go", "kir/emit_cpp.go", "kir/emit_cpp_expression.go", "kir/foreign_effects.go"}
-		rows[i].Evidence = append([]backendEvidence{{"kir/shared_boxes_test.go", "TestSharedBoxesValidationAndEmission"}, {"kir/shared_boxes_test.go", "TestSharedBoxesRejections"}, {"kir/shared_boxes_kenbi_test.go", "TestSharedBoxesKenbi"}}, cppSharedBoxSourceEvidence()...)
+		rows[i].Evidence = append([]backendEvidence{{"kir/shared_boxes_test.go", "TestSharedBoxesValidationAndEmission"}, {"kir/shared_boxes_test.go", "TestSharedBoxesRejections"}, {"kir/shared_boxes_koichiro_test.go", "TestSharedBoxesKoichiro"}}, cppSharedBoxSourceEvidence()...)
 	}
 }
 

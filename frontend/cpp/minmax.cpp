@@ -1,4 +1,4 @@
-// @kenbi
+// @koichiro
 #include "minmax.hpp"
 #include "scalar_types.hpp"
 #include "floating_point.hpp"

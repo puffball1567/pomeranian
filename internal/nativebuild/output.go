@@ -53,7 +53,8 @@ func (o Options) checkOutput() error {
 		return fmt.Errorf("refusing to replace output that is not a regular executable")
 	}
 	self, _ := os.Executable()
-	inputs := append([]string{o.Source.SourceFile, o.Source.CPPBindings, o.Source.Frontend, o.Kenbi, o.CXX, self}, o.ProtectedInputs...)
+	inputs := append([]string{o.Source.SourceFile, o.Source.CPPBindings, o.Source.MMIOMap, o.Source.Frontend, o.Koichiro, o.CXX, self}, o.ProtectedInputs...)
+	inputs = append(inputs, o.Source.AutomaticHeaderInputs()...)
 	for _, path := range inputs {
 		if path == "" {
 			continue

@@ -39,7 +39,7 @@ func cppReturnsIntoResult(f Function, call string) (string, string) {
 		}
 		return cppReturnsIntoNativeType(f), "  (void)" + call + ";\n  return " + result + "{};\n"
 	}
-	// Kenbi's provenance contract alone does not prove that the result is
+	// Koichiro's provenance contract alone does not prove that the result is
 	// dereferenceable. Address arithmetic proposes an index; equality with the
 	// actual element confirms membership before copying from the live snapshot.
 	value, _ := foreignPointerOptionalValue(f.Result)
@@ -67,9 +67,9 @@ func cppReturnsIntoPointer(f Function, call string) string {
 }
 
 const cppReturnsIntoControl = `
-// @kenbi
+// @koichiro
 // @borrows(input)
-inline const int* kenbi_returns_into_control(const int* input) noexcept {
+inline const int* koichiro_returns_into_control(const int* input) noexcept {
   return &input[0];
 }
 // @refcheck file
@@ -88,7 +88,7 @@ func validateCPPReturnsIntoControl(data []byte, path string) error {
 	if err := json.Unmarshal(data, &report); err != nil {
 		return fmt.Errorf("invalid @returns_into control report: %w", err)
 	}
-	if report.Version != 1 || report.Tool != "kenbi" || report.Coverage.UnsafeVouches == nil || len(report.Coverage.UnsafeVouches) != 0 {
+	if report.Version != 1 || report.Tool != "koichiro" || report.Coverage.UnsafeVouches == nil || len(report.Coverage.UnsafeVouches) != 0 {
 		return fmt.Errorf("invalid @returns_into control coverage")
 	}
 	for _, f := range report.Findings {

@@ -2,7 +2,7 @@ package kir
 
 import "fmt"
 
-// ReferenceEffect is a Kenbi contract on the storage a parameter manages.
+// ReferenceEffect is a Koichiro contract on the storage a parameter manages.
 type ReferenceEffect string
 
 const (

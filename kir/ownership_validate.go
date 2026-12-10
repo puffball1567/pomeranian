@@ -29,7 +29,7 @@ func validateOwnershipFlow(function Function, functions map[string]Function) err
 	for _, parameter := range function.Parameters {
 		flow.types[parameter.Name] = parameter.Type
 		flow.modes[parameter.Name] = parameter.Ownership
-		if slices.Contains(function.KenbiFrees, parameter.Name) {
+		if slices.Contains(function.KoichiroFrees, parameter.Name) {
 			// The callee owns the parameter, while the body borrows it from
 			// its release guard. Neither a move nor a rebind can bypass cleanup.
 			flow.modes[parameter.Name] = OwnershipBorrowMut

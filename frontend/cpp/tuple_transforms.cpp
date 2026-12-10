@@ -1,4 +1,4 @@
-// @kenbi
+// @koichiro
 #include "tuple_transforms.hpp"
 #include "tuple_transform_bounds.hpp"
 #include "tuple_types.hpp"
@@ -75,6 +75,6 @@ bool check_tuple_transform(Expression& value) {
   return true;
 }
 }
-// @kenbi file-wide ownership checking; no declaration follows this marker.
+// @koichiro file-wide ownership checking; no declaration follows this marker.
 // @spatial
 // @initcheck

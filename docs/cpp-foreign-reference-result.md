@@ -24,7 +24,7 @@ required. Source callers receive a string, not a reference.
 `until-copy` is an explicit trusted promise that the referenced value and all
 storage needed to copy it remain valid and unmodified until copying finishes.
 The compiler checks the presence and supported spelling of this contract; it
-does not infer or Kenbi-prove a foreign implementation's lifetime.
+does not infer or Koichiro-prove a foreign implementation's lifetime.
 
 References into borrowed wrapper arguments can satisfy this contract because
 the return value is materialized before argument destruction. References into

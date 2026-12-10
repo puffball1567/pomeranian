@@ -14,8 +14,8 @@ function visit(label: string, value: int64): int64 {
 
 function main(): void {
   const fixed = [1, 2, 3]
-  const mapped: [3]uint8 = fixed.map((value: int64) => value === 2 ? 42 : 7)
-  const records: [3]Label = fixed.map(value => ({code: 500, active: value === 2}))
+  const mapped: uint8[3] = fixed.map((value: int64) => value === 2 ? 42 : 7)
+  const records: Label[3] = fixed.map(value => ({code: 500, active: value === 2}))
   console.log(mapped[0], mapped[1], mapped[2], records[1].code, records[1].active)
 
   const values: Array<int64> = [40, 41]

@@ -281,10 +281,10 @@ func checkCPPImportFixture(t *testing.T) {
 	t.Helper()
 	// The package gate checks the compiler before compilation. Check the native
 	// fixture separately before building any imported-library test executable.
-	check := exec.Command(os.Getenv("KIR_KENBI"), "--format=json", "testdata/cpp_import.cpp", "--", "-std=c++20", "-Itestdata")
+	check := exec.Command(os.Getenv("KIR_KOICHIRO"), "--format=json", "testdata/cpp_import.cpp", "--", "-std=c++20", "-Itestdata")
 	checked, e := check.Output()
 	if e != nil {
-		t.Fatalf("native fixture Kenbi: %v %s", e, checked)
+		t.Fatalf("native fixture Koichiro: %v %s", e, checked)
 	}
 	var report struct {
 		Findings []json.RawMessage `json:"findings"`

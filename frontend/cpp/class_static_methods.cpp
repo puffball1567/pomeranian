@@ -1,4 +1,4 @@
-// @kenbi
+// @koichiro
 #include "class_static_methods.hpp"
 #include "classes.hpp"
 #include "records.hpp"

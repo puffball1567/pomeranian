@@ -86,7 +86,7 @@ defaults, captures, iteration/destructuring, native C++ record APIs and
 freestanding object dependencies. Compiler memory tests cover success and
 failure cleanup; limit tests cover aggregate growth and dependency chains.
 Executed configurations/results are recorded in
-[compiler verification](kenbi-compiler-verification.md).
+[compiler verification](koichiro-compiler-verification.md).
 
 [Floating module constants](cpp-floating-constants.md) compose with these fixed
 aggregates; equality and searches use IEEE value comparisons for floating leaves.

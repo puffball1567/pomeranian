@@ -5,7 +5,7 @@ import (
 	"strconv"
 )
 
-// Kenbi checks the value against the declared bound. Restrict the operand to
+// Koichiro checks the value against the declared bound. Restrict the operand to
 // the shapes for which the emitted assignment preserves the source value and
 // a guard's facts cannot become stale after a write to its variable.
 func validateMaintainedAssignment(function Function, statement Statement) error {

@@ -8,7 +8,7 @@ import (
 
 func (f Function) hasSourceContracts() bool {
 	return f.MustUseResult || f.NoSourceThrow || f.hasParameterInvariants() || len(f.ReferenceEffects) != 0 ||
-		len(f.KenbiMoves) != 0 || len(f.KenbiFrees) != 0 || f.KenbiOwnsResult
+		len(f.KoichiroMoves) != 0 || len(f.KoichiroFrees) != 0 || f.KoichiroOwnsResult
 }
 
 func (f Function) hasParameterInvariants() bool {
@@ -17,7 +17,7 @@ func (f Function) hasParameterInvariants() bool {
 
 func contractInteger(typ Type) bool {
 	bits, signed := integerTypeWidth(typ)
-	// Kenbi carries numeric bounds in signed values. Every value of these
+	// Koichiro carries numeric bounds in signed values. Every value of these
 	// types is representable, including the maximum uint32.
 	return bits != 0 && (bits < 64 || signed)
 }
@@ -53,10 +53,10 @@ func validateSourceContracts(f Function, exports []Export) error {
 	if err := validateReferenceEffects(f, exports); err != nil {
 		return err
 	}
-	if err := validateKenbiOwnershipContracts(f, exports); err != nil {
+	if err := validateKoichiroOwnershipContracts(f, exports); err != nil {
 		return err
 	}
-	if err := validateKenbiFrees(f, exports); err != nil {
+	if err := validateKoichiroFrees(f, exports); err != nil {
 		return err
 	}
 	if !f.hasParameterInvariants() {

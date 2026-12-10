@@ -37,11 +37,11 @@ func cppCallTargetBody(body []Statement, active map[string][]string) []Statement
 		for j := range s.Cases {
 			s.Cases[j].Body = cppCallTargetBody(s.Cases[j].Body, active)
 		}
-		if len(s.KenbiCalls) != 0 {
+		if len(s.KoichiroCalls) != 0 {
 			if active == nil {
 				active = make(map[string][]string)
 			}
-			active[s.Name] = s.KenbiCalls
+			active[s.Name] = s.KoichiroCalls
 		}
 		body[i] = s
 	}

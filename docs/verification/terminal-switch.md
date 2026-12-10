@@ -111,7 +111,7 @@ Static-only double-free, unvalidated-index and uninitialized-read controls run
 first and are never compiled. Generated owner-bearing application/library/client
 code passes ownership gates before compilation. The frontend's modeled counters
 remain `memoryFunctions=0, verified=0`; this is a development gate, not a
-whole-compiler static safety proof. See [configured boundaries](../kenbi-configured-safety.md).
+whole-compiler static safety proof. See [configured boundaries](../koichiro-configured-safety.md).
 
 The direct `kenbi` CLI is used without `knbp`. This feature adds no configured
 C++ effects verification, manual-block, WCET or hardware guarantee.

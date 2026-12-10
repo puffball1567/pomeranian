@@ -1,0 +1,14 @@
+import type { Packet, Reverse, Default } from "./types.pome"
+
+function result(): uint64 {
+  staticAssert(alignOf<Packet>() == 32)
+  staticAssert(sizeOf<Packet>() == 32)
+  staticAssert(offsetOf<Packet>(lanes) == 8)
+  staticAssert(offsetOf<Packet>(tail) == 16)
+  staticAssert(alignOf<Reverse>() == 64)
+  staticAssert(alignOf<Default>() == alignOf<uint64>())
+  const packet: Packet = { tag: 1, lanes: [7, 19], tail: 2 }
+  return uint64(alignOf<Packet>() + sizeOf<Packet>() + offsetOf<Packet>(lanes) +
+    offsetOf<Packet>(tail) + alignOf<Reverse>() + alignOf<Default>()) +
+    uint64(packet.tag) + uint64(packet.lanes[1]) + uint64(packet.tail)
+}

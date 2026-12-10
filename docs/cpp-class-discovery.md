@@ -92,9 +92,22 @@ in [native receiver qualifiers](cpp-native-receivers.md).
 An ordinary public static scalar function uses the free-function profile,
 including its effects and const-reference rules, without a receiver.
 
+Live Clang discovery accepts `noexcept(condition)` on supported instance
+methods, [scalar conversion operators](cpp-native-scalar-conversions.md), and
+static functions in the existing free-function profile.
+The emitted pointer preserves the selected overload's
+constness and ref qualifier. Discovery succeeds only when Clang accepts that
+exact pointer as nonthrowing. Pass the same `-D` definitions at discovery and
+build time, for example `-D POME_METHOD_NOTHROW=1`. AST-only discovery and
+constructors retain their existing exception
+specification requirements. See the
+[computed method verification](verification/computed-method-noexcept-discovery.md).
+Static calls with owner and reference bindings are covered by the
+[computed value verification](verification/computed-value-noexcept-discovery.md).
+
 Object constructors and instance methods require `noEscape: true` and stateful
 effects. Constness does not establish purity or non-retention. These remain
-trusted promises, not automatically inferred Kenbi proofs. The generated owner
+trusted promises, not automatically inferred Koichiro proofs. The generated owner
 prohibits copying even when the underlying native class is copyable. C++ traits
 require nonthrowing moves and a public nonthrowing
 destructor. Exact constructor invocability and member-pointer signatures are
@@ -112,14 +125,14 @@ Scalar arguments can use values
 or read-only references. Native class arguments accept
 [read-only/mutable lvalue references](cpp-native-object-arguments.md) and
 [consuming value/rvalue forms](cpp-native-consuming-arguments.md), including
-aliases retaining their lexical declaration scope. Strings, arrays, native reference results,
-mutable/rvalue scalar reference arguments, automatic member-template discovery and volatile
-methods remain outside this slice. Static functions retain the broader existing
-free scalar profile. Generic class templates, inherited member discovery,
-operator discovery, arbitrary layouts and public
-owner ABI remain future work. Implicit default constructors are not discovered;
-explicit public default constructors are eligible. Existing manual catalogs
-retain their own supported scopes.
+aliases retaining their lexical declaration scope. The
+[string](cpp-native-strings.md), [fixed array](cpp-native-value-arrays.md), and
+[reference result](cpp-native-reference-results.md) profiles describe the
+supported adaptations for those types. Static functions use the
+[free value profile](cpp-native-free-values.md). Generic class and member
+templates, inherited member discovery, arbitrary layouts, public owner ABI,
+and volatile receivers remain outside this profile. Explicit public default
+constructors are eligible for discovery.
 
 Public nested class and class-alias selection retain canonical identities and
 ancestor access rules. See [nested class discovery](cpp-native-nested-classes.md)

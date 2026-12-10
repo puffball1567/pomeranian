@@ -9,7 +9,8 @@ import (
 
 func inputs(o nativebuild.Options) ([]string, error) {
 	self, _ := os.Executable()
-	paths := append([]string{o.Source.SourceFile, o.Source.CPPBindings, o.Source.Frontend, o.Kenbi, o.CXX, self}, o.ProtectedInputs...)
+	paths := append([]string{o.Source.SourceFile, o.Source.CPPBindings, o.Source.Frontend, o.Koichiro, o.CXX, self}, o.ProtectedInputs...)
+	paths = append(paths, o.Source.AutomaticHeaderInputs()...)
 	if o.Source.CPPBindings == "" {
 		return paths, nil
 	}

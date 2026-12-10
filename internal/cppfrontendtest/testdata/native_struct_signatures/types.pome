@@ -1,0 +1,11 @@
+export type Packet = struct { tag: uint8; timestamp: uint64; ready: boolean; };
+
+export function shift(packet: Packet, step: uint64): Packet {
+  packet.timestamp = packet.timestamp + step;
+  packet.ready = true;
+  return packet;
+}
+
+export function empty(): Packet { return {}; }
+
+export function timestampOf(packet: Packet): uint64 { return packet.timestamp; }

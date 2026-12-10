@@ -35,7 +35,7 @@ function Matrix(): void {
 }
 
 function Values(): void {
-  const fixed: [5]int64 = [1, 2, 3, 5, 8];
+  const fixed: int64[5] = [1, 2, 3, 5, 8];
   Report(fixed["chunks"](uint8(2)));
   Report(arrayWindows(fixed, int16(3)));
   Report(fixed.windows(uint16(2), int32(3)));
@@ -75,7 +75,7 @@ function Strings(): void {
   TraceBytes(rows.atOr(0, []).atOr(1, ""));
   TraceBytes(rows.atOr(1, []).atOr(0, ""));
   TraceBytes(words.atOr(0, ""));
-  const nested: [3]Array<string> = [[binary], [], ["last"]];
+  const nested: Array<string>[3] = [[binary], [], ["last"]];
   const parts = arrayChunks(nested, uint8(2));
   Flag(parts.ok);
   TraceBytes(parts.value.atOr(0, []).atOr(0, []).atOr(0, ""));

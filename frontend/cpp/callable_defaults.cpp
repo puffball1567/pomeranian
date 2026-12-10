@@ -1,4 +1,4 @@
-// @kenbi
+// @koichiro
 #include "callable_defaults.hpp"
 #include "generic_function_values.hpp"
 #include "owning_bound_methods.hpp"
@@ -78,7 +78,7 @@ bool lower_default_indirect_call(Expression& expression, const Scope& scope, Sig
 }
 }
 
-// @kenbi file-wide ownership checking; no declaration follows this marker.
+// @koichiro file-wide ownership checking; no declaration follows this marker.
 
 // @spatial
 // @initcheck

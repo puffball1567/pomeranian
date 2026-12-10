@@ -31,7 +31,7 @@ func TestFixedWidthParameterMinimums(t *testing.T) {
 }
 
 func TestFixedWidthContractLiteralBeforeCoercion(t *testing.T) {
-	const input = `{"version":1,"name":"narrow","entry":"result","functions":[
+	const input = `{"version":2,"name":"narrow","entry":"result","functions":[
 	  {"name":"limit","symbol":"limit","result":"i8",
 	   "parameters":[{"name":"n","type":"i8","ownership":"value"}],
 	   "parameterMinimums":{"n":"-128"},

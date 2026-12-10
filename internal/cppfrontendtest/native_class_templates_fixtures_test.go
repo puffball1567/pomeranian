@@ -47,7 +47,7 @@ func nativeClassTemplateCatalog(t *testing.T) string {
 	if err := os.WriteFile(unit, []byte(strings.TrimPrefix(string(header), "#pragma once\n")), 0600); err != nil {
 		t.Fatal(err)
 	}
-	checkNativeOwnerKenbi(t, unit)
+	checkNativeOwnerKoichiro(t, unit)
 	var entries []any
 	add := func(name, op, symbol string, params []kir.Value, result kir.Type, modes []string) {
 		entries = append(entries, map[string]any{"name": name, "parameters": params, "result": result, "contract": kir.ForeignCPP{Header: "native_class_templates.hpp", Symbol: symbol, ObjectOperation: op, Effects: "stateful", NoThrow: true, NoEscape: op != "", Safety: "trusted", TrustReason: "Reviewed inline move-only class template; scalar arguments are snapshots and no caller references are retained.", ParameterPassing: modes}})

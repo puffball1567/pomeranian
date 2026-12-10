@@ -25,7 +25,7 @@ outer dimensions, a named depth and an independent changed copy. It returns 42.
 | `Array<Array<T>>` | `Array<T>` |
 | `Array<[M]T>` | `Array<T>` |
 | `[N]Array<T>` | `Array<T>` |
-| `[N][M]T` | Existing checked `[N*M]T` |
+| `T[N][M]` | Existing checked `T[N*M]` |
 
 An element can itself be a supported record, owning array, fixed array or
 capture-free function value. Flattening does not enable equality on otherwise
@@ -94,4 +94,4 @@ Sixteen effect rows check dynamic/mixed inputs, zero-width rows, captured
 fixed-input chunks and discarded empty results against handwritten Go trace
 `12345789` with eight calls when reached, zero otherwise. Twenty-four compiler
 inputs cover six accepted and eighteen normally rejected sources. Actual
-native modes and results appear in [compiler verification](kenbi-compiler-verification.md).
+native modes and results appear in [compiler verification](koichiro-compiler-verification.md).

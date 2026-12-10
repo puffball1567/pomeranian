@@ -1,4 +1,4 @@
-// @kenbi
+// @koichiro
 #include "namespace_lookup.hpp"
 #include "type_aliases.hpp"
 #include <stdexcept>
@@ -75,4 +75,4 @@ std::string namespace_member_name(const std::string& name, const SourceNamespace
 }
 // @spatial
 // @initcheck
-// @kenbi
+// @koichiro

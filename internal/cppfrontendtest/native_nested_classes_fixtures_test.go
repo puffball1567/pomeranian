@@ -25,7 +25,7 @@ func nativeNestedCatalog(t *testing.T) string {
 	if err := os.WriteFile(unit, bytes.Replace(header, []byte("#pragma once\n"), nil, 1), 0600); err != nil {
 		t.Fatal(err)
 	}
-	checkNativeOwnerKenbi(t, unit)
+	checkNativeOwnerKoichiro(t, unit)
 	raw, err := os.ReadFile(nativeNestedDirectory + "/selections.json")
 	if err != nil {
 		t.Fatal(err)

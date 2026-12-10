@@ -131,7 +131,7 @@ resolved. A spelling-only facade preserves existing scalar/result callers.
    Compare full values with independent handwritten C++ models. Model the
    specified Pomeranian behavior where C++ lacks a corresponding operation
    or leaves the result unspecified.
-6. Use fresh Kenbi checks before native compilation, followed by focused native
+6. Use fresh Koichiro checks before native compilation, followed by focused native
    compiler/sanitizer/leak checks. Group related changes into a regression batch.
 7. Record target runtime costs separately from compiler/build costs. Extra boxes,
    reference counts, callable erasure and copies need explicit justification and

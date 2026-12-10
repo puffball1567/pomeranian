@@ -1,4 +1,4 @@
-// @kenbi
+// @koichiro
 #include "arrays.hpp"
 #include <stdexcept>
 #include <utility>

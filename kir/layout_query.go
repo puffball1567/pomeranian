@@ -12,7 +12,7 @@ func layoutValueType(t Type) bool {
 }
 
 func functionLayoutValueType(function Function, t Type) bool {
-	if isNativeEnum(t) || t == TypeBool || satisfiesTypeParameterConstraint(function, t, "number") {
+	if isNativeEnum(t) || isNativeUnion(t) || isNativeStruct(t) || t == TypeBool || satisfiesTypeParameterConstraint(function, t, "number") {
 		return true
 	}
 	if _, element, ok := ArrayInfo(t); ok {
@@ -41,28 +41,18 @@ func validateFunctionLayoutQuery(function Function, e Expression) error {
 		return fmt.Errorf("layout query carries unrelated metadata")
 	}
 	if e.Op == "layout-offset" {
-		typ := e.TypeArguments[0]
-		for _, field := range strings.Split(e.Name, ".") {
-			_, next, ok := RecordFieldInfo(typ, field)
-			if !ok {
-				return fmt.Errorf("offset query requires an existing record field path")
-			}
-			typ = next
-		}
+		_, err := layoutOffsetTerms(e.TypeArguments[0], e.Name)
+		return err
 	}
 	return nil
 }
 
 func emitCPPLayoutQuery(e Expression) string {
 	if e.Op == "layout-offset" {
-		typ := e.TypeArguments[0]
-		var offsets []string
-		for _, field := range strings.Split(e.Name, ".") {
-			slot, next, _ := RecordFieldInfo(typ, field)
-			// The alias keeps template argument commas outside the offsetof macro.
-			// The capture-free constexpr lambda also works inside static_assert.
-			offsets = append(offsets, "[]() constexpr { using kir_layout_type = "+cppType(typ)+"; return offsetof(kir_layout_type, "+recordSlot(slot)+"); }()")
-			typ = next
+		terms, _ := layoutOffsetTerms(e.TypeArguments[0], e.Name)
+		offsets := make([]string, 0, len(terms))
+		for _, term := range terms {
+			offsets = append(offsets, emitCPPLayoutOffsetTerm(term))
 		}
 		return "static_cast<std::int64_t>(" + strings.Join(offsets, " + ") + ")"
 	}

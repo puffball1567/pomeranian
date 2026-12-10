@@ -24,6 +24,9 @@ func validateMemoryPolicy(module Module) error {
 	if module.Memory != MemoryHosted && moduleUsesType(module, isChannel) {
 		return fmt.Errorf("channels require hosted memory")
 	}
+	if module.Memory != MemoryHosted && moduleUsesType(module, isSharedAtomic) {
+		return fmt.Errorf("Atomic handles require hosted memory")
+	}
 	if module.Memory != "" && module.Memory != MemoryHosted {
 		return fmt.Errorf("KIR memory policy %q is unsupported", module.Memory)
 	}
@@ -144,7 +147,7 @@ public:
   }
 `
 
-const cppKenbiBoxAdoption = `private:
+const cppKoichiroBoxAdoption = `private:
   struct kir_checked_allocation_tag {};
   kir_owned_scalar(T* owned, kir_checked_allocation_tag) noexcept : storage(owned) {}
 `

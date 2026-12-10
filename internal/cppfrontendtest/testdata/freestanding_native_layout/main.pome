@@ -1,0 +1,18 @@
+type Marker = struct {};
+type Cell = struct { tag: uint8; axes: uint16[3]; ready: boolean; };
+type Frame = struct { header: uint64; grid: Cell[2][3]; markers: Marker[3]; tail: uint32; };
+
+function result(): uint64 {
+  staticAssert(offsetOf<Frame>(grid[1]) == offsetOf<Frame>(grid) + 3 * sizeOf<Cell>());
+  staticAssert(offsetOf<Frame>(markers[2]) - offsetOf<Frame>(markers[0]) == 2 * sizeOf<Marker>());
+  staticAssert(sizeOf<Frame>() < 256);
+  const frameSize = uint64(sizeOf<Frame>());
+  const frameAlignment = uint64(alignOf<Frame>());
+  const axesOffset = uint64(offsetOf<Frame>(grid[1][2].axes[1]));
+  const markerOffset = uint64(offsetOf<Frame>(markers[2]));
+  const tailOffset = uint64(offsetOf<Frame>(tail));
+  const markerSize = uint64(sizeOf<Marker>());
+  // Return six independent measurements through the scalar entry point.
+  return frameSize | (frameAlignment << uint64(8)) | (axesOffset << uint64(16)) |
+    (markerOffset << uint64(24)) | (tailOffset << uint64(32)) | (markerSize << uint64(40));
+}

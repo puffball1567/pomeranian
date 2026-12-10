@@ -20,5 +20,5 @@ func checkForeignCPPTestSources(t *testing.T, source string, flags []string) {
 			options = append(options, flag)
 		}
 	}
-	checkGeneratedCPPTestKenbiFlags(t, options, paths...)
+	checkGeneratedCPPTestKoichiroFlags(t, options, paths...)
 }

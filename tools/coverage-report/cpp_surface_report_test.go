@@ -5,6 +5,8 @@ import (
 	"encoding/json"
 	"os"
 	"path/filepath"
+	"slices"
+	"strings"
 	"testing"
 )
 
@@ -17,29 +19,95 @@ func TestCPPSurfaceCorrespondence(t *testing.T) {
 	if err != nil {
 		t.Fatal(err)
 	}
-	if r.Version != 4 || len(r.Rows) != 55 || len(r.Summary) != 2 || r.Fingerprint != "9615a75627c80e91a26197e4e072108c64ea14150e5af5c2135976088682e0e5" {
+	if r.Version != 10 || len(r.Rows) != 56 || len(r.Summary) != 2 || r.Fingerprint != "cd59731abb43848332297f598b0f0790a5bdd2d56cf5fac907fbd2d9cd9a62a6" {
 		t.Fatal("review versioned correspondence denominator change", r.Version, len(r.Rows), r.Summary, r.Fingerprint)
 	}
-	if r.Summary[0] != (cppSurfaceSummary{Layer: "low-level", Supported: 6, Partial: 24, Unsupported: 7}) || r.Summary[1] != (cppSurfaceSummary{Layer: "high-level", Partial: 18}) {
+	if r.Summary[0] != (cppSurfaceSummary{Layer: "low-level", Supported: 6, Partial: 27, Unsupported: 4}) || r.Summary[1] != (cppSurfaceSummary{Layer: "high-level", Partial: 19}) {
 		t.Fatal("review scope/status change", r.Summary)
 	}
-	if r.SourcePlan != (cppSourcePlanSummary{Inventory: "cpp-source-capability-plan", CatalogVersion: 1, Total: 48, Usable: 48, Supported: 2, Partial: 46}) {
+	if r.SourcePlan != (cppSourcePlanSummary{Inventory: "cpp-source-capability-plan", CatalogVersion: 2, Total: 48, Usable: 48, Supported: 2, Partial: 46}) {
 		t.Fatal("source plan must retain its own reach denominator", r.SourcePlan)
 	}
 	if len(r.Excluded) != 3 || len(r.Unenumerated) != 1 {
 		t.Fatal("language/runtime boundary missing")
 	}
 	previous := r.PreviousCatalog
-	if previous == nil || previous.Version != 3 || previous.Total != len(r.Rows) {
+	if previous == nil || previous.Version != 9 || previous.Total != len(r.Rows) {
 		t.Fatal("missing correspondence comparison baseline", previous)
 	}
-	priorRows := append([]cppSurfaceRow(nil), r.Rows...)
+	version9Rows := slices.Clone(r.Rows)
+	for i, row := range version9Rows {
+		switch row.ID {
+		case "native-contracts":
+			version9Rows[i].Source = strings.Replace(row.Source, "@koichiro", "@kenbi", 1)
+		case "raw-pointers":
+			version9Rows[i].Acceptance = strings.Replace(row.Acceptance, "Koichiro", "Kenbi", 1)
+		}
+	}
+	if cppSurfaceFingerprint(version9Rows) != previous.Fingerprint {
+		t.Fatal("checker rename altered the version 9 goal inventory")
+	}
+	version8Rows := slices.Clone(version9Rows)
+	for i := range version8Rows {
+		if version8Rows[i].ID == "fixed-arrays" {
+			version8Rows[i].Source = "[N]T; literals; checked indexing and value copies"
+		}
+	}
+	if cppSurfaceFingerprint(version8Rows) != cppSurfaceVersion8Baseline().Fingerprint {
+		t.Fatal("postfix spelling changed unrelated version 8 goals")
+	}
+	version7 := cppSurfaceVersion7Baseline()
+	priorRows := make([]cppSurfaceRow, 0, version7.Total)
+	for _, row := range version8Rows {
+		switch row.ID {
+		case "tagged-unions":
+			if row.Layer != "high-level" || row.Status != syntaxPartial || len(row.Evidence) == 0 {
+				t.Fatal("tagged union requires independent high-level evidence", row)
+			}
+			continue
+		case "unions":
+			if row.Layer != "low-level" || row.Status != syntaxPartial ||
+				!slices.Contains(row.Evidence, backendEvidence{"internal/cppfrontendtest/native_union_members_test.go", "TestCPPFrontendNativeUnionMembers"}) ||
+				!slices.Contains(row.Evidence, backendEvidence{"internal/cppfrontendtest/native_union_alignment_test.go", "TestCPPFrontendNativeUnionAlignment"}) {
+				t.Fatal("native union requires direct low-level evidence", row)
+			}
+			row.Source = "Union<A, B>; unionFirst<A, B>(value); unionReadFirst(value)"
+		}
+		priorRows = append(priorRows, row)
+	}
+	if cppSurfaceFingerprint(priorRows) != version7.Fingerprint {
+		t.Fatal("union reclassification changed unrelated version 7 goals")
+	}
+	for i := range priorRows {
+		if priorRows[i].ID == "unions" {
+			priorRows[i].Source = "Not specified"
+		}
+	}
+	if cppSurfaceFingerprint(priorRows) != cppSurfaceVersion6Baseline().Fingerprint {
+		t.Fatal("union spelling changed unrelated version 6 goals")
+	}
+	for i := range priorRows {
+		if priorRows[i].ID == "mmio" {
+			priorRows[i].Source = "Not specified"
+		}
+	}
+	if cppSurfaceFingerprint(priorRows) != cppSurfaceVersion5Baseline().Fingerprint {
+		t.Fatal("MMIO spelling changed unrelated version 5 goals")
+	}
+	for i := range priorRows {
+		if priorRows[i].ID == "atomics" {
+			priorRows[i].Source = "Not specified"
+		}
+	}
+	if cppSurfaceFingerprint(priorRows) != cppSurfaceVersion4Baseline().Fingerprint {
+		t.Fatal("atomic spelling changed unrelated version 4 goals")
+	}
 	for i := range priorRows {
 		if priorRows[i].ID == "namespaces" {
 			priorRows[i].Source = "Not specified"
 		}
 	}
-	if cppSurfaceFingerprint(priorRows) != previous.Fingerprint {
+	if cppSurfaceFingerprint(priorRows) != cppSurfaceVersion3Baseline().Fingerprint {
 		t.Fatal("namespace spelling changed unrelated version 3 goals")
 	}
 	for i := range priorRows {
@@ -58,7 +126,7 @@ func TestCPPSurfaceCorrespondence(t *testing.T) {
 	if cppSurfaceFingerprint(priorRows) != cppSurfaceVersion1Baseline().Fingerprint {
 		t.Fatal("historical version 1 denominator changed")
 	}
-	if previous.Summary[0] != (cppSurfaceSummary{Layer: "low-level", Supported: 6, Partial: 23, Unsupported: 8}) {
+	if previous.Summary[0] != (cppSurfaceSummary{Layer: "low-level", Supported: 6, Partial: 27, Unsupported: 4}) {
 		t.Fatal("incorrect previous baseline", previous.Summary)
 	}
 
@@ -98,8 +166,8 @@ func TestCPPSurfaceCorrespondence(t *testing.T) {
 	}
 	for _, required := range []string{
 		"Original source capability plan", "48 / 48 | 2 | 46 | 0",
-		"Selected C++ correspondence: low-level", "30 / 37 | 6 | 24 | 7",
-		"Selected C++ correspondence: high-level", "18 / 18 | 0 | 18 | 0",
+		"Selected C++ correspondence: low-level", "33 / 37 | 6 | 27 | 4",
+		"Selected C++ correspondence: high-level", "19 / 19 | 0 | 19 | 0",
 		"not a historical before/after comparison",
 	} {
 		if !bytes.Contains(markdown, []byte(required)) {

@@ -8,7 +8,7 @@ They extend [caller-owned output parameters](cpp-foreign-out-results.md); plain
 | Contract | Source result | Appended native arguments | Native result |
 | --- | --- | --- | --- |
 | `out-value-status` | `{status: S; value: T}` | `T*` | `S` |
-| `out-buffer-status` | `{status: S; value: [N]T}` | `T*`, `size_t` capacity | `S` |
+| `out-buffer-status` | `{status: S; value: T[N]}` | `T*`, `size_t` capacity | `S` |
 
 `S` and `T` independently support signed/unsigned 8/16/32/64-bit integers.
 With C++ linkage, either may also be source `boolean`, matching exact native
@@ -88,7 +88,7 @@ signedness, output pointer types and capacity types. C++ declarations must be
 contract. `noEscape: true` is mandatory and `resultLifetime` is forbidden.
 The external function must not retain/release the pointer, overrun capacity or
 perform a nonlocal exit. These are trusted external obligations, not automatic
-proof of external code by the catalog or Kenbi.
+proof of external code by the catalog or Koichiro.
 
 This introduces no mandatory output-storage heap allocation or manual release.
 Initialization and value copies still have costs; no zero-copy or speed claim
@@ -96,5 +96,5 @@ is made. Multiple scalar outputs use [field-output contracts](cpp-foreign-out-fi
 Mixed scalar/buffer outputs use [explicit field passing modes](cpp-foreign-output-passing.md).
 Caller-variable mutation, dynamic capacity,
 pointer returns, arbitrary foreign records and resource ownership remain separate
-work. See [executed verification](kenbi-compiler-verification.md) for contract,
+work. See [executed verification](koichiro-compiler-verification.md) for contract,
 signature, differential and memory tests.

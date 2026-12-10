@@ -1,0 +1,32 @@
+type Cell = struct { reading: uint16; flags: uint8[2] }
+type Row = Cell[2]
+type Grid = Row[2]
+
+function adjust(grid: Grid, row: int64, column: uint64, extra: uint16): Grid {
+  grid[row][column].reading += extra
+  const saved = grid[row][column]
+  grid[row][column] = { reading: saved.reading, flags: [saved.flags[0], 9] }
+  return grid
+}
+
+function sample(grid: Grid, row: int64, column: uint64): uint64 {
+  const adjusted = adjust(grid, row, column, 17)
+  const cell = adjusted[row][column]
+  return uint64(cell.reading) + uint64(cell.flags[1])
+}
+
+function result(): uint64 {
+  const original: Grid = [
+    [{ reading: 3, flags: [1] }, { reading: 5 }],
+    [{ reading: 7, flags: [2] }, { reading: 11, flags: [3] }],
+  ]
+  let copy = adjust(original, 1, 0, 19)
+  copy[0] = copy[1]
+  const empty: Cell[0] = []
+  if (original[1][0].reading != 7 || original[1][0].flags[1] != 0 ||
+      copy[0][0].flags[0] != 2 || copy[0][1].reading != 11) {
+    return 0
+  }
+  return uint64(copy[0][0].reading) + uint64(copy[0][0].flags[1]) +
+    sample(original, 0, 1) + uint64(copy.length + copy[1].length + empty.length)
+}

@@ -14,6 +14,6 @@ inline std::int64_t exit_seven() noexcept {
   std::exit(7);
 }
 }
-// @kenbi
+// @koichiro
 // @spatial
 // @initcheck

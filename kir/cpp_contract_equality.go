@@ -10,7 +10,7 @@ func hasEqualParameters(function Function) bool {
 	return false
 }
 
-// Kenbi records <= predicates as bounds. Expose both directions of equality
+// Koichiro records <= predicates as bounds. Expose both directions of equality
 // in control-flow guards, using only scalar atoms that are safe to read twice.
 func (proof cppContractProof) guard(e Expression) Expression {
 	if !proof.equalityGuards || e.Op != "binary" {

@@ -45,7 +45,7 @@ func TestCPPFrontendNativeReceiverCLI(t *testing.T) {
 	if err := os.WriteFile(p, []byte(strings.TrimPrefix(string(h), "#pragma once\n")), 0600); err != nil {
 		t.Fatal(err)
 	}
-	checkNativeOwnerKenbi(t, p)
+	checkNativeOwnerKoichiro(t, p)
 	var out, diagnostic bytes.Buffer
 	if err := sourcecli.Run("pomeranian", []string{"-frontend", buildFrontend(t), "-cpp-bindings", dir + "/bindings.json", "-executable", dir + "/main.kirsrc"}, nil, &out, &diagnostic); err != nil {
 		t.Fatal(err, diagnostic.String())

@@ -16,6 +16,7 @@ struct AliasModule {
   SourceNamespaces namespaces = {};
   std::string declaration_namespace = {};
   std::set<std::string> lexical_type_names = {};
+  std::string native_struct_scope = {};
 };
 bool source_alias_identifier(const std::string& name);
 std::size_t alias_type_end(const std::vector<Token>& tokens, std::size_t start);
@@ -25,5 +26,5 @@ AliasModule resolve_type_aliases(const std::vector<Token>& tokens, unsigned poin
     const std::map<std::string, Expression>& constants = {},
     const std::set<std::string>& runtime_names = {}, const std::set<std::string>& class_names = {},
     const std::map<std::string, std::string>& imported_types = {}, const SourceNamespaces& namespaces = {},
-    const std::map<std::string, std::string>& declaration_scopes = {});
+    const std::map<std::string, std::string>& declaration_scopes = {}, const std::string& native_struct_scope = "");
 }

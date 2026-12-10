@@ -1,4 +1,4 @@
-// @kenbi
+// @koichiro
 // @spatial
 // @initcheck
 #include <iostream>
@@ -23,6 +23,6 @@ int main() {
   std::cout << left * 10 + right << '\n';
 }
 
-// @kenbi
+// @koichiro
 // @spatial
 // @initcheck

@@ -17,7 +17,7 @@ func TestCPPFrontendFieldReferences(t *testing.T) {
 	library := t.Run("Library", testFieldRefLibrary)
 	previous := t.Run("ScalarReferences", TestCPPFrontendScalarReferencesDifferential)
 	rejected := t.Run("ScalarReferenceRejections", TestCPPFrontendScalarReferencesRejections)
-	compatibility := t.Run("KenbiVerifiedImportCLI", TestCPPFrontendVerifiedImportModulesAndCLI)
+	compatibility := t.Run("KoichiroVerifiedImportCLI", TestCPPFrontendVerifiedImportModulesAndCLI)
 	example := t.Run("Example", func(t *testing.T) {
 		data, err := os.ReadFile("../../examples/record-field-references.kirsrc")
 		if err != nil {

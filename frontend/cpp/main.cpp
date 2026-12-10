@@ -1,4 +1,4 @@
-// @kenbi
+// @koichiro
 #include "syntax.hpp"
 #include "source_modules.hpp"
 #include <algorithm>
@@ -23,10 +23,12 @@ int main(int argc, char** argv) {
   try {
     bool library = false;
     bool dependencies = false;
+    bool cpp_imports = false;
     unsigned pointer_bits = 0;
     std::string data_model;
     std::string prelude_path;
     std::string source_path, module_root;
+    source_frontend::SourcePackages packages;
     for (int i = 1; i >= 1 && i < argc; ++i) {
       const std::string arg = argv[i];
       if (arg == "--version" && argc == 2) {
@@ -35,8 +37,27 @@ int main(int argc, char** argv) {
       }
       if (arg == "--library" && !library) library = true;
       else if (arg == "--dependencies" && !dependencies) dependencies = true;
+      else if (arg == "--cpp-imports" && !cpp_imports) cpp_imports = true;
       else if (arg == "--source-file" && source_path.empty() && argc >= 2 && i < argc - 1) source_path = argv[++i];
       else if (arg == "--module-root" && module_root.empty() && argc >= 2 && i < argc - 1) module_root = argv[++i];
+      else if (arg == "--source-package" && argc >= 4 && i < argc - 3) {
+        const std::string name = argv[++i];
+        const std::string root = argv[++i];
+        const std::string entry = argv[++i];
+        if (!packages.emplace(std::pair<std::string, std::string>{"", name},
+                              source_frontend::SourcePackage{root, entry, name}).second)
+          throw std::runtime_error("duplicate source package: " + name);
+      }
+      else if (arg == "--source-package-edge" && argc >= 6 && i < argc - 5) {
+        const std::string importer = argv[++i];
+        const std::string name = argv[++i];
+        const std::string scope = argv[++i];
+        const std::string root = argv[++i];
+        const std::string entry = argv[++i];
+        if (!packages.emplace(std::pair{importer, name},
+                              source_frontend::SourcePackage{root, entry, scope}).second)
+          throw std::runtime_error("duplicate source package dependency: " + name);
+      }
       else if (arg == "--cpp-prelude" && prelude_path.empty() && argc >= 2 && i < argc - 1) prelude_path = argv[++i];
       else if (arg == "--pointer-bits" && pointer_bits == 0 && argc >= 2 && i < argc - 1) {
         const std::string width = argv[++i];
@@ -53,8 +74,15 @@ int main(int argc, char** argv) {
       pointer_bits = expected;
     }
     if (!module_root.empty() && source_path.empty()) throw std::runtime_error("module root requires --source-file");
+    if (!packages.empty() && source_path.empty()) throw std::runtime_error("source packages require --source-file");
     if (dependencies && (source_path.empty() || library || pointer_bits != 0 || !data_model.empty()))
       throw std::runtime_error("--dependencies requires a source file and the default data model");
+    if (cpp_imports) {
+      if (dependencies || source_path.empty() || !prelude_path.empty())
+        throw std::runtime_error("--cpp-imports requires a source file");
+      std::cout << source_frontend::source_cpp_imports(source_path, module_root, packages);
+      return std::cout ? 0 : 1;
+    }
     std::string source, line;
     while (source_path.empty() && std::getline(std::cin, line)) {
       if (source.size() + line.size() + 1 > 1024 * 1024) throw std::runtime_error("source exceeds 1 MiB limit");
@@ -74,11 +102,11 @@ int main(int argc, char** argv) {
       bindings = source_frontend::parse(source_frontend::lex(prelude), pointer_bits, data_model, {}, true);
     }
     if (dependencies) {
-      std::cout << source_frontend::source_dependencies(source_path, module_root, bindings);
+      std::cout << source_frontend::source_dependencies(source_path, module_root, bindings, packages);
       return std::cout ? 0 : 1;
     }
     auto functions = source_path.empty() ? source_frontend::parse(source_frontend::lex(source), pointer_bits, data_model, bindings) :
-        source_frontend::load_source_modules(source_path, module_root, pointer_bits, data_model, bindings);
+        source_frontend::load_source_modules(source_path, module_root, pointer_bits, data_model, bindings, packages);
     const auto entry = library ? "" : executable_entry(functions);
     const auto output = source_frontend::lower(std::move(functions), entry, pointer_bits, data_model);
     std::cout << output;
@@ -89,6 +117,6 @@ int main(int argc, char** argv) {
   }
 }
 
-// @kenbi
+// @koichiro
 // @spatial
 // @initcheck

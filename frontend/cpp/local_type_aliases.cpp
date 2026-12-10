@@ -118,7 +118,7 @@ AliasModule LocalTypeAliases::overlay(const AliasModule& module) const {
 }
 }
 
-// @kenbi file-wide ownership checking; no declaration follows this marker.
+// @koichiro file-wide ownership checking; no declaration follows this marker.
 
 // @spatial
 // @initcheck

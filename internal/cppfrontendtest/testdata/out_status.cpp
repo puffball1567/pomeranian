@@ -1,4 +1,4 @@
-// @kenbi
+// @koichiro
 #include "out_status.hpp"
 #define KIR_STATUS_INSTANTIATE(T) \
  template std::int32_t out_status::value<T>(T, std::int32_t, T*) noexcept; \

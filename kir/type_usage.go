@@ -26,10 +26,24 @@ func typeUses(t Type, predicate func(Type) bool) bool {
 	if element, ok := DynamicArrayInfo(t); ok {
 		return typeUses(element, predicate)
 	}
-	if _, element, ok := ArrayInfo(t); ok {
+	if _, element, ok := arrayDescriptor(t); ok {
 		return typeUses(element, predicate)
 	}
 	if fields, ok := RecordInfo(t); ok {
+		for _, field := range fields {
+			if typeUses(field.Type, predicate) {
+				return true
+			}
+		}
+	}
+	if fields, ok := NativeStructFields(t); ok {
+		for _, field := range fields {
+			if typeUses(field.Type, predicate) {
+				return true
+			}
+		}
+	}
+	if fields, ok := NativeUnionFields(t); ok {
 		for _, field := range fields {
 			if typeUses(field.Type, predicate) {
 				return true

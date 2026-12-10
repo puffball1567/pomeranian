@@ -83,13 +83,13 @@ Addressable ordinary free operators now have a separate
 [named import path](cpp-native-free-operators.md); general ADL/infix lookup remains
 outside it.
 
-Trusted effect/non-retention contracts and fresh Kenbi gates remain mandatory.
+Trusted effect/non-retention contracts and fresh Koichiro gates remain mandatory.
 A declaration match is not an implementation safety proof. The example's native
 header is checked separately before generated applications are compiled.
 
 ## Generate the example
 
-After the native header has passed the configured Kenbi check, generate a
+After the native header has passed the configured Koichiro check, generate a
 catalog with the public binding tool:
 
 ```sh
@@ -102,6 +102,6 @@ go run -buildvcs=false ./tools/pomec \
   examples/native-operators/main.kirsrc > build/native-operators.cpp
 ```
 
-Create `build` first. Check the generated C++ with Kenbi, then compile it with a
+Create `build` first. Check the generated C++ with Koichiro, then compile it with a
 compatible C++20 toolchain and `-I examples/native-operators`.
 See [executed verification](verification/native-operators.md).

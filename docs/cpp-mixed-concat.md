@@ -72,7 +72,7 @@ function copy(values: [2]string): Array<string> {
 - Builtin explicit type arguments are rejected. Use an ordinary generic
   wrapper when needed; user-declared functions keep normal lookup precedence.
 
-The [verification report](kenbi-compiler-verification.md) records executed
+The [verification report](koichiro-compiler-verification.md) records executed
 handwritten-Go comparisons, evaluation-order checks and compiler/runtime
 memory checks. The [selected correspondence inventory](cpp-pomeranian-correspondence.md)
 continues to distinguish partial functionality from closed acceptance goals.

@@ -1,4 +1,4 @@
-// @kenbi
+// @koichiro
 #include "optional_pointer.hpp"
 #define KIR_OPTIONAL_INSTANTIATE(T) \
  template T* optional_pointer::mut<T>(T, std::int32_t) noexcept; \

@@ -1,0 +1,13 @@
+type Boundary = struct alignas(32) { tag: uint8 }
+
+export type Payload = union alignas(4) alignas(alignOf<Boundary[2]>()) {
+  code: int16 alignas(8) alignas(alignOf<uint64>())
+  timestamp: uint64
+}
+
+export type MemberAligned = union {
+  code: int16 alignas(16)
+  timestamp: uint64
+}
+
+export type Packet = struct alignas(alignOf<Payload>()) { value: uint16 }

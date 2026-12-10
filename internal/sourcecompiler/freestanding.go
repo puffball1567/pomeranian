@@ -5,6 +5,18 @@ import (
 	"go-to-nim/kir"
 )
 
+func freestandingAggregateAudit(module kir.Module, enabled bool) string {
+	if enabled {
+		if module.UsesNativeStructValues() {
+			return "native struct"
+		}
+		if module.UsesAggregateBitCasts() {
+			return "aggregate"
+		}
+	}
+	return ""
+}
+
 // This is a deliberately narrow source profile. The native build must still
 // audit its object symbols and target runtime requirements.
 type freestandingLimits struct {
@@ -48,11 +60,17 @@ func freestandingValue(typ kir.Type, result bool, limits freestandingLimits) boo
 		return true
 	}
 	if _, _, ok := kir.ArrayInfo(typ); ok {
-		leaf, _, ok := freestandingArrayShape(typ, limits)
+		leaf, slots, ok := freestandingArrayShape(typ, limits)
 		if !ok {
 			return false
 		}
+		if _, ok := freestandingNativeStructUnits(leaf, limits, limits.recordFields/max(slots, 1)); ok {
+			return true
+		}
 		return freestandingScalar(leaf, false) || freestandingRecordValid(leaf, limits)
+	}
+	if _, ok := freestandingNativeStructUnits(typ, limits, limits.recordFields); ok {
+		return true
 	}
 	return freestandingRecordValid(typ, limits)
 }
@@ -89,6 +107,12 @@ func freestandingRecordLeaves(typ kir.Type, limits freestandingLimits, budget ui
 	if freestandingScalar(typ, false) {
 		return 1, budget >= 1
 	}
+	if _, _, ok := kir.TaggedUnionInfo(typ); ok {
+		return 2, limits.recordFields >= 2 && budget >= 2
+	}
+	if fields, ok := kir.NativeUnionFields(typ); ok {
+		return 1, limits.recordFields >= 1 && budget >= 1 && freestandingNativeUnionFits(typ, fields, limits)
+	}
 	if _, _, ok := kir.ArrayInfo(typ); ok {
 		leaf, slots, ok := freestandingArrayShape(typ, limits)
 		if !ok {
@@ -117,10 +141,19 @@ func freestandingRecordLeaves(typ kir.Type, limits freestandingLimits, budget ui
 }
 
 func freestandingExpression(expr kir.Expression, limits freestandingLimits) error {
-	if !freestandingValue(expr.Type, false, limits) {
+	voidEffect := expr.Op == "atomic-store" || expr.Op == "atomic-thread-fence" || expr.Op == "atomic-signal-fence" || expr.Op == "mmio-write" || expr.Op == "native-union-write" ||
+		expr.Op == "native-struct-write" || expr.Op == "native-struct-array-write"
+	var validType bool
+	if expr.Op == "native-struct-array-init" {
+		// KIR validation already restricts this transient initializer to a matching native member.
+		_, validType = freestandingNativeMemberUnits(expr.Type, limits, limits.recordFields)
+	} else {
+		validType = freestandingValue(expr.Type, voidEffect, limits)
+	}
+	if !validType {
 		return fmt.Errorf("expression type %s is outside the freestanding core", expr.Type)
 	}
-	if len(expr.Fields) != 0 && expr.Op != "record-new" {
+	if len(expr.Fields) != 0 && expr.Op != "record-new" && expr.Op != "native-struct-new" {
 		return fmt.Errorf("record field expressions are outside the freestanding core")
 	}
 	switch expr.Op {
@@ -132,6 +165,15 @@ func freestandingExpression(expr kir.Expression, limits freestandingLimits) erro
 		"integer-midpoint", "integer-try-gcd", "integer-try-lcm",
 		"integer-bit-ceil-checked", "integer-align-up", "integer-align-down", "integer-is-aligned",
 		"layout-size", "layout-align", "layout-offset", "static-assert", "bit-cast",
+		"atomic-load", "atomic-store", "atomic-exchange", "atomic-fetch-add", "atomic-fetch-sub",
+		"atomic-fetch-and", "atomic-fetch-or", "atomic-fetch-xor", "atomic-compare-exchange", "atomic-compare-exchange-weak",
+		"atomic-compare-exchange-ref", "atomic-compare-exchange-weak-ref",
+		"atomic-thread-fence", "atomic-signal-fence", "atomic-always-lock-free", "atomic-required-alignment",
+		"mmio-read", "mmio-write",
+		"union-first", "union-second", "union-is-first", "union-read-first", "union-read-second",
+		"native-union-new", "native-union-value-init", "native-union-read", "native-union-write",
+		"native-struct-new", "native-struct-read", "native-struct-write",
+		"native-struct-array-init", "native-struct-array-read", "native-struct-array-write", "native-struct-array-length",
 		"bytes-encode-le", "bytes-encode-be", "bytes-decode-le", "bytes-decode-be",
 		"array-new", "array-index", "array-len", "array-repeat", "array-slice", "array-flat",
 		"array-index-of", "array-last-index-of", "array-includes-value",
@@ -147,6 +189,10 @@ func freestandingExpression(expr kir.Expression, limits freestandingLimits) erro
 	if expr.Op == "layout-size" || expr.Op == "layout-align" || expr.Op == "layout-offset" {
 		if len(expr.TypeArguments) != 1 || !freestandingValue(expr.TypeArguments[0], false, limits) {
 			return fmt.Errorf("layout query type is outside the freestanding core")
+		}
+	} else if expr.Op == "atomic-always-lock-free" || expr.Op == "atomic-required-alignment" {
+		if len(expr.TypeArguments) != 1 || !freestandingScalar(expr.TypeArguments[0], false) {
+			return fmt.Errorf("atomic trait type is outside the freestanding core")
 		}
 	} else if len(expr.TypeArguments) != 0 {
 		return fmt.Errorf("generic expressions are outside the freestanding core")

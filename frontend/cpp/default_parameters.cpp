@@ -1,4 +1,4 @@
-// @kenbi
+// @koichiro
 #include "syntax.hpp"
 #include "default_invariants.hpp"
 #include "generic_defaults.hpp"
@@ -70,7 +70,7 @@ void lower_default_parameters(std::vector<Function>& functions) {
 }
 }
 
-// @kenbi file-wide ownership checking; no declaration follows this marker.
+// @koichiro file-wide ownership checking; no declaration follows this marker.
 
 // @spatial
 // @initcheck

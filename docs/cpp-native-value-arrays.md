@@ -1,6 +1,6 @@
 # Native fixed-array values
 
-C++ imports can exchange `std::array<T, N>` as Pomeranian fixed arrays `[N]T`.
+C++ imports can exchange `std::array<T, N>` as Pomeranian fixed arrays `T[N]`.
 Elements are bool, fixed-width integers, float, double, nominal native enums or owning strings;
 nested arrays and zero-length arrays retain their exact shape. Copies are
 independent values with automatic destruction. Array elements are stored inline;
@@ -92,4 +92,4 @@ The standard-library matrix binds actual engaged
 `std::optional<std::array<int64_t, 3>>` instances, copying all four reference
 categories before reset or release. It does not infer arbitrary optional state
 preconditions. See the [executed verification](verification/native-value-arrays.md)
-for native/Go comparisons, Kenbi scope and completed memory modes.
+for native/Go comparisons, Koichiro scope and completed memory modes.

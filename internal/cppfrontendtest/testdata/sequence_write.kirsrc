@@ -5,7 +5,7 @@ function Replace<T extends comparable, I extends integer>(values: Array<T>, inde
   return values.with(index, replacement);
 }
 
-function ReportFixed(edited: {ok: boolean, value: [3]int64}): void {
+function ReportFixed(edited: {ok: boolean, value: int64[3]}): void {
   Trace(edited.ok ? uint64(1) : uint64(0));
   for (const item of edited.value) { Trace(uint64(item)); }
 }
@@ -16,7 +16,7 @@ function ReportText(edited: {ok: boolean, value: string}): void {
 }
 
 function Evaluate(index: int64): void {
-  const fixed: [3]int64 = [7, 0, 8];
+  const fixed: int64[3] = [7, 0, 8];
   const flags: Array<boolean> = [true, false, true];
   const text = "A\0\xff";
   ReportFixed(fixed["with"](index, 42));
@@ -28,7 +28,7 @@ function Evaluate(index: int64): void {
 }
 
 function Widths(): void {
-  const values: [3]int64 = [7, 0, 8];
+  const values: int64[3] = [7, 0, 8];
   ReportFixed(values.with(int8(-2), 42));
   ReportFixed(values.with(int16(-1), 42));
   ReportFixed(values.with(int32(0), 42));
@@ -59,7 +59,7 @@ function result(): int64 {
   Evaluate(9223372036854775807);
   Widths();
   Ownership();
-  const empty: [0]int64 = [];
+  const empty: int64[0] = [];
   const unchanged = empty.with(-1, 42);
   Trace(unchanged.ok ? uint64(1) : uint64(0));
   Trace(uint64(unchanged.value.length));

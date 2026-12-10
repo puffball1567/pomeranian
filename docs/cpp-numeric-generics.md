@@ -96,4 +96,4 @@ Arithmetic NaNs are normalized by classification only in the test protocol;
 all other result bits are compared directly. KIR round trips, invalid
 operations/constraints, source imports, defaults and concrete callbacks are
 checked before native execution. Twenty accepted/rejected compiler inputs
-receive separate memory checks. See [executed results and tool limitations](kenbi-compiler-verification.md).
+receive separate memory checks. See [executed results and tool limitations](koichiro-compiler-verification.md).

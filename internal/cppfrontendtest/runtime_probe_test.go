@@ -67,7 +67,7 @@ func TestCPPFrontendRuntimeProbe(t *testing.T) {
 	if err := os.WriteFile(generated, code, 0600); err != nil {
 		t.Fatal(err)
 	}
-	check := exec.Command(os.Getenv("KIR_KENBI"), "--format=json", "testdata/runtime_probe_native.cpp", "--", "-std=c++20", "-Itestdata")
+	check := exec.Command(os.Getenv("KIR_KOICHIRO"), "--format=json", "testdata/runtime_probe_native.cpp", "--", "-std=c++20", "-Itestdata")
 	if out, err := check.CombinedOutput(); err != nil {
 		t.Fatalf("native reference static check: %v %s", err, out)
 	}

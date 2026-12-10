@@ -1,4 +1,4 @@
-// @kenbi
+// @koichiro
 #include "default_invariants.hpp"
 #include "scalar_types.hpp"
 #include <charconv>
@@ -89,6 +89,6 @@ void forward_invariant_defaults(std::vector<Function>& functions) {
 
 }
 
-// @kenbi
+// @koichiro
 // @spatial
 // @initcheck

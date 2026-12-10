@@ -1,6 +1,6 @@
 // @spatial
 // @initcheck
-// @kenbi
+// @koichiro
 #include "constant_integer_operations.hpp"
 #include "constant_integer_result.hpp"
 #include "integer_number_theory.hpp"

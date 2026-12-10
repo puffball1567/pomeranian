@@ -120,7 +120,7 @@ is file-wide with 28 function entries, zero unchecked entries/findings/vouches.
 Clang O2, ASan/UBSan and full Valgrind then execute it and return exactly 42.
 Bounds/initialisation are off for that generated example gate, unlike the
 frontend gate above. No configured C++ source-effects guarantee is claimed;
-see [adoption boundaries](../kenbi-configured-safety.md).
+see [adoption boundaries](../koichiro-configured-safety.md).
 
 ## Progress and implementation
 

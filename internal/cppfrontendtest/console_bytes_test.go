@@ -86,7 +86,7 @@ func checkBinaryConsoleStreamErrors(t *testing.T, cpp []byte, reference, input s
 
 func buildBinaryConsoleFixture(t *testing.T, source, binary string) {
 	t.Helper()
-	checkNativeOwnerKenbi(t, source)
+	checkNativeOwnerKoichiro(t, source)
 	ctx, cancel := context.WithTimeout(context.Background(), time.Minute)
 	defer cancel()
 	if output, err := exec.CommandContext(ctx, "clang++", "-std=c++20", "-Wall", "-Wextra", "-Werror", "-O2", source, "-o", binary).CombinedOutput(); err != nil {

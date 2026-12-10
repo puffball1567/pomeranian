@@ -1,4 +1,4 @@
-// @kenbi
+// @koichiro
 #include "owned_array_algorithms.hpp"
 #include "owned_arrays.hpp"
 #include <utility>
@@ -33,6 +33,6 @@ void lower_owned_array_algorithm(Expression& value, const CheckOverloadArgument&
   input = std::move(checked);
 }
 }
-// @kenbi file-wide ownership checking; no declaration follows this marker.
+// @koichiro file-wide ownership checking; no declaration follows this marker.
 // @spatial
 // @initcheck

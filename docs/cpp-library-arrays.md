@@ -4,7 +4,7 @@ Ordinary library exports accept and return fixed arrays of integer, boolean or s
 values, including nested and zero-length arrays:
 
 ```ts
-type Samples = [3]int64;
+type Samples = int64[3];
 export function adjust(values: Samples): Samples {
   values[0] += 1;
   return values;
@@ -25,9 +25,11 @@ with compatible C++20 toolchains.
 
 Parameters and results use value semantics. Updating a parameter does not modify
 the caller's original array. Copying a returned array creates an independent
-value. Nested `[N][M]T` types become `std::array<std::array<T, M>, N>`; zero-length
-arrays are valid values, not null pointers. Type aliases do not create nominal
-C++ types. Existing source rank and storage limits continue to apply.
+value. Write `T[N]` for a fixed-length array. Nested `T[N][M]` types become
+`std::array<std::array<T, M>, N>`. Zero-length arrays are valid values. Type
+aliases share the original C++ type. Existing source rank and storage limits
+continue to apply. The compiler also accepts the earlier prefix spelling
+`[N]T` for existing source files.
 
 Default array parameters remain source-call conveniences; C++ callers supply
 every argument. This feature adds neither implicit borrowing nor user-managed

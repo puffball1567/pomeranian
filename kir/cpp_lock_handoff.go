@@ -2,7 +2,7 @@ package kir
 
 import (
 	"fmt"
-	"go-to-nim/internal/kenbichecks"
+	"go-to-nim/internal/koichirochecks"
 	"strings"
 )
 
@@ -47,15 +47,15 @@ func hasCPPLockHandoff(functions []Function) bool {
 	return false
 }
 
-func cppLockRequirements(functions []Function) []kenbichecks.LockRequirement {
-	seen := make(map[kenbichecks.LockRequirement]bool)
-	var requirements []kenbichecks.LockRequirement
+func cppLockRequirements(functions []Function) []koichirochecks.LockRequirement {
+	seen := make(map[koichirochecks.LockRequirement]bool)
+	var requirements []koichirochecks.LockRequirement
 	for _, f := range functions {
 		if f.CPPLocks == nil || f.CPPLocks.Handoff == nil {
 			continue
 		}
 		helper := f.CPPLocks.Handoff.RequiresLock
-		requirement := kenbichecks.LockRequirement{Helper: helper.Helper, Lock: helper.Lock}
+		requirement := koichirochecks.LockRequirement{Helper: helper.Helper, Lock: helper.Lock}
 		if !seen[requirement] {
 			requirements = append(requirements, requirement)
 			seen[requirement] = true
@@ -64,6 +64,6 @@ func cppLockRequirements(functions []Function) []kenbichecks.LockRequirement {
 	return requirements
 }
 
-func (m Module) KenbiLockRequirements() []kenbichecks.LockRequirement {
+func (m Module) KoichiroLockRequirements() []koichirochecks.LockRequirement {
 	return cppLockRequirements(m.Functions)
 }

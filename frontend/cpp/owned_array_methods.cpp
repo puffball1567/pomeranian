@@ -1,4 +1,4 @@
-// @kenbi
+// @koichiro
 #include "owned_array_methods.hpp"
 #include "owned_arrays.hpp"
 #include <map>
@@ -26,6 +26,6 @@ bool lower_owned_array_method(Expression& call) {
   return true;
 }
 }
-// @kenbi file-wide ownership checking; no declaration follows this marker.
+// @koichiro file-wide ownership checking; no declaration follows this marker.
 // @spatial
 // @initcheck

@@ -71,7 +71,7 @@ static std::array<Word,10> evaluate(Word n){
  return {value.base,value.x,value.y,static_cast<Word>(value.text.size()),static_cast<Word>(saved.text.size()),value.during,saved.total(2),bound(2),trace,calls};
 }
 }
-// @kenbi
+// @koichiro
 // @spatial
 // @initcheck
 `

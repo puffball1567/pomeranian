@@ -1,5 +1,5 @@
 #pragma once
-// @kenbi
+// @koichiro
 #include <cstdint>
 namespace example {
 class Counter {
@@ -14,4 +14,4 @@ public:
 }
 // @spatial
 // @initcheck
-// @kenbi
+// @koichiro

@@ -39,10 +39,10 @@ func nativeControlCatalog(t *testing.T) string {
 	}
 	// Check the added native header before any generated program is compiled.
 	probe := filepath.Join(t.TempDir(), "stats.cpp")
-	if err := os.WriteFile(probe, []byte("// @kenbi\n#include \"native_control_stats.hpp\"\n// @kenbi\n"), 0600); err != nil {
+	if err := os.WriteFile(probe, []byte("// @koichiro\n#include \"native_control_stats.hpp\"\n// @koichiro\n"), 0600); err != nil {
 		t.Fatal(err)
 	}
-	checkNativeOwnerKenbiFlags(t, []string{"-Itestdata"}, probe)
+	checkNativeOwnerKoichiroFlags(t, []string{"-Itestdata"}, probe)
 	return path
 }
 func nativeControlPrelude(t *testing.T, path string) string {

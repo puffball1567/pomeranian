@@ -1,5 +1,5 @@
 #pragma once
-// @kenbi
+// @koichiro
 #include <array>
 #include <bit>
 #include <cstdint>
@@ -172,6 +172,6 @@ inline void volatile_input(volatile std::uint64_t&&) noexcept{}
 inline std::uint64_t&& throwing(std::uint64_t&& input){return std::move(input);}
 inline std::uint64_t&& deleted(std::uint64_t&&) noexcept=delete;
 }
-// @kenbi
+// @koichiro
 // @spatial
 // @initcheck

@@ -2,12 +2,13 @@ package nativebuild
 
 import (
 	"encoding/json"
-	"go-to-nim/internal/kenbigate"
+	"go-to-nim/internal/koichirogate"
 	"go-to-nim/internal/sourcecompiler"
 	"go-to-nim/kir"
 	"os"
 	"path/filepath"
 	"runtime"
+	"slices"
 	"strings"
 	"testing"
 	"time"
@@ -42,29 +43,68 @@ func helper() int {
 			return 1
 		}
 		m := kir.Module{Version: kir.Version, Name: "build", Entry: "result", Functions: []kir.Function{{Name: "result", Symbol: "result", Result: kir.TypeI64, ExportC: true, Body: []kir.Statement{{Op: "return", Value: &kir.Expression{Op: "constant", Type: kir.TypeI64, Value: "42"}}}}}}
+		if mode == "freestanding-atomic" {
+			value := m.Functions[0].Body[0].Value
+			storage := kir.Expression{Op: "variable", Type: kir.TypeI64, Name: "counter"}
+			load := kir.Expression{Op: "atomic-load", Type: kir.TypeI64, Operator: "acquire", Arguments: []kir.Expression{storage}}
+			m.Functions[0].Body = []kir.Statement{
+				{Op: "declare", Name: storage.Name, Type: storage.Type, Value: value},
+				{Op: "return", Value: &load},
+			}
+		}
+		if mode == "freestanding-native-struct" {
+			typ := kir.Type(`native-struct:Sample:[{"name":"value","type":"i64"}]`)
+			storage := kir.Expression{Op: "variable", Type: typ, Name: "sample"}
+			init := kir.Expression{Op: "native-struct-new", Type: typ, Fields: []string{"value"}, Arguments: []kir.Expression{*m.Functions[0].Body[0].Value}}
+			read := kir.Expression{Op: "native-struct-read", Type: kir.TypeI64, Name: "value", Arguments: []kir.Expression{storage}}
+			m.Functions[0].Body = []kir.Statement{
+				{Op: "declare", Name: storage.Name, Type: storage.Type, Value: &init},
+				{Op: "return", Value: &read},
+			}
+		}
+		if mode == "freestanding-aggregate-cast" {
+			value := m.Functions[0].Body[0].Value
+			words := kir.ArrayType(4, kir.TypeU16)
+			cast := kir.Expression{Op: "bit-cast", Type: words, Arguments: []kir.Expression{*value}}
+			m.Functions[0].Body = []kir.Statement{
+				{Op: "declare", Name: "words", Type: words, Value: &cast},
+				{Op: "return", Value: value},
+			}
+		}
+		if slices.Contains(args, "--library") {
+			m.Library, m.Entry = true, ""
+			m.Exports = []kir.Export{{Name: "answer", Symbol: "result"}}
+			m.Functions[0].ExportSymbol = "answer"
+		}
 		json.NewEncoder(os.Stdout).Encode(m)
 		return 0
 	}
 	if len(args) > 1 && args[0] == "--format=json" {
-		control := strings.HasSuffix(args[1], "kenbi-positive.cpp")
+		if strings.HasPrefix(args[1], "--compile-commands=") {
+			if _, err := os.Stat(strings.TrimPrefix(args[1], "--compile-commands=")); err != nil {
+				return 3
+			}
+			args = append(args[:1], args[2:]...)
+		}
+		control := strings.HasSuffix(args[1], "koichiro-positive.cpp")
 		phase := "check"
 		if control {
 			phase = "control"
 		}
 		record(phase)
-		r := kenbigate.Report{Version: 1, Tool: "kenbi", Findings: []kenbigate.Finding{}, Coverage: kenbigate.Coverage{Red: new(int), UnsafeVouches: []any{}}}
-		scope := kenbigate.FileScope{File: args[1], Functions: 1, Axes: map[string]kenbigate.Axis{}}
+		r := koichirogate.Report{Version: 1, Tool: "koichiro", Findings: []koichirogate.Finding{}, Coverage: koichirogate.Coverage{Red: new(int), UnsafeVouches: []any{}}}
+		scope := koichirogate.FileScope{File: args[1], Functions: 1, Axes: map[string]koichirogate.Axis{}}
 		for _, axis := range []string{"ownership", "bounds", "initialisation"} {
-			scope.Axes[axis] = kenbigate.Axis{Mode: "file", Checked: 1, Unchecked: []string{}}
+			scope.Axes[axis] = koichirogate.Axis{Mode: "file", Checked: 1, Unchecked: []string{}}
 		}
-		r.Scope = []kenbigate.FileScope{scope}
+		r.Scope = []koichirogate.FileScope{scope}
 		status := 0
 		if control {
 			for _, code := range []string{"DOUBLE_FREE", "UNVALIDATED_INDEX", "USE_OF_UNINITIALIZED", "UNUSED_MUST_USE"} {
-				r.Findings = append(r.Findings, kenbigate.Finding{Code: code, Severity: "error"})
+				r.Findings = append(r.Findings, koichirogate.Finding{Code: code, Severity: "error"})
 			}
 			for _, symbol := range []string{"gateMinimum", "gateOrder", "gateStrictOrder", "gateMaintained", "gateRelationStart", "gateFreshMinimum", "gateNarrowMinimum", "gateWideUnsigned", "gateEqualLeft", "gateEqualRight", "gateDefaultMinimum"} {
-				r.Findings = append(r.Findings, kenbigate.Finding{Code: "INVARIANT_NOT_MAINTAINED", Severity: "error", Message: "'" + symbol + "'"})
+				r.Findings = append(r.Findings, koichirogate.Finding{Code: "INVARIANT_NOT_MAINTAINED", Severity: "error", Message: "'" + symbol + "'"})
 			}
 			if mode == "missing-control" {
 				r.Findings = r.Findings[:2]
@@ -97,9 +137,9 @@ func helper() int {
 			case "missing-scope":
 				r.Scope = nil
 			case "disabled-axis":
-				r.Scope[0].Axes["bounds"] = kenbigate.Axis{Mode: "off"}
+				r.Scope[0].Axes["bounds"] = koichirogate.Axis{Mode: "off"}
 			case "finding":
-				r.Findings = []kenbigate.Finding{{Code: "LEAK", Severity: "error"}}
+				r.Findings = []koichirogate.Finding{{Code: "LEAK", Severity: "error"}}
 			case "red":
 				*r.Coverage.Red = 1
 			case "missing-red":
@@ -113,12 +153,44 @@ func helper() int {
 				os.WriteFile(args[1], []byte("changed"), 0600)
 			}
 			data, _ := os.ReadFile(args[1])
-			if mode != "checker-mutates" && !strings.HasPrefix(string(data), kenbigate.ImplementationOptIns) {
+			if mode != "checker-mutates" && !strings.HasPrefix(string(data), koichirogate.ImplementationOptIns) {
 				return 3
 			}
 		}
 		json.NewEncoder(os.Stdout).Encode(r)
 		return status
+	}
+	if len(args) > 3 && args[0] == "-S" && args[2] == "-B" {
+		record("configure")
+		build := args[3]
+		if err := os.Mkdir(build, 0700); err != nil {
+			panic(err)
+		}
+		command := []map[string]string{{"file": filepath.Join(args[1], "library.cpp"), "directory": build, "command": "clang++ -c library.cpp"}}
+		f, err := os.Create(filepath.Join(build, "compile_commands.json"))
+		if err != nil {
+			panic(err)
+		}
+		defer f.Close()
+		json.NewEncoder(f).Encode(command)
+		return 0
+	}
+	if len(args) == 2 && args[0] == "--build" {
+		record("build")
+		return 0
+	}
+	if len(args) == 4 && args[0] == "--install" && args[2] == "--prefix" {
+		record("install")
+		for _, name := range []string{"lib/libsample.a", "include/sample.hpp", "lib/cmake/sample/sampleConfig.cmake", "lib/cmake/sample/sampleTargets.cmake"} {
+			path := filepath.Join(args[3], name)
+			if err := os.MkdirAll(filepath.Dir(path), 0700); err != nil {
+				panic(err)
+			}
+			if err := os.WriteFile(path, []byte("fixture"), 0600); err != nil {
+				panic(err)
+			}
+		}
+		return 0
 	}
 	record("cxx")
 	if mode == "compile-fails" {
@@ -148,7 +220,7 @@ func helper() int {
 	}
 	if mode != "missing-binary" {
 		permission := os.FileMode(0700)
-		if mode == "nonexecutable-binary" {
+		if mode == "nonexecutable-binary" || mode == "freestanding-atomic" || mode == "freestanding-native-struct" || mode == "freestanding-aggregate-cast" {
 			permission = 0600
 		}
 		if err := os.WriteFile(output, artifact(mode), permission); err != nil {
@@ -176,5 +248,5 @@ func fixture(t *testing.T) (Options, string) {
 	log := filepath.Join(root, "calls.jsonl")
 	t.Setenv("POMEC_NATIVE_HELPER", "1")
 	t.Setenv("POMEC_NATIVE_LOG", log)
-	return Options{Source: sourcecompiler.Options{Frontend: exe, SourceFile: source}, Kenbi: exe, CXX: exe, Optimize: 2, Output: filepath.Join(root, "app $(literal)")}, log
+	return Options{Source: sourcecompiler.Options{Frontend: exe, SourceFile: source}, Koichiro: exe, CXX: exe, Optimize: 2, Output: filepath.Join(root, "app $(literal)")}, log
 }

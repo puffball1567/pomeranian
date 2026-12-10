@@ -47,7 +47,7 @@ The configured mode is separate from the three optional axes described here.
 
 The owning array fixture reserves storage, moves owned values into a
 collection, takes a snapshot, and removes values at both ends. The
-[handwritten model](../../examples/kenbi-checks/owning-vector.cpp) uses
+[handwritten model](../../examples/koichiro-checks/owning-vector.cpp) uses
 `std::vector<std::unique_ptr<...>>`. All three examples pass direct execution,
 ASan/UBSan and full Valgrind. Full Valgrind reports zero errors and zero
 remaining blocks. The owning example reports five allocations and five frees.
@@ -77,7 +77,7 @@ python3 scripts/verify-kenbi-axes.py \
 
 The retained development bundle contains Pomeranian's tools. Select the
 appropriate Kenbi binary explicitly. See the
-[annotation guide](../source-kenbi-annotations.md) for usage.
+[annotation guide](../source-koichiro-annotations.md) for usage.
 
 The standard regression reports cover [compiler commands](kenbi-axes-commands.json),
 [workflow commands](kenbi-axes-workflow.json), [project files](kenbi-axes-project.json),

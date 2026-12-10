@@ -1,4 +1,4 @@
-// @kenbi
+// @koichiro
 #include "records.hpp"
 #include <map>
 #include <stdexcept>
@@ -39,7 +39,7 @@ void check_record_merge(Expression& expression, const std::string& expected) {
 }
 }
 
-// @kenbi file-wide ownership checking; no declaration follows this marker.
+// @koichiro file-wide ownership checking; no declaration follows this marker.
 
 // @spatial
 // @initcheck

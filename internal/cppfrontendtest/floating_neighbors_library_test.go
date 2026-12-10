@@ -22,7 +22,7 @@ func testFloatingNeighborLibrary(t *testing.T) {
 	if err != nil {
 		t.Fatal(err)
 	}
-	client := `// @kenbi
+	client := `// @koichiro
 #include "library.hpp"
 #include "cabi.h"
 #include <bit>
@@ -34,12 +34,12 @@ const auto narrow=small(std::bit_cast<float>(c),std::bit_cast<float>(d));
 std::cout<<(std::isnan(wide)?std::uint64_t{0x7ff8000000000000}:std::bit_cast<std::uint64_t>(wide))<<' '
 <<(std::isnan(narrow)?std::uint32_t{0x7fc00000}:std::bit_cast<std::uint32_t>(narrow))<<'\n';}}`
 	dir := t.TempDir()
-	for name, data := range map[string][]byte{"library.hpp": artifact.Header, "library.cpp": append([]byte("// @kenbi\n"), artifact.Source...), "cabi.h": cabi, "client.cpp": []byte(client)} {
+	for name, data := range map[string][]byte{"library.hpp": artifact.Header, "library.cpp": append([]byte("// @koichiro\n"), artifact.Source...), "cabi.h": cabi, "client.cpp": []byte(client)} {
 		if err := os.WriteFile(filepath.Join(dir, name), data, 0600); err != nil {
 			t.Fatal(err)
 		}
 	}
-	checkNativeOwnerKenbiFlags(t, []string{"-I" + dir}, filepath.Join(dir, "library.cpp"), filepath.Join(dir, "client.cpp"))
+	checkNativeOwnerKoichiroFlags(t, []string{"-I" + dir}, filepath.Join(dir, "library.cpp"), filepath.Join(dir, "client.cpp"))
 	var input, want strings.Builder
 	rows := floatingNeighborInputs()[:256]
 	for _, r := range rows {

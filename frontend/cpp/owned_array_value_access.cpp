@@ -1,4 +1,4 @@
-// @kenbi
+// @koichiro
 #include "owned_array_value_access.hpp"
 #include "owned_arrays.hpp"
 #include "records.hpp"
@@ -39,6 +39,6 @@ bool lower_owned_array_value_access(Expression& value) {
   return true;
 }
 }
-// @kenbi file-wide ownership checking; no declaration follows this marker.
+// @koichiro file-wide ownership checking; no declaration follows this marker.
 // @spatial
 // @initcheck

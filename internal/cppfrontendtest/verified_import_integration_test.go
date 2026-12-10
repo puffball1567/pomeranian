@@ -18,17 +18,17 @@ func TestCPPFrontendVerifiedImportModulesAndCLI(t *testing.T) {
 	header := verifiedHeader(t)
 	catalog := verifiedCatalog(t, header, "input")
 	dir := writeSourceModules(t, map[string]string{
-		"read.kirsrc": `// @kenbi
+		"read.kirsrc": `// @koichiro
 import cpp {Sum} from "output";export function Total(x:[4]int64):int64{return Sum(x);}`,
 		"main.kirsrc": `import {Total} from "./read.kirsrc";function result():int64{return Total([1,2,3,4]);}`,
 	})
 	var output, diagnostic bytes.Buffer
-	if err := sourcecli.Run("pomeranian", []string{"-frontend", buildFrontend(t), "-cpp-bindings", catalog, "-kenbi", os.Getenv("KIR_KENBI"), filepath.Join(dir, "main.kirsrc")}, nil, &output, &diagnostic); err != nil {
+	if err := sourcecli.Run("pomeranian", []string{"-frontend", buildFrontend(t), "-cpp-bindings", catalog, "-koichiro", os.Getenv("KIR_KOICHIRO"), filepath.Join(dir, "main.kirsrc")}, nil, &output, &diagnostic); err != nil {
 		t.Fatal(err, diagnostic.String())
 	}
 	cpp := []byte(strings.ReplaceAll(output.String(), `#include "verified_borrow.hpp"`, strings.TrimPrefix(string(header), "#pragma once\n")))
 	// The CLI default emits a private parameterless result, not main.
-	data, err := sourcecompiler.Generate(context.Background(), sourcecompiler.Options{Frontend: buildFrontend(t), SourceFile: filepath.Join(dir, "main.kirsrc"), Emit: "kir", CPPBindings: catalog, Kenbi: os.Getenv("KIR_KENBI")}, nil)
+	data, err := sourcecompiler.Generate(context.Background(), sourcecompiler.Options{Frontend: buildFrontend(t), SourceFile: filepath.Join(dir, "main.kirsrc"), Emit: "kir", CPPBindings: catalog, Koichiro: os.Getenv("KIR_KOICHIRO")}, nil)
 	if err != nil {
 		t.Fatal(err)
 	}
@@ -41,7 +41,7 @@ import cpp {Sum} from "output";export function Total(x:[4]int64):int64{return Su
 	checkMapNativeModes(t, cpp, "", "10\n", []string{"O0", "O2", "gcc", "asan", "lsan", "valgrind"})
 	output.Reset()
 	diagnostic.Reset()
-	if err := sourcecli.Run("pomeranian", []string{"-frontend", buildFrontend(t), "-cpp-bindings", catalog, "-kenbi", "", filepath.Join(dir, "main.kirsrc")}, nil, &output, &diagnostic); err == nil || output.Len() != 0 {
+	if err := sourcecli.Run("pomeranian", []string{"-frontend", buildFrontend(t), "-cpp-bindings", catalog, "-koichiro", "", filepath.Join(dir, "main.kirsrc")}, nil, &output, &diagnostic); err == nil || output.Len() != 0 {
 		t.Fatal("CLI emitted output without required verifier")
 	}
 }
@@ -59,18 +59,18 @@ func TestCPPFrontendVerifiedImportLibrary(t *testing.T) {
 		t.Fatal(err)
 	}
 	implementation := strings.ReplaceAll(string(artifact.Source), `#include "verified_borrow.hpp"`, strings.TrimPrefix(string(header), "#pragma once\n"))
-	client := `// @kenbi
+	client := `// @koichiro
 #include "library.hpp"
 #include "cabi.h"
 #include <iostream>
 int main(){std::int64_t n;while(std::cin>>n)std::cout<<sample::Run(n)<<' '<<runC(n)<<'\n';}`
 	dir := t.TempDir()
-	for name, data := range map[string][]byte{"library.cpp": []byte("// @kenbi\n" + implementation), "library.hpp": artifact.Header, "cabi.h": cabi, "client.cpp": []byte(client)} {
+	for name, data := range map[string][]byte{"library.cpp": []byte("// @koichiro\n" + implementation), "library.hpp": artifact.Header, "cabi.h": cabi, "client.cpp": []byte(client)} {
 		if err := os.WriteFile(filepath.Join(dir, name), data, 0600); err != nil {
 			t.Fatal(err)
 		}
 	}
-	checkNativeOwnerKenbi(t, filepath.Join(dir, "library.cpp"), filepath.Join(dir, "client.cpp"))
+	checkNativeOwnerKoichiro(t, filepath.Join(dir, "library.cpp"), filepath.Join(dir, "client.cpp"))
 	var input, want strings.Builder
 	for _, n := range []int64{-9223372036854775808, -999, -1, 0, 1, 999, 9223372036854775807} {
 		fmt.Fprintln(&input, n)

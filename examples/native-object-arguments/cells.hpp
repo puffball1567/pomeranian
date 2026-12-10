@@ -1,5 +1,5 @@
 #pragma once
-// @kenbi
+// @koichiro
 #include <cstdint>
 namespace example {
 class Cell {
@@ -24,4 +24,4 @@ inline bool same(ReadOnly left,ReadOnly right) noexcept{return &left==&right;}
 }
 // @spatial
 // @initcheck
-// @kenbi
+// @koichiro

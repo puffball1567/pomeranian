@@ -64,6 +64,6 @@ int main() {
   show_byte(read_byte());
 }
 
-// @kenbi
+// @koichiro
 // @spatial
 // @initcheck

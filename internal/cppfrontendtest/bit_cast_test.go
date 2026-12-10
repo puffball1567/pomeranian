@@ -27,7 +27,7 @@ func TestCPPFrontendBitCastDifferential(t *testing.T) {
 }
 
 func TestCPPFrontendBitCastRejections(t *testing.T) {
-	for _, value := range []string{`bitCast<int32>(int64(1))`, `bitCast<boolean>(uint8(1))`, `bitCast<uint8>(true)`, `bitCast<[3]uint8>(int32(1))`, `bitCast<int64>([1,2])`, `bitCast<int64>({x:int64(1)})`, `bitCast<()=>int64>(int64(1))`, `bitCast<int64>()`, `bitCast<int64>(1,2)`, `bitCast<[0]uint8>(uint8(1))`} {
+	for _, value := range []string{`bitCast<int32>(int64(1))`, `bitCast<boolean>(uint8(1))`, `bitCast<uint16>(true)`, `bitCast<[3]uint8>(int32(1))`, `bitCast<int64>([1,2])`, `bitCast<int64>({x:int64(1)})`, `bitCast<()=>int64>(int64(1))`, `bitCast<int64>()`, `bitCast<int64>(1,2)`, `bitCast<[0]uint8>(uint8(1))`} {
 		out, d, e := invoke(t, buildFrontend(t), `function result():int64{const a=`+value+`;return 0;}`)
 		if e == nil || len(out) != 0 || d == "" {
 			t.Fatalf("invalid bitCast: %s", value)

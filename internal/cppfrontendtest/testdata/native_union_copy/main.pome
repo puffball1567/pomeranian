@@ -1,0 +1,40 @@
+type Payload = union alignas(64) {
+  code: int16
+  timestamp: uint64
+  ready: boolean
+}
+
+function result(): uint64 {
+  return exercise(true) * 10 + exercise(false)
+}
+
+function input(seed: uint64): uint64 {
+  return seed + 1
+}
+
+function exercise(mode: boolean): uint64 {
+  let original: Payload = { timestamp: input(40) }
+  const saved = original
+  original.code = -7
+
+  let peer: Payload
+  peer = original
+  let distinct = peer
+  peer.timestamp = 77
+  peer = peer
+
+  let joined: Payload
+  if (mode) {
+    original.ready = true
+    joined = original
+  } else {
+    original.ready = false
+    joined = original
+  }
+
+  let fromBlock: Payload
+  { fromBlock = saved }
+  let total = saved.timestamp + uint64(-int64(distinct.code)) + peer.timestamp + fromBlock.timestamp
+  if (joined.ready) { total += 1 }
+  return total
+}

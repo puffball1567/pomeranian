@@ -39,7 +39,7 @@ int main(){const std::array<std::int64_t,9> positions{std::numeric_limits<std::i
  if(range_2(xs)!=static_cast<std::int64_t>(n)||xs.size()!=n||xs.capacity()!=cap)return 7;
  for(std::size_t i=0;i<n;++i)if(!xs.at(i).borrow().same(ids.at(i)))return 8;
  }std::puts("ok");}
-// @kenbi file-wide ownership checking; no declaration follows this marker.
+// @koichiro file-wide ownership checking; no declaration follows this marker.
 // @spatial
 // @initcheck
 `)...)

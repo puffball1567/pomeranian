@@ -5,5 +5,4 @@ Pomeranian is available under the Apache License, Version 2.0. See LICENSE.
 Additional permission for generated output is described in
 docs/generated-output-permission.md.
 
-Pomeranian invokes Kenbi as a separate checker. Kenbi is an independent
-project distributed under its own Apache-2.0 license.
+See THIRD_PARTY_NOTICES.md for external toolchain and dependency licenses.

@@ -9,14 +9,14 @@ import (
 )
 
 func cppBorrowTestFunction() Function {
-	return Function{Name: "Read", Symbol: "read", RequireKenbi: true, Parameters: []Value{{Name: "p0", Type: ArrayType(4, TypeI64), Ownership: OwnershipValue}}, Result: TypeI64, ForeignCPP: &ForeignCPP{Header: "checked.hpp", Symbol: "borrowed_sum", BorrowParameter: "input", Effects: "stateful", NoThrow: true, Safety: "trusted", TrustReason: "Only the memory borrow is verified.", ParameterPassing: []string{"const-buffer"}, NoEscape: true}}
+	return Function{Name: "Read", Symbol: "read", RequireKoichiro: true, Parameters: []Value{{Name: "p0", Type: ArrayType(4, TypeI64), Ownership: OwnershipValue}}, Result: TypeI64, ForeignCPP: &ForeignCPP{Header: "checked.hpp", Symbol: "borrowed_sum", BorrowParameter: "input", Effects: "stateful", NoThrow: true, Safety: "trusted", TrustReason: "Only the memory borrow is verified.", ParameterPassing: []string{"const-buffer"}, NoEscape: true}}
 }
 func TestCPPBorrowProofBinding(t *testing.T) {
 	f := cppBorrowTestFunction()
 	if validateCPPBorrowProof(f) == nil {
 		t.Fatal("missing verification accepted")
 	}
-	f.kenbiBorrow = &cppBorrowProof{binding: cppBorrowBinding(f), evidence: CPPBorrowEvidence{Symbol: "borrowed_sum", Parameter: "input"}}
+	f.koichiroBorrow = &cppBorrowProof{binding: cppBorrowBinding(f), evidence: CPPBorrowEvidence{Symbol: "borrowed_sum", Parameter: "input"}}
 	if err := validateCPPBorrowProof(f); err != nil {
 		t.Fatal(err)
 	}
@@ -35,7 +35,7 @@ func TestCPPBorrowProofBinding(t *testing.T) {
 	if err = json.Unmarshal(data, &decoded); err != nil {
 		t.Fatal(err)
 	}
-	if !decoded.RequireKenbi || validateCPPBorrowProof(decoded) == nil || strings.Contains(string(data), "kenbiBorrow") {
+	if !decoded.RequireKoichiro || validateCPPBorrowProof(decoded) == nil || strings.Contains(string(data), "koichiroBorrow") {
 		t.Fatal("serialized data acquired verification authority")
 	}
 	m := Module{Functions: []Function{f}}
@@ -56,7 +56,7 @@ func TestCPPBorrowProofBinding(t *testing.T) {
 }
 func TestCPPBorrowReportsFailClosed(t *testing.T) {
 	f := cppBorrowTestFunction()
-	valid := `{"version":1,"tool":"kenbi","findings":[],"coverage":{"memoryFunctions":1,"verified":1,"adopted":1,"red":0,"trustedFrontier":[],"unsafeVouches":[],"flows":[{"entry":"borrowed_sum","verified":true,"blockers":[]}]}}`
+	valid := `{"version":1,"tool":"koichiro","findings":[],"coverage":{"memoryFunctions":1,"verified":1,"adopted":1,"red":0,"trustedFrontier":[],"unsafeVouches":[],"flows":[{"entry":"borrowed_sum","verified":true,"blockers":[]}]}}`
 	if err := validateCPPBorrowCheck([]byte(valid), []Function{f}, "", ""); err != nil {
 		t.Fatal(err)
 	}
@@ -65,7 +65,7 @@ func TestCPPBorrowReportsFailClosed(t *testing.T) {
 			t.Fatal("unchecked report accepted", data)
 		}
 	}
-	contracts := `{"version":1,"tool":"kenbi","kind":"contract-set","contracts":[{"function":"borrowed_sum","effect":"@borrows","param":"input","file":"/checked.cpp","implementationSeen":true,"declaredBy":"inline","status":"verified"}]}`
+	contracts := `{"version":1,"tool":"koichiro","kind":"contract-set","contracts":[{"function":"borrowed_sum","effect":"@borrows","param":"input","file":"/checked.cpp","implementationSeen":true,"declaredBy":"inline","status":"verified"}]}`
 	if err := validateCPPBorrowContracts([]byte(contracts), []Function{f}, "/checked.cpp"); err != nil {
 		t.Fatal(err)
 	}
@@ -77,7 +77,7 @@ func TestCPPBorrowReportsFailClosed(t *testing.T) {
 }
 
 func TestCPPBorrowLeafSnapshot(t *testing.T) {
-	valid := []byte("#pragma once\n// @kenbi\n#include <cstdint>\n")
+	valid := []byte("#pragma once\n// @koichiro\n#include <cstdint>\n")
 	snapshot, err := cppBorrowHeaderSnapshot(valid, nil)
 	if err != nil || strings.Contains(snapshot, "#pragma once") || !strings.Contains(snapshot, "#include <cstdint>") {
 		t.Fatal("invalid frozen header", err)

@@ -142,7 +142,7 @@ ownership gates before native compilation.
 The frontend's modeled ownership counters remain `memoryFunctions=0,
 verified=0`. Clean configured checking is the development acceptance gate,
 not a whole-compiler static memory-safety proof. See the
-[configured boundaries](../kenbi-configured-safety.md). No checker configuration
+[configured boundaries](../koichiro-configured-safety.md). No checker configuration
 is disabled to admit this feature. Native public owner ABI, escaped references,
 owner-bearing loop backedges and nested owning storage remain outside scope.
 

@@ -40,20 +40,20 @@ func TestCPPFrontendNativeTypeModulesLibrary(t *testing.T) {
 			t.Fatal("source/native type alias leaked into public native ABI", name)
 		}
 	}
-	client := `// @kenbi
+	client := `// @koichiro
 #include "library.hpp"
 #include "cabi.h"
 #include <iostream>
 int main(){std::uint64_t x,y;while(std::cin>>x>>y){if(NativeTypeReleased(x,y)!=1)return 1;for(auto v:native_types::Evaluate(x,y))std::cout<<v<<' ';std::cout<<0<<'\n';}}
-// @kenbi
+// @koichiro
 `
 	d := t.TempDir()
-	for name, data := range map[string][]byte{"library.cpp": append(append([]byte("// @kenbi\n"), a.Source...), []byte("\n// @kenbi\n")...), "library.hpp": a.Header, "cabi.h": c, "client.cpp": []byte(client)} {
+	for name, data := range map[string][]byte{"library.cpp": append(append([]byte("// @koichiro\n"), a.Source...), []byte("\n// @koichiro\n")...), "library.hpp": a.Header, "cabi.h": c, "client.cpp": []byte(client)} {
 		if err = os.WriteFile(filepath.Join(d, name), data, 0600); err != nil {
 			t.Fatal(err)
 		}
 	}
-	checkNativeOwnerKenbiFlags(t, []string{"-Itestdata", "-I" + d}, filepath.Join(d, "library.cpp"), filepath.Join(d, "client.cpp"))
+	checkNativeOwnerKoichiroFlags(t, []string{"-Itestdata", "-I" + d}, filepath.Join(d, "library.cpp"), filepath.Join(d, "client.cpp"))
 	input, want := nativeTypeModuleVectors()
 	checkNativeLibraryClient(t, d, input, want, "-Itestdata")
 }

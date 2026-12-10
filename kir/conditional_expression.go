@@ -15,7 +15,7 @@ func validateSelect(e Expression) error {
 func validateFunctionSelect(function Function, e Expression) error {
 	_, parameter := parameterTypeName(e.Type)
 	copyableParameter := parameter && satisfiesTypeParameterConstraint(function, e.Type, "comparable")
-	if (!copyableParameter && !ownerSelectionType(e.Type) && !isScalarRef(e.Type) && e.Type != TypeString && !isRuntimeType(e.Type) && !isComplex(e.Type) && !isChannel(e.Type) && !isSharedHandle(e.Type) && !isTask(e.Type) && !isMap(e.Type) && !isArray(e.Type) && !isDynamicArray(e.Type) && !isRecord(e.Type) && !isFunctionValue(e.Type)) || len(e.Arguments) != 3 {
+	if (!copyableParameter && !ownerSelectionType(e.Type) && !isScalarRef(e.Type) && e.Type != TypeString && !isRuntimeType(e.Type) && !isComplex(e.Type) && !isTaggedUnion(e.Type) && !synchronizedCapability(e.Type) && !isSharedHandle(e.Type) && !isTask(e.Type) && !isMap(e.Type) && !isArray(e.Type) && !isDynamicArray(e.Type) && !isRecord(e.Type) && !isFunctionValue(e.Type)) || len(e.Arguments) != 3 {
 		return fmt.Errorf("select requires a concrete or copy-bounded value result and three operands")
 	}
 	if e.Operator != "" || e.Name != "" || e.Target != "" || e.Value != "" || e.Intrinsic != "" || len(e.TypeArguments) != 0 {

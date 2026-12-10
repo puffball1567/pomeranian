@@ -87,5 +87,5 @@ failure to match the documented API. Tests cover all 65,536 two-byte payloads,
 all 4,096 two-sextet tails in each alphabet, additional three-sextet tails,
 binary/long values, invalid characters/padding, callbacks and ordered effects,
 separate C++ clients and C ABI wrappers. Compiler-self memory checks include
-accepted and rejected modules. See [executed verification](kenbi-compiler-verification.md)
+accepted and rejected modules. See [executed verification](koichiro-compiler-verification.md)
 and [hexadecimal conversion](cpp-text-hex.md).

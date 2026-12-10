@@ -129,7 +129,7 @@ Generated application/library/client units pass their ownership gates before
 native compilation. No control with invalid memory operations is executed.
 
 Optional locks/tagged-union/configured low-level properties retain their
-[documented adoption boundaries](../kenbi-configured-safety.md). Null checking
+[documented adoption boundaries](../koichiro-configured-safety.md). Null checking
 is part of the ordinary checker analysis. The frontend's reported modeled
 ownership counters remain `memoryFunctions=0, verified=0`; file-wide opt-in and
 clean findings are the configured acceptance gate, not a whole-compiler static

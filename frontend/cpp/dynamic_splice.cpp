@@ -1,4 +1,4 @@
-// @kenbi
+// @koichiro
 #include "dynamic_splice.hpp"
 #include "dynamic_arrays.hpp"
 #include <stdexcept>

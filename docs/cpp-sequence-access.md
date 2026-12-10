@@ -129,4 +129,4 @@ is also audited for undefined symbols and writable static storage.
 
 See [the checked editing methods](cpp-checked-value-methods.md),
 [the progress checklist](cpp-source-progress.md) and
-[executed verification](kenbi-compiler-verification.md).
+[executed verification](koichiro-compiler-verification.md).

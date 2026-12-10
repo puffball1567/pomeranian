@@ -5,7 +5,8 @@ import (
 	"context"
 	"encoding/json"
 	"go-to-nim/internal/bundle"
-	"go-to-nim/internal/kenbigate"
+	"go-to-nim/internal/koichirogate"
+	"go-to-nim/internal/projectconfig"
 	"os"
 	"path/filepath"
 	"strings"
@@ -31,15 +32,15 @@ func helper() int {
 		f.WriteString(s + "\n")
 	}
 	if len(args) > 0 && args[0] == "--format=json" {
-		report := kenbigate.Report{Version: 1, Tool: "kenbi", Findings: []kenbigate.Finding{}, Scope: []kenbigate.FileScope{}, Coverage: kenbigate.Coverage{Red: new(int), UnsafeVouches: []any{}}}
-		control := len(args) > 1 && strings.HasSuffix(args[1], "kenbi-positive.cpp")
+		report := koichirogate.Report{Version: 1, Tool: "koichiro", Findings: []koichirogate.Finding{}, Scope: []koichirogate.FileScope{}, Coverage: koichirogate.Coverage{Red: new(int), UnsafeVouches: []any{}}}
+		control := len(args) > 1 && strings.HasSuffix(args[1], "koichiro-positive.cpp")
 		for _, name := range args[1:] {
 			if name == "--" {
 				break
 			}
-			s := kenbigate.FileScope{File: name, Functions: 1, Axes: map[string]kenbigate.Axis{}}
+			s := koichirogate.FileScope{File: name, Functions: 1, Axes: map[string]koichirogate.Axis{}}
 			for _, axis := range []string{"ownership", "bounds", "initialisation"} {
-				s.Axes[axis] = kenbigate.Axis{Mode: "file", Checked: 1, Unchecked: []string{}}
+				s.Axes[axis] = koichirogate.Axis{Mode: "file", Checked: 1, Unchecked: []string{}}
 			}
 			report.Scope = append(report.Scope, s)
 		}
@@ -48,10 +49,10 @@ func helper() int {
 			record("control")
 			status = 1
 			for _, code := range []string{"DOUBLE_FREE", "UNVALIDATED_INDEX", "USE_OF_UNINITIALIZED", "UNUSED_MUST_USE"} {
-				report.Findings = append(report.Findings, kenbigate.Finding{Code: code, Severity: "error"})
+				report.Findings = append(report.Findings, koichirogate.Finding{Code: code, Severity: "error"})
 			}
 			for _, symbol := range []string{"gateMinimum", "gateOrder", "gateStrictOrder", "gateMaintained", "gateRelationStart", "gateFreshMinimum", "gateNarrowMinimum", "gateWideUnsigned", "gateEqualLeft", "gateEqualRight", "gateDefaultMinimum"} {
-				report.Findings = append(report.Findings, kenbigate.Finding{Code: "INVARIANT_NOT_MAINTAINED", Severity: "error", Message: "'" + symbol + "'"})
+				report.Findings = append(report.Findings, koichirogate.Finding{Code: "INVARIANT_NOT_MAINTAINED", Severity: "error", Message: "'" + symbol + "'"})
 			}
 			if mode == "missing-control" {
 				report.Findings = report.Findings[:2]
@@ -62,13 +63,13 @@ func helper() int {
 			case "missing-scope":
 				report.Scope = nil
 			case "disabled-axis":
-				report.Scope[0].Axes["bounds"] = kenbigate.Axis{Mode: "off"}
+				report.Scope[0].Axes["bounds"] = koichirogate.Axis{Mode: "off"}
 			case "duplicate-scope":
 				report.Scope = append(report.Scope, report.Scope[0])
 			case "vouch":
 				report.Coverage.UnsafeVouches = []any{"override"}
 			case "finding":
-				report.Findings = []kenbigate.Finding{{Code: "LEAK", Severity: "error"}}
+				report.Findings = []koichirogate.Finding{{Code: "LEAK", Severity: "error"}}
 			case "malformed":
 				os.Stdout.WriteString("{}")
 				return 0
@@ -76,6 +77,15 @@ func helper() int {
 		}
 		json.NewEncoder(os.Stdout).Encode(report)
 		return status
+	}
+	goRoot := os.Getenv("POMERANIAN_BOOTSTRAP_GOROOT")
+	if len(args) == 2 && args[0] == "env" && args[1] == "GOROOT" {
+		os.Stdout.WriteString(goRoot + "\n")
+		return 0
+	}
+	if len(args) > 0 && args[0] == "list" {
+		os.Stdout.WriteString(filepath.Join(goRoot, "src/vendor/example.org/crypto/cipher") + "\n")
+		return 0
 	}
 	if len(args) > 0 && args[0] == "build" {
 		record("go")
@@ -101,12 +111,13 @@ func helper() int {
 func fixture(t *testing.T) (Options, string) {
 	t.Helper()
 	root := filepath.Join(t.TempDir(), "source with spaces")
-	for _, name := range []string{"go.mod", "frontend/cpp/main.cpp", "internal/driver.go", "kir/ir.go", "tools/pomec/main.go", "tools/pomeranian-bindings/main.go"} {
+	for _, name := range []string{"go.mod", "frontend/cpp/main.cpp", "internal/driver.go", "kir/ir.go", "tools/pomec/main.go", "tools/pomeranian-bindings/main.go",
+		"LICENSE", "NOTICE", "docs/generated-output-permission.md"} {
 		p := filepath.Join(root, name)
 		if err := os.MkdirAll(filepath.Dir(p), 0755); err != nil {
 			t.Fatal(err)
 		}
-		if err := os.WriteFile(p, []byte("fixture"), 0600); err != nil {
+		if err := os.WriteFile(p, []byte("fixture: "+name), 0600); err != nil {
 			t.Fatal(err)
 		}
 	}
@@ -118,7 +129,19 @@ func fixture(t *testing.T) (Options, string) {
 	t.Setenv("POMERANIAN_BOOTSTRAP_HELPER", "1")
 	t.Setenv("POMERANIAN_BOOTSTRAP_LOG", log)
 	t.Setenv("POMERANIAN_BOOTSTRAP_ROOT", root)
-	return Options{Root: root, Output: filepath.Join(t.TempDir(), "bundle"), Kenbi: executable, CXX: executable, Go: executable}, log
+	goRoot := filepath.Join(t.TempDir(), "go with spaces")
+	module := filepath.Join(goRoot, "src/vendor/example.org/crypto")
+	if err := os.MkdirAll(filepath.Join(module, "cipher"), 0755); err != nil {
+		t.Fatal(err)
+	}
+	if err := os.WriteFile(filepath.Join(goRoot, "LICENSE"), []byte("Go license"), 0644); err != nil {
+		t.Fatal(err)
+	}
+	if err := os.WriteFile(filepath.Join(module, "LICENSE"), []byte("module license"), 0644); err != nil {
+		t.Fatal(err)
+	}
+	t.Setenv("POMERANIAN_BOOTSTRAP_GOROOT", goRoot)
+	return Options{Root: root, Output: filepath.Join(t.TempDir(), "bundle"), Koichiro: executable, CXX: executable, Go: executable}, log
 }
 func TestBuildOrdersChecksAndStagesBundle(t *testing.T) {
 	o, log := fixture(t)
@@ -147,8 +170,28 @@ func TestBuildOrdersChecksAndStagesBundle(t *testing.T) {
 	if m.CompilerName() != "pomec" {
 		t.Fatal("bootstrap did not emit canonical compiler", m.Artifacts)
 	}
-	if bytes.Contains(data, []byte(o.Root)) {
-		t.Fatal("private root leaked into manifest")
+	for name, want := range map[string]string{
+		"LICENSE": "fixture: LICENSE", "NOTICE": "fixture: NOTICE",
+		"docs/generated-output-permission.md":               "fixture: docs/generated-output-permission.md",
+		"licenses/go/LICENSE":                               "Go license",
+		"licenses/go/src/vendor/example.org/crypto/LICENSE": "module license",
+		"THIRD_PARTY_NOTICES.md":                            bundleThirdPartyNotices,
+	} {
+		data, err := os.ReadFile(filepath.Join(o.Output, name))
+		if err != nil || string(data) != want {
+			t.Fatalf("unexpected bundle notice %s: %v", name, err)
+		}
+	}
+	if bytes.Contains(data, []byte(o.Root)) || bytes.Contains(data, []byte(o.Koichiro)) {
+		t.Fatal("local paths leaked into manifest")
+	}
+	settings, err := projectconfig.Read(filepath.Join(o.Output, projectconfig.BundleToolsFilename))
+	if err != nil {
+		t.Fatal(err)
+	}
+	if settings.Tools.Koichiro == nil || *settings.Tools.Koichiro != o.Koichiro ||
+		settings.Tools.CXX == nil || *settings.Tools.CXX != o.CXX {
+		t.Fatal("tool defaults differ from the build selections", settings.Tools)
 	}
 	for name, expected := range m.Artifacts {
 		actual, err := bundle.Digest(filepath.Join(o.Output, name))
@@ -163,6 +206,42 @@ func TestBuildOrdersChecksAndStagesBundle(t *testing.T) {
 	calls, _ = os.ReadFile(log)
 	if string(calls) != before {
 		t.Fatal("tools invoked despite existing output")
+	}
+}
+
+func TestBuildDoesNotPublishWithoutGoLicense(t *testing.T) {
+	o, _ := fixture(t)
+	if err := os.Remove(filepath.Join(os.Getenv("POMERANIAN_BOOTSTRAP_GOROOT"), "LICENSE")); err != nil {
+		t.Fatal(err)
+	}
+	err := Build(context.Background(), o, &bytes.Buffer{})
+	if err == nil || !strings.Contains(err.Error(), "LICENSE") {
+		t.Fatalf("expected missing license diagnostic, got %v", err)
+	}
+	if _, err := os.Stat(o.Output); !os.IsNotExist(err) {
+		t.Fatal("build published an incomplete bundle")
+	}
+}
+
+func TestBuildFindsKoichiroOnPath(t *testing.T) {
+	o, _ := fixture(t)
+	bin := t.TempDir()
+	checker := filepath.Join(bin, "koichiro")
+	if err := os.Symlink(o.Koichiro, checker); err != nil {
+		t.Fatal(err)
+	}
+	t.Setenv("PATH", bin)
+	o.Koichiro = ""
+	var out bytes.Buffer
+	if err := Build(context.Background(), o, &out); err != nil {
+		t.Fatal(err, out.String())
+	}
+	settings, err := projectconfig.Read(filepath.Join(o.Output, projectconfig.BundleToolsFilename))
+	if err != nil {
+		t.Fatal(err)
+	}
+	if settings.Tools.Koichiro == nil || *settings.Tools.Koichiro != checker {
+		t.Fatal("bootstrap did not record the PATH selection")
 	}
 }
 func TestBuildRejectsUncheckedSourcesBeforeCompiler(t *testing.T) {

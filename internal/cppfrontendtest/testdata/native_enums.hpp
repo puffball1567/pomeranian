@@ -1,4 +1,4 @@
-// @kenbi
+// @koichiro
 #pragma once
 #include <cstdint>
 namespace enum_fixture {
@@ -39,4 +39,4 @@ inline std::uint64_t get_calls() noexcept{return calls;}
 }
 // @spatial
 // @initcheck
-// @kenbi
+// @koichiro

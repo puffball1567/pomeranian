@@ -115,6 +115,6 @@ void check_console_operation(Expression& value) {
 }
 }
 
-// @kenbi
+// @koichiro
 // @spatial
 // @initcheck

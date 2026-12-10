@@ -34,7 +34,6 @@ func cppNativeReceiver(f *ForeignCPP) (qualifier, receiver string) {
 	if f.ReceiverQualifier != "" {
 		qualifier += " " + f.ReceiverQualifier
 	}
-	qualifier += " noexcept"
 	receiver = "p0.get()"
 	if f.ReceiverQualifier == "&&" {
 		receiver = "std::move(" + receiver + ")"

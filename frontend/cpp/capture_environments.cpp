@@ -1,4 +1,4 @@
-// @kenbi
+// @koichiro
 #include "capture_environments.hpp"
 #include "callable_proofs.hpp"
 #include "safe_references.hpp"
@@ -7,6 +7,7 @@
 #include "shared_boxes.hpp"
 #include "tasks.hpp"
 #include "channels.hpp"
+#include "shared_atomics.hpp"
 #include <stdexcept>
 #include <utility>
 
@@ -16,6 +17,7 @@ constexpr std::size_t maximum_capture_values = 64;
 using ValueKey = std::pair<std::string, std::string>;
 void require_capture_binding(const std::string& name, const Binding& binding, bool constructor_snapshot) {
   if(!channel_element(binding.type).empty()) throw std::runtime_error("Channel captures are not connected");
+  if (!shared_atomic_element(binding.type).empty()) throw std::runtime_error("Atomic captures are not connected");
   if (!task_element(binding.type).empty()) throw std::runtime_error("Task captures are not connected");
   if (shared_reference_type(binding.type)) throw std::runtime_error("shared/weak captures are not connected");
   if (!bounded_box_element(binding.type).empty()) throw std::runtime_error("bounded Box captures require an ownership signature");

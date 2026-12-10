@@ -58,7 +58,7 @@ for external contract symbols and library packages. The reviewed changes
 preserve the ordinary JSON report, source annotations, native borrow contracts
 and target handling used by the current Pomeranian gate. The configured C++
 effect-checking scope remains documented in
-[the Kenbi integration guide](../kenbi-configured-safety.md).
+[the Kenbi integration guide](../koichiro-configured-safety.md).
 
 The public command matrix rejected Red on ten paths. Separate report-envelope
 checks confirmed that `check`, `build` and `run` rejected a missing report or

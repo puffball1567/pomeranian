@@ -1,4 +1,4 @@
-type Message = { values: [2]int64, sequence: int64 }
+type Message = { values: int64[2], sequence: int64 }
 
 function collect(input: Channel<Message>): int64 {
   let total = 0

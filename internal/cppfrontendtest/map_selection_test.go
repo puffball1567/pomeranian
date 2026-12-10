@@ -30,7 +30,7 @@ func TestCPPFrontendMapSelection(t *testing.T) {
 		t.Fatal(err)
 	}
 	oracle := "testdata/map_selection_reference.cpp"
-	checkNativeOwnerKenbi(t, oracle)
+	checkNativeOwnerKoichiro(t, oracle)
 	ctx, cancel := context.WithTimeout(context.Background(), time.Minute)
 	defer cancel()
 	binary := filepath.Join(t.TempDir(), "reference")

@@ -1,4 +1,4 @@
-// @kenbi
+// @koichiro
 #include "optional_array_input.hpp"
 #define KIR_OPTIONAL_ARRAY_INSTANTIATE(T) \
  template std::uint64_t optional_array_input::sum<T>(const T*) noexcept; \

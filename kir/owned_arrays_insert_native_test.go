@@ -36,7 +36,7 @@ int main(){for(std::int64_t n=0;n<128;++n){
  std::vector<kir_owned_scalar<std::int64_t>> a,b;
  if(!transfer_range(a,b,0,0)||transfer_range(a,a,0,0))return 10;
  }std::puts("ok");}
-// @kenbi file-wide ownership checking; no declaration follows this marker.
+// @koichiro file-wide ownership checking; no declaration follows this marker.
 // @spatial
 // @initcheck
 `)...)

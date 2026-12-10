@@ -33,7 +33,7 @@ for(std::size_t n=0;n<=8;++n){
   for(std::size_t i=0;i<n;++i){const auto original=(i+first)%n;if(xs.at(i).read()!=static_cast<std::int64_t>(original)||!xs.at(i).borrow().same(ids.at(original)))return 5;}
  }
 }std::puts("ok");}
-// @kenbi file-wide ownership checking; no declaration follows this marker.
+// @koichiro file-wide ownership checking; no declaration follows this marker.
 // @spatial
 // @initcheck
 `)...)

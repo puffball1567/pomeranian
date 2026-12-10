@@ -22,7 +22,7 @@ func cppBorrowHeaderSnapshot(data []byte, functions []Function) (string, error) 
 		return "", err
 	}
 	if strings.Contains(text, "__") || strings.Contains(text, "\\\n") || strings.Contains(text, "\\\r\n") {
-		return "", fmt.Errorf("Kenbi leaf headers cannot use reserved/context-dependent identifiers or line continuations")
+		return "", fmt.Errorf("Koichiro leaf headers cannot use reserved/context-dependent identifiers or line continuations")
 	}
 	var out strings.Builder
 	var code strings.Builder
@@ -37,14 +37,14 @@ func cppBorrowHeaderSnapshot(data []byte, functions []Function) (string, error) 
 			case "#include <cstddef>", "#include <cstdint>", "#include <bit>", "#include <type_traits>", "#include <utility>", "#include <cstdlib>", "#include <array>", "#include <limits>":
 			case "#include <pthread.h>":
 				if !allowPthread {
-					return "", fmt.Errorf("Kenbi leaf header requires a lock contract for pthread.h")
+					return "", fmt.Errorf("Koichiro leaf header requires a lock contract for pthread.h")
 				}
 			case "#include <csetjmp>":
 				if !hasCPPJump(functions) {
-					return "", fmt.Errorf("Kenbi leaf header requires a jump contract for csetjmp")
+					return "", fmt.Errorf("Koichiro leaf header requires a jump contract for csetjmp")
 				}
 			default:
-				return "", fmt.Errorf("Kenbi leaf header requires unconditional supported standard includes: %s", t)
+				return "", fmt.Errorf("Koichiro leaf header requires unconditional supported standard includes: %s", t)
 			}
 		} else {
 			code.WriteString(line)
@@ -54,6 +54,10 @@ func cppBorrowHeaderSnapshot(data []byte, functions []Function) (string, error) 
 		out.WriteByte('\n')
 	}
 	leaf := code.String()
+	leaf, err := cppRefcountLeafCode(leaf, cppRefcountContracts(functions))
+	if err != nil {
+		return "", err
+	}
 	if hasCPPLockHandoff(functions) {
 		record, err := cppHandoffRecordMatch(maskCPPNativeTrivia(leaf))
 		if err != nil {
@@ -68,7 +72,7 @@ func cppBorrowHeaderSnapshot(data []byte, functions []Function) (string, error) 
 }
 
 // This is a conservative envelope check, not a C++ parser or safety analysis.
-// Kenbi remains responsible for supported borrow operations; global/persistent
+// Koichiro remains responsible for supported borrow operations; global/persistent
 // storage and low-level casts outside this initial envelope are not certified.
 func validateCPPBorrowLeafCode(code string) error {
 	for _, unsupported := range []string{`R"`, "%:", "<%", "%>", "<:", ":>"} {
@@ -80,26 +84,26 @@ func validateCPPBorrowLeafCode(code string) error {
 	for _, token := range tokens {
 		switch token {
 		case "static", "extern", "thread_local", "const_cast", "reinterpret_cast", "dynamic_cast":
-			return fmt.Errorf("Kenbi leaf profile does not certify storage/cast operation %s", token)
+			return fmt.Errorf("Koichiro leaf profile does not certify storage/cast operation %s", token)
 		}
 	}
 	for i := 0; i < len(tokens); {
 		if tokens[i] != "inline" {
-			return fmt.Errorf("Kenbi leaf headers contain only inline function definitions, not global storage or declarations")
+			return fmt.Errorf("Koichiro leaf headers contain only inline function definitions, not global storage or declarations")
 		}
 		i++
 		hasParameters := false
 		for i < len(tokens) && tokens[i] != "{" {
 			switch tokens[i] {
 			case ";", "=", "[", "]":
-				return fmt.Errorf("Kenbi leaf header requires an inline function definition")
+				return fmt.Errorf("Koichiro leaf header requires an inline function definition")
 			case "(":
 				hasParameters = true
 			}
 			i++
 		}
 		if i == len(tokens) || !hasParameters {
-			return fmt.Errorf("Kenbi leaf header requires a function body")
+			return fmt.Errorf("Koichiro leaf header requires a function body")
 		}
 		depth := 1
 		i++
@@ -113,7 +117,7 @@ func validateCPPBorrowLeafCode(code string) error {
 			i++
 		}
 		if depth != 0 {
-			return fmt.Errorf("unbalanced Kenbi leaf function body")
+			return fmt.Errorf("unbalanced Koichiro leaf function body")
 		}
 		if i < len(tokens) && tokens[i] == ";" {
 			i++
@@ -125,20 +129,20 @@ func validateCPPBorrowLeafCode(code string) error {
 func cppVerifiedHeaderSnapshots(m Module) (map[string]string, error) {
 	out := map[string]string{}
 	for _, f := range m.Functions {
-		if !f.RequireKenbi {
+		if !f.RequireKoichiro {
 			continue
 		}
 		if err := validateCPPBorrowProof(f); err != nil {
 			return nil, err
 		}
-		if f.kenbiBorrow.snapshot == "" {
+		if f.koichiroBorrow.snapshot == "" {
 			return nil, fmt.Errorf("missing verified header snapshot")
 		}
 		header := f.ForeignCPP.Header
-		if previous, ok := out[header]; ok && previous != f.kenbiBorrow.snapshot {
+		if previous, ok := out[header]; ok && previous != f.koichiroBorrow.snapshot {
 			return nil, fmt.Errorf("conflicting verified header snapshots")
 		}
-		out[header] = f.kenbiBorrow.snapshot
+		out[header] = f.koichiroBorrow.snapshot
 	}
 	return out, nil
 }

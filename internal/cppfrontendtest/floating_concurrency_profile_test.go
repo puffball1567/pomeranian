@@ -21,10 +21,10 @@ func testFloatingConcurrencyProfile(t *testing.T) {
 	}
 	d := t.TempDir()
 	path := filepath.Join(d, "profile.cpp")
-	if err := os.WriteFile(path, append(append([]byte("// @kenbi\n"), cpp...), []byte("\n// @kenbi\n")...), 0600); err != nil {
+	if err := os.WriteFile(path, append(append([]byte("// @koichiro\n"), cpp...), []byte("\n// @koichiro\n")...), 0600); err != nil {
 		t.Fatal(err)
 	}
-	checkNativeOwnerKenbiFlags(t, []string{"-pthread"}, path)
+	checkNativeOwnerKoichiroFlags(t, []string{"-pthread"}, path)
 	for _, flag := range []string{"-ffast-math", "-ffinite-math-only"} {
 		ctx, cancel := context.WithTimeout(context.Background(), time.Minute)
 		out, err := exec.CommandContext(ctx, "clang++", "-std=c++20", "-pthread", flag, "-c", path, "-o", filepath.Join(d, "profile.o")).CombinedOutput()

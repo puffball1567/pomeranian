@@ -2,17 +2,17 @@ package kir
 
 import (
 	"fmt"
-	"go-to-nim/internal/kenbichecks"
+	"go-to-nim/internal/koichirochecks"
 )
 
-func validateKenbiContractPackages(m Module) error {
+func validateKoichiroContractPackages(m Module) error {
 	seen := map[string]bool{}
 	for _, f := range m.Functions {
-		p := f.KenbiContractPackage
+		p := f.KoichiroContractPackage
 		if p == nil {
 			continue
 		}
-		if !f.KenbiOwnershipOverlay {
+		if !f.KoichiroOwnershipOverlay {
 			return fmt.Errorf("KIR function %s: @contracts_for requires a named @contract on the same function", f.Name)
 		}
 		if err := p.Validate(); err != nil {
@@ -26,12 +26,12 @@ func validateKenbiContractPackages(m Module) error {
 	return nil
 }
 
-// KenbiContractPackages reports the declared build assumptions for the native unit.
-func (m Module) KenbiContractPackages() []kenbichecks.ContractPackage {
-	var packages []kenbichecks.ContractPackage
+// KoichiroContractPackages reports the declared build assumptions for the native unit.
+func (m Module) KoichiroContractPackages() []koichirochecks.ContractPackage {
+	var packages []koichirochecks.ContractPackage
 	for _, f := range m.Functions {
-		if f.KenbiContractPackage != nil {
-			packages = append(packages, *f.KenbiContractPackage)
+		if f.KoichiroContractPackage != nil {
+			packages = append(packages, *f.KoichiroContractPackage)
 		}
 	}
 	return packages

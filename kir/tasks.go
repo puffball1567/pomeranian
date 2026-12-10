@@ -16,6 +16,11 @@ func taskElement(t Type) (Type, bool) {
 func taskScalar(t Type) bool { return managedScalarPayload(t) }
 func isTask(t Type) bool     { _, ok := taskElement(t); return ok }
 
+// RequiresNativeThreads includes compiler-generated hosted synchronization and native locks.
+func (m Module) RequiresNativeThreads() bool {
+	return m.UsesNativeMutexes() || moduleUsesType(m, isTask) || moduleUsesType(m, synchronizedCapability)
+}
+
 func validateTaskExpression(e Expression) error {
 	if e.Name != "" || e.Value != "" || e.Target != "" || e.Operator != "" || e.Intrinsic != "" || len(e.TypeArguments) != 0 || len(e.Fields) != 0 {
 		return fmt.Errorf("task operation contains unrelated metadata")
@@ -32,7 +37,7 @@ func validateTaskExpression(e Expression) error {
 		}
 		f, a := e.Arguments[0], e.Arguments[1]
 		p, result, ok := FunctionInfo(f.Type)
-		if !ok || f.Op != "function-ref" || len(p) != 1 || !(taskData(p[0]) || isChannel(p[0])) || !taskData(result) || a.Type != p[0] || e.Type != TaskType(result) {
+		if !ok || f.Op != "function-ref" || len(p) != 1 || !taskWorkerValue(p[0]) || !taskData(result) || a.Type != p[0] || e.Type != TaskType(result) {
 			return fmt.Errorf("task-start requires a direct data function reference and matching copied argument/result")
 		}
 		return nil
@@ -60,7 +65,7 @@ func emitCPPTask(e Expression, args []string) string {
 		// IR integer widths do not necessarily match a C++ literal's inferred
 		// type. Select both template arguments from the checked signature.
 		start := "kir_start_task<" + cppType(result) + ", " + cppType(parameters[0]) + ">"
-		if isChannel(parameters[0]) {
+		if synchronizedCapability(parameters[0]) {
 			// Copy the synchronized capability before transferring that private
 			// copy to async storage. The source caller keeps its own handle.
 			return "([&]() noexcept { auto kir_task_argument = " + args[1] + "; return " + start + "(" + args[0] + ", std::move(kir_task_argument)); }())"

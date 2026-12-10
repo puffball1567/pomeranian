@@ -6,38 +6,38 @@ import (
 	"slices"
 )
 
-// KenbiCallsCount is the number of local target-set obligations in the unit.
-func (m Module) KenbiCallsCount() int {
+// KoichiroCallsCount is the number of local target-set obligations in the unit.
+func (m Module) KoichiroCallsCount() int {
 	count := 0
 	for _, f := range m.Functions {
-		count += countKenbiCalls(f.Body)
+		count += countKoichiroCalls(f.Body)
 	}
 	return count
 }
 
-func countKenbiCalls(body []Statement) int {
+func countKoichiroCalls(body []Statement) int {
 	count := 0
 	for _, s := range body {
-		if len(s.KenbiCalls) != 0 {
+		if len(s.KoichiroCalls) != 0 {
 			count++
 		}
 		for _, nested := range statementBodies(s) {
-			count += countKenbiCalls(nested)
+			count += countKoichiroCalls(nested)
 		}
 	}
 	return count
 }
 
-func validateKenbiCalls(f Function, body []Statement, active map[string][]string, functions map[string]Function) error {
+func validateKoichiroCalls(f Function, body []Statement, active map[string][]string, functions map[string]Function) error {
 	active = maps.Clone(active)
 	for _, s := range body {
 		targets := active[s.Name]
-		if len(s.KenbiCalls) != 0 {
+		if len(s.KoichiroCalls) != 0 {
 			if s.Op != "declare" || !isFunctionValue(s.Type) {
 				return fmt.Errorf("KIR function %s: @calls requires a local callback declaration", f.Name)
 			}
-			seen := make(map[string]bool, len(s.KenbiCalls))
-			for _, name := range s.KenbiCalls {
+			seen := make(map[string]bool, len(s.KoichiroCalls))
+			for _, name := range s.KoichiroCalls {
 				if seen[name] {
 					return fmt.Errorf("KIR function %s: duplicate @calls target %s", f.Name, name)
 				}
@@ -47,7 +47,7 @@ func validateKenbiCalls(f Function, body []Statement, active map[string][]string
 				}
 				seen[name] = true
 			}
-			targets = s.KenbiCalls
+			targets = s.KoichiroCalls
 			if active == nil {
 				active = make(map[string][]string)
 			}
@@ -62,7 +62,7 @@ func validateKenbiCalls(f Function, body []Statement, active map[string][]string
 			}
 		}
 		for _, nested := range statementBodies(s) {
-			if err := validateKenbiCalls(f, nested, active, functions); err != nil {
+			if err := validateKoichiroCalls(f, nested, active, functions); err != nil {
 				return err
 			}
 		}

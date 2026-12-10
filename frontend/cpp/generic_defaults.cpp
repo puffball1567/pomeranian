@@ -1,4 +1,4 @@
-// @kenbi
+// @koichiro
 #include "generic_defaults.hpp"
 #include "generic_types.hpp"
 #include <stdexcept>

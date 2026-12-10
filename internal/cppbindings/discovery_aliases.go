@@ -51,6 +51,14 @@ func (x discoveryIndex) resolveAliasAccess(t, scope string, publicOnly bool) (di
 				// resolution; a global enum's short name can be shadowed.
 				return discoveryResolvedType{"::" + name, scope}, nil
 			}
+			var err error
+			a, found, err = x.inlineNamespaceAlias(name)
+			if err != nil {
+				return discoveryResolvedType{}, err
+			}
+			if found {
+				break
+			}
 			// Resolve a class alias used as a declaration qualifier while
 			// preserving the alias target's lexical declaration scope.
 			if prefix, ok := x.qualifiedAlias(name); ok {

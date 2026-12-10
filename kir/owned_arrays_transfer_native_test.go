@@ -49,7 +49,7 @@ int main(){for(std::int64_t n=0;n<128;++n){
  if(transfer_one(d,s,0)||exchange(d,s,0,0)||!transfer_all(d,s))return 7;
  if(capacity(d)!=dc||capacity(s)!=sc||!reserve_unsigned(d,0))return 8;
  }std::puts("ok");}
-// @kenbi file-wide ownership checking; no declaration follows this marker.
+// @koichiro file-wide ownership checking; no declaration follows this marker.
 // @spatial
 // @initcheck
 `)...)

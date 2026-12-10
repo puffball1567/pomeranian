@@ -1,5 +1,5 @@
 #pragma once
-// @kenbi
+// @koichiro
 #include <cstdint>
 #include <memory>
 #include <type_traits>
@@ -20,6 +20,6 @@ public:
  template<class U> U take() && noexcept{static_assert(std::is_same_v<U,std::uint64_t>);return *value;}
 };
 }
-// @kenbi
+// @koichiro
 // @spatial
 // @initcheck
