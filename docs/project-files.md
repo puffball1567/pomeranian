@@ -1,6 +1,6 @@
 # Explicit project files
 
-`pomec build`, `run`, `check` and `emit` share a versioned JSON project format. Select it
+`pomec build`, `run`, `check`, `emit` and `package` share a versioned JSON project format. Select it
 with `-project`; filenames and directory placement do not automatically select
 settings, a target or language features. `pomec.json` is a naming convention.
 
@@ -8,27 +8,26 @@ settings, a target or language features. `pomec.json` is a naming convention.
 {
   "version": 1,
   "target": "linux-x86_64",
-  "entry": "src/main.kirsrc",
+  "entry": "src/main.pome",
   "output": "build/app",
   "moduleRoot": "src",
   "optimization": 2,
   "boxSlots": 64,
   "buildTimeout": "2m",
-  "runTimeout": "10s",
-  "tools": { "cxx": "clang++" }
+  "runTimeout": "10s"
 }
 ```
 
 ```sh
-pomec build -project pomec.json -kenbi "<path-to-kenbi>"
-pomec run -project pomec.json -kenbi "<path-to-kenbi>" -- program-arguments
+pomec build -project pomec.json
+pomec run -project pomec.json -- program-arguments
 ```
 
 The project can supply the source filename and build output. `run` ignores the
 configured persistent output and always uses a fresh temporary executable.
 `check` also ignores that output, and `emit` writes to stdout unless its own
 explicit `-o` is supplied. Native link settings are used only by build/run.
-Both commands retain the mandatory Kenbi-before-compilation gate. Projects
+Both commands retain the mandatory Koichiro-before-compilation gate. Projects
 provide no verification-bypass, shell-command or automatic-download field.
 
 The [committed quickstart project](../examples/projects/quickstart/pomec.json)
@@ -36,6 +35,9 @@ can be selected from any working directory by passing its path. Its entry,
 output and module root remain relative to the configuration location.
 
 ## Fields and precedence
+
+Use the [Koichiro migration guide](koichiro-migration.md#update-project-files-source-and-scripts)
+to update checker keys in an existing project and its build scripts.
 
 | Field | Meaning |
 | --- | --- |
@@ -45,23 +47,31 @@ output and module root remain relative to the configuration location.
 | `output` | Default persistent executable for `build`; other commands ignore it. |
 | `moduleRoot` | Allowed source module root. |
 | `cppBindings` | Reviewed native import catalog. |
-| `kenbiChecks` | Additional required checks from `locks`, `taggedUnions`, and `references`. Source and CLI requirements are added to this list. |
-| `cppDefines` | C++ preprocessor definitions in `NAME` or `NAME=TOKEN` form, shared with Kenbi and the compiler. `-D` adds definitions with distinct names. |
-| `includeDirs` | Native include directories, shared with Kenbi and the compiler. |
+| `cppHeaders` | Reviewed headers for [automatic scalar C++ imports](cpp-header-discovery.md#automatic-scalar-imports). |
+| `koichiroChecks` | Additional required checks from `locks`, `taggedUnions`, and `references`. Source and CLI requirements are added to this list. |
+| `cppDefines` | C++ preprocessor definitions in `NAME` or `NAME=TOKEN` form, shared with Koichiro and the compiler. `-D` adds definitions with distinct names. |
+| `includeDirs` | Native include directories, shared with Koichiro and the compiler. |
 | `libraryDirs` | Native library search directories. |
 | `libraries` | Native library names, in link order. |
+| `package.name` | C++ namespace and CMake package name for `pomec package`. |
+| `package.output` | New installation prefix for the package. |
+| `package.vcpkgManifest` | Optional path to the package's `vcpkg.json`. |
+| `package.dependencies` | CMake dependencies as `PACKAGE=PACKAGE::TARGET` strings. |
 | `optimization` | Integer 0..3, equivalent to `-O`. |
 | `boxSlots` | Scalar-owner pool capacity 0..4096; not a total-heap bound. |
 | `buildTimeout` | Positive duration for generation/check/compile, such as `2m`. |
 | `runTimeout` | Nonnegative execution duration; `0s` means unlimited. |
+| `sourceRegistry` | Local catalog path or HTTPS catalog URL for initial source package lookup by name. |
 | `tools.frontend` | Optional checked frontend executable. |
-| `tools.kenbi` | Optional selected Kenbi release executable. |
-| `tools.cxx` | Optional host C++ compiler; default `clang++`. |
+| `tools.koichiro` | Optional selected Koichiro release executable. |
+| `tools.cxx` | Optional host C++ compiler. |
 
-Scalar precedence is **explicit CLI option > project > environment/default**.
-In particular, `tools.kenbi` overrides the `KIR_KENBI` default; an explicit
-`-kenbi` overrides both. Explicit zero values such as `-O 0`, `-box-slots 0`
-and `-run-timeout 0s` are retained. Optional unused fields should be omitted.
+Tool precedence is **explicit CLI option > project > `KIR_KOICHIRO` (Koichiro only)
+> bundle settings > PATH**. The bootstrap writes tool paths to
+`pomeranian-tools.json`. Without a saved selection, the compiler looks for
+`koichiro` and `clang++` on PATH. For other scalar settings, explicit CLI options
+take precedence over project values and their defaults. Explicit zero values
+such as `-O 0`, `-box-slots 0` and `-run-timeout 0s` are retained.
 The entire project is validated before applying overrides, so a malformed
 setting cannot be hidden by an override.
 
@@ -72,7 +82,7 @@ configured list, edit or select a different project file.
 File/directory values in JSON resolve relative to the project file; explicit
 CLI paths resolve relative to the caller's working directory. Bare tool names
 such as `clang++` use PATH. Tool paths containing a separator, such as
-`./tools/kenbi`, resolve relative to the project file. Paths may be absolute or
+`./tools/koichiro`, resolve relative to the project file. Paths may be absolute or
 refer to parent directories; the project format is not a filesystem sandbox.
 Tools receive argument arrays rather than shell-interpolated commands.
 
@@ -81,7 +91,7 @@ For a native library, add the existing reviewed binding catalog and paths:
 ```json
 {
   "version": 1,
-  "entry": "src/main.kirsrc",
+  "entry": "src/main.pome",
   "output": "build/app",
   "cppBindings": "native/bindings.json",
   "includeDirs": ["native/include"],
@@ -116,7 +126,7 @@ unsupported settings are rejected rather than silently ignored.
 ```sh
 python3 scripts/verify-project.py --driver build/pomeranian/pomec \
   --bindings build/pomeranian/pomeranian-bindings \
-  --kenbi "<path-to-kenbi>" --report build/project-smoke.json
+  --koichiro "<path-to-koichiro>" --report build/project-smoke.json
 ```
 
 The matrix runs build/run at O0/O2 for three handwritten C++ comparisons from a

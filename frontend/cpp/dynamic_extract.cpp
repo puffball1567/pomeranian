@@ -1,4 +1,4 @@
-// @kenbi
+// @koichiro
 #include "dynamic_extract.hpp"
 #include "dynamic_arrays.hpp"
 #include "scalar_types.hpp"

@@ -73,4 +73,4 @@ freestanding and cross-target environment contracts remain separate work;
 adding a layout query is not permission to bypass a target restriction.
 
 Source, library/client, byte-order and compiler-memory results are recorded in
-[compiler verification](kenbi-compiler-verification.md).
+[compiler verification](koichiro-compiler-verification.md).

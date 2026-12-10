@@ -3,7 +3,7 @@ package kir
 import (
 	"encoding/json"
 	"fmt"
-	"go-to-nim/internal/kenbigate"
+	"go-to-nim/internal/koichirogate"
 	"os"
 	"path/filepath"
 	"strings"
@@ -29,7 +29,7 @@ func verifyCPPUnsafeReview(source, dir string, functions []Function, run func(st
 		}
 	}
 
-	// Kenbi returns a failure status for STALE_UNSAFE warnings. The marked
+	// Koichiro returns a failure status for STALE_UNSAFE warnings. The marked
 	// audit requires exactly those warnings and a zero-vouch report.
 	marked := annotateUnsafeReview(source, sites)
 	path := filepath.Join(dir, "unsafe-review.cpp")
@@ -44,28 +44,28 @@ func verifyCPPUnsafeReview(source, dir string, functions []Function, run func(st
 }
 
 func validateUnsafeReviewReport(data []byte, path, marked string, functions []Function, expected map[int]bool) error {
-	var report kenbigate.Report
+	var report koichirogate.Report
 	if err := json.Unmarshal(data, &report); err != nil {
-		return fmt.Errorf("invalid Kenbi unsafe-review report: %w", err)
+		return fmt.Errorf("invalid Koichiro unsafe-review report: %w", err)
 	}
 	coverage := report.Coverage
-	if report.Version != 1 || report.Tool != "kenbi" || report.Findings == nil ||
+	if report.Version != 1 || report.Tool != "koichiro" || report.Findings == nil ||
 		coverage.Red == nil || *coverage.Red != 0 || coverage.UnsafeVouches == nil || len(coverage.UnsafeVouches) != 0 {
-		return fmt.Errorf("Kenbi unsafe review requires zero findings suppressed by a vouch and zero Red functions")
+		return fmt.Errorf("Koichiro unsafe review requires zero findings suppressed by a vouch and zero Red functions")
 	}
-	findings, err := kenbigate.ValidateLockFindings(path, marked, cppLockOrders(functions), cppLockRequirements(functions), report.Findings)
+	findings, err := koichirogate.ValidateLockFindings(path, marked, cppLockOrders(functions), cppLockRequirements(functions), report.Findings)
 	if err != nil {
 		return err
 	}
 	for _, finding := range findings {
 		if !expected[finding.Line] || filepath.Clean(finding.File) != path || finding.Code != "STALE_UNSAFE" ||
 			finding.Severity != "warning" || finding.Message != "`@unsafe` here suppresses nothing" {
-			return fmt.Errorf("unexpected Kenbi unsafe-review finding %s on line %d", finding.Code, finding.Line)
+			return fmt.Errorf("unexpected Koichiro unsafe-review finding %s on line %d", finding.Code, finding.Line)
 		}
 		delete(expected, finding.Line)
 	}
 	if len(expected) != 0 {
-		return fmt.Errorf("Kenbi omitted %d @unsafe review confirmations", len(expected))
+		return fmt.Errorf("Koichiro omitted %d @unsafe review confirmations", len(expected))
 	}
 	return nil
 }

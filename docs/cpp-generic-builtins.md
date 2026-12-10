@@ -90,4 +90,4 @@ as 123, five math calls followed by four predicates as 123456789, and zero
 calls for unreached branches. The suite requests Clang O0/O2 UBSan, GCC UBSan,
 ASan/UBSan, LSan subject to an independent runtime control, and full Valgrind.
 Twenty accepted/rejected compiler inputs receive separate memory checks.
-See [executed results](kenbi-compiler-verification.md).
+See [executed results](koichiro-compiler-verification.md).

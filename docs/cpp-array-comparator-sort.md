@@ -7,7 +7,7 @@ first. Equal elements retain their original order for a consistent comparator.
 
 ```ts
 type Row = { score: int64, name: string };
-const rows: [3]Row = [
+const rows: Row[3] = [
   { score: 2, name: "first" },
   { score: 1, name: "second" },
   { score: 2, name: "third" }
@@ -87,4 +87,4 @@ signed return widths, string/array/function elements, independent copies,
 const captures, null callbacks, traps, builtin shadowing and maximum capacity.
 Native call counters and a value-based handwritten Go merge reference check
 evaluation order and deliberately contradictory comparisons. See
-[executed verification results](kenbi-compiler-verification.md).
+[executed verification results](koichiro-compiler-verification.md).

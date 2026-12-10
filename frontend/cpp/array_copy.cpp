@@ -1,4 +1,4 @@
-// @kenbi
+// @koichiro
 #include "arrays.hpp"
 #include "scalar_types.hpp"
 #include "value_ordering.hpp"

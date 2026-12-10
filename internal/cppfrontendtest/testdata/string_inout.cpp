@@ -1,2 +1,2 @@
-// @kenbi
+// @koichiro
 #include "string_inout.hpp"

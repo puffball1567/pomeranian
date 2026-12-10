@@ -125,11 +125,11 @@ func TestCandidateRejectsStaleOrIncompleteEvidence(t *testing.T) {
 			case "bad-output":
 				report.Examples[0].Executions[0].Stdout = "wrong\n"
 			case "wrong-tool":
-				report.Tools["kenbi"] = strings.Repeat("f", 64)
+				report.Tools["koichiro"] = strings.Repeat("f", 64)
 			case "wrong-artifact":
 				report.Artifacts["pomec"] = strings.Repeat("f", 64)
 			case "missing-axis":
-				report.Examples[0].Kenbi.Axes = []string{"ownership", "bounds"}
+				report.Examples[0].Koichiro.Axes = []string{"ownership", "bounds"}
 			case "duplicate-mode":
 				report.Examples[0].Executions[1] = report.Examples[0].Executions[0]
 			case "leak":
@@ -145,7 +145,7 @@ func TestCandidateRejectsStaleOrIncompleteEvidence(t *testing.T) {
 			case "unmodeled-header":
 				report.NativeHeader.Modeled, report.NativeHeader.Verified = 0, 0
 			case "unmodeled-owner":
-				report.Examples[2].Kenbi.Modeled, report.Examples[2].Kenbi.Verified = 0, 0
+				report.Examples[2].Koichiro.Modeled, report.Examples[2].Koichiro.Verified = 0, 0
 			case "unbalanced-allocations":
 				report.Examples[0].Executions[4].Memory[1] = "total heap usage: 2 allocs, 1 frees, 76,800 bytes allocated"
 			}
@@ -197,8 +197,18 @@ func TestCandidateRejectsSourceLinksAndOverlap(t *testing.T) {
 
 func TestLicensePresenceDoesNotApproveRedistribution(t *testing.T) {
 	o, _ := fixture(t)
-	if err := os.WriteFile(filepath.Join(o.Root, "LICENSE"), []byte("test fixture license"), 0644); err != nil {
-		t.Fatal(err)
+	want := map[string]bool{
+		"LICENSE": true, "NOTICE": true, "THIRD_PARTY_NOTICES.md": true,
+		"docs/licenses/Go-BSD-3-Clause.txt": true,
+	}
+	for name := range want {
+		path := filepath.Join(o.Root, name)
+		if err := os.MkdirAll(filepath.Dir(path), 0755); err != nil {
+			t.Fatal(err)
+		}
+		if err := os.WriteFile(path, []byte("test fixture: "+name), 0644); err != nil {
+			t.Fatal(err)
+		}
 	}
 	data, err := Create(context.Background(), o)
 	if err != nil {
@@ -206,5 +216,11 @@ func TestLicensePresenceDoesNotApproveRedistribution(t *testing.T) {
 	}
 	if !data.LicenseFileIncluded || data.RedistributionApproved {
 		t.Fatal("license presence was treated as redistribution approval")
+	}
+	for _, file := range data.Files {
+		delete(want, file.Path)
+	}
+	if len(want) != 0 {
+		t.Fatal("missing license or notice files from the source archive inventory", want)
 	}
 }

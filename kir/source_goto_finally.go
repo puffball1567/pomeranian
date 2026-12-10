@@ -2,18 +2,18 @@ package kir
 
 import "fmt"
 
-func (m Module) kenbiBoxFinallyTypes() []Type {
-	return m.kenbiBoxInsertionTypes(func(s Statement) bool { return s.KenbiGotoFinally }, "dynamic-box-insert", 3)
+func (m Module) koichiroBoxFinallyTypes() []Type {
+	return m.koichiroBoxInsertionTypes(func(s Statement) bool { return s.KoichiroGotoFinally }, "dynamic-box-insert", 3)
 }
 
-// KenbiBoxFinallyIDs identifies each concrete cleanup funnel.
-func (m Module) KenbiBoxFinallyIDs() []string {
-	return boxPayloadIDs(m.kenbiBoxFinallyTypes())
+// KoichiroBoxFinallyIDs identifies each concrete cleanup funnel.
+func (m Module) KoichiroBoxFinallyIDs() []string {
+	return boxPayloadIDs(m.koichiroBoxFinallyTypes())
 }
 
-// Put the cleanup before the adoption in source order so Kenbi sees the
+// Put the cleanup before the adoption in source order so Koichiro sees the
 // release before the success-path contract takes over the obligation.
-func cppKenbiBoxFinallyHelpers(payload Type) string {
+func cppKoichiroBoxFinallyHelpers(payload Type) string {
 	return fmt.Sprintf(`
 // @adopts(payload)
 static void kir_adopt_inserted_box_%[1]s(%[2]s& target, std::uint64_t position, %[3]s* payload) noexcept {

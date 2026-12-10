@@ -1,4 +1,4 @@
-// @kenbi
+// @koichiro
 #pragma once
 #include <array>
 #include <cstddef>

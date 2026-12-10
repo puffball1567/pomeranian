@@ -96,6 +96,6 @@ Tests compare complete flags and values with handwritten Go `math/big` range
 calculations. They cover all 64 type pairs, all 16-bit values narrowed to signed
 and unsigned 8-bit destinations, all 8-bit values converted to every target,
 independent generic parameters, side effects and existing floating boundaries.
-See [executed verification](kenbi-compiler-verification.md),
+See [executed verification](koichiro-compiler-verification.md),
 [checked integer arithmetic](cpp-integer-safe.md) and
 [the source progress report](cpp-source-progress.md).

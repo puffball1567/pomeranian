@@ -7,8 +7,8 @@ import (
 	"unicode/utf8"
 )
 
-func validateKenbiReview(f Function) error {
-	note := f.KenbiReview
+func validateKoichiroReview(f Function) error {
+	note := f.KoichiroReview
 	if note == "" {
 		return nil
 	}
@@ -25,12 +25,12 @@ func validateKenbiReview(f Function) error {
 	return nil
 }
 
-// KenbiReviewNotes returns the source notes expected in the generated C++ unit.
-func (m Module) KenbiReviewNotes() []string {
+// KoichiroReviewNotes returns the source notes expected in the generated C++ unit.
+func (m Module) KoichiroReviewNotes() []string {
 	var notes []string
 	for _, f := range m.Functions {
-		if f.KenbiReview != "" {
-			notes = append(notes, f.KenbiReview)
+		if f.KoichiroReview != "" {
+			notes = append(notes, f.KoichiroReview)
 		}
 	}
 	return notes

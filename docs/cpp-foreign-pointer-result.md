@@ -4,7 +4,7 @@ Explicit pointer-result contracts adapt C/C++ APIs returning borrowed integer
 storage into ordinary fixed-array values. The pointer never reaches source
 code, and the caller performs no allocation or release.
 
-| Result mode | Exact native return for source `[N]T` |
+| Result mode | Exact native return for source `T[N]` |
 | --- | --- |
 | `array-pointer-copy` | `T*` |
 | `array-const-pointer-copy` | `const T*` |
@@ -95,7 +95,7 @@ synchronization spanning both the call and the copy.
 These modes **do not transfer ownership** and never free the returned pointer.
 Do not use them for allocations that the caller is responsible for releasing.
 Resource-owning results need a separate ownership contract. Lifetime and extent
-claims remain trusted external obligations, not automatically Kenbi-verified
+claims remain trusted external obligations, not automatically Koichiro-verified
 implementations or permission to bypass the project's manual-memory policy.
 
 ## Cost and scope
@@ -109,4 +109,4 @@ parameter types and throwing C++ declarations rather than inserting casts.
 Dynamic lengths, pointer-to-pointer results, native classes, records, nested
 arrays, strings, resource ownership and freestanding foreign calls are not
 enabled. Tests and memory-check results are recorded in
-[compiler verification](kenbi-compiler-verification.md).
+[compiler verification](koichiro-compiler-verification.md).

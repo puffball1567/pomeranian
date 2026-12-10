@@ -2,7 +2,7 @@ package kir
 
 import (
 	"fmt"
-	"go-to-nim/internal/kenbichecks"
+	"go-to-nim/internal/koichirochecks"
 	"slices"
 	"strings"
 )
@@ -15,20 +15,23 @@ func EmitCPP(module Module) ([]byte, error) {
 		artifact, err := EmitLibrary(module, BackendCPP, module.Name)
 		return artifact.Source, err
 	}
-	code, err := emitCPPModule(module)
+	code, err := emitCPPModule(module, false)
 	if err != nil {
 		return nil, err
 	}
-	return appendSourceKenbiChecks(module, code)
+	return appendSourceKoichiroChecks(module, code)
 }
 
-func emitCPPModule(module Module) ([]byte, error) {
+func emitCPPModule(module Module, freestanding bool) ([]byte, error) {
 	module = InferOwnership(module)
 	if err := Validate(module); err != nil {
 		return nil, err
 	}
 	if err := validateTarget(module, BackendCPP); err != nil {
 		return nil, err
+	}
+	if !freestanding && module.UsesMMIO() {
+		return nil, fmt.Errorf("MMIO requires a checked freestanding object build")
 	}
 	functions := functionMap(module)
 	foreignEffects := foreignStatefulFunctions(functions)
@@ -38,13 +41,26 @@ func emitCPPModule(module Module) ([]byte, error) {
 	}
 	headerCode := func(header string) string {
 		if snapshot, ok := verifiedHeaders[header]; ok {
-			return "// Frozen Kenbi-checked header: " + header + "\n" + snapshot + "\n"
+			return "// Frozen Koichiro-checked header: " + header + "\n" + snapshot + "\n"
 		}
 		return "#include \"" + header + "\"\n"
 	}
 	var output strings.Builder
-	output.WriteString(kenbichecks.TerminalMacroGuard)
+	output.WriteString(koichirochecks.TerminalMacroGuard)
 	output.WriteString(cppPrelude)
+	output.WriteString(cppBooleanBitCastGuard(module))
+	if moduleUsesType(module, isTaggedUnion) {
+		output.WriteString(cppTaggedUnionCarrier)
+	}
+	if module.UsesMMIO() {
+		output.WriteString(emitCPPMMIODeclarations(module))
+	}
+	if module.UsesAtomics() {
+		output.WriteString(cppAtomicPrelude)
+	}
+	if moduleUsesType(module, isSharedAtomic) {
+		output.WriteString(cppSharedAtomicPrelude)
+	}
 	constraints := cppConstraintsForModule(module)
 	recordTypes := moduleRecordTypes(module)
 	if constraints.integer || constraints.numeric || constraints.ordered || constraints.comparable || len(recordTypes) != 0 {
@@ -152,6 +168,11 @@ func emitCPPModule(module Module) ([]byte, error) {
 	arrays := moduleUsesArrays(module)
 	if arrays {
 		output.WriteString(cppArrayPrelude)
+		if freestanding {
+			output.WriteString(cppFreestandingArrayAccess)
+		} else {
+			output.WriteString(cppHostedArrayAccess)
+		}
 	}
 	if moduleUsesSequenceAccess(module) {
 		output.WriteString(cppSequenceAccessPrelude)
@@ -193,53 +214,53 @@ func emitCPPModule(module Module) ([]byte, error) {
 	if dynamicArrays && moduleUsesArraySets(module) {
 		output.WriteString("#include <unordered_set>\n")
 	}
-	adoptionTypes := module.kenbiBoxAdoptionTypes()
-	finallyTypes := module.kenbiBoxFinallyTypes()
-	escapeTypes := module.kenbiBoxEscapeTypes()
+	adoptionTypes := module.koichiroBoxAdoptionTypes()
+	finallyTypes := module.koichiroBoxFinallyTypes()
+	escapeTypes := module.koichiroBoxEscapeTypes()
 	adoptsPayload := len(adoptionTypes) != 0 || len(finallyTypes) != 0 || len(escapeTypes) != 0
 	if module.Memory == MemoryHosted {
-		copyBoxes := module.HasKenbiBoxCopy()
-		allocateBoxes := module.HasKenbiBoxMem()
-		allocatorFamily := module.HasKenbiBoxAllocator()
-		freesBoxes := module.KenbiFreesCount() != 0
+		copyBoxes := module.HasKoichiroBoxCopy()
+		allocateBoxes := module.HasKoichiroBoxMem()
+		allocatorFamily := module.HasKoichiroBoxAllocator()
+		freesBoxes := module.KoichiroFreesCount() != 0
 		if allocatorFamily {
-			output.WriteString(cppKenbiBoxAllocator)
+			output.WriteString(cppKoichiroBoxAllocator)
 		}
 		if freesBoxes {
-			output.WriteString(cppKenbiBoxFreeSink)
+			output.WriteString(cppKoichiroBoxFreeSink)
 		}
-		moves, owns := module.KenbiOwnershipContractCounts()
-		if moves != 0 || owns != 0 || copyBoxes || allocateBoxes || allocatorFamily || freesBoxes || module.HasKenbiBoxMove() || module.HasKenbiBoxRAII() || adoptsPayload {
+		moves, owns := module.KoichiroOwnershipContractCounts()
+		if moves != 0 || owns != 0 || copyBoxes || allocateBoxes || allocatorFamily || freesBoxes || module.HasKoichiroBoxMove() || module.HasKoichiroBoxRAII() || adoptsPayload {
 			output.WriteString("// @raii(kir_owned_scalar)\n")
 		}
 		output.WriteString(cppOwnedPrelude)
 		if copyBoxes {
-			output.WriteString(cppKenbiBoxCopy)
+			output.WriteString(cppKoichiroBoxCopy)
 		}
 		if allocateBoxes {
-			output.WriteString(cppKenbiBoxMem)
+			output.WriteString(cppKoichiroBoxMem)
 		}
 		if allocatorFamily {
-			output.WriteString(cppKenbiBoxFamilyFactory)
+			output.WriteString(cppKoichiroBoxFamilyFactory)
 		}
 		if freesBoxes {
-			output.WriteString(cppKenbiBoxFreeMethod)
+			output.WriteString(cppKoichiroBoxFreeMethod)
 		}
 		if adoptsPayload {
-			output.WriteString(cppKenbiBoxAdoptionFactory)
+			output.WriteString(cppKoichiroBoxAdoptionFactory)
 		}
 		if copyBoxes || allocateBoxes || allocatorFamily || adoptsPayload {
-			output.WriteString(cppKenbiBoxAdoption)
+			output.WriteString(cppKoichiroBoxAdoption)
 		}
 		if allocateBoxes {
-			output.WriteString(cppKenbiBoxMemPayload)
+			output.WriteString(cppKoichiroBoxMemPayload)
 		}
 		if copyBoxes {
-			output.WriteString(cppKenbiBoxCopyPayload)
+			output.WriteString(cppKoichiroBoxCopyPayload)
 		}
 		output.WriteString("};\n\n")
 		if freesBoxes {
-			output.WriteString(cppKenbiBoxFreeGuard)
+			output.WriteString(cppKoichiroBoxFreeGuard)
 		}
 	}
 	if moduleUsesType(module, isSharedHandle) {
@@ -303,26 +324,31 @@ func emitCPPModule(module Module) ([]byte, error) {
 	// All headers must be visible before enum operator checks. A later foreign
 	// header can introduce an ordinary global or ADL comparison overload.
 	output.WriteString(cppNativeEnumGuards(module))
-	output.WriteString(kenbichecks.TerminalMacroGuard)
+	output.WriteString(koichirochecks.TerminalMacroGuard)
+	output.WriteString(emitCPPNativeAggregateTypes(module))
+	output.WriteString(emitCPPAggregateBitCastGuards(module))
 	for _, payload := range adoptionTypes {
-		output.WriteString(cppKenbiBoxAdoptionHelpers(payload))
+		output.WriteString(cppKoichiroBoxAdoptionHelpers(payload))
 	}
 	for _, payload := range finallyTypes {
-		output.WriteString(cppKenbiBoxFinallyHelpers(payload))
+		output.WriteString(cppKoichiroBoxFinallyHelpers(payload))
 	}
 	for _, payload := range escapeTypes {
-		output.WriteString(cppKenbiBoxEscapeHelpers(payload))
+		output.WriteString(cppKoichiroBoxEscapeHelpers(payload))
 	}
-	if payloads := module.KenbiVariantPayloads(); len(payloads) != 0 {
+	if payloads := module.koichiroArrayVariantPayloads(); len(payloads) != 0 {
 		output.WriteString(cppVariantCarrier)
 		for _, payload := range payloads {
 			output.WriteString(cppVariantProjection(Type(payload)))
 		}
 	}
-	if arenas := module.KenbiArrayArenas(); len(arenas) != 0 {
+	for _, projection := range module.taggedUnionProjections() {
+		output.WriteString(projection.cpp())
+	}
+	if arenas := module.KoichiroArrayArenas(); len(arenas) != 0 {
 		output.WriteString("#include <initializer_list>\n#include <new>\n")
 		for _, arena := range arenas {
-			output.WriteString(cppKenbiArrayArena(arena))
+			output.WriteString(cppKoichiroArrayArena(arena))
 		}
 	}
 	for _, function := range module.Functions {
@@ -342,8 +368,8 @@ func emitCPPModule(module Module) ([]byte, error) {
 			bindings[parameter.Name] = fmt.Sprintf("p%d", index)
 			bindingTypes[parameter.Name] = parameter.Type
 		}
-		if function.KenbiReview != "" {
-			output.WriteString("// @llm " + function.KenbiReview + "\n")
+		if function.KoichiroReview != "" {
+			output.WriteString("// @llm " + function.KoichiroReview + "\n")
 		}
 		output.WriteString(cppOwnershipDefinition(function, header) + " {\n")
 		writeCPPBoxReleaseGuards(&output, function)
@@ -367,7 +393,13 @@ func emitCPPModule(module Module) ([]byte, error) {
 			proof = cppFunctionContractProof(function, functions)
 		}
 		statements := function.Body
-		if countKenbiCalls(statements) != 0 {
+		if hasNativeUnionCopy(statements) {
+			statements, err = (nativeUnionCheck{lowerCopies: true, functions: functions}).block(statements, map[string]nativeUnionState{}, nativeUnionTransfers{})
+			if err != nil {
+				return nil, fmt.Errorf("KIR function %s: %w", function.Name, err)
+			}
+		}
+		if countKoichiroCalls(statements) != 0 {
 			statements = cppCallTargetBody(statements, nil)
 		}
 		body, err := emitCPPStatements(function, statements, bindings, bindingTypes, functions, &localIndex, 1, foreignEffects, proof)
@@ -409,7 +441,7 @@ func cppFunctionHeader(function Function) (string, error) {
 	var output strings.Builder
 	writeCPPFunctionContracts(&output, function)
 	for index, parameter := range function.Parameters {
-		if isChannel(parameter.Type) || isSharedHandle(parameter.Type) || isTask(parameter.Type) {
+		if synchronizedCapability(parameter.Type) || isSharedHandle(parameter.Type) || isTask(parameter.Type) {
 			fmt.Fprintf(&output, "// @borrows(p%d)\n", index)
 		}
 	}

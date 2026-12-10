@@ -22,7 +22,7 @@ func TestNativeEnumLaterHeaderOrdering(t *testing.T) {
 }
 
 func TestNativeEnumFrozenHeader(t *testing.T) {
-	checker := os.Getenv("KIR_KENBI")
+	checker := os.Getenv("KIR_KOICHIRO")
 	if checker == "" {
 		t.Skip("explicit checker required")
 	}
@@ -36,7 +36,7 @@ func TestNativeEnumFrozenHeader(t *testing.T) {
 		t.Fatal(err)
 	}
 	f := cppBorrowScalarFunction()
-	f.RequireKenbi = true
+	f.RequireKoichiro = true
 	// The leaf header already provides std::byte through <cstddef>. It retains
 	// the verifier's inline-function-only profile without introducing declarations.
 	typ := NativeEnumType("checked.hpp", "std::byte", TypeU8)
@@ -44,11 +44,11 @@ func TestNativeEnumFrozenHeader(t *testing.T) {
 		{Name: "Keep", Symbol: "keep", Parameters: []Value{{Name: "mode", Type: typ}}, Result: typ, Body: []Statement{ownedReturn(ownedVar("mode", typ))}},
 		{Name: "Entry", Symbol: "entry", ExportC: true, Result: TypeI64, Body: []Statement{ownedReturn(Expression{Op: "constant", Type: TypeI64, Value: "42"})}},
 	}}
-	checked, err := VerifyCPPImports(context.Background(), m, CPPVerificationOptions{Kenbi: checker, IncludeRoot: d})
+	checked, err := VerifyCPPImports(context.Background(), m, CPPVerificationOptions{Koichiro: checker, IncludeRoot: d})
 	if err != nil {
 		t.Fatal(err)
 	}
-	snapshot := checked.Functions[0].kenbiBorrow.snapshot
+	snapshot := checked.Functions[0].koichiroBorrow.snapshot
 	if snapshot == "" {
 		t.Fatal("verifier did not retain its header snapshot")
 	}

@@ -19,12 +19,12 @@ func cppHandoffRecordMatch(code string) ([]int, error) {
 			continue
 		}
 		if record != nil {
-			return nil, fmt.Errorf("Kenbi lock hand-off requires one native mutex record per header")
+			return nil, fmt.Errorf("Koichiro lock hand-off requires one native mutex record per header")
 		}
 		record = match
 	}
 	if record == nil {
-		return nil, fmt.Errorf("Kenbi lock hand-off requires a native record with a first pthread_mutex_t field and scalar fields")
+		return nil, fmt.Errorf("Koichiro lock hand-off requires a native record with a first pthread_mutex_t field and scalar fields")
 	}
 	return record, nil
 }

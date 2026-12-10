@@ -8,8 +8,86 @@ support explicit enum-member selections and enum-valued free/static calls.
 `pomeranian-bindings` reads selected native declarations through Clang and generates
 the existing version-1 [binding catalog](cpp-binding-catalog.md). The catalog is
 then supplied to the normal Pomeranian compiler. Source syntax stays `import cpp`.
-Signature discovery does not infer ownership, purity, non-retention or Kenbi
+Signature discovery does not infer ownership, purity, non-retention or Koichiro
 verification. Reviewed contracts remain explicit inputs.
+
+## Automatic scalar imports
+
+Register a reviewed header once in the project configuration. The compiler
+uses Clang to discover each requested declaration from the entry file and its
+source dependencies. Reusing the same C++ function under multiple source
+aliases requires only one discovery.
+
+```json
+{
+  "version": 1,
+  "entry": "main.pome",
+  "includeDirs": ["native"],
+  "cppHeaders": [
+    {
+      "name": "demo",
+      "header": "demo.hpp",
+      "namespace": "vendor::demo",
+      "trustReason": "Reviewed this header's scalar API as a native trust boundary."
+    }
+  ]
+}
+```
+
+```ts
+import cpp { add as sum } from "demo";
+
+function result(): int64 {
+  return sum(20, 22);
+}
+```
+
+`pomec run -project pomeranian.json` discovers `vendor::demo::add` using
+the configured native include paths and definitions. Omit `namespace` for
+global C or C++ functions. Supply the usual linker inputs for APIs defined
+outside the header.
+
+Automatic discovery supports unambiguous free functions taking scalars by
+value and returning a scalar or `void`. For a C++ function declared with
+`noexcept(expression)`, Clang checks the generated nonthrowing function pointer
+using the same header, definitions and target as discovery. A potentially
+throwing declaration fails before a binding is returned. Ambiguous overloads, borrows, classes
+and ownership transfers require explicit bindings. Existing `cppBindings`
+entries take precedence for the same library and name. Automatically
+discovered calls are stateful, use the registered trust reason and go
+through the normal Koichiro check on the generated C++ before native build.
+
+An inline C++ namespace can be omitted from the configured namespace, as
+in an ordinary C++ call. For example, a declaration in
+`vendor::v2::math` with `inline namespace v2` can be discovered through
+`"namespace": "vendor::math"`. Discovery keeps the declaration's lexical
+namespace when resolving its types. It also collects overloads from both
+enclosing and inline namespaces. Automatic imports require one candidate,
+and an explicit discovery plan can select an exact signature when the
+overload is distinguishable. Clang checks the generated adapter using the
+requested public spelling.
+[Inline namespace example](../internal/cppfrontendtest/testdata/automatic_inline_imports/main.pome) and
+[verification](verification/inline-namespace-discovery.md).
+
+[Computed `noexcept` example](../internal/cppfrontendtest/testdata/automatic_noexcept_imports/main.pome)
+and [verification](verification/computed-noexcept-discovery.md).
+
+The regression suite covers a relative source module, repeated selections with
+aliases, preprocessor definitions, and comparison with handwritten C++. It
+also checks diagnostics for missing symbols, overloaded functions, reference
+parameters and throwing declarations.
+[Automatic scalar import test](../internal/cppfrontendtest/automatic_imports_test.go)
+
+Frontend validation used Kenbi 0.3.2 from
+`3242919cbd74f5610d3ea1ecfc2cc7ffbbea4b1b`, with checker SHA-256
+`7a4d07055a387f5b05504e3437838e65fd1af25248ca05d36c83a9ed2a4fe6c0`.
+The ownership, bounds and initialization gate passed its positive control and
+reported zero Red findings across 244 frontend translation units.
+The generated program matched handwritten C++ and passed ASan/UBSan and
+Valgrind. Standalone LeakSanitizer was blocked by the verification
+environment's ptrace restrictions.
+
+## Explicit declaration selections
 
 For example, a header can expose:
 
@@ -58,25 +136,27 @@ go run -buildvcs=false ./tools/pomec \
   -executable examples/native-discovery/main.kirsrc > program.cpp
 ```
 
-Native compilation still needs the header include directory. Run Kenbi before
+Native compilation still needs the header include directory. Run Koichiro before
 building/executing generated C++, as in the compiler's verification workflow.
 Discovery itself invokes Clang with `-fsyntax-only` and AST JSON output; it does
 not generate native object code, run API functions, install or link libraries.
-`-I` is repeatable. `-clang`, `-target` and `-sysroot` select the declaration
+`-I` and `-D NAME=TOKEN` are repeatable. `-clang`, `-target` and `-sysroot` select the declaration
 toolchain explicitly. The later native build must use a compatible target,
 headers and toolchain; discovery is not a cross-target execution proof.
 
 ## Supported declaration slice
 
-- Named free functions, nested named namespaces and repeated declarations.
+- Named free functions, nested named namespaces, inline namespace lookup for
+  free functions and their typedefs, and repeated declarations.
 - Typedef/using aliases resolving to exact native scalar types.
 - Boolean, signed/unsigned 8/16/32/64-bit integers, float/double and void results.
 - Scoped enum identities with target-exact fixed integer representations, named
   members selected with `kind: "enum-member"`, and enum-valued free/static calls.
 - By-value scalar parameters, plus scalar const references with an explicit
   `noEscape` promise. The wrapper borrows its own value snapshot.
-- Bare/resolved literal `noexcept` C++ declarations and already declared C
-  linkage in C-compatible headers. C no-throw behavior remains a reviewed promise.
+- Bare/resolved literal `noexcept` C++ declarations, plus computed `noexcept`
+  on by-value scalar free functions checked by live Clang discovery. C-linkage
+  no-throw behavior remains a reviewed promise.
 - Exact overload selections. No implicit conversion ranking is reimplemented.
 
 An overload selection supplies canonical KIR types, for example:
@@ -98,17 +178,30 @@ Only exact supported representations map; other nominal types reject instead
 of silently casting a different ABI. These checks preserve target distinctions
 without assuming the compiler tool's host integer layout.
 
+Live discovery supports `noexcept(condition)` in the existing explicit
+free-function and static-method profiles. This includes supported array and
+string arguments, native owner arguments and results, and explicitly selected
+reference copies. Clang checks the exact pointer with the supplied header,
+target, and definitions. Both discovery and the generated adapter check that
+adding `noexcept` to the pointer type preserves the selected C++ declaration
+when a competing template overload is available.
+[Verification](verification/computed-value-noexcept-discovery.md)
+
 ## Remaining work and limits
 
-General class layouts/inheritance/templates, unscoped enums, records, arrays, strings, pointers, mutable/
-rvalue references, reference results, function pointers, variadic functions,
-internal-linkage functions and template discovery remain outside this initial
-slice. Explicit catalogs continue to support their broader existing profiles.
-Computed exception specifications and nondefault calling conventions reject.
+General class layouts and inheritance, generic templates, unscoped enums,
+arbitrary record and pointer types, function pointers, variadic functions, and
+internal-linkage functions remain outside discovery. The
+[free value profile](cpp-native-free-values.md) describes the supported string,
+array, and reference argument modes.
+Live Clang discovery supports computed `noexcept` on selected
+[native class methods](cpp-class-discovery.md#overloads-and-lifetime-rules).
+Computed exception specifications on constructors and nondefault calling
+conventions remain outside discovery.
 Anonymous namespaces and local declarations are not exposed. Public class
 operations use the separate class profile linked above. Default arguments are not imported; discovered wrappers retain full
-native arity. Inline namespace aliases/namespace aliases are not resolved by
-the selector. Mixed C/C++ linkage selections in one header retain the existing
+native arity. Namespace aliases remain unsupported by discovery. Mixed C/C++
+linkage selections in one header retain the existing
 catalog restriction. A bare C header needs its normal C++ linkage guards or an
 adapter; source `import cpp` is unchanged.
 
@@ -116,8 +209,8 @@ Plans are strict JSON, limited to 1 MiB and 256 selections. Namespace-filtered d
 64 MiB budget, diagnostics are bounded at 64 KiB per query, the visited declaration
 inventory at 250,000 nodes/256 namespace depth, and the full query operation at
 two minutes. There is no
-persistent AST cache. The plan/AST query is separate from Kenbi's narrower
-borrow-verification profile for `// @kenbi` native imports; generated `trusted` contracts
+persistent AST cache. The plan/AST query is separate from Koichiro's narrower
+borrow-verification profile for `// @koichiro` native imports; generated `trusted` contracts
 do not automatically satisfy that profile.
 
 See the [runnable example](../examples/native-discovery/main.kirsrc) and

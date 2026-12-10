@@ -31,7 +31,7 @@ The run used Linux amd64, Clang 14.0.0, Valgrind 3.18.1 and Kenbi 0.1.3 built
 from commit `976432d3064360050e8a3bfca5d5b001327be9aa`. The Kenbi executable
 SHA256 was `86f641ca0c08022cc2169bbb82ac01c57a25a7c99b86297e0502ab9d95782f38`.
 See the [JSON report](kenbi-parameter-relations.json) for input and tool
-identities and the [source guide](../source-kenbi-annotations.md) for syntax.
+identities and the [source guide](../source-koichiro-annotations.md) for syntax.
 
 ```sh
 python3 scripts/verify-kenbi-relations.py \

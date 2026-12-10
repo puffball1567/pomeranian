@@ -1,6 +1,6 @@
 # Filtering fixed-array values into owning arrays
 
-`filter` accepts either a fixed `[N]T` value or an owning `Array<T>` and returns
+`filter` accepts either a fixed `T[N]` value or an owning `Array<T>` and returns
 an independently owned `Array<T>`. Its length is the number of predicate
 matches, determined at runtime; it is never inferred to be a fixed extent.
 
@@ -83,4 +83,4 @@ nested buffers, nullable function values, callback defaults and effect traces.
 `TestFixedArrayFilterTransport` independently check constructed KIR, universal
 copy requirements, validation boundaries, deterministic transport and source-
 ordered snapshot lowering. Actual executed native modes and compiler memory
-results are recorded in [compiler verification](kenbi-compiler-verification.md).
+results are recorded in [compiler verification](koichiro-compiler-verification.md).

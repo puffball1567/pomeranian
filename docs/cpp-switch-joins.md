@@ -70,7 +70,7 @@ the new allocation before releasing the old destination, so a full pool can
 produce an ordinary absent result even when assignment subsequently frees a slot.
 
 One valid alternative-consuming-return Box pattern currently trips a
-[Kenbi false positive](verification/kenbi-switch-box-move.md). KIR accepts that
+[Koichiro false positive](verification/kenbi-switch-box-move.md). KIR accepts that
 flow; native verification of that exact pattern is pending a checker correction.
 The mandatory checker gate is retained.
 

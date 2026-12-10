@@ -7,6 +7,14 @@ import (
 	"testing"
 )
 
+func TestNestedFixedArrayPreludeUsesOuterExtentFirst(t *testing.T) {
+	matrix := kir.ArrayType(2, kir.ArrayType(3, kir.TypeU16))
+	got, err := sourceType(matrix)
+	if err != nil || got != "uint16[2][3]" {
+		t.Fatalf("nested array prelude = %q, %v", got, err)
+	}
+}
+
 func TestPrelude(t *testing.T) {
 	d := sample()
 	d.Libraries[0].Functions[0].Contract.TrustReason = "Reviewed \"quoted\" reason\n注釈"
@@ -19,7 +27,7 @@ func TestPrelude(t *testing.T) {
 		t.Fatal(e)
 	}
 	second, e := c.Prelude()
-	if e != nil || !bytes.Equal(first, second) || !bytes.Contains(first, []byte("function Change(p0:[4]uint32,p1:uint32):[4]uint32;")) {
+	if e != nil || !bytes.Equal(first, second) || !bytes.Contains(first, []byte("function Change(p0:uint32[4],p1:uint32):uint32[4];")) {
 		t.Fatal("unstable/missing signature")
 	}
 	if strings.Count(string(first), "\n") != 1 {

@@ -20,10 +20,10 @@ func checkNativeModes(t *testing.T, cpp []byte, input, want string, wantStderr *
 	t.Helper()
 	dir := t.TempDir()
 	path := filepath.Join(dir, "map.cpp")
-	if err := os.WriteFile(path, append([]byte("// @kenbi\n"), cpp...), 0600); err != nil {
+	if err := os.WriteFile(path, append([]byte("// @koichiro\n"), cpp...), 0600); err != nil {
 		t.Fatal(err)
 	}
-	checkNativeOwnerKenbiFlags(t, extraFlags, path)
+	checkNativeOwnerKoichiroFlags(t, extraFlags, path)
 	for _, mode := range modes {
 		t.Run(mode, func(t *testing.T) {
 			compiler := "clang++"

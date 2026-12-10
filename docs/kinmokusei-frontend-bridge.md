@@ -492,10 +492,10 @@ It is not yet parsed as a distinct C++ import by the inspected frontend, and
 this bridge rejects foreign/package imports while connecting checked relative
 named source imports. Follow the
 [import connection milestones](kir.md#import-connection-milestones) for checked
-import identity, annotated contracts, kenbi evidence and backend-specific
+import identity, annotated contracts, koichiro evidence and backend-specific
 linkage. Do not add source-text import detection to bypass the checked AST.
 Normal library-style calls are the goal; mandatory Unsafe use-site syntax
-remains undecided, and kenbi support is an integration dependency rather than
+remains undecided, and koichiro support is an integration dependency rather than
 already executed verification.
 
 Keep a source-to-executable vertical test for each added shape. Prioritize

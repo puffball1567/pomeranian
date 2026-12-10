@@ -3,7 +3,7 @@
 Pomeranian attaches standalone `// @...` annotations to the following
 supported declaration, assignment or block. Generated C++ carries the
 corresponding Kenbi directives with the emitted parameter names. The
-[annotation guide](../source-kenbi-annotations.md) describes the syntax.
+[annotation guide](../source-koichiro-annotations.md) describes the syntax.
 
 | Check | Result |
 | --- | --- |

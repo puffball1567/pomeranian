@@ -37,7 +37,7 @@ for(std::size_t n=0;n<=8;++n){const auto offset=[&](std::int64_t p) noexcept -> 
  }
  for(const auto start:positions){std::vector<kir_owned_scalar<std::int64_t>> xs;for(std::size_t i=0;i<n;++i)xs.emplace_back(static_cast<std::int64_t>(i));auto result=splice_tail(xs,start);const auto first=offset(start);if(!result.F0||xs.size()!=first||result.F1.size()!=n-first)return 6;for(std::size_t i=0;i<result.F1.size();++i)if(result.F1.at(i).read()!=static_cast<std::int64_t>(first+i))return 7;}
 }std::puts("ok");}
-// @kenbi file-wide ownership checking; no declaration follows this marker.
+// @koichiro file-wide ownership checking; no declaration follows this marker.
 // @spatial
 // @initcheck
 `)...)

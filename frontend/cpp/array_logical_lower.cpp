@@ -1,4 +1,4 @@
-// @kenbi
+// @koichiro
 #include "syntax.hpp"
 
 namespace source_frontend {
@@ -29,7 +29,7 @@ Statement lower_array_logical(Statement update, std::size_t ordinal) {
 }
 }
 
-// @kenbi file-wide ownership checking; no declaration follows this marker.
+// @koichiro file-wide ownership checking; no declaration follows this marker.
 
 // @spatial
 // @initcheck

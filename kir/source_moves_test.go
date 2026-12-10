@@ -5,11 +5,11 @@ import (
 	"testing"
 )
 
-func TestKenbiMovesOwnerPassing(t *testing.T) {
+func TestKoichiroMovesOwnerPassing(t *testing.T) {
 	owner := OwnedScalarType(TypeI64)
 	m := Module{Version: Version, Name: "move_contract", Memory: MemoryHosted, Entry: "result", Functions: []Function{
 		{Name: "Consume", Symbol: "consume", Result: TypeI64, Parameters: []Value{{Name: "box", Type: owner}},
-			KenbiMoves: []string{"box"}, Body: []Statement{ownedReturn(ownedRead(ownedVar("box", owner)))}},
+			KoichiroMoves: []string{"box"}, Body: []Statement{ownedReturn(ownedRead(ownedVar("box", owner)))}},
 		{Name: "Forward", Symbol: "forward", Result: TypeI64, Parameters: []Value{{Name: "input", Type: owner}},
 			Body: []Statement{ownedReturn(ownedCall("consume", TypeI64, ownedVar("input", owner)))}},
 		{Name: "Result", Symbol: "result", Result: TypeI64, ExportC: true,
@@ -18,7 +18,7 @@ func TestKenbiMovesOwnerPassing(t *testing.T) {
 	}}
 	canonical := InferOwnership(m)
 	if canonical.Functions[0].Parameters[0].Ownership != OwnershipConsume ||
-		canonical.Functions[1].Parameters[0].Ownership != OwnershipConsume || !m.NeedsSourceKenbi() {
+		canonical.Functions[1].Parameters[0].Ownership != OwnershipConsume || !m.NeedsSourceKoichiro() {
 		t.Fatal("the declared transfer did not propagate to callers")
 	}
 	cpp, err := EmitExecutable(m, BackendCPP)

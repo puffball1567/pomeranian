@@ -224,7 +224,7 @@ func EmitLibrary(module Module, backend Backend, name string) (LibraryArtifact, 
 		}
 		return LibraryArtifact{Source: code}, nil
 	}
-	code, err := emitCPPModule(private)
+	code, err := emitCPPModule(private, false)
 	if err != nil {
 		return LibraryArtifact{}, err
 	}
@@ -246,6 +246,6 @@ func EmitLibrary(module Module, backend Backend, name string) (LibraryArtifact, 
 		}
 	}
 	header := "// Code generated from KIR. DO NOT EDIT.\n#pragma once\n" + includes + cppPointerWidthContract(module.PointerBits) + cppDataModelContract(module.DataModel) + api + "}\n"
-	code, err = appendSourceKenbiChecks(private, code)
+	code, err = appendSourceKoichiroChecks(private, code)
 	return LibraryArtifact{Source: code, Header: []byte(header)}, err
 }

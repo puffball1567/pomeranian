@@ -1,4 +1,4 @@
-// @kenbi
+// @koichiro
 #include "array_buckets.hpp"
 #include "dynamic_arrays.hpp"
 #include "generic_copy_values.hpp"

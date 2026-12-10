@@ -20,9 +20,9 @@ known at compile time. Element types must match exactly. Explicit result types
 provide context for literals, including narrow integers and empty literals:
 
 ```ts
-const bytes: [2]uint8 = [7, 8];
-const framed: [4]uint8 = [1, ...bytes, 9];
-const empty: [0]int64 = [...[]];
+const bytes: uint8[2] = [7, 8];
+const framed: uint8[4] = [1, ...bytes, 9];
+const empty: int64[0] = [...[]];
 ```
 
 Existing typed operands are not implicitly narrowed. Without an explicit

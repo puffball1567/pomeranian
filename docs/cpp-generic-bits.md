@@ -73,4 +73,4 @@ and unreached branches. The suite requests Clang O0/O2 UBSan, GCC UBSan,
 ASan/UBSan, LSan subject to an independent runtime control and full Valgrind.
 Twenty accepted/rejected compiler inputs receive additional memory checks.
 KIR round trips and function-aware/context-free validation are checked separately.
-Executed tool results are recorded in [the verification report](kenbi-compiler-verification.md).
+Executed tool results are recorded in [the verification report](koichiro-compiler-verification.md).

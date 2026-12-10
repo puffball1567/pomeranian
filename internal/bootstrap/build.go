@@ -6,7 +6,7 @@ import (
 	"fmt"
 	"go-to-nim/internal/buildinfo"
 	"go-to-nim/internal/bundle"
-	"go-to-nim/internal/kenbigate"
+	"go-to-nim/internal/koichirogate"
 	"io"
 	"os"
 	"os/exec"
@@ -16,11 +16,11 @@ import (
 )
 
 type Options struct {
-	Root   string
-	Output string
-	Kenbi  string
-	CXX    string
-	Go     string
+	Root     string
+	Output   string
+	Koichiro string
+	CXX      string
+	Go       string
 }
 
 // Build keeps all generated files in staging until verification and every build
@@ -45,8 +45,8 @@ func Build(ctx context.Context, o Options, log io.Writer) error {
 	} else if !os.IsNotExist(err) {
 		return err
 	}
-	if o.Kenbi == "" {
-		return fmt.Errorf("-kenbi or KIR_KENBI is required; native checks cannot be skipped")
+	if o.Koichiro == "" {
+		o.Koichiro = "koichiro"
 	}
 	if o.CXX == "" {
 		o.CXX = "clang++"
@@ -54,7 +54,14 @@ func Build(ctx context.Context, o Options, log io.Writer) error {
 	if o.Go == "" {
 		o.Go = "go"
 	}
-	for _, tool := range []*string{&o.Kenbi, &o.CXX, &o.Go} {
+	path, err := exec.LookPath(o.Koichiro)
+	if err != nil {
+		return fmt.Errorf("Koichiro executable %q: %w; install Koichiro on PATH or select it with -koichiro", o.Koichiro, err)
+	}
+	if o.Koichiro, err = filepath.Abs(path); err != nil {
+		return err
+	}
+	for _, tool := range []*string{&o.CXX, &o.Go} {
 		path, err := exec.LookPath(*tool)
 		if err != nil {
 			return err
@@ -90,24 +97,33 @@ func Build(ctx context.Context, o Options, log io.Writer) error {
 	}
 	defer os.RemoveAll(scratch)
 	gateCtx, cancel := context.WithTimeout(ctx, 10*time.Minute)
-	summary, err := kenbigate.Verify(gateCtx, kenbigate.Options{Tool: o.Kenbi, Files: sources, WorkDir: scratch, ClangFlags: []string{"-std=c++20", "-I" + filepath.Join(root, "frontend", "cpp")}})
+	summary, err := koichirogate.Verify(gateCtx, koichirogate.Options{Tool: o.Koichiro, Files: sources, WorkDir: scratch, ClangFlags: []string{"-std=c++20", "-I" + filepath.Join(root, "frontend", "cpp")}})
 	cancel()
 	if err != nil {
 		return err
 	}
 	fmt.Fprintln(log, summary)
-	run := func(tool string, args ...string) error {
+	command := func(tool string, args ...string) *exec.Cmd {
 		cmd := exec.CommandContext(ctx, tool, args...)
 		cmd.Dir = root
-		cmd.Stdout = log
 		cmd.Stderr = log
 		if tool == o.Go {
 			cmd.Env = append(os.Environ(), "GOTOOLCHAIN=local", "GOWORK=off", "GOFLAGS=", "GOOS="+runtime.GOOS, "GOARCH="+runtime.GOARCH)
 		}
+		return cmd
+	}
+	run := func(tool string, args ...string) error {
+		cmd := command(tool, args...)
+		cmd.Stdout = log
 		if err := cmd.Run(); err != nil {
 			return fmt.Errorf("build %s: %w", filepath.Base(tool), err)
 		}
 		return nil
+	}
+	if err = stageLicenses(root, stage, func(args ...string) ([]byte, error) {
+		return command(o.Go, args...).Output()
+	}); err != nil {
+		return err
 	}
 	fmt.Fprintln(log, "Building checked C++ frontend...")
 	flags := []string{"-std=c++20", "-Wall", "-Wextra", "-Werror", "-O1", "-gdwarf-4"}
@@ -137,6 +153,9 @@ func Build(ctx context.Context, o Options, log io.Writer) error {
 		return fmt.Errorf("build tools changed during verification/build")
 	}
 	if err = writeManifest(stage, before, toolsBefore, flags, summary); err != nil {
+		return err
+	}
+	if err = writeToolDefaults(stage, o); err != nil {
 		return err
 	}
 	// Check once more just before rename; another bundle must not be replaced.

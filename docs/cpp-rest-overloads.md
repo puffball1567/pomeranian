@@ -88,10 +88,10 @@ unreached calls; native C++/C clients exercise concrete wrappers and defining-fi
 defaults. Compiler success/rejection inputs cover ambiguity, signatures, spread
 positions, type errors and 64/65-segment boundaries.
 
-Kenbi precedes native compilation. ASan/UBSan and full Valgrind check native
+Koichiro precedes native compilation. ASan/UBSan and full Valgrind check native
 programs and compiler success/rejection paths; LSan requires an independent
 working positive control. Executed modes and results are recorded in
-[compiler verification](kenbi-compiler-verification.md).
+[compiler verification](koichiro-compiler-verification.md).
 
 [Source method groups](cpp-rest-methods.md) share exact fixed/rest selection;
 instance receivers are checked once before explicit operands.

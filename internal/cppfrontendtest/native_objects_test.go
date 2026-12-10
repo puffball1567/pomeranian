@@ -15,19 +15,19 @@ import (
 	"time"
 )
 
-func checkNativeOwnerKenbi(t *testing.T, paths ...string) {
+func checkNativeOwnerKoichiro(t *testing.T, paths ...string) {
 	t.Helper()
-	checkNativeOwnerKenbiFlags(t, nil, paths...)
+	checkNativeOwnerKoichiroFlags(t, nil, paths...)
 }
 
-func checkNativeOwnerKenbiFlags(t *testing.T, flags []string, paths ...string) {
+func checkNativeOwnerKoichiroFlags(t *testing.T, flags []string, paths ...string) {
 	t.Helper()
 	ctx, cancel := context.WithTimeout(context.Background(), time.Minute)
 	defer cancel()
 	args := append([]string{"--format=json"}, paths...)
 	args = append(args, "--", "-std=c++20")
 	args = append(args, flags...)
-	out, err := exec.CommandContext(ctx, os.Getenv("KIR_KENBI"), args...).Output()
+	out, err := exec.CommandContext(ctx, os.Getenv("KIR_KOICHIRO"), args...).Output()
 	var report struct {
 		Findings []json.RawMessage `json:"findings"`
 		Coverage struct {
@@ -35,27 +35,27 @@ func checkNativeOwnerKenbiFlags(t *testing.T, flags []string, paths ...string) {
 		} `json:"coverage"`
 	}
 	if err != nil || json.Unmarshal(out, &report) != nil || report.Findings == nil || len(report.Findings) != 0 || len(report.Coverage.UnsafeVouches) != 0 {
-		t.Fatalf("generated native owner Kenbi gate: %v %s", err, out)
+		t.Fatalf("generated native owner Koichiro gate: %v %s", err, out)
 	}
 }
 
 func checkNativeOwnerProgram(t *testing.T, cpp []byte) {
 	t.Helper()
 	path := filepath.Join(t.TempDir(), "native.cpp")
-	if err := os.WriteFile(path, append([]byte("// @kenbi\n"), cpp...), 0600); err != nil {
+	if err := os.WriteFile(path, append([]byte("// @koichiro\n"), cpp...), 0600); err != nil {
 		t.Fatal(err)
 	}
-	checkNativeOwnerKenbi(t, path)
+	checkNativeOwnerKoichiro(t, path)
 }
 
 func nativeCounterCatalog(t *testing.T) string {
 	t.Helper()
-	out, err := exec.Command(os.Getenv("KIR_KENBI"), "--format=json", "testdata/native_counter.cpp", "--", "-std=c++20", "-Itestdata").Output()
+	out, err := exec.Command(os.Getenv("KIR_KOICHIRO"), "--format=json", "testdata/native_counter.cpp", "--", "-std=c++20", "-Itestdata").Output()
 	var report struct {
 		Findings []json.RawMessage `json:"findings"`
 	}
 	if err != nil || json.Unmarshal(out, &report) != nil || report.Findings == nil || len(report.Findings) != 0 {
-		t.Fatalf("native counter Kenbi gate: %v %s", err, out)
+		t.Fatalf("native counter Koichiro gate: %v %s", err, out)
 	}
 	owner := kir.NativeObjectType("native_counter.hpp", "native_fixture::Counter")
 	var functions []any

@@ -1,4 +1,4 @@
-// @kenbi
+// @koichiro
 #include "copied_data.hpp"
 #include "scalar_types.hpp"
 #include "floating_point.hpp"

@@ -33,21 +33,21 @@ def gate(checker, unit, include_dirs, work):
     args = [checker, "--format=json", unit, "--", "-std=c++20"]
     args.extend("-I" + str(p) for p in include_dirs)
     result = invoke(args, cwd=work)
-    data = json.loads(require_success(result, "Kenbi"))
-    if (data.get("version") != 1 or data.get("tool") != "kenbi"
+    data = json.loads(require_success(result, "Koichiro"))
+    if (data.get("version") != 1 or data.get("tool") != "koichiro"
             or data.get("findings") != []
             or data.get("coverage", {}).get("red") != 0
             or data.get("coverage", {}).get("unsafeVouches") != []):
-        raise RuntimeError("Kenbi report is incomplete or has findings/vouches")
+        raise RuntimeError("Koichiro report is incomplete or has findings/vouches")
     scopes = data.get("scope", [])
     if len(scopes) != 1 or Path(scopes[0]["file"]).resolve() != unit.resolve():
-        raise RuntimeError("Kenbi did not report the expected translation unit")
+        raise RuntimeError("Koichiro did not report the expected translation unit")
     scope = scopes[0]
     for name in AXES:
         axis = scope.get("axes", {}).get(name, {})
         if (axis.get("mode") != "file" or axis.get("checked") != scope.get("functions")
                 or axis.get("unchecked", []) != []):
-            raise RuntimeError("Kenbi did not enable complete " + name + " checking")
+            raise RuntimeError("Koichiro did not enable complete " + name + " checking")
     coverage = data["coverage"]
     return {"functions": scope["functions"], "modeled": coverage.get("memoryFunctions", 0),
             "verified": coverage.get("verified", 0), "axes": list(AXES)}
@@ -135,7 +135,7 @@ def verify(root, bundle, checker, cxx):
     for name in expected:
         if digest(bundle / name) != manifest["artifacts"][name]:
             raise RuntimeError("bundle artifact changed: " + name)
-    if digest(checker) != manifest["toolSHA256"]["kenbi"]:
+    if digest(checker) != manifest["toolSHA256"]["koichiro"]:
         raise RuntimeError("checker does not match the source build")
     if digest(cxx) != manifest["toolSHA256"]["cxx"]:
         raise RuntimeError("native compiler does not match the source build")
@@ -169,7 +169,7 @@ def verify(root, bundle, checker, cxx):
         header = work / "native-api.cpp"
         header.write_text((native / "api.hpp").read_text().replace("#pragma once\n", ""))
         result["nativeHeader"] = gate(checker, header, [native], work)
-        reference, result["referenceKenbi"] = build_reference(root, checker, cxx, [native], work)
+        reference, result["referenceKoichiro"] = build_reference(root, checker, cxx, [native], work)
         catalog = work / "bindings.json"
         catalog.write_text(require_success(invoke([bindings, "-plan", native / "selections.json", "-I", native], cwd=work), "binding discovery"))
         cases = [("quickstart", root / "examples/quickstart/main.kirsrc", []),
@@ -177,17 +177,17 @@ def verify(root, bundle, checker, cxx):
                  ("native-strings", native_sources / "main.kirsrc", ["-cpp-bindings", catalog])]
         for name, source, options in cases:
             unit = work / (name + ".cpp")
-            output = require_success(invoke([link, "-kenbi", checker, "-I", native,
+            output = require_success(invoke([link, "-koichiro", checker, "-I", native,
                                              *options, "-executable", source], cwd=work), "source generation")
-            if not output.startswith("// @kenbi file\n// @spatial file\n// @initcheck file\n"):
+            if not output.startswith("// @koichiro file\n// @spatial file\n// @initcheck file\n"):
                 raise RuntimeError("public C++ output lost mandatory checker opt-ins")
             unit.write_text(output)
-            ir = require_success(invoke([driver, "-kenbi", checker, "-I", native,
+            ir = require_success(invoke([driver, "-koichiro", checker, "-I", native,
                                          *options, "-emit", "kir", source], cwd=work), "KIR generation")
             if not isinstance(json.loads(ir).get("version"), int):
                 raise RuntimeError("invalid public KIR output")
             entry = {"name": name, "source": str(source.relative_to(root)),
-                     "cppSHA256": digest(unit), "kenbi": gate(checker, unit, [native], work)}
+                     "cppSHA256": digest(unit), "koichiro": gate(checker, unit, [native], work)}
             entry["cppStdout"] = require_success(invoke([reference, name], cwd=work), "C++ reference")
             entry["executions"] = [check_program(cxx, unit, [native], work, mode, entry["cppStdout"])
                                    for mode in MODES]
@@ -195,12 +195,12 @@ def verify(root, bundle, checker, cxx):
             print(name + ": " + ", ".join(MODES), flush=True)
         invalid = work / "invalid.kirsrc"
         invalid.write_text("function result():int64{return true;}")
-        failed = invoke([driver, "-kenbi", checker, "-executable", invalid], cwd=work)
+        failed = invoke([driver, "-koichiro", checker, "-executable", invalid], cwd=work)
         if failed.returncode != 1 or failed.stdout or not failed.stderr:
             raise RuntimeError("invalid source did not fail without a partial artifact")
         frontend = relocated / "pomeranian-frontend"
         frontend.rename(relocated / "frontend.saved")
-        failed = invoke([driver, "-kenbi", checker, "-executable", cases[0][1]], cwd=work)
+        failed = invoke([driver, "-koichiro", checker, "-executable", cases[0][1]], cwd=work)
         if failed.returncode != 1 or failed.stdout:
             raise RuntimeError("missing sibling frontend did not fail closed")
         result["diagnostics"] = {"invalidSource": "rejected-no-artifact", "missingFrontend": "rejected-no-artifact"}
@@ -210,7 +210,7 @@ def verify(root, bundle, checker, cxx):
     for name in expected:
         if digest(bundle / name) != manifest["artifacts"][name]:
             raise RuntimeError("bundle artifact changed during verification: " + name)
-    if (digest(checker) != manifest["toolSHA256"]["kenbi"]
+    if (digest(checker) != manifest["toolSHA256"]["koichiro"]
             or digest(cxx) != manifest["toolSHA256"]["cxx"]):
         raise RuntimeError("verification tools changed during verification")
     return result
@@ -219,7 +219,7 @@ def verify(root, bundle, checker, cxx):
 def main():
     parser = argparse.ArgumentParser(description=__doc__)
     parser.add_argument("--bundle", type=Path, required=True)
-    parser.add_argument("--kenbi", type=Path, required=True)
+    parser.add_argument("--koichiro", type=Path, required=True)
     parser.add_argument("--root", type=Path, default=Path(__file__).resolve().parent.parent)
     parser.add_argument("--cxx", default="clang++")
     parser.add_argument("--report", type=Path, required=True)
@@ -231,7 +231,7 @@ def main():
         parser.error("this first release smoke profile requires Linux x86_64")
     # Keep clang++'s executable name: resolving its symlink to clang changes
     # driver mode and can omit the C++ standard library at the link step.
-    data = verify(args.root.resolve(), args.bundle.resolve(), args.kenbi.resolve(), Path(compiler).absolute())
+    data = verify(args.root.resolve(), args.bundle.resolve(), args.koichiro.resolve(), Path(compiler).absolute())
     args.report.write_text(json.dumps(data, indent=2) + "\n")
 
 

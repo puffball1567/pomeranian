@@ -1,4 +1,4 @@
-// @kenbi
+// @koichiro
 #include "text_sizing.hpp"
 #include "records.hpp"
 #include <stdexcept>

@@ -17,7 +17,7 @@ func artifact(mode string) []byte {
 	if mode == "wrong-architecture" {
 		header.Machine = uint16(elf.EM_AARCH64)
 	}
-	if mode == "object-file" {
+	if mode == "object-file" || mode == "freestanding-atomic" || mode == "freestanding-native-struct" || mode == "freestanding-aggregate-cast" {
 		header.Type = uint16(elf.ET_REL)
 	}
 	var data bytes.Buffer

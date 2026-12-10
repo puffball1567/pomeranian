@@ -1,0 +1,9 @@
+export c function unionValue(arm: uint8, left: int16, right: uint64): uint64 {
+  const value = arm === 1 ? unionFirst<int16, uint64>(left) : unionSecond<int16, uint64>(right);
+  const first = unionReadFirst(value);
+  const second = unionReadSecond(value);
+  if (first.ok && !second.ok) {
+    return uint64(first.value);
+  }
+  return second.ok ? second.value : 0;
+}

@@ -1,5 +1,5 @@
 #pragma once
-// @kenbi
+// @koichiro
 #include <cstdint>
 #include <memory>
 namespace example {
@@ -21,4 +21,4 @@ inline std::uint64_t take_const(ConstRvalue input) noexcept{return input.read();
 }
 // @spatial
 // @initcheck
-// @kenbi
+// @koichiro

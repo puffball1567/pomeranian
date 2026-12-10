@@ -88,4 +88,4 @@ IEEE cases, half-integer neighbors and seeded random bits. A base-11 mutation
 trace checks ten calls, including operands after NaN and every unary operation.
 Separate library/module, compiler-memory and rejection tests exercise the
 integration. Executed tool modes and limitations are recorded in
-[the verification log](kenbi-compiler-verification.md).
+[the verification log](koichiro-compiler-verification.md).

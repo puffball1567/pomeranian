@@ -79,5 +79,5 @@ expressions keep their existing type rules: `const x = ready ? notify(1) :
 notify(2);` does not create a void value. Null-coalescing guarded statements and
 general expression statements remain unsupported.
 
-See [verification results](kenbi-compiler-verification.md) for differential,
+See [verification results](koichiro-compiler-verification.md) for differential,
 negative and memory checks of these call contexts.

@@ -22,7 +22,7 @@ export function Run$W(aBits:$B,bBits:$B,flag:boolean):[36]uint64{
  let record=Fresh$W(aBits);const field=Bits$W(boxRead(record.owner));let fieldView:uint64=0;
  {const view=boxRef(record.other);fieldView=Bits$W(refRead(view).value);}
  record.owner=box(b);const fieldWrite=Bits$W(boxRead(record.owner));
- const taken=Pick$W(aBits);const takenBits=Bits$W(boxRead(taken));const consumed=Take$W(Fresh$W(bBits).owner);
+ const taken=Pick$W(aBits);const takoichiRots=Bits$W(boxRead(taken));const consumed=Take$W(Fresh$W(bBits).owner);
  const selected=flag?Pick$W(aBits):Pick$W(bBits);const selectedBits=Bits$W(boxRead(selected));
  let firstOK:uint64=0;let firstValue:uint64=0;let secondOK:uint64=0;let secondValue:uint64=0;let changed:uint64=0;let afterWrite:uint64=0;let passedValue:uint64=0;
  {let token=tryBox(a);const first=boxReadChecked(token);firstOK=first.ok?1:0;firstValue=Bits$W(first.value);
@@ -40,7 +40,7 @@ export function Run$W(aBits:$B,bBits:$B,flag:boolean):[36]uint64{
  const newBits=Bits$W(sharedRead(fresh).value);const dead=weakRead(Dead$W(a));
  const callback=(bits:$B):uint64=>{const local=Pick$W(bits);return Take$W(local);};const callbackBits=callback(aBits);
  let loop:uint64=0;for(let i=0;i<3;i++){const local=box(i%2==0?a:b);loop=Bits$W(boxRead(local));}
- return [initial,viewBits,written,movedBits,field,fieldView,fieldWrite,takenBits,consumed,selectedBits,
+ return [initial,viewBits,written,movedBits,field,fieldView,fieldWrite,takoichiRots,consumed,selectedBits,
  firstOK,firstValue,secondOK,secondValue,changed,afterWrite,passedValue,reused.ok?1:0,Bits$W(reused.value),factory.ok?1:0,Bits$W(factory.value),
  copied,weakBits,live,expired.ok?1:0,Bits$W(expired.value),nilStrong.ok?1:0,Bits$W(nilStrong.value),nilWeak.ok?1:0,Bits$W(nilWeak.value),
  uint64(identity),newBits,dead.ok?1:0,Bits$W(dead.value),callbackBits,loop];

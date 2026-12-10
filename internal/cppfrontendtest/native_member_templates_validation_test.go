@@ -67,7 +67,7 @@ func TestCPPFrontendNativeMemberTemplateSignatureGuards(t *testing.T) {
 		if err := os.WriteFile(unit, enumMapKeyChecked(cpp), 0600); err != nil {
 			t.Fatal(err)
 		}
-		out, err := exec.Command(os.Getenv("KIR_KENBI"), "--format=json", unit, "--", "-std=c++20", "-Itestdata").Output()
+		out, err := exec.Command(os.Getenv("KIR_KOICHIRO"), "--format=json", unit, "--", "-std=c++20", "-Itestdata").Output()
 		var report struct {
 			Findings []struct {
 				Code string `json:"code"`

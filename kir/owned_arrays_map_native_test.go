@@ -32,7 +32,7 @@ int main(){for(std::size_t n=0;n<=65;++n){
  if(!mapped.empty())mapped.at(0)=42;
  for(std::size_t i=0;i<n;++i)if(xs.at(i).read()!=static_cast<std::int64_t>(i*3)||!xs.at(i).borrow().same(identities.at(i)))return 3;
  }std::puts("ok");}
-// @kenbi file-wide ownership checking; no declaration follows this marker.
+// @koichiro file-wide ownership checking; no declaration follows this marker.
 // @spatial
 // @initcheck
 `)...)

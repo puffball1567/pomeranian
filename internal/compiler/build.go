@@ -142,7 +142,7 @@ func BuildDirWithOptions(ctx context.Context, sourceDir, outputDir string, optio
 		result.FreestandingC = generated
 	} else if directCPP {
 		if len(result.KIR) == 0 {
-			return Artifacts{}, []Diagnostic{{Reason: "direct-C++ backend requires source accepted by the KIR version 1 scalar profile"}}
+			return Artifacts{}, []Diagnostic{{Reason: "direct-C++ backend requires source accepted by the KIR scalar profile"}}
 		}
 		module, kirErr := kinir.Decode(result.KIR)
 		if kirErr != nil {

@@ -1,4 +1,4 @@
-// @kenbi
+// @koichiro
 #pragma once
 #include <cstdint>
 #include <memory>
@@ -21,4 +21,4 @@ public:
 }
 // @spatial
 // @initcheck
-// @kenbi
+// @koichiro

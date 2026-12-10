@@ -6,7 +6,7 @@ import (
 )
 
 func TestSourceMaintainsRelationKIR(t *testing.T) {
-	const input = `{"version":1,"name":"ordered","entry":"result","functions":[
+	const input = `{"version":2,"name":"ordered","entry":"result","functions":[
 	  {"name":"close","symbol":"close","result":"i64",
 	   "parameters":[{"name":"first","type":"i64","ownership":"value"},{"name":"last","type":"i64","ownership":"value"}],
 	   "parameterOrders":{"first":{"upper":"last"}},

@@ -84,4 +84,4 @@ operations require the hosted profile. RegExp, Unicode text processing and JS
 dynamic behavior are not added.
 
 See the [progress checklist](cpp-source-progress.md) and
-[executed verification results](kenbi-compiler-verification.md).
+[executed verification results](koichiro-compiler-verification.md).

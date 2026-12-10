@@ -1,4 +1,4 @@
-// @kenbi
+// @koichiro
 #include "borrowed_captures.hpp"
 #include <stdexcept>
 
@@ -47,6 +47,6 @@ bool lower_borrowed_capture_call(Expression& expression, const Scope& scope,
   return true;
 }
 }
-// @kenbi file-wide ownership checking; no declaration follows this marker.
+// @koichiro file-wide ownership checking; no declaration follows this marker.
 // @spatial
 // @initcheck

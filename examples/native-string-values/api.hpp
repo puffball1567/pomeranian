@@ -1,5 +1,5 @@
 #pragma once
-// @kenbi
+// @koichiro
 #include <cstdint>
 #include <memory>
 #include <string>
@@ -50,6 +50,6 @@ inline const std::string& take(Text&& value) noexcept{return value.read();}
 // @borrows(value)
 inline std::string_view append(Text& value,std::string_view suffix) noexcept{if(!suffix.empty())value.reference().append(suffix.data(),suffix.size());return value.view();}
 }
-// @kenbi
+// @koichiro
 // @spatial
 // @initcheck

@@ -78,7 +78,7 @@ introduced. Rest allocation does not enable the nonallocating freestanding
 profile. Instance receivers remain read-only values.
 
 Go comparisons, rejection/limit checks and native memory results are recorded
-in [compiler verification](kenbi-compiler-verification.md).
+in [compiler verification](koichiro-compiler-verification.md).
 
 [Direct optional source calls](cpp-optional-source-calls.md) also support method
 and known rest invocations while preserving void optional-call semantics.

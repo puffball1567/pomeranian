@@ -87,6 +87,6 @@ and named imports and star diamonds. It checks all integer widths, floating
 payload bits, owning strings, callbacks, full fixed arrays and string-bearing
 records, including independent copies. Separate C++/C clients use concrete
 wrappers. Accepted/rejected compiler inputs and generated programs are checked
-with Kenbi before compilation, ASan/UBSan and Valgrind. See
-[executed verification](kenbi-compiler-verification.md) for measured results and
+with Koichiro before compilation, ASan/UBSan and Valgrind. See
+[executed verification](koichiro-compiler-verification.md) for measured results and
 LSan availability. These checks do not establish bare-metal/cross-target execution.

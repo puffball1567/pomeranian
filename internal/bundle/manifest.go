@@ -21,15 +21,15 @@ func ValidVersion(version string) bool {
 }
 
 type Manifest struct {
-	Schema        int               `json:"schemaVersion"`
-	Product       string            `json:"product"`
-	Version       string            `json:"version"`
-	Host          string            `json:"host"`
-	FrontendFlags []string          `json:"frontendFlags"`
-	SourceFiles   map[string]string `json:"sourceFiles"`
-	Artifacts     map[string]string `json:"artifacts"`
-	Tools         map[string]string `json:"toolSHA256"`
-	KenbiSummary  string            `json:"kenbiSummary"`
+	Schema          int               `json:"schemaVersion"`
+	Product         string            `json:"product"`
+	Version         string            `json:"version"`
+	Host            string            `json:"host"`
+	FrontendFlags   []string          `json:"frontendFlags"`
+	SourceFiles     map[string]string `json:"sourceFiles"`
+	Artifacts       map[string]string `json:"artifacts"`
+	Tools           map[string]string `json:"toolSHA256"`
+	KoichiroSummary string            `json:"koichiroSummary"`
 }
 
 // CompilerName preserves the artifact identity in historical manifests. New
@@ -70,7 +70,7 @@ func Read(dir string) (Manifest, []byte, error) {
 	return m, data, err
 }
 func (m Manifest) Validate() error {
-	if m.Schema != 1 || m.Product != "Pomeranian" || !ValidVersion(m.Version) || m.Host == "" || m.KenbiSummary == "" || len(m.SourceFiles) == 0 {
+	if m.Schema != 1 || m.Product != "Pomeranian" || !ValidVersion(m.Version) || m.Host == "" || m.KoichiroSummary == "" || len(m.SourceFiles) == 0 {
 		return fmt.Errorf("incomplete or unsupported build manifest")
 	}
 	if len(m.Artifacts) != 3 || len(m.Tools) != 3 {
@@ -81,7 +81,7 @@ func (m Manifest) Validate() error {
 			return fmt.Errorf("invalid artifact digest for %s", name)
 		}
 	}
-	for _, name := range []string{"go", "cxx", "kenbi"} {
+	for _, name := range []string{"go", "cxx", "koichiro"} {
 		if !ValidDigest(m.Tools[name]) {
 			return fmt.Errorf("invalid tool digest for %s", name)
 		}

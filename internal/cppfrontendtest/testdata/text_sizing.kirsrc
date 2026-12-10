@@ -20,10 +20,10 @@ function Size(mark: uint64, value: int64): int64 { Trace(mark); return value; }
 function Pattern(): string { Trace(3); return "\0p"; }
 
 function result(): int64 {
-  const values: [4]string = ["", "x", "a\0\xff", "long byte string 01234567890123456789"];
-  const patterns: [4]string = ["", " ", "ab", "A\0\xff"];
-  const sizes: [10]int64 = [-9223372036854775808, -1, 0, 1, 2, 3, 8, 16, 40, 9223372036854775807];
-  const limits: [8]int64 = [-9223372036854775808, -1, 0, 1, 5, 16, 40, 64];
+  const values: string[4] = ["", "x", "a\0\xff", "long byte string 01234567890123456789"];
+  const patterns: string[4] = ["", " ", "ab", "A\0\xff"];
+  const sizes: int64[10] = [-9223372036854775808, -1, 0, 1, 2, 3, 8, 16, 40, 9223372036854775807];
+  const limits: int64[8] = [-9223372036854775808, -1, 0, 1, 5, 16, 40, 64];
   for (const value of values) {
     for (const pattern of patterns) {
       for (const size of sizes) {

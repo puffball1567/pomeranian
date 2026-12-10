@@ -143,7 +143,7 @@ check and are never compiled. Generated workload/library/client code passes
 its ownership checks before compilation. The source frontend's modeled
 ownership counters remain `memoryFunctions=0, verified=0`: clean configured
 analysis is the development gate, not a whole-compiler static memory-safety
-proof. See the [configured boundaries](../kenbi-configured-safety.md).
+proof. See the [configured boundaries](../koichiro-configured-safety.md).
 
 [Stable-root admission](../../kir/owner_mutable_projections.go) verifies a real
 Box field on a whole variable. Ownership effects attach the exclusive borrow

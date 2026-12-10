@@ -14,7 +14,7 @@ class Ranker {
 
 function result(): int64 {
   let ranker = new Ranker(box(0));
-  const values: [3]int64 = [22, 20, 21];
+  const values: int64[3] = [22, 20, 21];
   const ordered = values.toSorted(ranker.Compare);
   const stable = ordered.toSortedBy(ranker.Key);
   return stable[0] + stable[2];

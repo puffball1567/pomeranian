@@ -98,12 +98,12 @@ func TestDirectCPPBuildConsumesKIR(t *testing.T) {
 	}
 }
 
-func TestDirectCPPRejectsSourceOutsideKIRV1(t *testing.T) {
+func TestDirectCPPRejectsSourceOutsideKIRScalarProfile(t *testing.T) {
 	profilePath := writeTargetProfile(t, targetProfileV3JSON(freestandingRuntimeJSON))
 	_, diagnostics := BuildDirWithOptions(context.Background(), filepath.Join("testdata", "p0_freestanding_core"), t.TempDir(), BuildOptions{
 		Backend: BackendDirectCPP, TargetProfilePath: profilePath,
 	})
-	if len(diagnostics) == 0 || !strings.Contains(formatDiagnostics(diagnostics), "KIR version 1 scalar profile") {
+	if len(diagnostics) == 0 || !strings.Contains(formatDiagnostics(diagnostics), "KIR scalar profile") {
 		t.Fatalf("direct-C++ aggregate diagnostic = %q", formatDiagnostics(diagnostics))
 	}
 }

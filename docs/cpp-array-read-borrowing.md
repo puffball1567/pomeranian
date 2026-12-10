@@ -85,4 +85,4 @@ signed-zero bits and all string bytes are retained. Sixteen effect rows compare
 trace `12345655` with eight calls when reached, zero otherwise.
 
 Actual native modes, allocation probes, regressions and memory results are
-recorded in [compiler verification](kenbi-compiler-verification.md).
+recorded in [compiler verification](koichiro-compiler-verification.md).

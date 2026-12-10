@@ -1,4 +1,4 @@
-// @kenbi
+// @koichiro
 #include "source_errors.hpp"
 #include "owned_values.hpp"
 #include "scalar_types.hpp"
@@ -78,7 +78,7 @@ void infer_source_errors(std::vector<Function>& functions, const std::string& en
       if (f.result_type != "void" || f.public_export || f.c_export || f.name == entry || !f.foreign_cpp.empty())
         throw std::runtime_error("escaping source errors require a private void function: " + f.name);
       for (const auto& p : f.parameters) {
-        const bool guarded_box = f.kenbi_frees.count(p.name) && !owned_value_element(p.type).empty();
+        const bool guarded_box = f.koichiro_frees.count(p.name) && !owned_value_element(p.type).empty();
         if (!guarded_box && p.type != "bool" && (!integer_type(p.type) || integer_parameter_type(p.type)))
           throw std::runtime_error("throwing function parameters require copied scalars or @frees Box parameters");
       }

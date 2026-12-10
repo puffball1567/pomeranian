@@ -1,0 +1,20 @@
+type Payload = union {
+  timestamp: uint64;
+  errorCode: int16;
+};
+
+function result(): uint64 {
+  let payload: Payload = {errorCode: -1};
+  const initial = payload.errorCode;
+  payload.timestamp = 42;
+  let delayed: Payload;
+  delayed.timestamp = 41;
+  const zeroed: Payload = {};
+  if (initial !== -1 || delayed.timestamp !== 41 || zeroed.timestamp !== 0
+      || offsetOf<Payload>(timestamp) !== 0 || offsetOf<Payload>(errorCode) !== 0
+      || sizeOf<Payload>() !== sizeOf<uint64>()
+      || alignOf<Payload>() !== alignOf<uint64>()) {
+    return 0;
+  }
+  return payload.timestamp;
+}

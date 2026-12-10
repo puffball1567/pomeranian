@@ -1,5 +1,5 @@
 #pragma once
-// @kenbi
+// @koichiro
 #include <array>
 #include <bit>
 #include <cstdint>
@@ -101,6 +101,6 @@ inline Words replace(Carrier& owner,Words&& input) noexcept{return owner.replace
 // @borrows(owner)
 inline Words replace(Carrier& owner,Frozen&& input) noexcept{return owner.replace(std::move(input));}
 }
-// @kenbi
+// @koichiro
 // @spatial
 // @initcheck

@@ -138,7 +138,7 @@ and are never compiled. Generated workload C++ passes its ownership gate before
 native compilation. The frontend's modeled ownership counters remain
 `memoryFunctions=0, verified=0`; a clean configured check is the acceptance gate,
 not a whole-compiler static memory-safety proof. See the
-[configured safety boundaries](../kenbi-configured-safety.md).
+[configured safety boundaries](../koichiro-configured-safety.md).
 
 ## Progress accounting
 

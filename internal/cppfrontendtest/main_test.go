@@ -8,7 +8,7 @@ import (
 )
 
 var frontendBuildDir string
-var kenbiSummary string
+var koichiroSummary string
 var frontendBuildMu sync.Mutex
 var frontendBuilds = map[string]string{}
 
@@ -26,11 +26,11 @@ func runFrontendTests(run func() int) int {
 	}
 	defer os.RemoveAll(dir)
 	frontendBuildDir = dir
-	kenbiSummary, err = verifyFrontendKenbi(dir)
+	koichiroSummary, err = verifyFrontendKoichiro(dir)
 	if err != nil {
 		fmt.Fprintln(os.Stderr, "C++ pre-compilation gate:", err)
 		return 1
 	}
-	fmt.Fprintln(os.Stderr, kenbiSummary)
+	fmt.Fprintln(os.Stderr, koichiroSummary)
 	return run()
 }

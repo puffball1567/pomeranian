@@ -1,4 +1,4 @@
-// @kenbi
+// @koichiro
 #include "out_mixed.h"
 _Static_assert(_Generic((uint64_t)0, uint64_t: 1, default: 0), "C11 required");
 #define KIR_MIXED_IMPL(T, suffix) \

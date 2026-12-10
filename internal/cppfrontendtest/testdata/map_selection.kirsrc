@@ -7,7 +7,7 @@ function Select<K extends integer, V extends comparable>(table: Map<K,V>, keys: 
 
 function Report(table: Map<int8,int64>): void {
   Trace(uint64(table.size));
-  const probes: [5]int8 = [-128, -3, 0, 3, 127];
+  const probes: int8[5] = [-128, -3, 0, 3, 127];
   for (const key of probes) {
     const found = table.get(key);
     Trace(found.ok ? uint64(1) : uint64(0));
@@ -17,7 +17,7 @@ function Report(table: Map<int8,int64>): void {
 
 function Evaluate(a: int8, b: int8): void {
   const table = new Map<int8,int64>().set(-128, 10).set(-3, 20).set(0, 0).set(3, 30).set(127, 40);
-  const fixed: [4]int8 = [a, b, a, 127];
+  const fixed: int8[4] = [a, b, a, 127];
   const owning: Array<int8> = [b, a, b];
   let removed = table;
   removed = removed.omit(owning);
@@ -64,7 +64,7 @@ function Keys(): Array<uint64> {
 }
 
 function result(): int64 {
-  const positions: [13]int8 = [-128, -16, -8, -3, -2, -1, 0, 1, 2, 3, 8, 16, 127];
+  const positions: int8[13] = [-128, -16, -8, -3, -2, -1, 0, 1, 2, 3, 8, 16, 127];
   for (const a of positions) {
     for (const b of positions) { Evaluate(a, b); }
   }

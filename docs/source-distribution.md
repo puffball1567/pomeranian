@@ -2,20 +2,20 @@
 
 `pomeranian-dist` creates a local development source archive from a checked
 compiler bundle and a completed native smoke report. It stages the source
-and its verification evidence locally. The [project license](../LICENSE) and
-[generated-output permission](generated-output-permission.md) describe the
-terms for distribution.
+and its verification evidence locally. The [project license](../LICENSE),
+[generated-output permission](generated-output-permission.md) and
+[third-party notices](../THIRD_PARTY_NOTICES.md) describe the applicable terms.
 
 ## Create a candidate
 
 From the project root, with Go, Python 3, Clang/C++20, Valgrind and a selected
-Kenbi release build available:
+Koichiro release build available:
 
 ```sh
 GOTOOLCHAIN=local go run -buildvcs=false ./tools/pomeranian-bootstrap \
-  -kenbi "<path-to-kenbi>" -out build/pomeranian
+  -koichiro "<path-to-koichiro>" -out build/pomeranian
 python3 scripts/verify-bootstrap.py --bundle build/pomeranian \
-  --kenbi "<path-to-kenbi>" --report build/release-smoke.json
+  --koichiro "<path-to-koichiro>" --report build/release-smoke.json
 GOTOOLCHAIN=local go run -buildvcs=false ./tools/pomeranian-dist \
   -bundle build/pomeranian -smoke-report build/release-smoke.json \
   -out dist/pomeranian-0.1.0-dev-candidate
@@ -39,8 +39,10 @@ The candidate directory contains:
 
 The archive also contains the same `candidate.json` and copies of
 `release-evidence/build-manifest.json` and `release-evidence/smoke-report.json`.
-Native executables, Kenbi and toolchains are not bundled. Use the extracted
+Native executables, Koichiro and toolchains are not bundled. Use the extracted
 source's [getting-started guide](getting-started.md) to build it.
+Bootstrap writes the local tool paths to `pomeranian-tools.json` in the installed
+bundle. The archive contains tool hashes in the manifest.
 
 ## Required evidence
 
@@ -55,7 +57,7 @@ A schema-3 smoke report must match that manifest, version and artifact/tool
 hashes. Example sources, the handwritten C++ reference and the verification script
 must still match the report.
 The report must contain all three examples, all six execution modes per example,
-all three Kenbi axes, matching C++ reference output, modeled native ownership
+all three Koichiro axes, matching C++ reference output, modeled native ownership
 checks, clean full-Valgrind
 summaries and both diagnostic checks. Old reports cannot be upgraded by copying
 fields; rerun the smoke script. The matrix covers O0/O2 with UBSan, ASan+UBSan
@@ -73,6 +75,8 @@ The snapshot includes `frontend`, `internal`, `kir`, `tools`, `testsupport`,
 `integration`, `examples`, `docs`, `scripts` and `.github`, plus selected root
 documentation, Go module and notice/license files when present. Retained
 Go-to-Nim development assets under those roots remain in the source snapshot.
+The source snapshot includes the full project license and the third-party
+notice index, along with the verbatim Go license under `docs/licenses`.
 Private configuration directories, Git metadata, `build`, `dist` and `tmp` are
 outside the selected inventory. Symlinks, special files, hidden nested entries
 and unrecognized source extensions are rejected rather than silently archived.

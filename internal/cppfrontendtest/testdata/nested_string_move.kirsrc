@@ -1,26 +1,26 @@
 import * as console from "std/console"
 
-function row(value: int64): [2]string {
+function row(value: int64): string[2] {
   return ["first-012345678901234567890-" + formatInteger(value),
     "second-012345678901234567890-" + formatInteger(value)]
 }
 
-function tile(value: int64): [1][2]string {
+function tile(value: int64): string[1][2] {
   console.log("tile", value)
   return [row(value)]
 }
 
-function emptyTile(value: int64): [0][2]string {
+function emptyTile(value: int64): string[0][2] {
   console.log("empty", value)
   return []
 }
 
-function owningRows(value: int64): Array<[2]string> {
+function owningRows(value: int64): Array<string[2]> {
   console.log("owning", value)
   return [row(value)]
 }
 
-function volume(value: int64): [1][1][2]string {
+function volume(value: int64): string[1][1][2] {
   console.log("volume", value)
   return [[row(value)]]
 }

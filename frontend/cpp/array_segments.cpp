@@ -1,4 +1,4 @@
-// @kenbi
+// @koichiro
 #include "array_segments.hpp"
 #include "arrays.hpp"
 #include "dynamic_arrays.hpp"

@@ -1,5 +1,5 @@
 #pragma once
-// @kenbi
+// @koichiro
 #include <bit>
 #include <cstdint>
 #include <memory>
@@ -86,6 +86,6 @@ private:
 };
 using Alias=Number;
 }
-// @kenbi
+// @koichiro
 // @spatial
 // @initcheck

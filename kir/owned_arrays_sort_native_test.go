@@ -36,7 +36,7 @@ int main(){for(std::size_t n=0;n<=65;++n){
  if(key_owners(xs)!=static_cast<std::int64_t>(n)||xs.capacity()!=capacity)return 3;
  for(std::size_t i=0;i<n;++i){if(xs.at(i).read()!=keyed.at(i).second.first||!xs.at(i).borrow().same(identities.at(keyed.at(i).second.second)))return 4;}
  }std::puts("ok");}
-// @kenbi file-wide ownership checking; no declaration follows this marker.
+// @koichiro file-wide ownership checking; no declaration follows this marker.
 // @spatial
 // @initcheck
 `)...)

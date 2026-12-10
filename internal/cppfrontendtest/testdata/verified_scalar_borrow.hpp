@@ -3,7 +3,7 @@
 #include <cstdint>
 #include <bit>
 
-// @kenbi
+// @koichiro
 // @borrows(input)
 // @counted_by(input: count)
 inline std::int64_t checked_borrow_weighted(std::int64_t bias,
@@ -18,7 +18,7 @@ inline std::int64_t checked_borrow_weighted(std::int64_t bias,
   return std::bit_cast<std::int64_t>(total);
 }
 
-// @kenbi
+// @koichiro
 // @borrows(input)
 // @counted_by(input: count)
 inline bool checked_borrow_flags(std::size_t count, bool expected,

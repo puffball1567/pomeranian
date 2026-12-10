@@ -20,6 +20,7 @@ type discoveryNode struct {
 	Storage  string          `json:"storageClass"`
 	Language string          `json:"language"`
 	Implicit bool            `json:"isImplicit"`
+	Inline   bool            `json:"isInline"`
 	Variadic bool            `json:"variadic"`
 	Deleted  bool            `json:"explicitlyDeleted"`
 	Complete bool            `json:"completeDefinition"`
@@ -39,11 +40,14 @@ type discoveryFunction struct {
 	owner, access  string
 }
 type discoveryIndex struct {
-	aliases   map[string]discoveryAlias
-	functions map[string][]discoveryFunction
-	probes    map[string]string
-	enums     map[string]discoveryEnum
-	classes   map[string]discoveryClass
+	aliases                map[string]discoveryAlias
+	functions              map[string][]discoveryFunction
+	probes                 map[string]string
+	enums                  map[string]discoveryEnum
+	classes                map[string]discoveryClass
+	namespaces             map[string]bool
+	inlineChildren         map[string][]string
+	verifyComputedNoexcept bool
 }
 
 func readDiscoveryAST(r io.Reader) (discoveryIndex, error) {
@@ -61,7 +65,7 @@ func readDiscoveryAST(r io.Reader) (discoveryIndex, error) {
 	if root.Kind != "TranslationUnitDecl" {
 		return discoveryIndex{}, fmt.Errorf("Clang AST requires a translation unit")
 	}
-	x := discoveryIndex{aliases: map[string]discoveryAlias{}, functions: map[string][]discoveryFunction{}, probes: map[string]string{}, enums: map[string]discoveryEnum{}, classes: map[string]discoveryClass{}}
+	x := discoveryIndex{aliases: map[string]discoveryAlias{}, functions: map[string][]discoveryFunction{}, probes: map[string]string{}, enums: map[string]discoveryEnum{}, classes: map[string]discoveryClass{}, namespaces: map[string]bool{}, inlineChildren: map[string][]string{}}
 	nodes := 0
 	var visit func(discoveryNode, string, string, int) error
 	visit = func(n discoveryNode, scope, linkage string, depth int) error {
@@ -74,7 +78,12 @@ func readDiscoveryAST(r io.Reader) (discoveryIndex, error) {
 			if n.Name == "" {
 				return nil
 			}
-			scope = discoveryQualified(scope, n.Name)
+			parent := scope
+			scope = discoveryQualified(parent, n.Name)
+			if n.Inline && !x.namespaces[scope] {
+				x.inlineChildren[parent] = append(x.inlineChildren[parent], scope)
+			}
+			x.namespaces[scope] = true
 		case "LinkageSpecDecl":
 			if n.Language == "C" {
 				linkage = "c"

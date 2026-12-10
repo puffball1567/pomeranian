@@ -5,18 +5,18 @@ the result, and removes the temporary executable. The current host profile is
 Linux x86_64 with Clang/C++20 and libstdc++.
 
 ```sh
-build/pomeranian/pomec run -kenbi "<path-to-kenbi>" examples/quickstart/main.kirsrc
+build/pomeranian/pomec run examples/quickstart/main.pome
 ```
 
-The example prints `42`. `KIR_KENBI` can supply the selected checker instead of
-`-kenbi`. Every invocation builds and checks afresh. The command keeps no binary
+The example prints `42`. `run` uses the Koichiro and Clang selections from
+[setup](getting-started.md). Every invocation builds and checks afresh. The command keeps no binary
 cache and accepts no `-o` output path; use `build` to retain an executable.
 
 An explicit [project file](project-files.md) can supply the entry and shared
 build settings. A configured persistent output is ignored by `run`:
 
 ```sh
-pomec run -project pomec.json -kenbi "<path-to-kenbi>" -- program-arguments
+pomec run -project pomec.json -- program-arguments
 ```
 
 ## Arguments and standard streams
@@ -25,7 +25,7 @@ Compiler options can appear before or after the source filename. `--` ends the
 compiler options and sends the remaining strings unchanged to the program:
 
 ```sh
-pomec run -kenbi "<path-to-kenbi>" app.kirsrc -- --name "value with spaces"
+pomec run app.pome -- --name "value with spaces"
 ```
 
 Arguments are passed as OS argv, available through applicable native bindings.
@@ -52,7 +52,7 @@ value. First create its reviewed import catalog:
 ```sh
 pomeranian-bindings -plan examples/native-run/selections.json \
   -I examples/native-run > build/run-io.bindings.json
-printf A | pomec run -kenbi "<path-to-kenbi>" \
+printf A | pomec run \
   -cpp-bindings build/run-io.bindings.json -I examples/native-run \
   examples/native-run/read.kirsrc
 ```
@@ -68,7 +68,7 @@ crash test and contains no live user-owned resources at process termination.
 execution has a separate `-run-timeout`, which defaults to `0` (no limit):
 
 ```sh
-pomec run -kenbi "<path-to-kenbi>" -run-timeout 10s app.kirsrc
+pomec run -run-timeout 10s app.pome
 ```
 
 | Outcome | CLI status |

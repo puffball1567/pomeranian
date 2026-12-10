@@ -1,0 +1,34 @@
+type Payload = union { count: uint64; ready: boolean }
+
+function result(): uint64 {
+  return exercise(4) * 100 + exercise(0)
+}
+
+function exercise(limit: uint64): uint64 {
+  let value: Payload = { count: 0 }
+  let scratch: Payload = { ready: false }
+  while (value.count < limit) {
+    scratch.ready = true
+    { value.count = value.count + 1 }
+    if (value.count === 1) { continue }
+    scratch.count = value.count
+  }
+  switch (value.count) {
+    case 4:
+      value.count = value.count + 8
+    case 0:
+      scratch.ready = true
+      value.count = value.count + 1
+      break
+    default:
+      scratch.count = value.count
+      break
+  }
+  const snapshot = value
+  switch (value.count) {
+    case 13:
+      value.ready = true
+      break
+  }
+  return snapshot.count
+}

@@ -61,7 +61,7 @@ is not a zero-copy or measured performance claim.
   not introduced by this feature.
 - Native callback bodies are external code. The signature and null checks do
   not prove their implementation safe, thread-safe, terminating or free of
-  dangling state. Existing Kenbi checks on the compiler are not certification
+  dangling state. Existing Koichiro checks on the compiler are not certification
   of arbitrary client callbacks. Exceptions escaping a `noexcept` callback
   terminate; allocation before entry can still throw in caller-side code.
 
@@ -79,4 +79,4 @@ Additional tests reject nested private types, C ABI callbacks and captured
 source closures; reject incompatible native function types; and verify null
 invocation traps at O0 and O2. Compiler-memory checks cover both valid and
 rejected sources. Run results are recorded in
-[compiler verification](kenbi-compiler-verification.md).
+[compiler verification](koichiro-compiler-verification.md).

@@ -35,6 +35,16 @@ func foreignStatefulFunctions(functions map[string]Function) map[string]bool {
 }
 
 func walkStatementExpressions(body []Statement, visit func(Expression)) {
+	for _, s := range body {
+		walkStatementInputs(s, visit)
+		for _, nested := range statementBodies(s) {
+			walkStatementExpressions(nested, visit)
+		}
+	}
+}
+
+// Inputs are evaluated before a statement publishes any new local value.
+func walkStatementInputs(s Statement, visit func(Expression)) {
 	var expression func(Expression)
 	expression = func(e Expression) {
 		visit(e)
@@ -42,23 +52,18 @@ func walkStatementExpressions(body []Statement, visit func(Expression)) {
 			expression(a)
 		}
 	}
-	for _, s := range body {
-		if s.Value != nil {
-			expression(*s.Value)
-		}
-		if s.Condition != nil {
-			expression(*s.Condition)
-		}
-		for _, index := range statementIndices(s) {
-			expression(index)
-		}
-		for _, c := range s.Cases {
-			for _, value := range c.Values {
-				expression(value)
-			}
-		}
-		for _, nested := range statementBodies(s) {
-			walkStatementExpressions(nested, visit)
+	if s.Value != nil {
+		expression(*s.Value)
+	}
+	if s.Condition != nil {
+		expression(*s.Condition)
+	}
+	for _, index := range statementIndices(s) {
+		expression(index)
+	}
+	for _, c := range s.Cases {
+		for _, value := range c.Values {
+			expression(value)
 		}
 	}
 }
@@ -67,7 +72,7 @@ func immediateForeignEffect(e Expression, effects map[string]bool) bool {
 	if ownedArrayMutation(e.Op) || strings.HasPrefix(e.Op, "channel-") || strings.HasPrefix(e.Op, "task-") || strings.HasPrefix(e.Op, "bounded-") || strings.HasPrefix(e.Op, "shared-") || strings.HasPrefix(e.Op, "weak-") {
 		return true
 	}
-	return consoleOperation(e.Op) || e.Op == "runtime-assert" ||
+	return consoleOperation(e.Op) || atomicAccess(e.Op) || mmioOperation(e.Op) || e.Op == "runtime-assert" ||
 		ownedArrayCallback(e.Op) || isArrayAlgorithm(e.Op) || borrowedArrayAlgorithm(e.Op) || mapPredicateOperation(e.Op) ||
 		e.Op == "optional-call" || e.Op == "indirect-call" || e.Op == "call" && effects[e.Target]
 }
@@ -85,6 +90,17 @@ func expressionHasForeignEffects(e Expression, effects map[string]bool) bool {
 }
 
 func needsCPPSequencing(e Expression, effects map[string]bool) bool {
+	if nativeStructOperation(e.Op) || e.Op == "native-union-write" {
+		// Braced initialization is ordered, and C++ assignment evaluates its
+		// right-hand side before the member lvalue rooted in a local binding.
+		return false
+	}
+	if mmioOperation(e.Op) {
+		return false // The address is static and there is at most one runtime operand.
+	}
+	if atomicAccess(e.Op) {
+		return false // Atomic lowering stages value operands and retains the storage lvalue.
+	}
 	if e.Op == "console-write-values" {
 		return false // The write stages all values before touching the stream.
 	}
@@ -159,7 +175,7 @@ func checkedSequenceArgument(e Expression, nativeCall, genericValues bool) bool 
 		return false
 	}
 	_, parameter := parameterTypeName(e.Type)
-	if !(genericValues && parameter) && e.Type != TypeString && !isNativeEnum(e.Type) && !isRuntimeType(e.Type) && !isComplex(e.Type) && !isChannel(e.Type) && !isSharedHandle(e.Type) && !isTask(e.Type) && !isScalarRef(e.Type) && !isDynamicArray(e.Type) && !isMap(e.Type) && !isArray(e.Type) && !isRecord(e.Type) && !isFunctionValue(e.Type) && e.Type != TypeConstInt && e.Type != TypeConstBool {
+	if !(genericValues && parameter) && !(nativeCall && isNativeStruct(e.Type)) && e.Type != TypeString && !isNativeEnum(e.Type) && !isRuntimeType(e.Type) && !isComplex(e.Type) && !isTaggedUnion(e.Type) && !synchronizedCapability(e.Type) && !isSharedHandle(e.Type) && !isTask(e.Type) && !isScalarRef(e.Type) && !isDynamicArray(e.Type) && !isMap(e.Type) && !isArray(e.Type) && !isRecord(e.Type) && !isFunctionValue(e.Type) && e.Type != TypeConstInt && e.Type != TypeConstBool {
 		return false
 	}
 	for _, typ := range e.TypeArguments {
@@ -176,6 +192,11 @@ func checkedSequenceArgument(e Expression, nativeCall, genericValues bool) bool 
 			continue
 		}
 		if nativeCall && readOnlyOwnerProjectionArgument(e, index, a) {
+			continue
+		}
+		// A native union projection stages the scalar read and leaves its
+		// local storage in place. Whole unions are not sequence operands.
+		if nativeCall && e.Op == "native-union-read" && a.Op == "variable" && isNativeUnion(a.Type) {
 			continue
 		}
 		// A checked observation yields an independent scalar/record snapshot.

@@ -76,4 +76,4 @@ decoder input. Separate checks cover late invalid characters, long owning
 strings, method/standard-module surfaces, callbacks, effect order, libraries
 and C ABI wrappers. Compiler memory checks include accepted and rejected
 module graphs. Executed checks and environment-specific skips are recorded in
-[compiler verification](kenbi-compiler-verification.md).
+[compiler verification](koichiro-compiler-verification.md).

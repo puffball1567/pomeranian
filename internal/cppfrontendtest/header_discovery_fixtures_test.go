@@ -42,7 +42,7 @@ func headerDiscoveryPlan() cppbindings.DiscoveryPlan {
 
 func discoverHeaderCatalog(t *testing.T) string {
 	t.Helper()
-	checkDiscoveryHeadersKenbi(t)
+	checkDiscoveryHeadersKoichiro(t)
 	p := headerDiscoveryPlan()
 	b, err := cppbindings.Discover(context.Background(), p, cppbindings.DiscoveryOptions{IncludeDirs: []string{"testdata"}})
 	if err != nil {

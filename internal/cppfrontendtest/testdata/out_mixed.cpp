@@ -1,4 +1,4 @@
-// @kenbi
+// @koichiro
 #include "out_mixed.hpp"
 #define KIR_MIXED_INSTANTIATE(T) \
  template void out_mixed::plain<T>(T, std::int32_t, std::uint16_t*, std::size_t, std::uint32_t*, T*, std::size_t) noexcept; \

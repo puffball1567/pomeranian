@@ -50,7 +50,7 @@ int main(){for(std::int64_t n=0;n<128;++n){
  if(layout_clear(xs)!=3||layout_clear(xs)!=0||!xs.empty())return 10;
  if(!layout_cut_unsigned(xs,0)||layout_swap(xs,0,0)||layout_move(xs,0,0))return 11;
  }std::puts("ok");}
-// @kenbi file-wide ownership checking; no declaration follows this marker.
+// @koichiro file-wide ownership checking; no declaration follows this marker.
 // @spatial
 // @initcheck
 `)...)

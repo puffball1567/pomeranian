@@ -1,4 +1,4 @@
-// @kenbi
+// @koichiro
 #include "owned_array_find.hpp"
 #include "records.hpp"
 #include <stdexcept>
@@ -22,6 +22,6 @@ void check_owned_array_find_result(Expression& value, const std::string& payload
   value.text.clear();
 }
 }
-// @kenbi file-wide ownership checking; no declaration follows this marker.
+// @koichiro file-wide ownership checking; no declaration follows this marker.
 // @spatial
 // @initcheck

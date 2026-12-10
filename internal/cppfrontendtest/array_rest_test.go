@@ -5,18 +5,18 @@ import (
 	"testing"
 )
 
-const arrayRestSource = `function Sum([first,...tail]:[3]int64):int64{return first+tail[0]+tail[1];}
+const arrayRestSource = `function Sum([first,...tail]:int64[3]):int64{return first+tail[0]+tail[1];}
 function Evaluate(x:int64):int64{
  let source=[x,x+1,x+2];let [head,...tail]=source;
  tail[0]+=7;source[2]+=9;
  [head,...tail]=[tail[1],head,tail[0]];
  const {rows:[,...rows]}={rows:[[x,x+1],[x+2,x+3]]};
  let total=0;for(const [first,...rest] of [[x,x+1,x+2],[x+3,x+4,x+5]]){total+=first+rest[0]+rest[1];}
- const [...empty]:[0]int64=[];const [,...last]=[x];
- const [...small]:[2]uint8=[7,9];
+ const [...empty]:int64[0]=[];const [,...last]=[x];
+ const [...small]:uint8[2]=[7,9];
  const [...callbacks]=[(v:int64):int64=>v+2];
  const [...records]=[{value:x}];
- const arrow=([a,...b]:[2]int64):int64=>a+b[0];
+ const arrow=([a,...b]:int64[2]):int64=>a+b[0];
  return head+tail[0]+tail[1]+source[2]+rows[0][1]+total+Sum([x,x+1,x+2])+len(empty)+len(last)+int64(small[1])+callbacks[0](x)+records[0].value+arrow([x,x+1]);
 }function result():int64{return Evaluate(5);}`
 
@@ -44,7 +44,7 @@ func TestCPPFrontendArrayRestRejections(t *testing.T) {
 		`let [...tail,]=[1];`, `let [...tail,head]=[1,2];`, `let [...a,...b]=[1];`,
 		`let [...[a]]=[1];`, `let [...tail]=1;`, `let [a,b,...tail]=[1];`,
 		`let [a,...a]=[1,2];`, `const [...tail]=[1];tail[0]=2;`,
-		`let tail:[1]int64=[0];[...tail]=[1,2];`, `let tail:[1]bool=[true];[...tail]=[1];`,
+		`let tail:int64[1]=[0];[...tail]=[1,2];`, `let tail:[1]bool=[true];[...tail]=[1];`,
 		`let [...tail]=[];`, `let { ...rest }=1;`,
 		`for(const [i,...rest] of [[1]].entries()){}`,
 	} {
@@ -57,7 +57,7 @@ func TestCPPFrontendArrayRestRejections(t *testing.T) {
 
 func TestCPPFrontendArrayRestSingleEvaluation(t *testing.T) {
 	frontend := buildFrontend(t)
-	out, d, e := invoke(t, frontend, `function Values():[3]int64{return [1,2,3];}function result():int64{const [a,...b]=Values();return a+b[0]+b[1];}`)
+	out, d, e := invoke(t, frontend, `function Values():int64[3]{return [1,2,3];}function result():int64{const [a,...b]=Values();return a+b[0]+b[1];}`)
 	if e != nil {
 		t.Fatalf("%v %s", e, d)
 	}

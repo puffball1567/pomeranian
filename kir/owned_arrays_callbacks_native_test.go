@@ -34,7 +34,7 @@ int main(){for(std::int64_t n=0;n<128;++n){
  if(retain(items)!=1||items.size()!=3||items.capacity()!=capacity)return 3;
  if(items.at(0).read()!=n||items.at(1).read()!=n+2||items.at(2).read()!=n+3)return 4;
  }std::puts("ok");}
-// @kenbi file-wide ownership checking; no declaration follows this marker.
+// @koichiro file-wide ownership checking; no declaration follows this marker.
 // @spatial
 // @initcheck
 `)...)

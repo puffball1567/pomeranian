@@ -1,5 +1,5 @@
 #pragma once
-// @kenbi
+// @koichiro
 #include <bit>
 #include <cstdint>
 #include <memory>
@@ -39,6 +39,6 @@ class Throwing{public:explicit operator std::uint64_t() const {return 1;}};
 class Deleted{public:explicit operator std::uint64_t() const noexcept=delete;};
 class Hidden{explicit operator std::uint64_t() const noexcept{return 1;}};
 }
-// @kenbi
+// @koichiro
 // @spatial
 // @initcheck

@@ -1,5 +1,80 @@
 # Changelog
 
+## Unreleased
+
+## 0.1.2
+
+- Adopt Koichiro v0.4.0. Rename the checker options, environment variable,
+  configuration keys, source annotations and internal interfaces. KIR v2
+  carries the renamed checker requirements. See the
+  [migration guide](docs/koichiro-migration.md).
+- Declare native C++ structs with named scalar members in declaration order,
+  aggregate initialization, copying, named field access and layout queries.
+  Pass and return these structs by value in direct calls, including across
+  source modules that share the type through a source import.
+- Nest native structs by value and use chained field access, whole-member
+  assignment and nested offset queries.
+- Declare fixed scalar array members in native structs, with partial
+  initialization and checked element access on C++ array storage.
+- Write fixed-length array types as `T[N]` and multidimensional types as
+  `T[N][M]`. Earlier prefix spellings keep source compatibility.
+- Use multidimensional scalar arrays as native struct members with nested
+  initialization and bounds checks at every subscript.
+- Declare native struct arrays such as `Point[3]` and `Point[2][2]` as
+  struct members. Initialize and copy elements by value and update their
+  named fields through the original C++ array storage.
+- Use constant array subscripts in native member layout queries such as
+  `offsetOf<Frame>(points[1].x)`, including in `staticAssert`.
+- Query native integer and boolean struct layouts in freestanding builds.
+  The configured array and record limits cover nested arrays and empty
+  C++ structs, and indexed offsets resolve during native translation.
+- Use bounded native structs in freestanding functions, including partial
+  initialization, by-value calls, copies and checked array-member access.
+  The native build audits these objects before publishing them.
+- Use numeric compound assignments and statement increments or decrements on
+  native struct fields and indexed array members. Evaluate the right-hand side
+  before the checked member path.
+- Read `.length` from native array members and partially indexed rows,
+  including in freestanding builds.
+- Resolve scalar C/C++ imports directly from project-registered headers
+  during a normal build.
+- Match C++20 default atomic orders and add scalar compare-exchange forms
+  that write back to the expected binding on failure.
+- Query native union offsets and expose valid native boolean bit representations.
+- Declare local scalar C++ unions and access their named members directly.
+  The compiler verifies which member is active before Koichiro and native build.
+  Omitted initializers and empty braces follow C++20, with member order preserved.
+- Construct, copy and read two-member tagged scalar unions through a
+  high-level API. Koichiro checks each guarded projection before native build.
+- Read and write fixed-address device registers in freestanding objects with
+  `mmioRead<T>` and `mmioWrite<T>`. The build requires a register map and
+  successful configured Koichiro verification before compiling each access.
+- Build freestanding objects with local lock-free scalar atomics and fences.
+  The native build audits atomic objects for external dependencies and writable static storage.
+- Share automatically managed `Atomic<T>` scalars between hosted tasks.
+  Wait for a value change and notify one or all waiters.
+- Add atomic load, store, exchange and strong or weak compare-exchange for
+  fixed-width integers and booleans on the hosted C++20 backend. Integers also
+  support arithmetic and bitwise fetch operations. Atomics and thread and
+  signal fences take explicit memory orders. Source assertions can check native
+  lock-free and alignment traits.
+- Search configured Pomeranian catalogs, the public vcpkg registry, Conan
+  Center, GitHub and GitLab.com in one command with `pomec search`.
+- Add, restore, update and remove vcpkg dependencies from `pomec`, including
+  in standalone C and C++ projects.
+- Install, update and uninstall direct Git source packages with a checked-in
+  lock file and package-name imports.
+- Resolve transitive Git source dependencies from `pomec.package.json`.
+  Each library can use its own dependency versions.
+- Install source packages by name using a project's local or HTTPS catalog.
+  The lock preserves the selected repository and version requirement.
+- Support explicit prerelease versions, build labels and comparison groups
+  in source package requirements. Bare installs still select stable releases.
+- Find Koichiro on PATH during bootstrap and remember the selected Koichiro and Clang
+  executables for subsequent compiler and binding discovery commands.
+- Add `pomec package` to build a checked static C++ library and install a
+  relocatable CMake target, with optional vcpkg manifest dependencies.
+
 ## 0.1.1
 
 - Use `.pome` for new projects, command help and the quickstart example.

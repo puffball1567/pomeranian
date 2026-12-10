@@ -46,6 +46,11 @@ func TestDiscoveryTargetAndASTBoundaries(t *testing.T) {
 	if _, err := GenerateDiscoveredCatalog(bytes.NewReader(encode(root)), p); err == nil {
 		t.Fatal("same-width but different native type accepted")
 	}
+	computed := discoveryASTFixture()
+	computed.Inner[1].Type.Qual = "long long (long long) noexcept(policy)"
+	if out, err := GenerateDiscoveredCatalog(bytes.NewReader(encode(computed)), p); err == nil || len(out) != 0 {
+		t.Fatal("AST-only discovery emitted an unchecked computed noexcept binding")
+	}
 	for _, bad := range [][]byte{[]byte(`{`), []byte(`{"kind":"FunctionDecl"}`), []byte(`{"kind":"TranslationUnitDecl"}`), append(encode(discoveryASTFixture()), []byte(`{}`)...)} {
 		if _, err := GenerateDiscoveredCatalog(bytes.NewReader(bad), p); err == nil {
 			t.Fatal("invalid AST accepted")

@@ -59,6 +59,9 @@ func cppNativeObjectBody(function Function) string {
 	if stringResult {
 		body = stringBody
 	}
-	return "  using native_method = " + result + " (" + symbol + "::*)(" + strings.Join(types, ", ") + ")" + qualifier + ";\n" +
-		"  auto method = static_cast<native_method>(&" + symbol + "::" + cppForeignTarget(f) + ");\n" + body
+	pointerType := result + " (" + symbol + "::*)(" + strings.Join(types, ", ") + ")" + qualifier
+	address := "&" + symbol + "::" + cppForeignTarget(f)
+	return "  using native_method = " + pointerType + " noexcept;\n" +
+		"  constexpr auto method = static_cast<native_method>(" + address + ");\n" +
+		cppNativeNoexceptCheck(pointerType, address, "method") + body
 }

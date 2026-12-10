@@ -1,0 +1,40 @@
+import * as console from "std/console";
+
+type Point = struct { x: uint16; y: uint64; sample: float32; tags: uint8[2]; };
+type Frame = struct { tag: uint8; points: Point[3]; grid: Point[2][2]; tail: uint32; };
+
+function nextValue(): uint16 { console.log(701); return 11; }
+function nextPoint(): int64 { console.log(702); return 1; }
+function nextTag(): uint64 { console.log(703); return 1; }
+function observe(frame: Frame): Frame { console.log(704); return frame; }
+function nextRow(): int64 { console.log(705); return 1; }
+function nextColumn(): uint64 { console.log(706); return 0; }
+
+function result(): uint64 {
+  const original: Frame = {
+    tag: 5,
+    points: [{ x: 2, y: 3, sample: 0.5, tags: [7] }, { x: 4, y: 6 }],
+    grid: [[{ y: 19 }], []],
+    tail: 13,
+  };
+  let changed = original;
+  changed.points[nextPoint()].x = nextValue();
+  changed.points[nextPoint()].tags[nextTag()] = uint8(17);
+  const saved = changed.points[1];
+  changed.points[nextPoint()] = { x: 23, y: 29 };
+  changed.grid[1][0].y = uint64(31);
+  changed.grid[0][1] = saved;
+  const read = observe(changed).grid[nextRow()][nextColumn()].y;
+  if (original.points[1].x != uint16(4) || original.points[1].tags[1] != uint8(0) ||
+      original.grid[1][0].y != uint64(0) || changed.grid[1][1].y != uint64(0) ||
+      changed.points[0].sample != float32(0.5) || changed.points[2].x != uint16(0) ||
+      changed.points[1].x != uint16(23) || changed.grid[0][1].x != uint16(11)) {
+    return 0;
+  }
+  console.log(sizeOf<Frame>());
+  console.log(alignOf<Frame>());
+  console.log(offsetOf<Frame>(points));
+  console.log(offsetOf<Frame>(grid));
+  console.log(offsetOf<Frame>(tail));
+  return read + uint64(saved.x) + uint64(saved.tags[1]) + changed.points[1].y;
+}

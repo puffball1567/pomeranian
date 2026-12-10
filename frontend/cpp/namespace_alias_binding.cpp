@@ -1,4 +1,4 @@
-// @kenbi
+// @koichiro
 #include "namespace_aliases.hpp"
 #include <stdexcept>
 
@@ -140,4 +140,4 @@ void bind_namespace_aliases(const Targets& targets, SourceNamespaces& namespaces
 }
 // @spatial
 // @initcheck
-// @kenbi
+// @koichiro

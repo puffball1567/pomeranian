@@ -15,6 +15,7 @@ import (
 	"go-to-nim/internal/initcli"
 	"go-to-nim/internal/runcli"
 	"go-to-nim/internal/sourcecli"
+	"go-to-nim/internal/sourcepackagecli"
 	"go-to-nim/internal/testcli"
 	"io"
 )
@@ -32,6 +33,10 @@ func runContext(ctx context.Context, args []string, stdin io.Reader, stdout, std
 		return checkcli.Run(ctx, args[1:], stderr)
 	case "emit":
 		return emitcli.Run(ctx, args[1:], stdout, stderr)
+	case "package":
+		return buildcli.Package(ctx, args[1:], stderr)
+	case "install", "update", "uninstall", "search":
+		return sourcepackagecli.Run(ctx, args[0], args[1:], stdout, stderr)
 	case "doctor":
 		return doctorcli.Run(ctx, args[1:], stdout, stderr)
 	case "init":
@@ -62,7 +67,7 @@ func runContext(ctx context.Context, args []string, stdin io.Reader, stdout, std
 			return err
 		}
 		switch args[1] {
-		case "build", "run", "check", "emit", "doctor", "init", "test", "fmt", "bindings", "deps":
+		case "build", "run", "check", "emit", "package", "install", "update", "uninstall", "search", "doctor", "init", "test", "fmt", "bindings", "deps":
 			return runContext(ctx, []string{args[1], "-h"}, stdin, stdout, stdout)
 		default:
 			return fmt.Errorf("unknown help command %q", args[1])
@@ -82,8 +87,16 @@ func help(output io.Writer) error {
 	_, err := fmt.Fprint(output, `Usage of pomec:
   pomec build [options] source.pome       Build a checked executable or object
   pomec run [options] source.pome [-- …]  Build, execute and remove temporary files
-  pomec check [options] source.pome       Check types, Kenbi and native syntax
+  pomec check [options] source.pome       Check types, Koichiro and native syntax
   pomec emit [options] source.pome        Emit C++, KIR or host assembly
+  pomec package -library name -o dir source.pome
+                                           Build and install a checked CMake package
+  pomec search [query …]                  Search package catalogs and public repositories
+  pomec install [name[@version] …]       Install or restore source packages
+  pomec install vcpkg:port […]           Add and install vcpkg manifest dependencies
+  pomec install name repository version  Install a source package directly from Git
+  pomec update [name …]                   Update within saved version constraints
+  pomec uninstall name […]                Remove source packages
   pomec doctor [options]                   Inspect the selected toolchain
   pomec init [directory]                   Create a minimal project
   pomec test [options] [test.pome …]     Build and run explicit test programs
@@ -93,7 +106,7 @@ func help(output io.Writer) error {
   pomec version                            Print the compiler version
   pomec help [command]                     Show help without running tools
 
-build, run, check, emit, test, deps and doctor accept -project <pomec.json>.
+build, run, check, emit, package, test, deps and doctor accept -project <pomec.json>.
 Use pomec help <command> for flags. Legacy source-generation flags remain
 available directly, for example pomec -emit kir source.pome.
 `)

@@ -84,4 +84,4 @@ embedded NUL and non-ASCII data.
 Sixteen reached/unreached rows check effect order and copy isolation. Twenty-four
 compiler inputs exercise six accepted and eighteen normally rejected sources.
 Actual native modes and their results are recorded in
-[compiler verification](kenbi-compiler-verification.md).
+[compiler verification](koichiro-compiler-verification.md).

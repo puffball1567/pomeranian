@@ -24,7 +24,7 @@ def load_checks(root):
 
 
 def verify(args):
-    root, driver, checker = args.root.resolve(), args.driver.resolve(), args.kenbi.resolve()
+    root, driver, checker = args.root.resolve(), args.driver.resolve(), args.koichiro.resolve()
     checks = load_checks(root)
     cxx = shutil.which(args.cxx)
     if cxx is None or shutil.which("valgrind") is None:
@@ -37,7 +37,7 @@ def verify(args):
                for p in sorted((root / directory).rglob("*")) if p.is_file()]
     source_hashes = {p.relative_to(root).as_posix(): checks.digest(p) for p in inputs}
     tools = {name: checks.digest(path) for name, path in
-             {"pomec": driver, "frontend": frontend, "kenbi": checker, "cxx": cxx}.items()}
+             {"pomec": driver, "frontend": frontend, "koichiro": checker, "cxx": cxx}.items()}
     report = {"schemaVersion": 2, "profile": "linux/amd64-hosted-native-build",
               "toolSHA256": tools, "sourceFiles": source_hashes, "examples": [], "runChecks": []}
     with tempfile.TemporaryDirectory(prefix="pomec-native-smoke-") as scratch:
@@ -49,7 +49,7 @@ def verify(args):
         header = work / "native-api.cpp"
         header.write_text((native / "api.hpp").read_text().replace("#pragma once\n", ""))
         report["nativeHeader"] = checks.gate(checker, header, [native], work)
-        reference, report["referenceKenbi"] = checks.build_reference(root, checker, cxx, [native], work)
+        reference, report["referenceKoichiro"] = checks.build_reference(root, checker, cxx, [native], work)
         catalog = work / "bindings.json"
         bindings = args.bindings.resolve()
         catalog.write_text(checks.require_success(checks.invoke(
@@ -67,13 +67,13 @@ def verify(args):
             for optimize in (0, 2):
                 # Filename-first ordering also exercises the build CLI parser.
                 built = checks.invoke([driver, "build", root / source, "-o", output,
-                                       "-kenbi", checker, "-cxx", cxx, "-O", str(optimize),
+                                       "-koichiro", checker, "-cxx", cxx, "-O", str(optimize),
                                        *options, "-I", native, "-L", native, "-l", "m"], cwd=work)
                 checks.require_success(built, "pomec build")
-                summaries = [s for s in built.stderr.splitlines() if s.startswith("kenbi positive control passed;")]
+                summaries = [s for s in built.stderr.splitlines() if s.startswith("koichiro positive control passed;")]
                 if built.stdout or len(summaries) != 1:
                     raise RuntimeError("native build did not complete its mandatory checker gate")
-                entry["builds"].append({"optimization": optimize, "binarySHA256": checks.digest(output), "kenbi": summaries[0]})
+                entry["builds"].append({"optimization": optimize, "binarySHA256": checks.digest(output), "koichiro": summaries[0]})
                 for valgrind in (False, True):
                     command = [output]
                     mode = ("valgrind-" if valgrind else "native-") + "O" + str(optimize)
@@ -97,7 +97,7 @@ def verify(args):
                 run_temp.mkdir()
                 run_env = os.environ.copy()
                 run_env["TMPDIR"] = str(run_temp)
-                ran = checks.invoke([driver, "run", root / source, "-kenbi", checker,
+                ran = checks.invoke([driver, "run", root / source, "-koichiro", checker,
                                      "-cxx", cxx, "-O", str(optimize), *options,
                                      "-I", native, "--", "literal argument", "--help"], cwd=work, env=run_env)
                 if checks.require_success(ran, "pomec run") != expected or list(run_temp.iterdir()):
@@ -106,8 +106,8 @@ def verify(args):
                                             "stdout": ran.stdout, "exit": ran.returncode, "scratch": "empty"})
             unit = work / (name + ".cpp")
             unit.write_text(checks.require_success(checks.invoke(
-                [driver, "-kenbi", checker, "-I", native, *options, "-executable", root / source], cwd=work), "public source generation"))
-            entry["generatedKenbi"] = checks.gate(checker, unit, [native], work)
+                [driver, "-koichiro", checker, "-I", native, *options, "-executable", root / source], cwd=work), "public source generation"))
+            entry["generatedKoichiro"] = checks.gate(checker, unit, [native], work)
             entry["cppSHA256"] = checks.digest(unit)
             for mode in ("asan-O0", "asan-O2"):
                 result = checks.check_program(cxx, unit, [native], work, mode, expected)
@@ -131,7 +131,7 @@ def verify(args):
             env = os.environ.copy()
             env["TMPDIR"] = str(run_temp)
             command = [driver, "run", root / "examples/native-run" / source,
-                       "-kenbi", checker, "-cxx", cxx, "-cpp-bindings", io_catalog, "-I", io_native]
+                       "-koichiro", checker, "-cxx", cxx, "-cpp-bindings", io_catalog, "-I", io_native]
             ran = subprocess.run(list(map(str, command)), cwd=work, env=env, input=text,
                                  capture_output=True, text=True, timeout=90)
             if (ran.returncode != expected.returncode or ran.stdout != expected.stdout
@@ -144,29 +144,30 @@ def verify(args):
         retained = checks.digest(output)
         invalid = work / "invalid.kirsrc"
         invalid.write_text("function result(): int64 { return true; }")
-        failed = checks.invoke([driver, "build", "-o", output, "-kenbi", checker, invalid], cwd=work)
+        failed = checks.invoke([driver, "build", "-o", output, "-koichiro", checker, invalid], cwd=work)
         if failed.returncode != 1 or failed.stdout or checks.digest(output) != retained:
             raise RuntimeError("invalid source replaced the previous executable")
         env = os.environ.copy()
-        env.pop("KIR_KENBI", None)
-        failed = checks.invoke([driver, "build", "-o", output, root / cases[0][1]], cwd=work, env=env)
-        if failed.returncode != 1 or failed.stdout or checks.digest(output) != retained:
+        missing_checker = work / "missing-koichiro"
+        failed = checks.invoke([driver, "build", "-koichiro", missing_checker, "-o", output, root / cases[0][1]], cwd=work, env=env)
+        if (failed.returncode != 1 or failed.stdout or str(missing_checker) not in failed.stderr
+                or checks.digest(output) != retained):
             raise RuntimeError("missing checker replaced the previous executable")
         if list(work.glob(".pomec-build-*")):
             raise RuntimeError("native build scratch leaked")
-        report["diagnostics"] = {"invalidSource": "rejected-retained-output", "missingKenbi": "rejected-retained-output"}
+        report["diagnostics"] = {"invalidSource": "rejected-retained-output", "missingKoichiro": "rejected-retained-output"}
         run_temp = work / "failed-run-scratch"
         run_temp.mkdir()
         env["TMPDIR"] = str(run_temp)
-        for name, options in [("invalidRunSource", ["-kenbi", checker, invalid]),
-                              ("missingRunKenbi", [root / cases[0][1]])]:
+        for name, options in [("invalidRunSource", ["-koichiro", checker, invalid]),
+                              ("missingRunKoichiro", ["-koichiro", missing_checker, root / cases[0][1]])]:
             failed = checks.invoke([driver, "run", *options], cwd=work, env=env)
             if failed.returncode != 1 or failed.stdout or list(run_temp.iterdir()):
                 raise RuntimeError("failed run executed or retained a temporary binary")
             report["diagnostics"][name] = "rejected-empty-scratch"
     if source_hashes != {p.relative_to(root).as_posix(): checks.digest(p) for p in inputs}:
         raise RuntimeError("verification inputs changed")
-    for name, path in {"pomec": driver, "frontend": frontend, "kenbi": checker, "cxx": cxx, "bindings": args.bindings.resolve()}.items():
+    for name, path in {"pomec": driver, "frontend": frontend, "koichiro": checker, "cxx": cxx, "bindings": args.bindings.resolve()}.items():
         if report["toolSHA256"][name] != checks.digest(path):
             raise RuntimeError("verification tool changed")
     return report
@@ -176,7 +177,7 @@ def main():
     parser = argparse.ArgumentParser(description=__doc__)
     parser.add_argument("--root", type=Path, default=Path(__file__).resolve().parent.parent)
     parser.add_argument("--driver", type=Path, required=True)
-    parser.add_argument("--kenbi", type=Path, required=True)
+    parser.add_argument("--koichiro", type=Path, required=True)
     parser.add_argument("--bindings", type=Path, required=True)
     parser.add_argument("--cxx", default="clang++")
     parser.add_argument("--report", type=Path, required=True)

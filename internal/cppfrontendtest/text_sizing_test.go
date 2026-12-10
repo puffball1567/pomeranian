@@ -30,7 +30,7 @@ func TestCPPFrontendTextSizing(t *testing.T) {
 		t.Fatal(err)
 	}
 	oracle := "testdata/text_sizing_reference.cpp"
-	checkNativeOwnerKenbi(t, oracle)
+	checkNativeOwnerKoichiro(t, oracle)
 	ctx, cancel := context.WithTimeout(context.Background(), time.Minute)
 	defer cancel()
 	binary := filepath.Join(t.TempDir(), "reference")

@@ -1,4 +1,4 @@
-// @kenbi
+// @koichiro
 #include "dynamic_concat.hpp"
 #include "dynamic_arrays.hpp"
 #include "dynamic_array_elements.hpp"

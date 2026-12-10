@@ -2,7 +2,7 @@ package cppfrontendtest
 
 import (
 	"context"
-	"go-to-nim/internal/kenbigate"
+	"go-to-nim/internal/koichirogate"
 	"go-to-nim/kir"
 	"os/exec"
 	"path/filepath"
@@ -92,10 +92,10 @@ func checkGeneratedStringsMemory(t *testing.T, input, want string) {
 	}
 	dir := t.TempDir()
 	source := filepath.Join(dir, "strings.cpp")
-	if e = kenbigate.WriteImplementation(source, code); e != nil {
+	if e = koichirogate.WriteImplementation(source, code); e != nil {
 		t.Fatal(e)
 	}
-	checkNativeOwnerKenbi(t, source)
+	checkNativeOwnerKoichiro(t, source)
 	run := func(command string, args ...string) ([]byte, error) {
 		ctx, cancel := context.WithTimeout(context.Background(), time.Minute)
 		defer cancel()

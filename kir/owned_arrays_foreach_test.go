@@ -85,7 +85,7 @@ int main(){for(std::size_t n=0;n<=65;++n){
  if(ACCESS(items,Track)!=42||visits!=static_cast<std::int64_t>(n)||trace!=expected||bad||items.size()!=n||items.capacity()!=cap)return 1;
  for(std::size_t i=0;i<n;++i)if(items.at(i).read()!=static_cast<std::int64_t>(i*3)||!items.at(i).borrow().same(identities.at(i)))return 2;
  }std::puts("ok");}
-// @kenbi file-wide ownership checking; no declaration follows this marker.
+// @koichiro file-wide ownership checking; no declaration follows this marker.
 // @spatial
 // @initcheck
 `)...)

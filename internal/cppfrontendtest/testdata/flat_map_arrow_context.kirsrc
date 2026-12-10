@@ -7,10 +7,10 @@ function tap(label: string, value: int64): uint8 {
 
 function main(): void {
   const fixed = [1, 2]
-  const pair: [4]uint8 = fixed.flatMap(value => [value === 1 ? 41 : 42, 7])
-  const discarded: [0]uint8 = fixed.flatMap((value: int64) => [])
-  const empty: [0]int64 = []
-  const unvisited: [0]uint8 = empty.flatMap(value => [tap("empty", value), 7])
+  const pair: uint8[4] = fixed.flatMap(value => [value === 1 ? 41 : 42, 7])
+  const discarded: uint8[0] = fixed.flatMap((value: int64) => [])
+  const empty: int64[0] = []
+  const unvisited: uint8[0] = empty.flatMap(value => [tap("empty", value), 7])
   console.log(pair[0], pair[1], pair[2], pair[3], len(discarded), len(unvisited))
 
   const dynamic: Array<int64> = [0, 1, 2]
@@ -19,7 +19,7 @@ function main(): void {
 
   const fromFixed: Array<uint8> = flatMap(fixed, value => value === 1 ? [] : [tap("fixed", value)])
   const nothing: Array<uint8> = dynamic.flatMap((value: int64) => [])
-  const saved: [1]uint8 = [9]
+  const saved: uint8[1] = [9]
   const mixed: Array<uint8> = dynamic.flatMap((value: int64) => {
     if (value === 2) { return [7] }
     return saved

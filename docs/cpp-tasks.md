@@ -27,10 +27,12 @@ function result(): int64 {
 with one copied argument and one result. Results can contain concrete booleans,
 fixed-width integers, float32/float64 values, fixed arrays and structural records
 recursively containing those data types. Arguments accept the same copied data
-or a synchronized [Channel<T>](cpp-channels.md) capability. Argument/result types
+or a synchronized [Channel<T>](cpp-channels.md) or [Atomic<T>](cpp-atomics.md#shared-atomic-storage)
+handle. Argument/result types
 need not match. The resulting type is `Task<Result>`. Copied data is a snapshot:
 later caller mutation does not affect the worker. Channel copies instead share
-synchronized communication. See [copied task data](cpp-task-data.md).
+synchronized communication and Atomic copies share one scalar updated with
+atomic operations. See [copied task data](cpp-task-data.md).
 
 `taskHas(job)` reports whether the handle has an associated operation. It is
 **not** a completion/readiness test. `taskJoin(job)` waits when necessary and
@@ -60,15 +62,15 @@ that never terminates can prevent final cleanup from completing.
 
 After ordinary type checking, KIR checks every function transitively reachable
 from each task worker, including calls and declarations in untaken branches.
-The current closed profile permits copied data/channel parameters, data
-locals and channel handles,
+The current closed profile permits copied data and synchronized handle
+parameters, copied data locals, channel and atomic operations,
 ordinary scalar control flow, arithmetic/conversions, supported bit and
 saturating operations, scalar bit casts, floating classification/sign/neighbor
 operations, and [checked numeric operations](cpp-numeric-workers.md).
 Nongeneric helpers can pass/return exact scalar `{ok, value}` and integer
 `{overflow, value}` records, including value-only construction and copies.
 General scalar/array/record data can also flow through helpers. Helpers may
-return `void`; a Task root takes one copied-data/channel argument and returns
+return `void`; a Task root takes one copied-data or synchronized handle argument and returns
 copied data.
 Recursive calls are subject to ordinary program termination/resource limits.
 
@@ -78,7 +80,7 @@ are rejected in this graph. Aggregates containing non-data payloads remain
 rejected. All foreign C/C++ calls are rejected, even when a
 catalog marks them pure/trusted: such a contract alone does not establish a
 concurrency-safe implementation. These restrictions avoid introducing shared
-mutable user state outside synchronized channels; they are not a proof about
+mutable user state outside synchronized channels and atomic storage; they are not a proof about
 arbitrary external code, total execution time or every undefined behavior.
 
 The worker-graph check runs in the KIR validation stage used by the source
@@ -102,7 +104,7 @@ startup are opt-in costs for task-using programs, not a global memory-management
 change. This implementation does not promise lightweight scheduling, faster
 execution than Go, bounded allocation, bounded cleanup time or real-time
 behavior. Thread pools, arbitrary payloads, unrestricted shared mutation,
-general synchronization APIs, atomics, cancellation, priorities and cross-target
+general synchronization APIs, cancellation, priorities and cross-target
 runtime contracts remain work. Channels have their own explicit partial scope.
 
 ## Verification
@@ -111,7 +113,7 @@ The task tests compare 257 inputs with independent handwritten Go goroutines
 using synchronized result publication. Additional workloads cover all nine
 payload types, module/private-library composition, repeated joins, by-value
 rebinding, automatic final-handle waits, checked allocation failure and rejected
-worker graphs. Generated C++ passes Kenbi before native compilation. Executed
+worker graphs. Generated C++ passes Koichiro before native compilation. Executed
 modes include Clang O0/O2 with UBSan, GCC with UBSan, ASan/UBSan, full Valgrind
 and ThreadSanitizer. Compiler-memory tests separately exercise accepted and
 rejected source inputs under ASan/UBSan and Valgrind.
@@ -122,7 +124,7 @@ layout conflicts. Missing launcher permission or the specifically recognized
 runtime-layout limitation is an explicit skip, not a clean race result. LSan
 likewise requires its independent leaking positive control; a ptrace limitation
 is recorded as a skip, never as leak-free evidence. Actual execution and
-limitations are recorded in [verification results](kenbi-compiler-verification.md).
+limitations are recorded in [verification results](koichiro-compiler-verification.md).
 
 [Floating task/channel verification](verification/floating-concurrency.md)
 records exact bit transport, arithmetic, aliases, close/drain and final-state

@@ -22,7 +22,7 @@ bool method_receiver_matches(const checking::Signature& signature,
 }
 }
 
-// @kenbi file-wide ownership checking; no declaration follows this marker.
+// @koichiro file-wide ownership checking; no declaration follows this marker.
 
 // @spatial
 // @initcheck

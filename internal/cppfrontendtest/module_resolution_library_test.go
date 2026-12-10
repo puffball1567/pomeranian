@@ -11,9 +11,9 @@ import (
 )
 
 func TestCPPFrontendModuleResolutionLibrary(t *testing.T) {
-	const source = `type Packet={name:string;values:[WIDTH]int64};
+	const source = `type Packet={name:string;values:int64[WIDTH]};
 const DEFAULT:Packet={name:"\0\xff",values:[-7,9]};
-const WIDTH:uint8=uint8(len(SEED));const SEED:[2]boolean=[true,false];
+const WIDTH:uint8=uint8(len(SEED));const SEED:boolean[2]=[true,false];
 export function Read():Packet{return DEFAULT;}
 export function Update(x:int64,p:Packet=DEFAULT):Packet{p.values[0]+=x;p.name+=formatInteger(x);return p;}
 export function Default(x:int64):Packet{return Update(x);}`
@@ -58,8 +58,8 @@ func TestCPPFrontendModuleResolutionTargetWidths(t *testing.T) {
 		bits  int
 		model string
 	}{{32, "ilp32"}, {64, "lp64"}, {64, "llp64"}} {
-		const source = `type Count=usize;type Word=c_long;type Buffer=[WIDTH]Word;
-const WIDTH:Count=Count(len(SEED));const SEED:[2]boolean=[true,false];const DATA:Buffer=[3,7];
+		const source = `type Count=usize;type Word=c_long;type Buffer=Word[WIDTH];
+const WIDTH:Count=Count(len(SEED));const SEED:boolean[2]=[true,false];const DATA:Buffer=[3,7];
 const ANSWER:int64=int64(DATA[1]);function result():int64{return ANSWER;}`
 		data, d, err := invoke(t, buildFrontend(t), source, "--pointer-bits", strconv.Itoa(profile.bits), "--data-model", profile.model)
 		if err != nil {

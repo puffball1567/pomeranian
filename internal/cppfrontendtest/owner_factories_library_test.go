@@ -30,22 +30,22 @@ func testOwnerFactoryLibrary(t *testing.T) {
 					t.Fatal("private owner leaked through ABI")
 				}
 			}
-			client := `// @kenbi
+			client := `// @koichiro
 #include "library.hpp"
 #include "cabi.h"
 #include "native_counter.hpp"
 #include <iostream>
 static void Text(const std::string& s){constexpr char hex[]="0123456789abcdef";std::cout<<'h';for(unsigned char c:s)std::cout<<hex[c>>4]<<hex[c&15];}
 int main(){std::int64_t seed;while(std::cin>>seed){const auto before=native_fixture::created,freed=native_fixture::released;Text(owner_factories::Run(seed));std::cout<<' '<<observed(seed)<<' '<<native_fixture::live<<' '<<native_fixture::created-before<<' '<<native_fixture::released-freed<<'\n';}}
-// @kenbi
+// @koichiro
 `
 			dir := t.TempDir()
-			for name, data := range map[string][]byte{"library.hpp": artifact.Header, "library.cpp": append(append([]byte("// @kenbi\n"), artifact.Source...), []byte("\n// @kenbi\n")...), "cabi.h": cabi, "client.cpp": []byte(client)} {
+			for name, data := range map[string][]byte{"library.hpp": artifact.Header, "library.cpp": append(append([]byte("// @koichiro\n"), artifact.Source...), []byte("\n// @koichiro\n")...), "cabi.h": cabi, "client.cpp": []byte(client)} {
 				if err := os.WriteFile(filepath.Join(dir, name), data, 0600); err != nil {
 					t.Fatal(err)
 				}
 			}
-			checkNativeOwnerKenbiFlags(t, []string{"-I" + dir, "-Itestdata"}, filepath.Join(dir, "library.cpp"), filepath.Join(dir, "client.cpp"))
+			checkNativeOwnerKoichiroFlags(t, []string{"-I" + dir, "-Itestdata"}, filepath.Join(dir, "library.cpp"), filepath.Join(dir, "client.cpp"))
 			var input, want strings.Builder
 			for _, seed := range lazyOwnerInputs() {
 				extra := int64(0)

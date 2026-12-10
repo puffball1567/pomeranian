@@ -1,4 +1,4 @@
-// @kenbi
+// @koichiro
 #include "classes.hpp"
 
 namespace source_frontend {
@@ -37,7 +37,7 @@ void split_constructor_continuations(std::vector<Statement>& body) {
 }
 }
 
-// @kenbi file-wide ownership checking; no declaration follows this marker.
+// @koichiro file-wide ownership checking; no declaration follows this marker.
 
 // @spatial
 // @initcheck

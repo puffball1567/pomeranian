@@ -10,7 +10,7 @@ import (
 
 func validManifest() Manifest {
 	h := strings.Repeat("a", 64)
-	return Manifest{Schema: 1, Product: "Pomeranian", Version: "0.1.0-dev", Host: "linux/amd64", FrontendFlags: []string{"-std=c++20"}, SourceFiles: map[string]string{"go.mod": h}, Artifacts: map[string]string{"pomec": h, "pomeranian-bindings": h, "pomeranian-frontend": h}, Tools: map[string]string{"go": h, "kenbi": h, "cxx": h}, KenbiSummary: "checked"}
+	return Manifest{Schema: 1, Product: "Pomeranian", Version: "0.1.0-dev", Host: "linux/amd64", FrontendFlags: []string{"-std=c++20"}, SourceFiles: map[string]string{"go.mod": h}, Artifacts: map[string]string{"pomec": h, "pomeranian-bindings": h, "pomeranian-frontend": h}, Tools: map[string]string{"go": h, "koichiro": h, "cxx": h}, KoichiroSummary: "checked"}
 }
 
 func TestCompilerArtifactNames(t *testing.T) {

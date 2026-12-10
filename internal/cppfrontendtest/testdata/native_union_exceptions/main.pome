@@ -1,0 +1,74 @@
+type Payload = union { ticks: uint64; ready: boolean }
+
+function result(): uint64 {
+  return probe(0) + probe(1) + probe(2) + nested(false) + nested(true) +
+    noThrow(0) + noThrow(1) + loopRaise()
+}
+
+function raiseIf(enabled: boolean): void {
+  if (enabled) { throw 6 }
+}
+
+function probe(mode: uint64): uint64 {
+  let payload: Payload = { ready: true }
+  try {
+    let adjust: uint64 = 0
+    if (payload.ready) { adjust = 10 }
+    payload.ticks = mode + adjust
+    if (mode === 0) { throw 7 }
+    raiseIf(mode === 1)
+    payload.ticks = payload.ticks + 20
+  } catch (code) {
+    const atThrow = payload
+    payload.ticks = atThrow.ticks + uint64(code)
+  }
+  const completed = payload
+  return completed.ticks
+}
+
+function nested(fail: boolean): uint64 {
+  let payload: Payload = { ready: false }
+  try {
+    try {
+      payload.ticks = 30
+      raiseIf(fail)
+      payload.ticks = 31
+    } catch (code) {
+      payload.ready = true
+      throw code + 2
+    }
+    return payload.ticks
+  } catch (code) {
+    const atRethrow = payload
+    if (atRethrow.ready) { return uint64(code) + 100 }
+    return 0
+  }
+}
+
+function noThrow(key: uint64): uint64 {
+  let payload: Payload = { ready: true }
+  switch (key) {
+    case 0:
+      try { payload.ticks = 40; break }
+      catch (code) { payload.ready = false; break }
+    default:
+      payload.ticks = 50
+  }
+  return payload.ticks
+}
+
+function loopRaise(): uint64 {
+  let payload: Payload = { ready: true }
+  try {
+    let index: uint64 = 0
+    while (index < 2) {
+      payload.ticks = index + 50
+      switch (index) { case 1: throw 11 }
+      index = index + 1
+    }
+    payload.ticks = 99
+  } catch (code) {
+    payload.ticks = payload.ticks + uint64(code)
+  }
+  return payload.ticks
+}

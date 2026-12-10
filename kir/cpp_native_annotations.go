@@ -16,7 +16,7 @@ func (f Function) hasCPPNativeAnnotation() bool {
 	return f.CPPCountedBy != nil || f.CPPUnique != "" || f.CPPReturnsInto != ""
 }
 
-// Plain named signatures inside a validated inline leaf header. Kenbi parses
+// Plain named signatures inside a validated inline leaf header. Koichiro parses
 // the generated unit and checks exact parameter types separately.
 var cppNativeDefinition = regexp.MustCompile(`\binline(?:\s+[A-Za-z_][A-Za-z_0-9:]*)+(?:\s*\*\s*|\s+)([A-Za-z_][A-Za-z_0-9]*)\s*\(([^()]*)\)\s*noexcept\s*\{`)
 var cppNativeParameter = regexp.MustCompile(`[A-Za-z_][A-Za-z_0-9]*\s*$`)
@@ -120,7 +120,7 @@ func cppNativeAnnotationRequests(functions []Function) (map[string]Function, err
 			if previous.ForeignCPP.BorrowParameter != f.ForeignCPP.BorrowParameter ||
 				oldPointer != pointer || oldCount != count ||
 				(previous.CPPCountedBy != nil && f.CPPCountedBy != nil && *previous.CPPCountedBy != *f.CPPCountedBy) {
-				return nil, fmt.Errorf("conflicting Kenbi pointer contracts for native function %s", symbol)
+				return nil, fmt.Errorf("conflicting Koichiro pointer contracts for native function %s", symbol)
 			}
 			if f.CPPCountedBy == nil {
 				f.CPPCountedBy = previous.CPPCountedBy
@@ -179,14 +179,14 @@ func cppNativeAnnotationSnapshot(snapshot string, functions []Function) (string,
 			continue
 		}
 		if seen[name] {
-			return "", fmt.Errorf("Kenbi pointer contracts require one native definition of %s", name)
+			return "", fmt.Errorf("Koichiro pointer contracts require one native definition of %s", name)
 		}
 		seen[name] = true
 		parameters := strings.Split(code[match[4]:match[5]], ",")
 		pointer, count := cppBufferPositions(f)
 		if len(parameters) != foreignNativeArity(f) ||
 			cppNativeParameterName(parameters[pointer]) != f.ForeignCPP.BorrowParameter {
-			return "", fmt.Errorf("Kenbi pointer contract for %s must name native buffer argument %d", name, pointer+1)
+			return "", fmt.Errorf("Koichiro pointer contract for %s must name native buffer argument %d", name, pointer+1)
 		}
 		start, end := match[0], match[1]
 		if f.CPPCountedBy != nil {
@@ -222,7 +222,7 @@ func cppNativeAnnotationSnapshot(snapshot string, functions []Function) (string,
 	}
 	for _, f := range functions {
 		if f.hasCPPNativeAnnotation() && !seen[f.ForeignCPP.Symbol] {
-			return "", fmt.Errorf("Kenbi pointer contracts require a plain named inline definition of %s", f.ForeignCPP.Symbol)
+			return "", fmt.Errorf("Koichiro pointer contracts require a plain named inline definition of %s", f.ForeignCPP.Symbol)
 		}
 	}
 	output.WriteString(snapshot[cursor:])

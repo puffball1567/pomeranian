@@ -41,7 +41,7 @@ from commit `976432d3064360050e8a3bfca5d5b001327be9aa`.
 The checker binary SHA256 was
 `0bb85b80303dcacecddd3bde0dd8ce8f0de85f2eceb1b227c3842fec5e0a9670`.
 The [JSON report](kenbi-function-contracts.json) records the other tool and
-input identities, scopes and diagnostics. The [source guide](../source-kenbi-annotations.md)
+input identities, scopes and diagnostics. The [source guide](../source-koichiro-annotations.md)
 lists the supported contract forms.
 
 ```sh

@@ -1,4 +1,4 @@
-// @kenbi
+// @koichiro
 #include "sequence_snapshots.hpp"
 #include "arrays.hpp"
 #include "dynamic_arrays.hpp"

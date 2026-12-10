@@ -1,4 +1,4 @@
-// @kenbi
+// @koichiro
 #pragma once
 #include "native_enums.hpp"
 namespace enum_fixture {
@@ -8,6 +8,6 @@ inline U8 operator&(U8,U8) noexcept { ++flag_operator_calls; return U8::Zero; }
 inline U8 operator^(U8,U8) noexcept { ++flag_operator_calls; return U8::Zero; }
 inline U8 operator~(U8) noexcept { ++flag_operator_calls; return U8::Zero; }
 }
-// @kenbi file-wide ownership checking; no declaration follows this marker.
+// @koichiro file-wide ownership checking; no declaration follows this marker.
 // @spatial
 // @initcheck

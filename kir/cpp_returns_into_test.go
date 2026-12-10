@@ -14,7 +14,7 @@ func TestCPPReturnsIntoBorrowProfile(t *testing.T) {
 	if err := validateCPPBorrowProfile(f); err != nil {
 		t.Fatal(err)
 	}
-	const native = `// @kenbi
+	const native = `// @koichiro
 // @borrows(input)
 inline const std::int64_t* checked_borrow_weighted(std::int64_t bias,
   const std::int64_t* input, std::size_t count, std::int64_t scale,
@@ -25,7 +25,7 @@ inline const std::int64_t* checked_borrow_weighted(std::int64_t bias,
 		!strings.HasSuffix(snapshot, "\n// @refcheck file\n") {
 		t.Fatalf("missing return contract: %v\n%s", err, snapshot)
 	}
-	f.kenbiBorrow = &cppBorrowProof{binding: cppBorrowBinding(f)}
+	f.koichiroBorrow = &cppBorrowProof{binding: cppBorrowBinding(f)}
 	for name, change := range map[string]func(*Function){
 		"wrong result element": func(f *Function) { f.Result = pointerOptionType(TypeU64) },
 		"non-optional pointer": func(f *Function) {

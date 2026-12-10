@@ -1,4 +1,4 @@
-// @kenbi
+// @koichiro
 #include "borrowed_array_callbacks.hpp"
 #include "arrays.hpp"
 #include "generic_bound_methods.hpp"
@@ -56,4 +56,4 @@ void check_borrowed_array_callback(Expression& algorithm,
 }
 // @spatial
 // @initcheck
-// @kenbi file-wide ownership checking; no declaration follows this marker.
+// @koichiro file-wide ownership checking; no declaration follows this marker.

@@ -2,12 +2,12 @@ package kir
 
 import (
 	"fmt"
-	"go-to-nim/internal/kenbichecks"
+	"go-to-nim/internal/koichirochecks"
 	"regexp"
 	"strings"
 )
 
-func (m Module) KenbiUnsafeReviewCount() int {
+func (m Module) KoichiroUnsafeReviewCount() int {
 	type binding struct{ header, symbol string }
 	seen := make(map[binding]bool)
 	for _, f := range m.Functions {
@@ -49,13 +49,13 @@ func cppUnsafeReviewSnapshot(source string, functions []Function) (string, error
 	if err != nil {
 		return "", err
 	}
-	return annotateUnsafeReview(source, sites) + "\n// @kenbi file\n", nil
+	return annotateUnsafeReview(source, sites) + "\n// @koichiro file\n", nil
 }
 
 func annotateUnsafeReview(source string, sites []cppUnsafeReleaseSite) string {
 	edits := make([]cppTextEdit, 0, len(sites))
 	for _, site := range sites {
-		edits = append(edits, cppTextEdit{site.end, site.end, " " + kenbichecks.UnsafeReviewMarker})
+		edits = append(edits, cppTextEdit{site.end, site.end, " " + koichirochecks.UnsafeReviewMarker})
 	}
 	return applyCPPTextEdits(source, edits)
 }

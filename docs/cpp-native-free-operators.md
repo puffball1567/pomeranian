@@ -92,10 +92,10 @@ This adds addressable ordinary free declarations and explicit template bindings.
 It does not implement general native infix/ADL lookup, hidden friends lacking an
 addressable namespace declaration, enum-only operator bindings, reference-valued
 results, arbitrary conversions or unrestricted operator-template discovery.
-Reviewed effect/non-retention/ownership contracts and fresh Kenbi checks remain
+Reviewed effect/non-retention/ownership contracts and fresh Koichiro checks remain
 mandatory; declaration matching does not invent an implementation safety proof.
 
 Use the public binding tool with `examples/native-free-operators/selections.json`
 and include directory `examples/native-free-operators`, then pass the generated
-catalog to `pomec -cpp-bindings`. Check the header and generated C++ with Kenbi
+catalog to `pomec -cpp-bindings`. Check the header and generated C++ with Koichiro
 before native compilation. See [executed verification](verification/native-free-operators.md).

@@ -1,4 +1,4 @@
-// @kenbi
+// @koichiro
 #include "arrays.hpp"
 #include "constant_bounds.hpp"
 #include "dynamic_arrays.hpp"

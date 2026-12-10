@@ -11,11 +11,11 @@ callers do not allocate, free or handle a raw pointer.
 | Result mode | First source parameter and result | Exact native parameters for that value |
 | --- | --- | --- |
 | `inout-value` | Fixed-width integer or C++ boolean `T` | `T*` |
-| `inout-buffer` | Flat `[N]T` | `T*`, `std::size_t` capacity |
-| `inout-buffer-uncounted` | Flat `[N]T` | `T*` |
+| `inout-buffer` | Flat `T[N]` | `T*`, `std::size_t` capacity |
+| `inout-buffer-uncounted` | Flat `T[N]` | `T*` |
 | `inout-ref` (C++ only) | Fixed-width integer, boolean or owning string `T` | `T&` |
-| `inout-array-ref` (C++ only) | Flat `[N]T` with integer, boolean or owning string elements | `std::array<T, N>&` |
-| `inout-span` (C++ only) | Fixed `[N]T` with integer, boolean or string leaves | `std::span<T>` by value |
+| `inout-array-ref` (C++ only) | Flat `T[N]` with integer, boolean or owning string elements | `std::array<T, N>&` |
+| `inout-span` (C++ only) | Fixed `T[N]` with integer, boolean or string leaves | `std::span<T>` by value |
 | `inout-span-fixed` (C++ only) | Same fixed array | `std::span<T, N>` by value |
 
 Pointer modes accept signed/unsigned 8/16/32/64-bit integer `T` and, with
@@ -237,5 +237,5 @@ size. String copies and native mutations can allocate; C++ value destruction
 releases those resources automatically, with no user release. A native
 `noexcept` declaration does not make allocation infallible: an allocation
 failure may terminate rather than return a source error. Imported library
-behavior remains a reviewed trust boundary rather than a Kenbi proof.
-See [executed verification](kenbi-compiler-verification.md).
+behavior remains a reviewed trust boundary rather than a Koichiro proof.
+See [executed verification](koichiro-compiler-verification.md).

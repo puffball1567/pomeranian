@@ -1,6 +1,6 @@
 # Checked native builds
 
-`pomec build` generates C++, verifies it with Kenbi, and compiles and links a
+`pomec build` generates C++, verifies it with Koichiro, and compiles and links a
 hosted executable. The initial verified profile is Linux x86_64 with a checked
 Pomeranian frontend, Clang/C++20 and libstdc++. Use
 [getting started](getting-started.md) to build the compiler bundle.
@@ -9,8 +9,7 @@ Both commands accept an explicit [`-project` file](project-files.md) for shared
 entry/output paths, search paths, tool selection and resource/deadline settings.
 
 ```sh
-build/pomeranian/pomec build -kenbi "<path-to-kenbi>" \
-  -o build/main examples/quickstart/main.kirsrc
+build/pomeranian/pomec build -o build/main examples/quickstart/main.pome
 ./build/main
 ```
 
@@ -23,7 +22,7 @@ explicit project file.
 
 The command validates options, resolves the selected tools and generates C++
 with the same frontend, KIR validator and emitter as source-only generation.
-Ownership, bounds and initialization opt-ins are shared by both paths. Kenbi
+Ownership, bounds and initialization opt-ins are shared by both paths. Koichiro
 must detect the deliberately invalid static controls and accept the complete
 generated translation unit with all three axes in file mode and zero unsafe
 vouches. Only `LLM_REVIEW` advisories tied to source
@@ -51,12 +50,12 @@ not run the resulting executable or emit generated C++ to stdout.
 | --- | --- |
 | `-o <file>` | Required output executable. |
 | `-project <file>` | Explicit version-1 project JSON; may supply the entry and output. |
-| `-kenbi <file>` | Required release checker; defaults to `KIR_KENBI`. |
+| `-koichiro <file>` | Koichiro release checker override. |
 | `-frontend <file>` | Checked frontend override; otherwise select the sibling `pomeranian-frontend`. |
-| `-cxx <file>` | Host C++20 compiler; defaults to `clang++`. |
+| `-cxx <file>` | Host C++20 compiler override. |
 | `-O <0..3>` | Optimization level; default 2. |
-| `-I <directory>` | Repeatable native include directory, shared with Kenbi. |
-| `-D NAME[=TOKEN]` | Repeatable C++ preprocessor definition, shared with Kenbi. Definitions can also come from project `cppDefines`; each name may be supplied once. |
+| `-I <directory>` | Repeatable native include directory, shared with Koichiro. |
+| `-D NAME[=TOKEN]` | Repeatable C++ preprocessor definition, shared with Koichiro. Definitions can also come from project `cppDefines`; each name may be supplied once. |
 | `-L <directory>` | Repeatable native library search directory. |
 | `-l <name>` | Repeatable linked library name. |
 | `-cpp-bindings <file>` | Reviewed native binding catalog. |
@@ -64,13 +63,14 @@ not run the resulting executable or emit generated C++ to stdout.
 | `-box-slots <0..4096>` | Optional scalar-owner pool capacity; not a total-heap limit. |
 | `-timeout <duration>` | Complete generation/check/compile deadline; default `2m`. |
 
-For a selected native import:
+See [tool selection precedence](project-files.md#fields-and-precedence) for
+the defaults. For a selected native import, first generate the binding catalog.
 
 ```sh
 build/pomeranian/pomeranian-bindings \
   -plan examples/native-string-arrays/selections.json \
   -I examples/native-string-arrays > build/strings.bindings.json
-build/pomeranian/pomec build -kenbi "<path-to-kenbi>" \
+build/pomeranian/pomec build \
   -cpp-bindings build/strings.bindings.json -I examples/native-string-arrays \
   -o build/strings examples/native-string-arrays/main.kirsrc
 ```
@@ -79,9 +79,10 @@ Catalog lifetime/effect contracts remain reviewed external assumptions. Linking
 a prebuilt library does not verify that library's implementation. This command
 does not establish arbitrary-library safety or a hermetic toolchain environment.
 
-This first native profile uses the host data model and a hosted executable.
-Cross targets, custom compiler flags, source libraries, C ABI libraries and
-freestanding builds continue through the explicit
+Native builds use the host data model. Use `build -c -freestanding` for a
+[freestanding object](cpp-freestanding-source.md), including
+[fixed-address MMIO](cpp-mmio.md) with a register map. Cross targets, custom
+compiler flags and other source-generation modes are covered by the
 [source-generation interface](cpp-source-driver.md).
 
 ## Verification matrix
@@ -89,7 +90,7 @@ freestanding builds continue through the explicit
 ```sh
 python3 scripts/verify-native-build.py --driver build/pomeranian/pomec \
   --bindings build/pomeranian/pomeranian-bindings \
-  --kenbi "<path-to-kenbi>" --report build/native-build-smoke.json
+  --koichiro "<path-to-koichiro>" --report build/native-build-smoke.json
 ```
 
 The matrix builds three committed examples at O0/O2, checks their output against

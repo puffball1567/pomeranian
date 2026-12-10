@@ -37,10 +37,10 @@ func TestCPPFrontendNativeClassTemplateTraits(t *testing.T) {
 				t.Fatal(err)
 			}
 			p := filepath.Join(t.TempDir(), "traits.cpp")
-			if err := os.WriteFile(p, append([]byte("// @kenbi\n"), enumMapKeyChecked(cpp)...), 0600); err != nil {
+			if err := os.WriteFile(p, append([]byte("// @koichiro\n"), enumMapKeyChecked(cpp)...), 0600); err != nil {
 				t.Fatal(err)
 			}
-			out, err := exec.Command(os.Getenv("KIR_KENBI"), "--format=json", p, "--", "-std=c++20", "-Itestdata").Output()
+			out, err := exec.Command(os.Getenv("KIR_KOICHIRO"), "--format=json", p, "--", "-std=c++20", "-Itestdata").Output()
 			var report struct {
 				Findings []struct {
 					Code string `json:"code"`

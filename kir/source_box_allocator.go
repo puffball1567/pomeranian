@@ -1,11 +1,11 @@
 package kir
 
-// HasKenbiBoxAllocator reports a request to check the compiler-owned Box family.
-func (m Module) HasKenbiBoxAllocator() bool {
-	return m.hasKenbiStatement(func(s Statement) bool { return s.KenbiAllocator })
+// HasKoichiroBoxAllocator reports a request to check the compiler-owned Box family.
+func (m Module) HasKoichiroBoxAllocator() bool {
+	return m.hasKoichiroStatement(func(s Statement) bool { return s.KoichiroAllocator })
 }
 
-const cppKenbiBoxAllocator = `
+const cppKoichiroBoxAllocator = `
 #include <new>
 
 // @allocator kir_box_family { alloc: kir_box_family_allocate, free: delete }
@@ -18,7 +18,7 @@ template <typename T>
 
 `
 
-const cppKenbiBoxFamilyFactory = `  static kir_owned_scalar kir_checked_box_family(T value) noexcept {
+const cppKoichiroBoxFamilyFactory = `  static kir_owned_scalar kir_checked_box_family(T value) noexcept {
     kir_owned_scalar fresh(kir_box_family_allocate(std::move(value)), kir_checked_allocation_tag{});
     if (!fresh.storage) kir_trap();
     return fresh;

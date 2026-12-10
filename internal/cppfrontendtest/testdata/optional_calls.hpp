@@ -21,4 +21,4 @@ inline void text(std::string_view input) noexcept {
 }
 }
 
-// @kenbi file-wide ownership checking; no declaration follows this marker.
+// @koichiro file-wide ownership checking; no declaration follows this marker.

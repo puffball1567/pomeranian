@@ -124,7 +124,7 @@ array. Two empty branches inherit the element type from the other operands.
 An entire empty concatenation can also receive its type later in a chain,
 from a spread sibling, or from a different callback return. The inferred
 type can be a value type such as `string` or `boolean`.
-A checked `[0]T` chunk supplies both the element type and the fixed zero
+A checked `T[0]` chunk supplies both the element type and the fixed zero
 length to empty chunks in a conditional or block. This preserves a fixed
 result when all callback chunks have the same fixed extent and the input
 is fixed. A callback with an owning array branch still uses an owning
@@ -135,14 +135,14 @@ const values: Array<int64> = [0, 1, 2]
 const retained = values.flatMap(value => value === 0 ? [] : [value])
 const tag: uint8 = 10
 const bytes = values.flatMap(value => value === 0 ? [7, tag] : [8])
-const payload: [2]uint8 = [9, 10]
+const payload: uint8[2] = [9, 10]
 const packets = values.flatMap(value => value === 0 ? [7, ...payload, 8] : [])
 const nested = values.flatMap(value => [...[7], ...[8, ...payload]])
 const concatenated = values.flatMap(value => concat([7], payload, [8]))
 const chained = values.flatMap(value => [7].concat(payload).concat([8]))
 const conditional = values.flatMap(value => (value === 0 ? [7] : []).concat(payload))
 const labels = values.flatMap(value => [].concat([]).concat(["ready"]))
-const emptyBytes: [0]uint8 = []
+const emptyBytes: uint8[0] = []
 const fixedBytes = flatMap([0, 1], value => (value === 0 ? [] : emptyBytes).concat([7]))
 ```
 
@@ -155,7 +155,7 @@ A conditional expression or a block with differing literal return lengths
 uses an owning chunk. The block rule also covers `switch` cases.
 
 ```ts
-const fixed: [4]uint8 = flatMap([1, 2], value => [value === 1 ? 41 : 42, 7])
+const fixed: uint8[4] = flatMap([1, 2], value => [value === 1 ? 41 : 42, 7])
 const input: Array<int64> = [0, 1, 2]
 const bytes: Array<uint8> = input.flatMap(value => {
   if (value === 0) { return [] }
@@ -195,13 +195,13 @@ conditional operands and array literals used as builtin `.concat(...)`
 receivers. Declared extension methods retain their ordinary receiver typing
 and overload resolution.
 Plain returned literals use the same storage rule. For example, with
-`type Row = [2049]uint8`, a callback returning `[left, right]` can produce
+`type Row = uint8[2049]`, a callback returning `[left, right]` can produce
 an owning chunk when the destination is `Array<Row>`. Elements can also
 have the maximum supported fixed rank, since the owning outer chunk uses
 dynamic storage. Smaller literals keep their fixed shape.
 
 ```ts
-function pair(value: int64): [2]int64 {
+function pair(value: int64): int64[2] {
   return [value, value + 1]
 }
 const pairs: Array<int64> = [1, 2].flatMap(pair)
@@ -263,7 +263,7 @@ returned components own their values independently.
 
 ```ts
 const names: Array<string> = ["width", "height"]
-const values: [2]int64 = [7, 9]
+const values: int64[2] = [7, 9]
 const pairs = names.zip(values)
 const settings = mapFromPairs(pairs)
 const {left, right} = pairs.unzip()
@@ -333,4 +333,4 @@ they are written as methods. Broader owner/borrow signatures and arbitrary
 external C++ member discovery remain separate work.
 
 See [source method lookup](cpp-module-extensions.md) and
-[compiler verification](kenbi-compiler-verification.md).
+[compiler verification](koichiro-compiler-verification.md).

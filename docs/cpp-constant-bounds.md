@@ -101,4 +101,4 @@ dependencies, maximum capacity, empty outputs and imported-call evaluation order
 Hosted and freestanding output is compared with independent handwritten Go.
 Compiler success/rejection paths and generated programs are checked with
 sanitizers and Valgrind; executed results are recorded in
-[compiler verification](kenbi-compiler-verification.md).
+[compiler verification](koichiro-compiler-verification.md).

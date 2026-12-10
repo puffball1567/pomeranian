@@ -75,16 +75,16 @@ func checkCImportFixture(t *testing.T) {
 	t.Helper()
 	ctx, cancel := context.WithTimeout(context.Background(), time.Minute)
 	defer cancel()
-	data, err := exec.CommandContext(ctx, os.Getenv("KIR_KENBI"), "--format=json", "testdata/c_import.c", "--", "-std=c11", "-Itestdata").Output()
+	data, err := exec.CommandContext(ctx, os.Getenv("KIR_KOICHIRO"), "--format=json", "testdata/c_import.c", "--", "-std=c11", "-Itestdata").Output()
 	var report struct {
 		Version  int               `json:"version"`
 		Tool     string            `json:"tool"`
 		Findings []json.RawMessage `json:"findings"`
 	}
 	if err != nil {
-		t.Fatalf("C fixture Kenbi: %v %s", err, data)
+		t.Fatalf("C fixture Koichiro: %v %s", err, data)
 	}
-	if err = json.Unmarshal(data, &report); err != nil || report.Version != 1 || report.Tool != "kenbi" || report.Findings == nil || len(report.Findings) != 0 {
+	if err = json.Unmarshal(data, &report); err != nil || report.Version != 1 || report.Tool != "koichiro" || report.Findings == nil || len(report.Findings) != 0 {
 		t.Fatalf("C fixture report: %s", data)
 	}
 }

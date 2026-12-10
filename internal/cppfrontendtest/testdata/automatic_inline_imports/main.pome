@@ -1,0 +1,7 @@
+import cpp { mix as combine, enabled } from "vendor"
+import cpp { delta } from "vendor-math"
+
+function result(): int64 {
+  if (enabled(false)) { return 0 }
+  return combine(10, 11) + delta(6)
+}

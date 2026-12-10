@@ -1,4 +1,4 @@
-// @kenbi
+// @koichiro
 #include "rest_inference.hpp"
 #include "dynamic_arrays.hpp"
 #include "arrays.hpp"

@@ -21,7 +21,7 @@ func nativeFreeValuePlan(t *testing.T) cppbindings.DiscoveryPlan {
 	if err = os.WriteFile(unit, bytes.Replace(h, []byte("#pragma once\n"), nil, 1), 0600); err != nil {
 		t.Fatal(err)
 	}
-	checkNativeOwnerKenbi(t, unit)
+	checkNativeOwnerKoichiro(t, unit)
 	b, err := os.ReadFile(nativeFreeValueDirectory + "/selections.json")
 	if err != nil {
 		t.Fatal(err)

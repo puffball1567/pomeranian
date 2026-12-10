@@ -40,7 +40,7 @@ func TestCPPFrontendRestArrowsLibrary(t *testing.T) {
 #include "cabi.h"
 #include <iostream>
 int main(){std::uint64_t x=0,y=0;while(std::cin>>x>>y)std::cout<<rest_arrows::Add(x,y)<<' '<<addWords(x,y)<<'\n';}
-// @kenbi
+// @koichiro
 // @spatial
 // @initcheck
 `
@@ -50,7 +50,7 @@ int main(){std::uint64_t x=0,y=0;while(std::cin>>x>>y)std::cout<<rest_arrows::Ad
 			t.Fatal(err)
 		}
 	}
-	checkNativeOwnerKenbiFlags(t, []string{"-I" + d}, filepath.Join(d, "library.cpp"), filepath.Join(d, "client.cpp"))
+	checkNativeOwnerKoichiroFlags(t, []string{"-I" + d}, filepath.Join(d, "library.cpp"), filepath.Join(d, "client.cpp"))
 	var input, want strings.Builder
 	for _, v := range taskDataInputs() {
 		fmt.Fprintln(&input, v.x, v.y)

@@ -1,4 +1,4 @@
-// @kenbi
+// @koichiro
 #include "syntax.hpp"
 #include <stdexcept>
 #include <utility>
@@ -57,7 +57,7 @@ Statement lower_range(const std::string& kind, const std::string& name,
 }
 }
 
-// @kenbi file-wide ownership checking; no declaration follows this marker.
+// @koichiro file-wide ownership checking; no declaration follows this marker.
 
 // @spatial
 // @initcheck

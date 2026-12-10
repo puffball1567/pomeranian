@@ -96,4 +96,4 @@ all 65,536 8-bit operand patterns for both signednesses, wider boundary/seeded
 pairs, direct and generic functions, full flags/values, native effect order and
 a separately audited freestanding core. Compiler-self checks cover accepted
 and rejected modules. Executed modes, results and skips are recorded in
-[compiler verification](kenbi-compiler-verification.md).
+[compiler verification](koichiro-compiler-verification.md).

@@ -5,6 +5,7 @@ import (
 	"context"
 	"fmt"
 	"go-to-nim/internal/cppbindings"
+	"go-to-nim/internal/sourcepackages"
 	"io"
 	"os"
 	"os/exec"
@@ -59,6 +60,14 @@ func runFrontend(ctx context.Context, o Options, input io.Reader, catalog *cppbi
 	}
 	if o.ModuleRoot != "" {
 		args = append(args, "--module-root", o.ModuleRoot)
+	}
+	packages, release, err := sourcepackages.Open(ctx, o.PackageProject)
+	if err != nil {
+		return nil, err
+	}
+	defer release()
+	for _, dependency := range packages {
+		args = append(args, "--source-package-edge", dependency.Importer, dependency.Name, dependency.Scope, dependency.Root, dependency.Entry)
 	}
 	if catalog != nil {
 		prelude, err := catalog.Prelude()

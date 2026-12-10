@@ -48,7 +48,7 @@ int main(){for(std::size_t n=0;n<=8;++n){for(std::uint64_t bits=0;bits<(std::uin
 }}
  std::puts("ok");
 }
-// @kenbi file-wide ownership checking; no declaration follows this marker.
+// @koichiro file-wide ownership checking; no declaration follows this marker.
 // @spatial
 // @initcheck
 `)...)

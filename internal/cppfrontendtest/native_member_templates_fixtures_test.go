@@ -20,7 +20,7 @@ func nativeMemberTemplateCatalog(t *testing.T) string {
 	if err := os.WriteFile(unit, []byte(strings.TrimPrefix(string(header), "#pragma once\n")), 0600); err != nil {
 		t.Fatal(err)
 	}
-	checkNativeOwnerKenbi(t, unit)
+	checkNativeOwnerKoichiro(t, unit)
 	var fs []any
 	add := func(name, op, symbol, q string, params []kir.Value, result kir.Type, modes []string, types []kir.Type, args []kir.ForeignTemplateArgument) {
 		fs = append(fs, map[string]any{"name": name, "parameters": params, "result": result, "contract": kir.ForeignCPP{Header: "native_member_templates.hpp", Symbol: symbol, ObjectOperation: op, ReceiverQualifier: q, Effects: "stateful", NoThrow: true, NoEscape: op != "", Safety: "trusted", TrustReason: "Reviewed synchronous explicit member specializations preserve native value and automatic owner contracts.", ParameterPassing: modes, TemplateArguments: types, TemplateSpecialization: args}})

@@ -12,6 +12,12 @@ import (
 // GenerateDiscoveredCatalog consumes the AST of discoveryTranslationUnit.
 // All selected declarations must resolve; unsupported selections never disappear.
 func GenerateDiscoveredCatalog(ast io.Reader, p DiscoveryPlan) ([]byte, error) {
+	return generateDiscoveredCatalog(ast, p, false)
+}
+
+// The live discovery path may form a provisional binding for a computed
+// exception specification. Discover verifies it before returning a catalog.
+func generateDiscoveredCatalog(ast io.Reader, p DiscoveryPlan, verifyComputedNoexcept bool) ([]byte, error) {
 	if err := validateDiscoveryPlan(p); err != nil {
 		return nil, err
 	}
@@ -19,6 +25,7 @@ func GenerateDiscoveredCatalog(ast io.Reader, p DiscoveryPlan) ([]byte, error) {
 	if err != nil {
 		return nil, err
 	}
+	x.verifyComputedNoexcept = verifyComputedNoexcept
 	types, err := x.scalarTypes()
 	if err != nil {
 		return nil, err
@@ -107,6 +114,9 @@ func (x discoveryIndex) selectFunction(p DiscoveryPlan, s DiscoverySelection, ty
 
 func (x discoveryIndex) functionDefinition(p DiscoveryPlan, s DiscoverySelection, c discoveryFunction, types map[string]kir.Type) (definition, error) {
 	n := c.node
+	if s.scalarOnly && (c.owner != "" || n.Kind != "FunctionDecl") {
+		return definition{}, fmt.Errorf("automatic imports require a free function")
+	}
 	if s.ResultPassing != "" && n.Kind == "CXXConstructorDecl" {
 		return definition{}, fmt.Errorf("native reference projections cannot select constructors")
 	}
@@ -128,6 +138,14 @@ func (x discoveryIndex) functionDefinition(p DiscoveryPlan, s DiscoverySelection
 		return definition{}, fmt.Errorf("internal-linkage or variadic native functions are unsupported")
 	}
 	result, noThrow, err := discoveryFunctionType(n.Type.Qual)
+	exactPointer := n.Kind == "FunctionDecl" || n.Kind == "CXXMethodDecl" && n.Storage == "static"
+	// Both free-function adapters use an exact noexcept function pointer,
+	// including when inputs or results require native ownership or projection.
+	if err != nil && x.verifyComputedNoexcept && c.linkage != "c" && exactPointer {
+		if spelling, suffix, shapeErr := discoveryFunctionShape(n.Type.Qual); shapeErr == nil && computedNoexceptSuffix(suffix) {
+			result, noThrow, err = spelling, true, nil
+		}
+	}
 	if err != nil {
 		return definition{}, err
 	}
@@ -152,6 +170,9 @@ func (x discoveryIndex) functionDefinition(p DiscoveryPlan, s DiscoverySelection
 	if err != nil {
 		return f, err
 	}
+	if s.scalarOnly && f.Result != kir.TypeVoid && !automaticScalar(f.Result) {
+		return f, fmt.Errorf("automatic imports require a scalar or void result; use an explicit binding")
+	}
 	ownerResult := discoveryNativeOwner(f.Result)
 	if ownerResult {
 		f.Contract.ObjectOperation = "factory"
@@ -169,6 +190,9 @@ func (x discoveryIndex) functionDefinition(p DiscoveryPlan, s DiscoverySelection
 		typ, mode, err := x.objectArgumentType(spelling, c.scope, types, p.Header)
 		if err != nil {
 			return f, err
+		}
+		if s.scalarOnly && (mode != "value" || !automaticScalar(typ)) {
+			return f, fmt.Errorf("automatic imports require by-value scalar parameters; use an explicit binding")
 		}
 		f.Parameters = append(f.Parameters, discoveryArgument(fmt.Sprintf("p%d", len(f.Parameters)), typ, mode))
 		f.Contract.ParameterPassing = append(f.Contract.ParameterPassing, mode)

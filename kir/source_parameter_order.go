@@ -59,7 +59,7 @@ func validateOrderedAssignments(f Function, body []Statement, uppers map[string]
 }
 
 func validateOrderedCalls(caller Function, functions map[string]Function) error {
-	// Kenbi's relation proof can retain an earlier comparison after a write
+	// Koichiro's relation proof can retain an earlier comparison after a write
 	// to its upper operand. Require stable inputs on both sides of each call.
 	checked := map[string]bool{}
 	var problem error

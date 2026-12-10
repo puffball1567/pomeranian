@@ -15,7 +15,7 @@ import (
 )
 
 func TestBackendCatalogVersionedDenominators(t *testing.T) {
-	if backendCatalogVersion != 1 {
+	if backendCatalogVersion != 2 {
 		t.Fatal("new catalog version needs an explicit denominator/goal migration record")
 	}
 	for _, tc := range []struct {
@@ -24,7 +24,7 @@ func TestBackendCatalogVersionedDenominators(t *testing.T) {
 		digest                                 string
 	}{
 		{"go", 44, 2, 22, 20, "6a7a7dc24d3bf03cfe176ca6587e5e75342c73b83dceea945301b2aef04b61c2"},
-		{"cpp", 48, 2, 38, 8, "216432947a61e79113f45859ce4f492563902b00025aa513b94c339f38bd7199"},
+		{"cpp", 48, 2, 38, 8, "350b0cc67b80c9808ba071436649e477fd888cd83a90e6f6bad52cce2e157bf1"},
 	} {
 		t.Run(tc.target, func(t *testing.T) {
 			rows := backendCatalog(tc.target)
@@ -35,6 +35,12 @@ func TestBackendCatalogVersionedDenominators(t *testing.T) {
 			digest := fmt.Sprintf("%x", sha256.Sum256([]byte(goals.String())))
 			if digest != tc.digest {
 				t.Errorf("goal IDs/definitions changed: %s; review and version the denominator, not just this hash", digest)
+			}
+			if tc.target == "cpp" {
+				historical := strings.Replace(goals.String(), "koichiro-verified safety contracts", "kenbi-verified safety contracts", 1)
+				if prior := fmt.Sprintf("%x", sha256.Sum256([]byte(historical))); prior != "216432947a61e79113f45859ce4f492563902b00025aa513b94c339f38bd7199" {
+					t.Fatalf("checker rename altered the version 1 goal inventory: %s", prior)
+				}
 			}
 			r := summarizeBackend(tc.target, rows)
 			if r.CommonTotal != 40 || r.Total != tc.total || r.Supported != tc.supported || r.Partial != tc.partial || r.Unsupported != tc.unsupported {
@@ -202,7 +208,7 @@ func TestProgressFormatsAndDocument(t *testing.T) {
 	if err := json.Unmarshal(data, &decoded); err != nil {
 		t.Fatal(err)
 	}
-	if decoded.GoSyntaxProgress.Total != 87 || len(decoded.BackendProgress.Targets) != 2 || decoded.BackendProgress.CatalogVersion != 1 {
+	if decoded.GoSyntaxProgress.Total != 87 || len(decoded.BackendProgress.Targets) != 2 || decoded.BackendProgress.CatalogVersion != backendCatalogVersion {
 		t.Fatal("progress JSON lost separate denominators")
 	}
 	for _, claim := range []string{`"fixtures"`, `"aggregate"`, `"differentialEqualityRun"`, `"registryVerified"`, `"goVersion"`} {

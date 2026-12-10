@@ -137,10 +137,10 @@ empty folds, and zero otherwise.
 Twenty-three compiler inputs cover seven accepted graphs and sixteen normally
 rejected cases. Independent KIR tests check contextual accumulator/capture
 proofs, sorting bounds, unknown parameters, resources and callback nullness.
-Kenbi precedes C++ compilation. Generated workloads and compiler input paths
+Koichiro precedes C++ compilation. Generated workloads and compiler input paths
 run under ASan/UBSan and full Valgrind; LSan requires a working independent leak
 control. Executed modes, durations and availability are recorded in
-[compiler verification](kenbi-compiler-verification.md).
+[compiler verification](koichiro-compiler-verification.md).
 
 A [copyable structural record](cpp-copy-records.md) containing owning arrays
 and function fields can serve as a generic accumulator. The callback copies

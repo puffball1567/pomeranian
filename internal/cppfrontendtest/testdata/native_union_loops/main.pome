@@ -1,0 +1,60 @@
+type Payload = union { ticks: uint64; ready: boolean }
+
+function result(): uint64 {
+  return restored(0) + restored(3) + restored(9) + changed(0) + changed(1) +
+    changed(2) + counted(0) + counted(3) + repeated(3)
+}
+
+function restored(limit: uint64): uint64 {
+  let current: Payload = { ticks: 0 }
+  while (current.ticks < limit) {
+    const next = current.ticks + 1
+    current.ready = true
+    switch (next) {
+      case 2:
+        current.ticks = next
+        continue
+    }
+    if (next === 4) { current.ticks = next; break }
+    const saved: Payload = { ticks: next }
+    current = saved
+  }
+  return current.ticks
+}
+
+function changed(key: uint64): uint64 {
+  let current: Payload = { ticks: 3 }
+  while (true) {
+    switch (key) {
+      case 0: current.ready = false; break
+      default: current.ready = true
+    }
+    if (key === 2) { return 17 }
+    break
+  }
+  const saved = current
+  if (saved.ready) { return 7 }
+  return 3
+}
+
+function counted(limit: uint64): uint64 {
+  let current: Payload = { ticks: 0 }
+  for (let i: uint64 = 0; i < limit; i += 1) {
+    const progress = current.ticks + 1
+    current.ready = true
+    if (i === 0) { current.ticks = progress; continue }
+    current.ticks = progress + 1
+  }
+  while (false) { current.ready = true; break }
+  return current.ticks
+}
+
+function repeated(limit: uint64): uint64 {
+  let current: Payload = { ticks: 1 }
+  do {
+    const next = current.ticks + 1
+    current.ready = true
+    current.ticks = next
+  } while (current.ticks < limit)
+  return current.ticks
+}

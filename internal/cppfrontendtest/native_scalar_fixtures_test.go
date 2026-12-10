@@ -70,10 +70,10 @@ func nativeScalarCatalog(t *testing.T) string {
 	}
 	ctx, cancel := context.WithTimeout(context.Background(), time.Minute)
 	defer cancel()
-	checked, err := exec.CommandContext(ctx, os.Getenv("KIR_KENBI"), "--format=json", unit, "--", "-std=c++20").Output()
+	checked, err := exec.CommandContext(ctx, os.Getenv("KIR_KOICHIRO"), "--format=json", unit, "--", "-std=c++20").Output()
 	var report struct {
-		Findings []json.RawMessage `json:"findings"`
-		Scope    []kenbiFileScope  `json:"scope"`
+		Findings []json.RawMessage   `json:"findings"`
+		Scope    []koichiroFileScope `json:"scope"`
 		Coverage struct {
 			UnsafeVouches []json.RawMessage `json:"unsafeVouches"`
 		} `json:"coverage"`
@@ -81,7 +81,7 @@ func nativeScalarCatalog(t *testing.T) string {
 	if err != nil || json.Unmarshal(checked, &report) != nil || report.Findings == nil || len(report.Findings) != 0 || len(report.Coverage.UnsafeVouches) != 0 {
 		t.Fatalf("native scalar fixture gate: %v %s", err, checked)
 	}
-	scope, err := verifyKenbiFrontendScope([]string{unit}, report.Scope)
+	scope, err := verifyKoichiroFrontendScope([]string{unit}, report.Scope)
 	if err != nil {
 		t.Fatal(err)
 	}

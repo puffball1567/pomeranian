@@ -23,10 +23,10 @@ func checkOutFixtureUnits(t *testing.T, cUnit, cppUnit string) {
 	t.Helper()
 	for _, unit := range []struct{ path, standard string }{{cUnit, "-std=c11"}, {cppUnit, "-std=c++20"}} {
 		ctx, cancel := context.WithTimeout(context.Background(), time.Minute)
-		data, err := exec.CommandContext(ctx, os.Getenv("KIR_KENBI"), "--format=json", unit.path, "--", unit.standard, "-Itestdata").Output()
+		data, err := exec.CommandContext(ctx, os.Getenv("KIR_KOICHIRO"), "--format=json", unit.path, "--", unit.standard, "-Itestdata").Output()
 		cancel()
 		if err != nil {
-			t.Fatalf("output fixture Kenbi: %v %s", err, data)
+			t.Fatalf("output fixture Koichiro: %v %s", err, data)
 		}
 		var report struct {
 			Version  int               `json:"version"`
@@ -36,7 +36,7 @@ func checkOutFixtureUnits(t *testing.T, cUnit, cppUnit string) {
 				UnsafeVouches []json.RawMessage `json:"unsafeVouches"`
 			} `json:"coverage"`
 		}
-		if err = json.Unmarshal(data, &report); err != nil || report.Version != 1 || report.Tool != "kenbi" || report.Findings == nil || len(report.Findings) != 0 || len(report.Coverage.UnsafeVouches) != 0 {
+		if err = json.Unmarshal(data, &report); err != nil || report.Version != 1 || report.Tool != "koichiro" || report.Findings == nil || len(report.Findings) != 0 || len(report.Coverage.UnsafeVouches) != 0 {
 			t.Fatalf("output fixture findings: %s", data)
 		}
 	}

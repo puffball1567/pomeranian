@@ -8,13 +8,13 @@ function read(job: Task<int64>): int64 {
   return received.ok ? received.value : 0;
 }
 
-// @kenbi
+// @koichiro
 function checked(value: int64): int64 {
   return value;
 }
 
 function result(): int64 {
-  // @kenbi
+  // @koichiro
   {
     const job = startTask(increment, 41);
     return checked(read(job));

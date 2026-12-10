@@ -100,4 +100,4 @@ borrows rather than immutable value snapshots; defaults and nested wrappers
 share that storage without creating a public function-pointer ABI.
 
 Dedicated differential, rejection, trap and memory tests are recorded in
-[compiler verification](kenbi-compiler-verification.md).
+[compiler verification](koichiro-compiler-verification.md).

@@ -9,7 +9,7 @@ Omission preserves the existing scalar-pointer behavior for every field.
 | --- | --- | --- | --- |
 | `pointer` | Fixed-width integer `T` | `T*` | C or C++ |
 | `reference` | Fixed-width integer or owning string `T` | Mutable `T&` | C++ only |
-| `buffer` | Flat fixed array `[N]T` of fixed-width integers | `T*`, `size_t` capacity | C or C++ |
+| `buffer` | Flat fixed array `T[N]` of fixed-width integers | `T*`, `size_t` capacity | C or C++ |
 
 With C++ linkage, all three modes also accept exact native `bool` for source
 `boolean` fields or array elements. Boolean storage is not packed and may be
@@ -147,7 +147,7 @@ or assert that a native result is meaningful. Callers apply the API's documented
 validity rules. Native code must not write beyond the supplied capacities or
 retain/release field addresses. A reference must not escape indirectly through
 a stored pointer either. These remain trusted external obligations, not proof
-of an imported body by Kenbi.
+of an imported body by Koichiro.
 
 Exact function-pointer selection checks mutable pointer/reference distinctions,
 widths, signedness, capacity types, result types and C++ `noexcept`. There is no
@@ -160,4 +160,4 @@ a source error. No user allocation/release API is introduced.
 
 Dynamic capacities, pointer-to-pointer ownership transfer, references to arrays
 or classes and nullable optional outputs are
-not enabled. See [recorded verification](kenbi-compiler-verification.md).
+not enabled. See [recorded verification](koichiro-compiler-verification.md).

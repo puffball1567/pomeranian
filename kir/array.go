@@ -15,13 +15,28 @@ func ArrayType(length uint64, element Type) Type {
 }
 
 func ArrayInfo(typ Type) (uint64, Type, bool) {
+	length, element, ok := arrayDescriptor(typ)
+	if !ok {
+		return 0, "", false
+	}
+	if nativeStructArrayElement(typ) != "" {
+		if !nativeStructArrayValue(typ) {
+			return 0, "", false
+		}
+	} else if !validArrayElementType(element) {
+		return 0, "", false
+	}
+	return length, element, true
+}
+
+func arrayDescriptor(typ Type) (uint64, Type, bool) {
 	body, ok := strings.CutPrefix(string(typ), "array:")
 	if !ok {
 		return 0, "", false
 	}
 	text, element, ok := strings.Cut(body, ":")
 	length, err := strconv.ParseUint(text, 10, 32)
-	if !ok || err != nil || length > math.MaxInt32 || strconv.FormatUint(length, 10) != text || !validArrayElementType(Type(element)) {
+	if !ok || err != nil || length > math.MaxInt32 || strconv.FormatUint(length, 10) != text || element == "" {
 		return 0, "", false
 	}
 	return length, Type(element), true

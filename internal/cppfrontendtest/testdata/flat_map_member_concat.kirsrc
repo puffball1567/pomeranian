@@ -1,6 +1,6 @@
 import * as console from "std/console"
 
-function fixedPart(value: int64): [1]uint8 {
+function fixedPart(value: int64): uint8[1] {
   console.log("fixed", value)
   return [uint8(value + 10)]
 }
@@ -21,12 +21,12 @@ function main(): void {
   console.log(len(packed), packed.at(0).value, packed.at(1).value, packed.at(2).value,
     packed.at(3).value, packed.at(4).value, packed.at(5).value)
 
-  const small: [1]uint8 = [7]
+  const small: uint8[1] = [7]
   const spread = input.flatMap(value => [50, ...concat([51], small).concat([52]), 53])
   console.log(len(spread), spread.at(0).value, spread.at(1).value, spread.at(2).value,
     spread.at(3).value, spread.at(9).value)
 
-  const tail: [1]uint16 = [9]
+  const tail: uint16[1] = [9]
   const selected = input.flatMap(value =>
     [71].concat(choose(value) ? [72].concat(owningPart(value)) : [73].concat(tail)))
   console.log(len(selected), selected.at(0).value, selected.at(1).value, selected.at(2).value,
@@ -35,7 +35,7 @@ function main(): void {
   const fixed = flatMap([0, 1], value => [].concat([31], [uint8(value + 3)]))
   console.log(len(fixed), fixed[0], fixed[1], fixed[2], fixed[3])
 
-  const ten: [1]uint64 = [10]
+  const ten: uint64[1] = [10]
   const wide = input.flatMap(value => {
     if (value === 0) { return [18446744073709551615].concat([]) }
     return ten
@@ -46,7 +46,7 @@ function main(): void {
   const large = flatMap([0], value => block.concat([2]))
   console.log(len(large), large.at(0).value, large.at(4096).value)
 
-  const punctuation: [1]string = ["!"]
+  const punctuation: string[1] = ["!"]
   const words = input.flatMap(value => ["pre".concat("fix")].concat(punctuation))
   console.log(len(words), words.at(0).value, words.at(3).value)
 }

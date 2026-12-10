@@ -27,10 +27,11 @@ jobs:
       - name: Check Go packages and fail-closed bootstrap
         run: >-
           go test -buildvcs=false -count=1
-          ./internal/bootstrap ./internal/bundle ./internal/distribution ./internal/kenbigate
+          ./internal/bootstrap ./internal/bundle ./internal/distribution ./internal/koichirogate
           ./internal/buildcli ./internal/nativebuild
           ./internal/runcli ./internal/nativerun
           ./internal/projectconfig
+          ./internal/sourcepackages ./internal/sourcepackagecli
           ./internal/checkcli ./internal/emitcli ./internal/sourceartifact
           ./internal/doctorcli ./internal/initcli ./internal/testcli ./internal/depscli
           ./internal/fmtcli ./internal/sourcefmt
@@ -39,10 +40,11 @@ jobs:
           ./tools/pomeranian-bootstrap ./tools/pomeranian-dist ./tools/coverage-report
       - name: Vet release support packages
         run: >-
-          go vet ./internal/bootstrap ./internal/bundle ./internal/distribution ./internal/kenbigate
+          go vet ./internal/bootstrap ./internal/bundle ./internal/distribution ./internal/koichirogate
           ./internal/buildcli ./internal/nativebuild
           ./internal/runcli ./internal/nativerun
           ./internal/projectconfig
+          ./internal/sourcepackages ./internal/sourcepackagecli
           ./internal/checkcli ./internal/emitcli ./internal/sourceartifact
           ./internal/doctorcli ./internal/initcli ./internal/testcli ./internal/depscli
           ./internal/fmtcli ./internal/sourcefmt

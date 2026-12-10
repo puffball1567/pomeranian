@@ -86,19 +86,19 @@ func testDeferredValuesLibrary(t *testing.T) {
 	if err != nil {
 		t.Fatal(err)
 	}
-	client := `// @kenbi
+	client := `// @koichiro
 #include "library.hpp"
 #include "cabi.h"
 #include "deferred_trace.hpp"
 #include <iostream>
 int main(){std::int64_t n;while(std::cin>>n){deferred_fixture::hash=0;deferred_fixture::count=0;auto a=deferred_values::Run(n);std::cout<<a<<' '<<deferred_fixture::hash<<' '<<deferred_fixture::count<<'\n';deferred_fixture::hash=0;deferred_fixture::count=0;auto b=runC(n);std::cout<<b<<' '<<deferred_fixture::hash<<' '<<deferred_fixture::count<<'\n';}}`
 	dir := t.TempDir()
-	for name, data := range map[string][]byte{"library.cpp": append([]byte("// @kenbi\n"), artifact.Source...), "library.hpp": artifact.Header, "cabi.h": cabi, "deferred_trace.hpp": trace, "client.cpp": []byte(client)} {
+	for name, data := range map[string][]byte{"library.cpp": append([]byte("// @koichiro\n"), artifact.Source...), "library.hpp": artifact.Header, "cabi.h": cabi, "deferred_trace.hpp": trace, "client.cpp": []byte(client)} {
 		if err := os.WriteFile(filepath.Join(dir, name), data, 0600); err != nil {
 			t.Fatal(err)
 		}
 	}
-	checkNativeOwnerKenbi(t, filepath.Join(dir, "library.cpp"), filepath.Join(dir, "client.cpp"))
+	checkNativeOwnerKoichiro(t, filepath.Join(dir, "library.cpp"), filepath.Join(dir, "client.cpp"))
 	var input, want strings.Builder
 	for _, n := range []int64{-17, -1, 0, 1, 17} {
 		fmt.Fprintln(&input, n)

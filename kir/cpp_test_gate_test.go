@@ -11,16 +11,16 @@ import (
 
 // Native emitter regressions must inspect both generated and client code
 // before invoking a C++ compiler. A missing checker is not a passing test.
-func checkGeneratedCPPTestKenbi(t *testing.T, paths ...string) {
+func checkGeneratedCPPTestKoichiro(t *testing.T, paths ...string) {
 	t.Helper()
-	checkGeneratedCPPTestKenbiFlags(t, nil, paths...)
+	checkGeneratedCPPTestKoichiroFlags(t, nil, paths...)
 }
 
-func checkGeneratedCPPTestKenbiFlags(t *testing.T, flags []string, paths ...string) {
+func checkGeneratedCPPTestKoichiroFlags(t *testing.T, flags []string, paths ...string) {
 	t.Helper()
-	checker := os.Getenv("KIR_KENBI")
+	checker := os.Getenv("KIR_KOICHIRO")
 	if checker == "" {
-		t.Fatal("KIR_KENBI is required before generated C++ compilation")
+		t.Fatal("KIR_KOICHIRO is required before generated C++ compilation")
 	}
 	ctx, cancel := context.WithTimeout(context.Background(), time.Minute)
 	defer cancel()
@@ -36,7 +36,7 @@ func checkGeneratedCPPTestKenbiFlags(t *testing.T, flags []string, paths ...stri
 			UnsafeVouches []json.RawMessage `json:"unsafeVouches"`
 		} `json:"coverage"`
 	}
-	if err != nil || json.Unmarshal(out, &report) != nil || report.Tool != "kenbi" || report.Version != 1 || report.Findings == nil || len(report.Findings) != 0 || len(report.Coverage.UnsafeVouches) != 0 {
-		t.Fatalf("generated C++ Kenbi gate: %v %s", err, out)
+	if err != nil || json.Unmarshal(out, &report) != nil || report.Tool != "koichiro" || report.Version != 1 || report.Findings == nil || len(report.Findings) != 0 || len(report.Coverage.UnsafeVouches) != 0 {
+		t.Fatalf("generated C++ Koichiro gate: %v %s", err, out)
 	}
 }

@@ -1,0 +1,18 @@
+import * as console from "std/console";
+
+const Row: int64 = 1;
+const LastColumn: uint16 = 2;
+type Cell = struct { tag: uint8; axes: uint16[3]; total: uint64; };
+type Frame = struct { magic: uint8; cells: Cell[2][3]; trailer: uint32; };
+type Envelope = struct { version: uint64; body: Frame; };
+
+function result(): int64 {
+  staticAssert(offsetOf<Frame>(cells[Row]) == offsetOf<Frame>(cells) + 3 * sizeOf<Cell>());
+  staticAssert(offsetOf<Frame>(cells[Row][LastColumn].axes[0x1]) ==
+    offsetOf<Frame>(cells) + 5 * sizeOf<Cell>() + offsetOf<Cell>(axes[1]));
+  console.log(offsetOf<Frame>(cells[0][0]));
+  console.log(offsetOf<Frame>(cells[Row]));
+  console.log(offsetOf<Frame>(cells[0][1].total));
+  console.log(offsetOf<Envelope>(body.cells[Row][LastColumn].axes[1 + 1]));
+  return offsetOf<Envelope>(body.cells[Row][LastColumn].axes[2]);
+}

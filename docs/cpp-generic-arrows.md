@@ -101,4 +101,4 @@ and omitted defaults, empty/nonempty input and nested bound aliases. Accepted
 and normally rejected compiler inputs cover recursive owning record signatures,
 numeric constraints, unproved types, mutation, escapes and invalid callbacks.
 Actual native modes and memory results are recorded in
-[compiler verification](kenbi-compiler-verification.md).
+[compiler verification](koichiro-compiler-verification.md).

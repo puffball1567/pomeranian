@@ -1,0 +1,10 @@
+import type { Boundary } from "./boundary.pome"
+
+export type Packet = struct alignas(alignOf<Carrier[4]>()) {
+  tag: uint8
+  words: uint16[2] alignas(alignOf<uint64>())
+}
+
+type Carrier = struct alignas(alignOf<Boundary>()) {
+  tag: uint8
+}

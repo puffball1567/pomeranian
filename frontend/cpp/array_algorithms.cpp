@@ -1,4 +1,4 @@
-// @kenbi
+// @koichiro
 #include "arrays.hpp"
 #include "array_buckets.hpp"
 #include "owned_array_find.hpp"

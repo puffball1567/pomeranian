@@ -1,0 +1,44 @@
+{
+  "version": 1,
+  "library": "members",
+  "header": "api.hpp",
+  "functions": [
+    {
+      "name": "Create",
+      "symbol": "computed_members::Counter::Counter",
+      "noEscape": true,
+      "trustReason": "Counter initializes its private value."
+    },
+    {
+      "name": "Add",
+      "symbol": "computed_members::Counter::add",
+      "noEscape": true,
+      "trustReason": "Updates the receiver value synchronously."
+    },
+    {
+      "name": "Read",
+      "symbol": "computed_members::Counter::read",
+      "signature": {"parameters": [], "result": "u64", "receiver": "const", "receiverQualifier": "&"},
+      "noEscape": true,
+      "trustReason": "Copies the receiver value."
+    },
+    {
+      "name": "ReadMutable",
+      "symbol": "computed_members::Counter::read",
+      "signature": {"parameters": [], "result": "u64", "receiver": "mutable", "receiverQualifier": "&"},
+      "noEscape": true,
+      "trustReason": "Calculates a result from the receiver value."
+    },
+    {
+      "name": "Finish",
+      "symbol": "computed_members::Counter::finish",
+      "noEscape": true,
+      "trustReason": "Reads the receiver before its automatic destruction."
+    },
+    {
+      "name": "Marker",
+      "symbol": "computed_members::Counter::marker",
+      "trustReason": "Returns a constant."
+    }
+  ]
+}

@@ -1,5 +1,5 @@
 #pragma once
-// @kenbi
+// @koichiro
 #include <cstdint>
 #include <memory>
 #include <type_traits>
@@ -43,4 +43,4 @@ private:
 }
 // @spatial
 // @initcheck
-// @kenbi
+// @koichiro

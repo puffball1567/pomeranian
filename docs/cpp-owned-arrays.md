@@ -710,7 +710,7 @@ algorithms and copy semantics.
 const owners: Array<Box<int64>> = [box(4), box(2)];
 const values = arrayBoxMap(owners, (value: int64): int64 => value * 10);
 const pairs = arrayBoxFlatMap(owners,
-  (value: int64): [2]int64 => [value, value + 1]);
+  (value: int64): int64[2] => [value, value + 1]);
 const positive = arrayBoxFlatMap(owners,
   (value: int64): Array<int64> => value > 0 ? [value] : []);
 ```
@@ -923,7 +923,7 @@ these arrays. These limits describe connected implementations rather than a
 permanent language prohibition on native ownership mechanisms.
 
 [Extraction verification](verification/owned-array-extraction.md) covers destructive
-operations and capacity reuse. [Executed verification](verification/owned-arrays.md) records Kenbi gates,
+operations and capacity reuse. [Executed verification](verification/owned-arrays.md) records Koichiro gates,
 handwritten Go comparisons, sanitizer/Valgrind results and allocation probes.
 
 For string-specific ownership, lexical references and allocation behavior, see

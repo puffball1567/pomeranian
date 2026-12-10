@@ -19,12 +19,13 @@ type Options struct {
 	RunTimeout   time.Duration
 	ProgramArgs  []string
 	TestSources  []string
+	Package      nativebuild.PackageTools
 }
 
 func Parse(command string, args []string, diagnostics io.Writer) (Options, error) {
 	var o Options
 	switch command {
-	case "build", "run", "check", "emit", "test", "deps", "doctor":
+	case "build", "run", "check", "emit", "test", "deps", "doctor", "package":
 	default:
 		return o, fmt.Errorf("unknown command %q", command)
 	}
@@ -46,10 +47,13 @@ func Parse(command string, args []string, diagnostics io.Writer) (Options, error
 		f.PrintDefaults()
 	}
 	n := &o.Native
-	if command == "build" || command == "emit" {
+	if command == "build" || command == "emit" || command == "package" {
 		label := "output executable or object"
 		if command == "emit" {
 			label = "output artifact; defaults to stdout"
+		}
+		if command == "package" {
+			label = "new CMake install prefix"
 		}
 		f.StringVar(&n.Output, "o", "", label)
 	}
@@ -70,19 +74,22 @@ func Parse(command string, args []string, diagnostics io.Writer) (Options, error
 	if command == "check" {
 		f.StringVar(&n.Source.Library, "library", "", "check an exported library in this C++ namespace")
 	}
+	if command == "package" {
+		packageFlags(f, &o)
+	}
 	f.StringVar(&n.Source.Frontend, "frontend", "", "checked frontend; defaults to the sibling pomeranian-frontend")
 	f.StringVar(&n.Source.CPPBindings, "cpp-bindings", "", "reviewed native binding catalog JSON")
 	f.StringVar(&n.Source.ModuleRoot, "module-root", "", "allowed source module root")
-	f.StringVar(&n.Kenbi, "kenbi", os.Getenv("KIR_KENBI"), "Kenbi release executable (required)")
+	f.StringVar(&n.Koichiro, "koichiro", os.Getenv("KIR_KOICHIRO"), "Koichiro release executable (defaults to the installed selection or koichiro on PATH)")
 	if command != "deps" {
-		f.StringVar(&n.CXX, "cxx", "clang++", "host C++20 compiler executable")
+		f.StringVar(&n.CXX, "cxx", "", "host C++20 compiler (defaults to the installed selection or clang++)")
 	}
 	if command != "deps" && command != "doctor" {
 		f.IntVar(&n.Optimize, "O", 2, "optimization level: 0, 1, 2 or 3")
 	}
 	boxSlots := -1
 	if command != "doctor" && command != "deps" {
-		sourcecli.KenbiChecksFlag(f, &n.Source)
+		sourcecli.KoichiroChecksFlag(f, &n.Source)
 		sourcecli.CPPDefinesFlag(f, &n.Source)
 		f.IntVar(&boxSlots, "box-slots", -1, "optional scalar-owner pool capacity: 0..4096")
 	}
@@ -127,6 +134,9 @@ func Parse(command string, args []string, diagnostics io.Writer) (Options, error
 	if command != "doctor" && n.Source.SourceFile == "" {
 		return o, fmt.Errorf("accepts one source filename, from the CLI or project entry")
 	}
+	if command == "package" && (n.Source.Library == "" || n.Output == "" || n.Output == "-") {
+		return o, fmt.Errorf("package requires a library name and output directory from -project or -library and -o")
+	}
 	if command == "test" {
 		o.TestSources = sources
 		if len(o.TestSources) == 0 {
@@ -158,7 +168,22 @@ func Parse(command string, args []string, diagnostics io.Writer) (Options, error
 	if n.Source.Frontend == "" {
 		n.Source.Frontend = sourcecli.DefaultFrontend()
 	}
-	n.Source.Kenbi = n.Kenbi
-	n.Source.KenbiIncludeDirs = n.IncludeDirs
+	var koichiroDefault, cxxDefault *string
+	if command != "deps" && !selected["koichiro"] && n.Koichiro == "" {
+		koichiroDefault = &n.Koichiro
+	}
+	if command != "deps" && !selected["cxx"] && n.CXX == "" {
+		cxxDefault = &n.CXX
+	}
+	toolConfig, err := projectconfig.FillToolDefaults(koichiroDefault, cxxDefault)
+	if err != nil {
+		return o, err
+	}
+	if toolConfig != "" {
+		n.ProtectedInputs = append(n.ProtectedInputs, toolConfig)
+	}
+	n.Source.Koichiro = n.Koichiro
+	n.Source.CPPClang = n.CXX
+	n.Source.KoichiroIncludeDirs = n.IncludeDirs
 	return o, nil
 }

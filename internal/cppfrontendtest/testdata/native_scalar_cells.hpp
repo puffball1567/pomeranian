@@ -1,4 +1,4 @@
-// @kenbi
+// @koichiro
 #pragma once
 #include <cstdint>
 #include <memory>
@@ -72,4 +72,4 @@ inline std::uint64_t released_count() noexcept{return released;}
 }
 // @spatial
 // @initcheck
-// @kenbi
+// @koichiro

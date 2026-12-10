@@ -1,5 +1,5 @@
 #pragma once
-// @kenbi
+// @koichiro
 #include <cstdint>
 #include <memory>
 #include <utility>
@@ -45,4 +45,4 @@ template<class T> void sink(Owner<T> input) noexcept{(void)input;}
 }
 // @spatial
 // @initcheck
-// @kenbi
+// @koichiro

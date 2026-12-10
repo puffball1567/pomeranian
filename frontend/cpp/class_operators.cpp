@@ -1,4 +1,4 @@
-// @kenbi
+// @koichiro
 #include "class_operators.hpp"
 #include "classes.hpp"
 #include "arrays.hpp"
@@ -91,4 +91,4 @@ bool lower_class_operator(Expression& expression, const checking::Scope& scope,
 }
 // @spatial
 // @initcheck
-// @kenbi
+// @koichiro

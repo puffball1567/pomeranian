@@ -78,7 +78,7 @@ results with handwritten Go through nested namespace defaults and star diamonds.
 Separate matrices execute generic and overloaded functions through namespace
 publication. Type-only forwarding, private-member rejection, alias collisions,
 view/import limits, separate C++/C wrappers, scalar freestanding composition and
-compiler cleanup are also checked. Kenbi gates C++ compilation; ASan/UBSan and
+compiler cleanup are also checked. Koichiro gates C++ compilation; ASan/UBSan and
 Valgrind check compiler and generated-program memory paths. See
-[executed verification](kenbi-compiler-verification.md) for measured results and
+[executed verification](koichiro-compiler-verification.md) for measured results and
 LSan availability.

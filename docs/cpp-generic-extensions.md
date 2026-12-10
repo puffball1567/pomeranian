@@ -85,7 +85,7 @@ parameters and ordinary KIR calls. No runtime method table, erased callable
 allocation, new KIR opcode or manual lifetime operation is introduced.
 
 Complete handwritten-Go comparisons and static/native memory checks are
-recorded in [compiler verification](kenbi-compiler-verification.md).
+recorded in [compiler verification](koichiro-compiler-verification.md).
 
 [Direct optional source calls](cpp-optional-source-calls.md) also support method
 and known rest invocations while preserving void optional-call semantics.

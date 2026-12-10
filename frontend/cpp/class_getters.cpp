@@ -1,4 +1,4 @@
-// @kenbi
+// @koichiro
 #include "class_getters.hpp"
 #include "classes.hpp"
 #include <stdexcept>

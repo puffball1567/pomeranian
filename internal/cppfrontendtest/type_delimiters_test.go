@@ -24,7 +24,7 @@ func TestCPPFrontendTypeDelimiters(t *testing.T) {
 }
 
 func testTypeDelimiterTokenOperators(t *testing.T) {
-	const cpp = `// @kenbi
+	const cpp = `// @koichiro
 #include "operators.cpp"
 #include <iostream>
 #include <limits>

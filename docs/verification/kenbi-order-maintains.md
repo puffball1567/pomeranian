@@ -42,7 +42,7 @@ without the reference axis still rejects requests for it.
 
 The [assignment report](kenbi-order-maintains.json) records input and
 tool hashes and the diagnostic matrix. See the
-[source guide](../source-kenbi-annotations.md) for supported assignments.
+[source guide](../source-koichiro-annotations.md) for supported assignments.
 
 ```sh
 python3 scripts/verify-kenbi-order-maintains.py \

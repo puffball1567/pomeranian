@@ -1,4 +1,4 @@
-// @kenbi
+// @koichiro
 #include "constant_floating_values.hpp"
 #include "constant_integer.hpp"
 #include "floating_point.hpp"
@@ -86,6 +86,6 @@ template Expression store<double>(double);
 template float converted<float>(const Expression&);
 template double converted<double>(const Expression&);
 }
-// @kenbi file-wide ownership checking; no declaration follows this marker.
+// @koichiro file-wide ownership checking; no declaration follows this marker.
 // @spatial
 // @initcheck

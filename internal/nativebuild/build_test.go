@@ -38,6 +38,38 @@ func noStage(t *testing.T, output string) {
 	}
 }
 
+func TestBuildRejectsUnauditableFreestandingObjects(t *testing.T) {
+	for _, test := range []struct{ mode, feature string }{
+		{"freestanding-atomic", "atomic"},
+		{"freestanding-native-struct", "native struct"},
+		{"freestanding-aggregate-cast", "aggregate"},
+	} {
+		t.Run(test.feature, func(t *testing.T) {
+			o, calls := fixture(t)
+			o.Object = true
+			o.Source.Freestanding = true
+			o.Source.FreestandingMaxRecordFields = 1
+			o.Source.FreestandingMaxArrayElements = 4
+			t.Setenv("POMEC_NATIVE_CASE", test.mode)
+			previous := append(artifact("object-file"), []byte("previous artifact")...)
+			if err := os.WriteFile(o.Output, previous, 0600); err != nil {
+				t.Fatal(err)
+			}
+			err := Build(context.Background(), o, &bytes.Buffer{})
+			if err == nil || !strings.Contains(err.Error(), "freestanding "+test.feature+" object audit: read ELF symbols") {
+				t.Fatalf("unauditable object was not rejected: %v", err)
+			}
+			if got, err := os.ReadFile(o.Output); err != nil || !bytes.Equal(got, previous) {
+				t.Fatal("failed audit changed the previous object", err)
+			}
+			if got := phases(t, calls); !reflect.DeepEqual(got, []string{"frontend", "control", "check", "cxx"}) {
+				t.Fatal("unexpected process order", got)
+			}
+			noStage(t, o.Output)
+		})
+	}
+}
+
 func TestBuildChecksBeforeCompileAndAtomicallyReplaces(t *testing.T) {
 	o, calls := fixture(t)
 	dir := filepath.Dir(o.Output)
@@ -83,7 +115,7 @@ func TestBuildChecksBeforeCompileAndAtomicallyReplaces(t *testing.T) {
 		t.Fatal("native search/optimization flags changed", checkerArgs, compilerArgs)
 	}
 	for _, arg := range compilerArgs {
-		if strings.Contains(arg, "kenbi-positive.cpp") {
+		if strings.Contains(arg, "koichiro-positive.cpp") {
 			t.Fatal("invalid static control sent to compiler")
 		}
 	}
@@ -148,7 +180,7 @@ func TestRefusesUnsafeOutputAndMissingCheckerBeforeChildren(t *testing.T) {
 				os.Link(config, o.Output)
 				o.ProtectedInputs = []string{config}
 			case "missing-checker":
-				o.Kenbi = ""
+				o.Koichiro = ""
 			case "canceled":
 				var cancel context.CancelFunc
 				ctx, cancel = context.WithCancel(ctx)

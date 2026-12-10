@@ -1,4 +1,4 @@
-// @kenbi
+// @koichiro
 #include "checked_array_access.hpp"
 #include "arrays.hpp"
 #include "records.hpp"

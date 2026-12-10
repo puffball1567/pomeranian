@@ -1,4 +1,4 @@
-// @kenbi
+// @koichiro
 #include "records.hpp"
 #include "tuple_types.hpp"
 #include "native_enums.hpp"
@@ -15,6 +15,7 @@
 #include "shared_boxes.hpp"
 #include "tasks.hpp"
 #include "channels.hpp"
+#include "shared_atomics.hpp"
 #include "safe_references.hpp"
 #include <algorithm>
 #include <set>
@@ -154,6 +155,7 @@ std::string record_type(RecordFields fields) {
   std::string out = "record:[", previous;
   for (const auto& field : fields) {
     if(!channel_element(field.second).empty()) throw std::runtime_error("Channel aggregate storage is not connected");
+    if (!shared_atomic_element(field.second).empty()) throw std::runtime_error("Atomic aggregate storage is not connected");
     if (!task_element(field.second).empty()) throw std::runtime_error("Task aggregate storage is not connected");
     if (shared_reference_type(field.second)) throw std::runtime_error("shared/weak aggregate storage is not connected");
     if (!bounded_box_element(field.second).empty()) throw std::runtime_error("bounded Box aggregate storage is not supported yet");

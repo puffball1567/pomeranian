@@ -75,4 +75,4 @@ manual memory operation.
 
 See [saved instance/extension methods](cpp-saved-rest-methods.md),
 [module exports](cpp-module-reexports.md) and
-[compiler verification](kenbi-compiler-verification.md).
+[compiler verification](koichiro-compiler-verification.md).

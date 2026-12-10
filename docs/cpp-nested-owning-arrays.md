@@ -96,4 +96,4 @@ eighteen normally rejected sources. Twelve additional
 [reviewable boundary inputs](../internal/cppfrontendtest/testdata/nested_storage_boundaries.json)
 check compact type closers, splice, resource nesting, concrete value search
 and rejection of capturing-callable storage. Executed native modes and results appear
-in [compiler verification](kenbi-compiler-verification.md).
+in [compiler verification](koichiro-compiler-verification.md).

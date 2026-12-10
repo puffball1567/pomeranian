@@ -1,0 +1,56 @@
+{
+  "version": 1,
+  "libraries": [{
+    "name": "buffers",
+    "functions": [
+      {
+        "name": "Read",
+        "parameters": [{"name": "values", "type": "array:2:u64"}],
+        "result": "u64",
+        "contract": {
+          "header": "adapter.hpp",
+          "symbol": "read_shared",
+          "effects": "stateful",
+          "noThrow": true,
+          "safety": "trusted",
+          "trustReason": "The native call borrows input for its duration and returns a scalar.",
+          "parameterPassing": ["const-buffer"],
+          "noEscape": true,
+          "borrowParameter": "input"
+        }
+      },
+      {
+        "name": "ReadOne",
+        "parameters": [{"name": "values", "type": "array:1:u64"}],
+        "result": "u64",
+        "contract": {
+          "header": "adapter.hpp",
+          "symbol": "read_shared",
+          "effects": "stateful",
+          "noThrow": true,
+          "safety": "trusted",
+          "trustReason": "The native call borrows input for its duration and returns a scalar.",
+          "parameterPassing": ["const-buffer"],
+          "noEscape": true,
+          "borrowParameter": "input"
+        }
+      },
+      {
+        "name": "ReadEmpty",
+        "parameters": [{"name": "values", "type": "array:0:u64"}],
+        "result": "u64",
+        "contract": {
+          "header": "adapter.hpp",
+          "symbol": "read_shared",
+          "effects": "stateful",
+          "noThrow": true,
+          "safety": "trusted",
+          "trustReason": "The native call borrows input for its duration and returns a scalar.",
+          "parameterPassing": ["const-buffer"],
+          "noEscape": true,
+          "borrowParameter": "input"
+        }
+      }
+    ]
+  }]
+}

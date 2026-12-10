@@ -22,7 +22,7 @@ func TestCPPFrontendHeaderDiscoveryExample(t *testing.T) {
 	if err = os.WriteFile(unit, []byte(strings.ReplaceAll(string(header), "#pragma once\n", "")), 0600); err != nil {
 		t.Fatal(err)
 	}
-	checkNativeOwnerKenbi(t, unit)
+	checkNativeOwnerKoichiro(t, unit)
 	var catalog, diagnostic bytes.Buffer
 	if err = bindingcli.Run(context.Background(), []string{"-plan", filepath.Join(example, "selections.json"), "-I", example}, &catalog, &diagnostic); err != nil {
 		t.Fatal(err, diagnostic.String())

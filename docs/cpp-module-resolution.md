@@ -6,13 +6,13 @@ declared type of another constant. Dependencies can alternate between type
 aliases, scalar constants and aggregate constants; source order is immaterial.
 
 ```ts
-type Row = [WIDTH]int64;
+type Row = int64[WIDTH];
 type Packet = { name: string; values: Row };
 const DEFAULT: Packet = { name: "sensor", values: [3, -7, 9] };
 const WIDTH: uint8 = uint8(len(SEED));
-const SEED: [3]boolean = [true, false, true];
+const SEED: boolean[3] = [true, false, true];
 const ROWS: int64 = len(DEFAULT.values) - 1;
-const TABLE: [ROWS]Packet = [DEFAULT, DEFAULT];
+const TABLE: Packet[ROWS] = [DEFAULT, DEFAULT];
 
 function read(index: int64): Packet { return TABLE[index]; }
 ```
@@ -39,7 +39,7 @@ invalid constant operations and type/shape mismatches reject the compilation.
 Cycles through types and values are errors, including unused declarations:
 
 ```ts
-type Row = [SIZE]int64;
+type Row = int64[SIZE];
 const DATA: Row = [1];
 const SIZE: int64 = len(DATA); // Row -> SIZE -> DATA -> Row
 ```
@@ -79,4 +79,4 @@ cycles/lengths. Generated hosted, freestanding and separately linked public C++
 library programs are compared with independent handwritten Go. Sanitizer and
 Valgrind checks cover both generated applications and compiler success/rejection
 cleanup. Cross-width metadata checks do not claim execution on foreign targets.
-See [recorded compiler verification](kenbi-compiler-verification.md).
+See [recorded compiler verification](koichiro-compiler-verification.md).

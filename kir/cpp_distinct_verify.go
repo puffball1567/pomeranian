@@ -3,7 +3,7 @@ package kir
 import (
 	"encoding/json"
 	"fmt"
-	"go-to-nim/internal/kenbigate"
+	"go-to-nim/internal/koichirogate"
 	"path/filepath"
 	"strings"
 )
@@ -34,11 +34,11 @@ func verifyCPPDistinctControls(source string, functions []Function, runControl f
 
 func distinctRejection(code string, line int, subject string) func([]byte, string) error {
 	return func(data []byte, path string) error {
-		var report kenbigate.Report
+		var report koichirogate.Report
 		if err := json.Unmarshal(data, &report); err != nil {
-			return fmt.Errorf("invalid Kenbi distinct control report: %w", err)
+			return fmt.Errorf("invalid Koichiro distinct control report: %w", err)
 		}
-		if report.Version == 1 && report.Tool == "kenbi" {
+		if report.Version == 1 && report.Tool == "koichiro" {
 			for _, finding := range report.Findings {
 				if finding.Code == code && finding.Severity == "error" && filepath.Clean(finding.File) == path &&
 					finding.Line == line && strings.Contains(finding.Message, subject) {
@@ -46,6 +46,6 @@ func distinctRejection(code string, line int, subject string) func([]byte, strin
 				}
 			}
 		}
-		return fmt.Errorf("Kenbi distinct control %s lacks %s on line %d", filepath.Base(path), code, line)
+		return fmt.Errorf("Koichiro distinct control %s lacks %s on line %d", filepath.Base(path), code, line)
 	}
 }

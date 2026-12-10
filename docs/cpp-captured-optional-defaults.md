@@ -71,4 +71,4 @@ owner/reference signatures reject normally. There is no new manual memory
 management interface.
 
 Differential value/effect tests, ordinary rejections and native memory checks
-are recorded in [compiler verification](kenbi-compiler-verification.md).
+are recorded in [compiler verification](koichiro-compiler-verification.md).

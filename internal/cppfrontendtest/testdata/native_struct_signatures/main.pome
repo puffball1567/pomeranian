@@ -1,0 +1,25 @@
+import { shift, empty, timestampOf } from "./types.pome";
+import type { WirePacket as ImportedPacket } from "./api.pome";
+
+type Packet = struct { tag: uint8; timestamp: uint64; ready: boolean; };
+
+function forward(packet: ImportedPacket): ImportedPacket {
+  return shift(packet, uint64(2));
+}
+
+function calculate(tag: uint8, timestamp: uint64): uint64 {
+  const original: ImportedPacket = { tag: tag, timestamp: timestamp };
+  let updated: ImportedPacket = forward(original);
+  if (original.ready || !updated.ready || timestampOf(original) != timestamp || empty().tag != uint8(0)) {
+    return 0;
+  }
+  const direct = shift({ tag: tag, timestamp: timestamp }, uint64(1)).timestamp;
+  updated = shift(updated, uint64(3));
+  empty();
+  const local: Packet = { tag: tag };
+  return direct ^ updated.timestamp ^ uint64(local.tag);
+}
+
+function result(): uint64 {
+  return calculate(uint8(255), uint64(0)) ^ (calculate(uint8(0), uint64(18446744073709551615)) * uint64(5));
+}

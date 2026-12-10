@@ -28,7 +28,7 @@ assignment and compound updates as well as whole-tuple assignment.
 `[]` is an empty tuple annotation and can be named by an alias. It shares
 the zero-field structural record representation. An empty spread contributes
 no fields but still evaluates its operand. `[T,]` denotes a singleton tuple;
-fixed arrays keep the separate `[N]T` notation.
+fixed arrays keep the separate `T[N]` notation.
 
 The result is bounded to 64 positions. Dynamic arrays cannot be spread into
 a tuple because their runtime length is not a compile-time arity. A spread

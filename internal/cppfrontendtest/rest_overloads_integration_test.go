@@ -33,18 +33,18 @@ func restOverloadLibrary(t *testing.T) (kir.LibraryArtifact, []byte) {
 
 func testRestOverloadLibrary(t *testing.T) {
 	a, cabi := restOverloadLibrary(t)
-	client := `// @kenbi
+	client := `// @koichiro
 #include "library.hpp"
 #include "cabi.h"
 #include <iostream>
 int main(){std::int64_t n;while(std::cin>>n)std::cout<<rest_groups::Run(n)<<' '<<runC(n)<<'\n';}`
 	dir := t.TempDir()
-	for name, data := range map[string][]byte{"library.cpp": append([]byte("// @kenbi\n"), a.Source...), "library.hpp": a.Header, "cabi.h": cabi, "client.cpp": []byte(client)} {
+	for name, data := range map[string][]byte{"library.cpp": append([]byte("// @koichiro\n"), a.Source...), "library.hpp": a.Header, "cabi.h": cabi, "client.cpp": []byte(client)} {
 		if err := os.WriteFile(filepath.Join(dir, name), data, 0600); err != nil {
 			t.Fatal(err)
 		}
 	}
-	checkNativeOwnerKenbi(t, filepath.Join(dir, "library.cpp"), filepath.Join(dir, "client.cpp"))
+	checkNativeOwnerKoichiro(t, filepath.Join(dir, "library.cpp"), filepath.Join(dir, "client.cpp"))
 	var input, want strings.Builder
 	for _, n := range []int64{-1 << 63, -255, -31, -1, 0, 1, 31, 255, 1<<63 - 1} {
 		score := n%31 + int64(2*len("a\x00🐱")+len("changed")+len("owned-012345678901234567890")+len("default")+1+3+2)

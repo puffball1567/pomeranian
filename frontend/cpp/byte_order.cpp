@@ -1,4 +1,4 @@
-// @kenbi
+// @koichiro
 #include "byte_order.hpp"
 #include "arrays.hpp"
 #include "layout_queries.hpp"

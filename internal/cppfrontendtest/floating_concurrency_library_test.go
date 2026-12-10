@@ -35,20 +35,20 @@ func testFloatingConcurrencyLibrary(t *testing.T) {
 			}
 		}
 	}
-	client := `// @kenbi
+	client := `// @koichiro
 #include "library.hpp"
 #include "cabi.h"
 #include <iostream>
 int main(){std::uint64_t a,b;std::uint32_t x,y;std::int64_t n;bool flag;while(std::cin>>a>>b>>x>>y>>n>>flag){for(auto v:floating_concurrency::WideRun(a,b,n,flag)){std::cout<<v<<' ';}for(auto v:floating_concurrency::NarrowRun(x,y,n,flag)){std::cout<<v<<' ';}std::cout<<round64(a)<<' '<<round32(x)<<'\n';}}
-// @kenbi
+// @koichiro
 `
 	d := t.TempDir()
-	for name, data := range map[string][]byte{"library.cpp": append(append([]byte("// @kenbi\n"), a.Source...), []byte("\n// @kenbi\n")...), "library.hpp": a.Header, "cabi.h": cabi, "client.cpp": []byte(client)} {
+	for name, data := range map[string][]byte{"library.cpp": append(append([]byte("// @koichiro\n"), a.Source...), []byte("\n// @koichiro\n")...), "library.hpp": a.Header, "cabi.h": cabi, "client.cpp": []byte(client)} {
 		if err := os.WriteFile(filepath.Join(d, name), data, 0600); err != nil {
 			t.Fatal(err)
 		}
 	}
-	checkNativeOwnerKenbiFlags(t, []string{"-I" + d, "-pthread"}, filepath.Join(d, "library.cpp"), filepath.Join(d, "client.cpp"))
+	checkNativeOwnerKoichiroFlags(t, []string{"-I" + d, "-pthread"}, filepath.Join(d, "library.cpp"), filepath.Join(d, "client.cpp"))
 	input, want := floatingConcurrencyVectors(true)
 	checkNativeLibraryClient(t, d, input, want, "-pthread")
 }

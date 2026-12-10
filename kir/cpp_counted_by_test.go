@@ -8,7 +8,7 @@ import (
 func TestCPPCountedBySnapshot(t *testing.T) {
 	f := cppBorrowScalarFunction()
 	f.CPPCountedBy = &CPPCountedBy{Pointer: "input", Count: "count"}
-	const header = `// @kenbi
+	const header = `// @koichiro
 // @borrows(input)
 inline std::int64_t checked_borrow_weighted(std::int64_t bias,
     const std::int64_t* input, std::size_t count, std::int64_t scale,
@@ -30,7 +30,7 @@ inline std::int64_t checked_borrow_weighted(std::int64_t bias,
 			}
 		})
 	}
-	f.kenbiBorrow = &cppBorrowProof{binding: cppBorrowBinding(f)}
+	f.koichiroBorrow = &cppBorrowProof{binding: cppBorrowBinding(f)}
 	f.CPPCountedBy = &CPPCountedBy{Pointer: "input", Count: "bias"}
 	if validateCPPBorrowProof(f) == nil {
 		t.Fatal("changed count name reused a proof")
@@ -51,7 +51,7 @@ func TestCPPNativeAnnotationComposition(t *testing.T) {
 	if f.CPPCountedBy == nil || f.CPPCountedBy.Count != "count" || f.CPPUnique != "input" {
 		t.Fatalf("lost a contract on the shared definition: %+v", f)
 	}
-	f.kenbiBorrow = &cppBorrowProof{binding: cppBorrowBinding(f)}
+	f.koichiroBorrow = &cppBorrowProof{binding: cppBorrowBinding(f)}
 	f.CPPUnique = "other"
 	if validateCPPBorrowProof(f) == nil {
 		t.Fatal("a different exclusive pointer reused earlier verification")

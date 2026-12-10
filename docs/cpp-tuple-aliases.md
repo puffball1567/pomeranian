@@ -57,8 +57,8 @@ function pair<T extends comparable>(left: T, right: T): [T, T] {
 
 Tuple syntax accepts up to 64 elements and an optional trailing comma.
 An explicit singleton tuple uses `[T,]` and the empty tuple uses `[]`.
-The unmarked singleton form `[T]` is unsupported. Fixed arrays keep their
-`[N]T` syntax. The parser distinguishes a tuple's top-level commas from
+The unmarked singleton form `[T]` is unsupported. Fixed arrays use
+`T[N]`. The parser distinguishes a tuple's top-level commas from
 commas in generic arguments, callback parameters, nested records and
 constant array-bound expressions.
 

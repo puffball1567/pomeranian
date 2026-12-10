@@ -43,9 +43,9 @@ func cppListRejection(line int, head, detail string) func([]byte, string) error 
 			}
 		}
 		if err := json.Unmarshal(data, &report); err != nil {
-			return fmt.Errorf("invalid Kenbi list control report: %w", err)
+			return fmt.Errorf("invalid Koichiro list control report: %w", err)
 		}
-		if report.Version == 1 && report.Tool == "kenbi" {
+		if report.Version == 1 && report.Tool == "koichiro" {
 			for _, finding := range report.Findings {
 				if finding.Code == "CONTRACT_NOT_HONORED" && finding.Severity == "error" &&
 					filepath.Clean(finding.File) == path && finding.Line == line &&
@@ -54,6 +54,6 @@ func cppListRejection(line int, head, detail string) func([]byte, string) error 
 				}
 			}
 		}
-		return fmt.Errorf("Kenbi list control %s lacks the expected @drains(%s) diagnostic on line %d", filepath.Base(path), head, line)
+		return fmt.Errorf("Koichiro list control %s lacks the expected @drains(%s) diagnostic on line %d", filepath.Base(path), head, line)
 	}
 }

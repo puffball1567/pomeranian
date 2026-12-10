@@ -5,14 +5,14 @@ import (
 	"strings"
 )
 
-const arrayReadResult = `{fixed:[8][4]T,dynamic:[6]Array<T>}`
+const arrayReadResult = `{fixed:T[8][4],dynamic:Array<T>[6]}`
 const arrayReadHelpers = `
-export function ReadRows<T extends comparable>(a:T,b:T):[2][2]T{return [[a,b],[b,a]];}
-export function ReadPair<T extends comparable>(a:T,b:T):[2]T{return [a,b];}
+export function ReadRows<T extends comparable>(a:T,b:T):T[2][2]{return [[a,b],[b,a]];}
+export function ReadPair<T extends comparable>(a:T,b:T):T[2]{return [a,b];}
 export function ReadDynamic<T extends comparable>(a:T,b:T):Array<Array<T>>{return [[a,b],[],[b]];}
-export function ObserveReads<T extends comparable>(a:T,b:T,n:uint32,flag:boolean):{fixed:[8][4]T,dynamic:[6]Array<T>}{
- const rows:[2][2]T=[[a,b],[b,a]];const saved={inner:{rows:rows},value:a};const cube=[rows,rows];
- const pair:[2]T=[a,b];const other:[2]T=[b,a];
+export function ObserveReads<T extends comparable>(a:T,b:T,n:uint32,flag:boolean):{fixed:T[8][4],dynamic:Array<T>[6]}{
+ const rows:T[2][2]=[[a,b],[b,a]];const saved={inner:{rows:rows},value:a};const cube=[rows,rows];
+ const pair:T[2]=[a,b];const other:T[2]=[b,a];
  const fixed=[flat(rows),flat(saved.inner.rows),flat(ReadRows(a,b)),flat(cube[flag?0:1]),repeat(a,4),repeat(saved.value,4),concat(pair,other),concat(pair,ReadPair(b,a))];
  const dynamicRows:Array<Array<T>>=[[a,b],[],[b]];const record={rows:dynamicRows};const collection:Array<Array<Array<T>>>=[dynamicRows];
  let repeated:Array<T>=[];for(let i:uint32=0;i<n;i++){repeated=concat(repeated,flat(dynamicRows));}

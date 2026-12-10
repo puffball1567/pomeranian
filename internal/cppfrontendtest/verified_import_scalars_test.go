@@ -12,7 +12,7 @@ import (
 	"testing"
 )
 
-const verifiedScalarImportSource = `// @kenbi
+const verifiedScalarImportSource = `// @koichiro
 import cpp {Weighted, Plain, Empty, Flags, EmptyFlags} from "output";
 function Evaluate(n:int64):int64 {
  const input:[4]int64=[n,n+1,n-3,n*2];
@@ -114,7 +114,7 @@ func TestCPPFrontendVerifiedImportScalarArgumentsDifferential(t *testing.T) {
 			target = f.Symbol
 		}
 	}
-	if target == "" || strings.Count(string(cpp), "Kenbi verified borrow:") != 5 || strings.Contains(string(cpp), `#include "verified_scalar_borrow.hpp"`) {
+	if target == "" || strings.Count(string(cpp), "Koichiro verified borrow:") != 5 || strings.Contains(string(cpp), `#include "verified_scalar_borrow.hpp"`) {
 		t.Fatal("lost verified source/native identity or reopened header")
 	}
 	cpp = append(cpp, []byte(fmt.Sprintf("\n#include <iostream>\nint main(){std::int64_t n;while(std::cin>>n)std::cout<<%s(n)<<'\\n';}\n", target))...)

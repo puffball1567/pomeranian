@@ -1,4 +1,4 @@
-// @kenbi
+// @koichiro
 #include "complex_values.hpp"
 #include <stdexcept>
 
@@ -22,7 +22,7 @@ void check_complex_operation(Expression& expression) {
 }
 }
 
-// @kenbi file-wide ownership checking; no declaration follows this marker.
+// @koichiro file-wide ownership checking; no declaration follows this marker.
 
 // @spatial
 // @initcheck

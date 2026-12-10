@@ -1,0 +1,9 @@
+// @refcheck
+function result(): int64 {
+  const values: int64[4] = [3, 7, 11, 21];
+  let total: int64 = 0;
+  for (const value of values) {
+    total += value;
+  }
+  return total;
+}

@@ -1,4 +1,4 @@
-// @kenbi
+// @koichiro
 #include "out_result.h"
 _Static_assert(_Generic((uint64_t)0, uint64_t: 1, default: 0), "C11 required");
 static uint64_t calls;

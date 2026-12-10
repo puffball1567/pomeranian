@@ -25,7 +25,7 @@ func TestOutputPassingCatalog(t *testing.T) {
 			t.Fatal(err)
 		}
 		prelude, err := c.Prelude()
-		if err != nil || !strings.Contains(string(prelude), "{data:[3]uint8;written:uint32}") {
+		if err != nil || !strings.Contains(string(prelude), "{data:uint8[3];written:uint32}") {
 			t.Fatal("prelude", err)
 		}
 		imports := []Import{{Library: "matrix", Names: []Selection{{Name: "Change", Alias: "Read"}, {Name: "Change", Alias: "Again"}}}}

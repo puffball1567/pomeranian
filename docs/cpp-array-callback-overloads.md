@@ -6,8 +6,8 @@ function becomes an ordinary concrete function reference before KIR emission;
 there is no runtime overload dispatcher.
 
 ```typescript
-function duplicate(value: int64): [2]int64 { return [value, value]; }
-function duplicate(value: string): [2]string { return [value, value]; }
+function duplicate(value: int64): int64[2] { return [value, value]; }
+function duplicate(value: string): string[2] { return [value, value]; }
 function sum(total: int64, value: int64): int64 { return total + value; }
 function sum(total: string, value: string): string { return total + value; }
 

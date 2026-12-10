@@ -1,7 +1,7 @@
 import * as console from "std/console"
 
-type Row = [2049]uint8
-type Deep = [1][1][1][1][1][1][1][1]uint8
+type Row = uint8[2049]
+type Deep = uint8[1][1][1][1][1][1][1][1]
 
 function choose(value: int64): boolean {
   console.log("choose", value)
@@ -43,7 +43,7 @@ function main(): void {
   const item = marked.at(0).value
   console.log(len(marked), item[0][0][0][0][0][0][0][0])
 
-  const small: Array<[2]uint8> = input.flatMap(value => [[1, 2], [3, 4]])
+  const small: Array<uint8[2]> = input.flatMap(value => [[1, 2], [3, 4]])
   const smallFirst = small.at(0).value
   const smallLast = small.at(3).value
   console.log(len(small), smallFirst[1], smallLast[0])

@@ -1,4 +1,4 @@
-// @kenbi
+// @koichiro
 #include "constant_intrinsics.hpp"
 #include "constant_integer.hpp"
 #include "bit_operations.hpp"

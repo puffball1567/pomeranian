@@ -35,10 +35,10 @@ func validateCPPJumpBindings(functions []Function) error {
 		}
 		key := adapter{f.ForeignCPP.Header, f.ForeignCPP.Symbol, *jump}
 		if previous, ok := byHeader[key.header]; ok && previous != key {
-			return fmt.Errorf("Kenbi jump annotations require one adapter and helper per native header")
+			return fmt.Errorf("Koichiro jump annotations require one adapter and helper per native header")
 		}
 		if previous, ok := byHelper[jump.Helper]; ok && previous != key {
-			return fmt.Errorf("Kenbi jumping helper %s must belong to one native adapter in this translation unit", jump.Helper)
+			return fmt.Errorf("Koichiro jumping helper %s must belong to one native adapter in this translation unit", jump.Helper)
 		}
 		byHeader[key.header], byHelper[jump.Helper] = key, key
 	}
@@ -77,7 +77,7 @@ func cppJumpSnapshot(source string, functions []Function) (string, error) {
 		return "", err
 	}
 	return source[:plan.helperStart] + cppJumpMarker + plan.target.marker() +
-		source[plan.helperStart:] + "\n// @kenbi file\n", nil
+		source[plan.helperStart:] + "\n// @koichiro file\n", nil
 }
 
 func (contract CPPJumpContract) marker() string {
@@ -108,7 +108,7 @@ func cppJumpPlanFor(source string, functions []Function) (cppJumpPlan, error) {
 	}
 	if len(cppJumpPrimitive.FindAllStringIndex(code, -1)) != 2 ||
 		len(regexp.MustCompile(`\b`+regexp.QuoteMeta(jump.Helper)+`\b`).FindAllStringIndex(code, -1)) != 2 {
-		return cppJumpPlan{}, fmt.Errorf("Kenbi jump profile requires one private helper call and one setjmp/longjmp pair")
+		return cppJumpPlan{}, fmt.Errorf("Koichiro jump profile requires one private helper call and one setjmp/longjmp pair")
 	}
 	call, err := cppJumpLanding(code, root, jump.Helper, parameters)
 	if err != nil {
@@ -139,12 +139,12 @@ func cppJumpLanding(code string, root cppNativeFunction, helper string, conditio
 	body := code[root.body:root.end]
 	buffers := cppJumpBuffer.FindAllStringSubmatchIndex(body, -1)
 	if len(buffers) != 1 {
-		return 0, fmt.Errorf("Kenbi jump adapter requires one local std::jmp_buf landing")
+		return 0, fmt.Errorf("Koichiro jump adapter requires one local std::jmp_buf landing")
 	}
 	buffer := buffers[0]
 	before := body[:buffer[0]]
 	if strings.Count(before, "{") != strings.Count(before, "}") {
-		return 0, fmt.Errorf("Kenbi jump landing must be at native function scope")
+		return 0, fmt.Errorf("Koichiro jump landing must be at native function scope")
 	}
 	env := regexp.QuoteMeta(body[buffer[2]:buffer[3]])
 	call := regexp.QuoteMeta(helper) + `\s*\(\s*` + env
@@ -157,7 +157,7 @@ func cppJumpLanding(code string, root cppNativeFunction, helper string, conditio
 		`\s*\)\s*\)\s*\{\s*` + cppJumpReturn + `\s*\}\s*(` + call + `)\s*` + cppJumpReturn + `\s*$`)
 	match := landing.FindStringSubmatchIndex(tail)
 	if match == nil {
-		return 0, fmt.Errorf("Kenbi jump adapter requires a matching setjmp return branch, direct helper call and scalar return")
+		return 0, fmt.Errorf("Koichiro jump adapter requires a matching setjmp return branch, direct helper call and scalar return")
 	}
 	return root.body + buffer[1] + match[2], nil
 }

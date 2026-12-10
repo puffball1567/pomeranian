@@ -5,7 +5,7 @@ import (
 	"context"
 	"fmt"
 	"go-to-nim/internal/buildcli"
-	"go-to-nim/internal/kenbigate"
+	"go-to-nim/internal/koichirogate"
 	"go-to-nim/internal/nativebuild"
 	"go-to-nim/internal/sourceartifact"
 	"go-to-nim/internal/sourcecompiler"
@@ -20,7 +20,7 @@ func Run(parent context.Context, args []string, output, diagnostics io.Writer) e
 	ctx, cancel := context.WithTimeout(parent, o.BuildTimeout)
 	defer cancel()
 	source := o.Native.Source
-	source.KenbiReviewLog = diagnostics
+	source.KoichiroReviewLog = diagnostics
 	var data []byte
 	if source.Emit == "asm" {
 		o.Native.Source.Emit = "cpp"
@@ -37,7 +37,7 @@ func Run(parent context.Context, args []string, output, diagnostics io.Writer) e
 	cpp := source.Emit == "cpp" && !source.Header && !source.CABIHeader
 	if o.Native.Output == "" || o.Native.Output == "-" {
 		if cpp {
-			if _, err = io.WriteString(output, kenbigate.ImplementationOptIns); err != nil {
+			if _, err = io.WriteString(output, koichirogate.ImplementationOptIns); err != nil {
 				return err
 			}
 		}
@@ -50,7 +50,7 @@ func Run(parent context.Context, args []string, output, diagnostics io.Writer) e
 	}
 	parts := [][]byte{data}
 	if cpp {
-		parts = [][]byte{[]byte(kenbigate.ImplementationOptIns), data}
+		parts = [][]byte{[]byte(koichirogate.ImplementationOptIns), data}
 	}
 	if err = sourceartifact.Write(ctx, o.Native.Output, parts, protected); err != nil {
 		return err

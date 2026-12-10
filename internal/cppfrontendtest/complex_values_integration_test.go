@@ -100,7 +100,7 @@ export c function calcC(a:float64,b:float64):float64{return real(product(a,b));}
 		t.Fatal("private complex pair escaped public boundary")
 	}
 	dir := t.TempDir()
-	client := `// @kenbi
+	client := `// @koichiro
 #include "library.hpp"
 #include "cabi.h"
 #include <bit>
@@ -108,12 +108,12 @@ export c function calcC(a:float64,b:float64):float64{return real(product(a,b));}
 #include <iostream>
 static std::uint64_t bits(double v){return std::isnan(v)?UINT64_C(0x7ff8000000000000):std::bit_cast<std::uint64_t>(v);}
 int main(){std::uint64_t ar,ai;while(std::cin>>ar>>ai){const double a=std::bit_cast<double>(ar),b=std::bit_cast<double>(ai);std::cout<<bits(sample::Calc(a,b))<<' '<<bits(calcC(a,b))<<'\n';}}`
-	for name, data := range map[string][]byte{"library.cpp": append([]byte("// @kenbi\n"), artifact.Source...), "library.hpp": artifact.Header, "cabi.h": cabi, "client.cpp": []byte(client)} {
+	for name, data := range map[string][]byte{"library.cpp": append([]byte("// @koichiro\n"), artifact.Source...), "library.hpp": artifact.Header, "cabi.h": cabi, "client.cpp": []byte(client)} {
 		if err := os.WriteFile(filepath.Join(dir, name), data, 0600); err != nil {
 			t.Fatal(err)
 		}
 	}
-	checkNativeOwnerKenbi(t, filepath.Join(dir, "library.cpp"), filepath.Join(dir, "client.cpp"))
+	checkNativeOwnerKoichiro(t, filepath.Join(dir, "library.cpp"), filepath.Join(dir, "client.cpp"))
 	var input, want strings.Builder
 	cases := floatingInputs()
 	for _, c := range cases {

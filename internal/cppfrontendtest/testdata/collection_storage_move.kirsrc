@@ -11,7 +11,7 @@ function Pack(seed: int64): Bundle {
   return {table: table, nums: nums, flags: flags};
 }
 
-function Both(seed: int64): [2]Bundle {
+function Both(seed: int64): Bundle[2] {
   const left = Pack(seed);
   const right = Pack(seed + 1);
   return [left, right];

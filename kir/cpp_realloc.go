@@ -2,7 +2,7 @@ package kir
 
 import (
 	"fmt"
-	"go-to-nim/internal/kenbichecks"
+	"go-to-nim/internal/koichirochecks"
 	"regexp"
 	"strconv"
 	"strings"
@@ -14,7 +14,7 @@ type CPPReallocContract struct {
 	Result string `json:"result"`
 }
 
-func (m Module) KenbiReallocCount() int {
+func (m Module) KoichiroReallocCount() int {
 	type binding struct{ header, symbol string }
 	seen := make(map[binding]bool)
 	for _, f := range m.Functions {
@@ -59,9 +59,9 @@ func cppReallocSnapshot(source string, functions []Function) (string, error) {
 	}
 	edits := make([]cppTextEdit, 0, len(targets))
 	for _, target := range targets {
-		edits = append(edits, cppTextEdit{target.resize, target.resize, " " + kenbichecks.ReallocMarker})
+		edits = append(edits, cppTextEdit{target.resize, target.resize, " " + koichirochecks.ReallocMarker})
 	}
-	return applyCPPTextEdits(source, edits) + "\n// @kenbi file\n", nil
+	return applyCPPTextEdits(source, edits) + "\n// @koichiro file\n", nil
 }
 
 func cppReallocTargets(source string, functions []Function) ([]cppReallocTarget, error) {

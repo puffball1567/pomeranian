@@ -82,7 +82,7 @@ unqualified native member. Malformed qualifiers reject without partial output.
 
 Declarations and catalogs retain explicit reviewed nonescape, nonthrowing and
 stateful contracts. Clang discovery extracts signatures, not safety proofs.
-Kenbi checks precede native build/execution in verification. General source
+Koichiro checks precede native build/execution in verification. General source
 reference categories, raw pointers, volatile members, rvalue-reference arguments,
 reference-valued results, native exceptions and inherited-member discovery
 remain separate work. See [verification](verification/native-receivers.md).

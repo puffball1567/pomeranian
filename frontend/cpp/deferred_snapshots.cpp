@@ -1,4 +1,4 @@
-// @kenbi
+// @koichiro
 #include "deferred_snapshots.hpp"
 #include "dynamic_array_elements.hpp"
 #include "arrays.hpp"

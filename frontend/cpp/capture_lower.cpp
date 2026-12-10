@@ -1,4 +1,4 @@
-// @kenbi
+// @koichiro
 #include "checking.hpp"
 #include "arrays.hpp"
 #include "function_types.hpp"

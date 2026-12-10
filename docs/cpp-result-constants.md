@@ -51,4 +51,4 @@ Tests compare folded records, ordinary runtime operations and handwritten Go
 (`math/big` for overflow, `strconv` for parsing). They cover width boundaries,
 full unsigned-64 values, failure flags/zero values, malformed text, lazy branches,
 named types/extents, freestanding composition and compiler failure cleanup.
-Executed results are recorded in [compiler verification](kenbi-compiler-verification.md).
+Executed results are recorded in [compiler verification](koichiro-compiler-verification.md).

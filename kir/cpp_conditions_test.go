@@ -31,7 +31,7 @@ int main(){for(std::int64_t n=0;n<128;++n){
  const auto nan=std::numeric_limits<double>::quiet_NaN();
  if(float_equal(nan,nan)!=0||loop(0)!=1||loop(4)!=4)return 3;
  }std::puts("ok");}
-// @kenbi file-wide ownership checking; no declaration follows this marker.
+// @koichiro file-wide ownership checking; no declaration follows this marker.
 // @spatial
 // @initcheck
 `)...)

@@ -867,7 +867,7 @@ func runGeneratedSafety(t *testing.T, name string) {
 		}
 		binary := filepath.Join(temp, "lsan_target")
 		build := exec.Command("nim", "c", "--cc:clang", "--mm:arc", "--hints:off", "--warnings:off",
-			"--passC:-fsanitize=leak", "--passL:-fsanitize=leak",
+			"--passC:-fsanitize=leak", "--passL:-fsanitize=leak", "--passC:-fno-pie", "--passL:-no-pie",
 			"--nimcache:"+filepath.Join(temp, "nimcache_lsan"), "--out:"+binary, nimPath)
 		if output, err := build.CombinedOutput(); err != nil {
 			t.Fatalf("LSan target failed to build: %v\n%s", err, output)

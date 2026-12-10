@@ -8,15 +8,24 @@ func validateExpression(function Function, expression Expression, scope map[stri
 	if expression.SnapshotArguments && !snapshotOwnerCall(expression, functions) {
 		return fmt.Errorf("argument snapshots require a stable or fresh nonconsuming owning-record receiver and independent values or fresh owners")
 	}
-	if len(expression.Fields) != 0 && expression.Op != "record-new" {
+	if len(expression.Fields) != 0 && expression.Op != "record-new" && expression.Op != "native-struct-new" {
 		return fmt.Errorf("expression field order requires record-new")
 	}
-	if !validValueType(expression.Type, functionTypeParameters(function)) && !(expression.Type == TypeVoid && (expression.Op == "call" || expression.Op == "indirect-call" || expression.Op == "optional-call" || expression.Op == "array-forEach" || expression.Op == "borrowed-array-forEach" || expression.Op == "dynamic-box-for-each" || expression.Op == "owned-write")) {
+	if !validValueType(expression.Type, functionTypeParameters(function)) && !(expression.Type == TypeVoid && (expression.Op == "call" || expression.Op == "indirect-call" || expression.Op == "optional-call" || expression.Op == "array-forEach" || expression.Op == "borrowed-array-forEach" || expression.Op == "dynamic-box-for-each" || expression.Op == "owned-write" || atomicVoidOperation(expression.Op) || expression.Op == "mmio-write" || expression.Op == "native-union-write" || nativeStructWrite(expression.Op))) {
 		return fmt.Errorf("expression type %s is unsupported", expression.Type)
 	}
 	for _, argument := range expression.Arguments {
 		if argument.Type == TypeVoid {
 			return fmt.Errorf("void call cannot be used as an argument or operand")
+		}
+		if expression.Op == "native-struct-new" && argument.Op == "native-struct-array-init" {
+			err := validateNativeStructArrayLiteral(argument, func(item Expression) error {
+				return validateExpression(function, item, scope, functions, intrinsics)
+			})
+			if err != nil {
+				return err
+			}
+			continue
 		}
 		if err := validateExpression(function, argument, scope, functions, intrinsics); err != nil {
 			return err
@@ -24,6 +33,21 @@ func validateExpression(function Function, expression Expression, scope map[stri
 	}
 	if borrowedArrayAlgorithm(expression.Op) {
 		return validateBorrowedArrayAlgorithm(function, expression, functions)
+	}
+	if atomicOperation(expression.Op) {
+		return validateAtomicOperation(expression)
+	}
+	if mmioOperation(expression.Op) {
+		return validateMMIOOperation(expression)
+	}
+	if taggedUnionOperation(expression.Op) {
+		return validateTaggedUnion(expression)
+	}
+	if nativeUnionOperation(expression.Op) {
+		return validateNativeUnionExpression(expression)
+	}
+	if nativeStructOperation(expression.Op) {
+		return validateNativeStructExpression(expression)
 	}
 	switch expression.Op {
 	case "enum-or", "enum-and", "enum-xor", "enum-not", "enum-without", "enum-has-all", "enum-has-any":
@@ -219,6 +243,9 @@ func validateExpression(function Function, expression Expression, scope map[stri
 		}
 		substitutions := make(map[string]Type, len(expression.TypeArguments))
 		for index, argument := range expression.TypeArguments {
+			if typeUses(argument, isSharedAtomic) {
+				return fmt.Errorf("Atomic generic specialization is not connected")
+			}
 			if isChannel(argument) {
 				return fmt.Errorf("Channel generic specialization is not connected")
 			}
@@ -267,7 +294,7 @@ func validateExpression(function Function, expression Expression, scope map[stri
 						return fmt.Errorf("call target %s argument %d: %w", expression.Target, index, err)
 					}
 				case "variable":
-					// Kenbi checks the argument's bound. Emission isolates reads of
+					// Koichiro checks the argument's bound. Emission isolates reads of
 					// reassigned bindings from earlier facts.
 				default:
 					return fmt.Errorf("call target %s argument %d: @invariant requires a fitting integer literal or a guarded binding", expression.Target, index)

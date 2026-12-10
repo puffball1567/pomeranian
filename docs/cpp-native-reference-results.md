@@ -81,7 +81,7 @@ references end inside the call and do not create another owner or source alias.
 No allocation, reference count or native-class clone is added by projection.
 
 The lifetime strings are explicit promises about external code. Native bodies
-and generated programs still require their configured Kenbi checks. They do not
+and generated programs still require their configured Koichiro checks. They do not
 prove arbitrary library preconditions or make an invalid native call valid.
 For example, the standard-library matrix constructs `std::optional<int64_t>`
 engaged, reads its references before reset, and uses the copied integers after

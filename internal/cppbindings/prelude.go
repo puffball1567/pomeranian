@@ -95,9 +95,15 @@ func sourceType(typ kir.Type) (string, error) {
 		}
 		return "{" + strings.Join(parts, ";") + "}", nil
 	}
-	if n, element, ok := kir.ArrayInfo(typ); ok {
-		inner, err := sourceType(element)
-		return fmt.Sprintf("[%d]%s", n, inner), err
+	if length, element, isArray := kir.ArrayInfo(typ); isArray {
+		var suffix strings.Builder
+		for isArray {
+			fmt.Fprintf(&suffix, "[%d]", length)
+			typ = element
+			length, element, isArray = kir.ArrayInfo(typ)
+		}
+		inner, err := sourceType(typ)
+		return inner + suffix.String(), err
 	}
 	switch typ {
 	case kir.TypeVoid:

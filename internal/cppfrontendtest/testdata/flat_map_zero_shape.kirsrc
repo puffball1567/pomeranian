@@ -5,12 +5,12 @@ function choose(value: int64): boolean {
   return value === 0
 }
 
-function emptyByte(value: int64): [0]uint8 {
+function emptyByte(value: int64): uint8[0] {
   console.log("byte", value)
   return []
 }
 
-function emptyText(value: int64): [0]string {
+function emptyText(value: int64): string[0] {
   console.log("text", value)
   return []
 }

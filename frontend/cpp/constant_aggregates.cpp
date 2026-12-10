@@ -1,4 +1,4 @@
-// @kenbi
+// @koichiro
 #include "constant_aggregates.hpp"
 #include "module_constants.hpp"
 #include "tuple_types.hpp"
@@ -159,6 +159,6 @@ Expression fold_aggregate_constant(const Expression& expression) {
 }
 }
 
-// @kenbi file-wide ownership checking; no declaration follows this marker.
+// @koichiro file-wide ownership checking; no declaration follows this marker.
 // @spatial
 // @initcheck

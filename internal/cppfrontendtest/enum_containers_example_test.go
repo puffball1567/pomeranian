@@ -19,7 +19,7 @@ func TestCPPFrontendEnumContainersExample(t *testing.T) {
 	if err = os.WriteFile(unit, []byte(strings.ReplaceAll(string(header), "#pragma once\n", "")), 0600); err != nil {
 		t.Fatal(err)
 	}
-	checkNativeOwnerKenbi(t, unit)
+	checkNativeOwnerKoichiro(t, unit)
 	var output, diagnostic bytes.Buffer
 	if err = sourcecli.Run("pomeranian", []string{"-I", "../../examples/native-enum-containers", "-frontend", buildFrontend(t), "-executable", "../../examples/native-enum-containers/main.kirsrc"}, nil, &output, &diagnostic); err != nil {
 		t.Fatal(err, diagnostic.String())

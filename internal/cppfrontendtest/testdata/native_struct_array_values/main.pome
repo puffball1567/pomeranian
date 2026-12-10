@@ -1,0 +1,31 @@
+import * as console from "std/console"
+import type { Point, Grid } from "./points.pome"
+
+function replacement(): Point { console.log(101); return { x: 20, tags: [2, 5] }; }
+function row(): int64 { console.log(102); return 1; }
+function column(): uint64 { console.log(103); return 0; }
+function increment(): uint16 { console.log(104); return 7; }
+function tagIndex(): int64 { console.log(105); return 1; }
+function observe(grid: Grid): Grid { console.log(106); return grid; }
+
+function edit(grid: Grid): Grid {
+  grid[row()][column()] = replacement()
+  grid[row()][column()].x += increment()
+  grid[row()][column()].tags[tagIndex()]++
+  return grid
+}
+
+function result(): uint64 {
+  const original: Grid = [[{ x: 3 }, { x: 5 }], [{ x: 7 }, { x: 11 }]]
+  let changed = edit(original)
+  const read = observe(changed)[row()][column()]
+  const width = observe(changed)[row()].length
+  changed[0] = changed[1]
+  const empty: Point[0] = []
+  if (original[1][0].x != uint16(7) || original[1][0].tags[1] != uint8(0) ||
+      changed[0][0].x != uint16(27) || changed[0][0].tags[1] != uint8(6) ||
+      changed[0][1].x != uint16(11) || read.x != uint16(27)) {
+    return 0
+  }
+  return uint64(changed.length + width + empty.length) + uint64(read.x) + uint64(read.tags[1])
+}

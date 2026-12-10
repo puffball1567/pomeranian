@@ -1,4 +1,4 @@
-// @kenbi
+// @koichiro
 #include "record_intersections.hpp"
 #include "records.hpp"
 #include "arrays.hpp"

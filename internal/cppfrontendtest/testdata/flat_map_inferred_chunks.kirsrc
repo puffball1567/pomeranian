@@ -5,14 +5,14 @@ function decide(value: int64): boolean {
   return value === 1
 }
 
-function fixedBytes(value: int64): [2]uint8 {
+function fixedBytes(value: int64): uint8[2] {
   console.log("fixed", value)
   return [41, 42]
 }
 
 function main(): void {
   const input: Array<int64> = [0, 1, 2]
-  const saved: [2]uint8 = [9, 10]
+  const saved: uint8[2] = [9, 10]
   const large: Array<uint8> = [7, 8, 9]
   const mixed = input.flatMap(value => decide(value) ? fixedBytes(value) : large)
   console.log(len(mixed), mixed.at(0).value, mixed.at(3).value, mixed.at(7).value)

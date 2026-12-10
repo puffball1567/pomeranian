@@ -2,7 +2,7 @@ package kir
 
 import (
 	"context"
-	"go-to-nim/internal/kenbichecks"
+	"go-to-nim/internal/koichirochecks"
 	"os"
 	"path/filepath"
 	"strings"
@@ -10,9 +10,9 @@ import (
 )
 
 func TestCPPReallocChecksActualAdapterWithoutVouch(t *testing.T) {
-	tool := os.Getenv("KIR_KENBI")
+	tool := os.Getenv("KIR_KOICHIRO")
 	if tool == "" {
-		t.Skip("explicit Kenbi executable required")
+		t.Skip("explicit Koichiro executable required")
 	}
 	f := cppBorrowTestFunction()
 	f.ForeignCPP.Header, f.ForeignCPP.Symbol = "adapter.hpp", "grow"
@@ -23,19 +23,19 @@ func TestCPPReallocChecksActualAdapterWithoutVouch(t *testing.T) {
 		f, {Name: "Entry", Symbol: "entry", ExportC: true, Result: TypeI64,
 			Body: []Statement{ownedReturn(Expression{Op: "constant", Type: TypeI64, Value: "1"})}},
 	}}
-	root, err := filepath.Abs("../examples/kenbi-checks/native-realloc")
+	root, err := filepath.Abs("../examples/koichiro-checks/native-realloc")
 	if err != nil {
 		t.Fatal(err)
 	}
-	checked, err := VerifyCPPImports(context.Background(), m, CPPVerificationOptions{Kenbi: tool, IncludeRoot: root})
+	checked, err := VerifyCPPImports(context.Background(), m, CPPVerificationOptions{Koichiro: tool, IncludeRoot: root})
 	if err != nil {
 		t.Fatal(err)
 	}
-	if checked.KenbiReallocCount() != 1 || !checked.NeedsSourceKenbi() {
+	if checked.KoichiroReallocCount() != 1 || !checked.NeedsSourceKoichiro() {
 		t.Fatal("lost the generated resize verification obligation")
 	}
-	body := checked.Functions[0].kenbiBorrow.snapshot
-	if !strings.Contains(body, "realloc(storage, 2); "+kenbichecks.ReallocMarker) {
+	body := checked.Functions[0].koichiroBorrow.snapshot
+	if !strings.Contains(body, "realloc(storage, 2); "+koichirochecks.ReallocMarker) {
 		t.Fatal("the frozen C++ lost its annotation")
 	}
 	bound := checked.Functions[0]

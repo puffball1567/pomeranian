@@ -1,4 +1,4 @@
-// @kenbi
+// @koichiro
 #include "destructure_targets.hpp"
 #include <algorithm>
 #include <stdexcept>

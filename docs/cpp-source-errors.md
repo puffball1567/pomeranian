@@ -67,7 +67,7 @@ copied fixed-width integers, booleans or consumed Box values with checked
 `@frees` cleanup. Its body can also create and automatically clean up local
 resource owners. Value-returning functions may handle errors locally and
 then return their ordinary checked result. See the
-[scope release contract](source-kenbi-annotations.md#releasing-consumed-box-parameters).
+[scope release contract](source-koichiro-annotations.md#releasing-consumed-box-parameters).
 
 Generated C++ uses one private scalar error type and typed `try/catch`. Only
 functions with an escaping effect, and their direct call-staging lambdas, lose
@@ -120,9 +120,9 @@ Additional tests cover module/catch shadowing, separately compiled scalar C++/C
 exports, rejection of unsafe boundaries and compiler memory on accepted/rejected
 sources. Negative tests require ordinary compile-time failure, not signals.
 
-Kenbi gates the compiler and generated C++ before compilation. Executed native
+Koichiro gates the compiler and generated C++ before compilation. Executed native
 modes include Clang O0/O2 with UBSan, GCC/UBSan, ASan/UBSan and full Valgrind.
 LSan requires its independent leaking control and records runtime exclusions
-separately. See [verification results](kenbi-compiler-verification.md) for actual
+separately. See [verification results](koichiro-compiler-verification.md) for actual
 executed counts, durations and limitations; these do not establish full language
 or arbitrary native exception support.

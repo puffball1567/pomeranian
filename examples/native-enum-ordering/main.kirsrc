@@ -8,7 +8,7 @@ function lower<T extends ordered>(a: T, b: T): T {
 function result(): int64 {
   const idle = enumFromValue<Mode>(uint16(0))
   const ready = enumFromValue<Mode>(uint16(42))
-  const fixed: [3]Mode = [ready, idle, ready]
+  const fixed: Mode[3] = [ready, idle, ready]
   const dynamic: Array<Mode> = [...fixed]
   const first = toSorted(fixed)
   const second = toSorted(dynamic)

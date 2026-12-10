@@ -122,4 +122,4 @@ Generated copy loops are bounded by array shapes, not source-loop counters.
 Implementation is separated into `frontend/cpp/array_splice.cpp` and
 `kir/array_splice.go`; both layers check bounds, shape and element types.
 Executed comparisons, memory checks and object audits are recorded in
-[compiler verification](kenbi-compiler-verification.md).
+[compiler verification](koichiro-compiler-verification.md).

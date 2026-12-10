@@ -1,4 +1,4 @@
-// @kenbi
+// @koichiro
 #include "text_utf8.hpp"
 #include "arrays.hpp"
 #include "dynamic_arrays.hpp"

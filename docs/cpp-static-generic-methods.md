@@ -81,4 +81,4 @@ operation added by this feature. Hosted owning values retain normal allocation
 and copy costs.
 
 Go comparisons, compiler-input checks and native memory results are recorded in
-[compiler verification](kenbi-compiler-verification.md).
+[compiler verification](koichiro-compiler-verification.md).

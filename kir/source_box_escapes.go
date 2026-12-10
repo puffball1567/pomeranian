@@ -5,12 +5,12 @@ import (
 	"slices"
 )
 
-func (m Module) kenbiBoxEscapeTypes() []Type {
+func (m Module) koichiroBoxEscapeTypes() []Type {
 	var types []Type
 	var visit func([]Statement)
 	visit = func(body []Statement) {
 		for _, s := range body {
-			if s.KenbiEscapes && validKenbiBoxAllocation(s) {
+			if s.KoichiroEscapes && validKoichiroBoxAllocation(s) {
 				payload, _ := ownedScalarElement(s.Type)
 				types = append(types, payload)
 			}
@@ -26,14 +26,14 @@ func (m Module) kenbiBoxEscapeTypes() []Type {
 	return slices.Compact(types)
 }
 
-// KenbiBoxEscapeIDs identifies the concrete compiler-owned hand-offs.
-func (m Module) KenbiBoxEscapeIDs() []string {
-	return boxPayloadIDs(m.kenbiBoxEscapeTypes())
+// KoichiroBoxEscapeIDs identifies the concrete compiler-owned hand-offs.
+func (m Module) KoichiroBoxEscapeIDs() []string {
+	return boxPayloadIDs(m.koichiroBoxEscapeTypes())
 }
 
 // The store declares where ownership leaves its scope. The bridge declares
 // the caller's new obligation, which is discharged by the Box constructor.
-func cppKenbiBoxEscapeHelpers(payload Type) string {
+func cppKoichiroBoxEscapeHelpers(payload Type) string {
 	return fmt.Sprintf(`
 static void kir_box_store_escape_%[1]s(%[2]s** out, %[2]s&& value) noexcept {
   // @mem kir_box_escape_origin_%[1]s { free: delete, owner: kir_box_escaped_%[1]s }

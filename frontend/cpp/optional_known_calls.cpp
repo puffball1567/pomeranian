@@ -56,7 +56,7 @@ bool lower_optional_known_call(Expression& expression, const checking::Scope& sc
 }
 }
 
-// @kenbi file-wide ownership checking; no declaration follows this marker.
+// @koichiro file-wide ownership checking; no declaration follows this marker.
 
 // @spatial
 // @initcheck

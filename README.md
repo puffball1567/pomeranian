@@ -2,14 +2,14 @@
 
 Pomeranian is an experimental, statically typed language for writing native
 C++ programs with TS-like syntax. It combines automatic memory management
-with Kenbi checks built into the compiler workflow. You can use C++ libraries
+with Koichiro checks built into the compiler workflow. You can use C++ libraries
 through explicit contracts for ownership, borrowing and effects.
 
-`pomec build` checks the generated C++ with Kenbi before native compilation.
+`pomec build` checks the generated C++ with Koichiro before native compilation.
 A Red result stops the build. The default gate checks ownership, bounds and
 initialization so problems such as supported use-after-release and out-of-bounds
 accesses can be caught before execution. The compiler invokes a separately
-installed Kenbi release.
+installed Koichiro release.
 
 The compiler command is **`pomec`**.
 Use `pomec help` for commands and `pomec help <command>` for their options.
@@ -42,26 +42,25 @@ use Go. KIR is the intermediate representation, not the language name.
 
 ## Try the development version
 
-Start with [getting started](docs/getting-started.md). The source build needs
-Go, a C++20 Clang toolchain and an explicitly selected **Kenbi release build**.
-The initial documented environment is Linux x86_64 with libstdc++.
+Install Go, Clang with C++20 support, and Koichiro v0.4.0. With `go`,
+`clang++` and `koichiro` on PATH, run these commands from the repository root.
+The documented environment is Linux x86_64 with libstdc++.
+[Getting started](docs/getting-started.md) lists the verified versions.
+
+**Upgrading an existing project?** Build a fresh bundle with Koichiro v0.4.0,
+update the checker settings and `// @koichiro` annotations, and regenerate any
+saved KIR from source. The [Koichiro migration guide](docs/koichiro-migration.md)
+lists the exact changes.
 
 ```sh
-GOTOOLCHAIN=local go run -buildvcs=false \
-  -ldflags='-X=go-to-nim/internal/buildinfo.Version=0.1.1' \
-  ./tools/pomeranian-bootstrap \
-  -kenbi "<path-to-kenbi>" -out build/pomeranian
-build/pomeranian/pomec -version
-build/pomeranian/pomec build -kenbi "<path-to-kenbi>" \
-  -o build/main examples/quickstart/main.pome
-./build/main
+GOTOOLCHAIN=local go run -buildvcs=false ./tools/pomeranian-bootstrap
+build/pomeranian/pomec doctor
+build/pomeranian/pomec run examples/quickstart/main.pome
 ```
 
-For a temporary checked build followed by execution:
-
-```sh
-build/pomeranian/pomec run -kenbi "<path-to-kenbi>" examples/quickstart/main.pome
-```
+The example prints `42`. If Koichiro is outside PATH, add
+`-koichiro /path/to/koichiro` to the bootstrap command. The bundle remembers the
+Koichiro and Clang paths selected during setup.
 
 `run` forwards standard streams and program arguments, preserves the program's
 exit status and removes its temporary binary. See
@@ -72,14 +71,18 @@ Build settings can be shared through an explicitly selected
 [project file](docs/project-files.md):
 
 ```sh
-build/pomeranian/pomec run -project examples/projects/quickstart/pomec.json \
-  -kenbi "<path-to-kenbi>"
+build/pomeranian/pomec run -project examples/projects/quickstart/pomec.json
 ```
 
 The [compiler command guide](docs/compiler-commands.md) also covers `check`
 without linking/execution and `emit` for atomic C++/KIR/header output.
+`pomec package` builds a checked static C++ library and installs a CMake
+target. See [library packages](docs/library-packages.md) for optional vcpkg
+dependencies.
+Use [source packages](docs/source-packages.md) to install versioned
+Pomeranian dependencies, restore their lock and import them by name.
 
-The builder checks all frontend translation units with Kenbi before native
+The builder checks all frontend translation units with Koichiro before native
 compilation and produces both public CLIs plus their matching frontend.
 The driver finds that sibling frontend automatically. A successful
 `pomec build` links the hosted executable and replaces the requested output
@@ -87,7 +90,7 @@ atomically. The source-generation interface also supports custom native
 workflows. See the
 [native build guide](docs/native-build.md) for options and initial host limits.
 
-The current experimental source release is **0.1.1**. See the
+The current experimental source release is **0.1.2**. See the
 [v0.1 release scope](docs/release-v0.1.md) for supported platforms and language features.
 
 ## Usable scope
@@ -98,9 +101,15 @@ The current experimental source release is **0.1.1**. See the
 - Automatic owning values, inferred borrows and supported shared/weak storage.
 - Explicit C++ imports, selected native classes/templates, native values,
   copied reference results and selected C ABI exports.
+- Scalar atomics and fixed-address device registers in the current
+  development version. [Device registers](docs/cpp-mmio.md)
+- High-level tagged scalar unions with checked member access.
+  [Tagged unions](docs/cpp-tagged-unions.md)
+- Local native scalar unions with named members and direct C++ layout.
+  [Native unions](docs/cpp-native-unions.md)
 
 Each family retains limits on types, signatures and composition. General C++
-inheritance, raw pointers/references, unions, atomics, MMIO and unrestricted
+inheritance, raw pointers/references and unrestricted
 header/template discovery are not implemented. This is not TypeScript, npm or
 whole-C++ compatibility. New source files use `.pome`. Existing `.kirsrc`
 files and imports remain supported.
@@ -109,6 +118,8 @@ The [source capability checklist](docs/cpp-source-progress.md) and
 [C++/Pomeranian correspondence](docs/cpp-pomeranian-correspondence.md) record
 accepted scopes and test evidence. Their counts are selected work inventories,
 not overall completion percentages or standard-library coverage.
+The [low-level parity audit](docs/cpp-parity-audit.md) records comparisons
+with handwritten C++, upstream test references and confirmed differences.
 
 ## C++ libraries and memory
 
@@ -121,9 +132,9 @@ See the [native string-array example](docs/cpp-native-string-arrays.md) and
 Ordinary source code uses automatic cleanup. The compiler validates supported
 ownership and borrowing rules, and generates C++ values, moves and RAII.
 Read the [memory policy](docs/memory-management.md) and
-[Kenbi integration boundaries](docs/kenbi-configured-safety.md) for the precise
+[Koichiro integration boundaries](docs/koichiro-configured-safety.md) for the precise
 scope. Verification includes handwritten C++ comparisons, ASan, UBSan, LSan
-and Valgrind. See the [verification index](docs/kenbi-compiler-verification.md).
+and Valgrind. See the [verification index](docs/koichiro-compiler-verification.md).
 
 ## License
 
@@ -132,6 +143,9 @@ Pomeranian is available under [Apache-2.0](LICENSE). The
 Pomeranian code automatically included in your generated sources, headers,
 libraries and executables. You may distribute those artifacts under terms of
 your choice.
+
+[Third-party notices](THIRD_PARTY_NOTICES.md) list upstream licenses for
+Koichiro, the toolchain and package tools.
 
 ## Development
 

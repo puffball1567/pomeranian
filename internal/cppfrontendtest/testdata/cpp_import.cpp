@@ -1,4 +1,4 @@
-// @kenbi
+// @koichiro
 #include "cpp_import.hpp"
 #include <cstdlib>
 namespace import_demo {

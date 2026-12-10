@@ -1,0 +1,19 @@
+type Matrix = uint16[2][3]
+type Sample = struct alignas(16) {
+  tag: uint8
+  words: uint16[2]
+}
+type Grid = Sample[2][3]
+type Envelope = { head: uint8; samples: uint32[2][3] }
+const Last: int64 = 2
+
+function result(): uint64 {
+  staticAssert(offsetOf<Matrix>([1][Last]) == 10)
+  staticAssert(offsetOf<Grid>([1]) == 48)
+  staticAssert(offsetOf<Grid>([1][Last]) == 80)
+  staticAssert(offsetOf<Grid>([1][Last].words[1]) == 84)
+  staticAssert(offsetOf<Envelope>(samples[1][Last]) == 24)
+  staticAssert(offsetOf<Sample[1]>([0].words[0]) == 2)
+  return uint64(offsetOf<Matrix>([1][Last]) + offsetOf<Grid>([1]) + offsetOf<Grid>([1][Last]) +
+    offsetOf<Grid>([1][Last].words[1]) + offsetOf<Envelope>(samples[1][Last]) + offsetOf<Sample[1]>([0].words[0]))
+}

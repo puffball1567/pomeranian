@@ -103,7 +103,7 @@ owning arrays, concrete callbacks and source re-exports. Float copies retain
 exact payload/sign bits, and strings retain every byte. Sixteen additional
 effect rows check trace `132453` with six calls on reached paths and zero
 calls on unreached paths. Compiler memory and related regression results are
-recorded in [compiler verification](kenbi-compiler-verification.md).
+recorded in [compiler verification](koichiro-compiler-verification.md).
 
 The [standalone example](../examples/aggregate-generics.kirsrc) combines symbolic
 record forwarding and an omitted dependent record type argument.

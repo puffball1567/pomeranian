@@ -52,4 +52,4 @@ Go backend rejects floating KIR; this feature does not reintroduce Go output.
 Freestanding floating environment/target contracts remain separate work.
 
 Executed source/native comparisons, compiler memory checks and environment
-exclusions are recorded in [compiler verification](kenbi-compiler-verification.md).
+exclusions are recorded in [compiler verification](koichiro-compiler-verification.md).

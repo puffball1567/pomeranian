@@ -1,4 +1,4 @@
-// @kenbi
+// @koichiro
 #include "tuple_transform_bounds.hpp"
 #include "scalar_types.hpp"
 #include "constant_bounds.hpp"
@@ -27,6 +27,6 @@ std::size_t tuple_bound(const Expression& expression, std::size_t length, bool s
   return static_cast<std::size_t>(position);
 }
 }
-// @kenbi file-wide ownership checking; no declaration follows this marker.
+// @koichiro file-wide ownership checking; no declaration follows this marker.
 // @spatial
 // @initcheck

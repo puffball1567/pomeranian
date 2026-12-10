@@ -5,7 +5,7 @@ that method. All invocations share its retained receiver:
 
 ```ts
 const before = (new Counter(box(40))).Before;
-const values: [2]int64 = [1, 2];
+const values: int64[2] = [1, 2];
 const previous = values.map((value: int64): int64 => before(value));
 return previous[0] + previous[1] + 1;
 ```

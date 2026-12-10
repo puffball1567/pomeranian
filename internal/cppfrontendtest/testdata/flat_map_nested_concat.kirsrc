@@ -5,14 +5,14 @@ function choose(value: int64): boolean {
   return value === 0
 }
 
-function take(value: int64): [2]uint8 {
+function take(value: int64): uint8[2] {
   console.log("take", value)
   return [17, 18]
 }
 
 function main(): void {
   const input: Array<int64> = [0, 1]
-  const saved: [2]uint8 = [7, 8]
+  const saved: uint8[2] = [7, 8]
   const extra: Array<uint8> = [9, 10]
   const fixed: Array<uint8> = input.flatMap(value => [30, ...concat([31], saved), 32])
   console.log(len(fixed), fixed.at(0).value, fixed.at(1).value, fixed.at(3).value, fixed.at(4).value)

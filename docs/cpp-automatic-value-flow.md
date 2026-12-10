@@ -79,5 +79,5 @@ these operations. No trusted KIR operation, separate guard allocation or
 user-managed lifetime was added. Container snapshots can allocate and copy;
 this does not establish allocation-free execution or a worst-case time bound.
 See the [scope-exit policy](cpp-deferred-calls.md) and
-[verification record](kenbi-compiler-verification.md) for costs, tested paths
+[verification record](koichiro-compiler-verification.md) for costs, tested paths
 and sanitizer exclusions.

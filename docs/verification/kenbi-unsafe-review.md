@@ -38,7 +38,7 @@ Go 1.26.10 and Valgrind 3.18.1.
 
 The configured profile probe for `@verify(no_heap)` returned
 `accepted: false` with `UNSUPPORTED_EFFECT_MODEL` for C++. The
-[annotation inventory](../kenbi-annotation-progress.md) tracks
+[annotation inventory](../koichiro-annotation-progress.md) tracks
 `@verify` as pending.
 
 ## Reproduce

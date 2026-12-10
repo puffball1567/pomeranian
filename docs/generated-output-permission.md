@@ -21,7 +21,7 @@ modified versions, and Pomeranian code distributed on its own or reused as
 an implementation of a compiler, code generator or runtime library,
 independently of actual generated user code.
 
-Kenbi runs as a separate checker. Generated Kenbi annotations may be retained
-when sharing the output. Distribution of Kenbi itself and of third-party
+Koichiro runs as a separate checker. Generated Koichiro annotations may be retained
+when sharing the output. Distribution of Koichiro itself and of third-party
 components included with your software follows the terms for those
 components.

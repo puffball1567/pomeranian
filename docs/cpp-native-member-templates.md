@@ -78,7 +78,7 @@ arbitrary member templates from headers remains separate work. The discovery
 tool continues rejecting generic member selections until a concrete signature can
 be established. Source generic method declarations, constructor-template selection,
 reference-valued results, native exceptions and public owner ABI remain separate
-capabilities. Reviewed nonthrowing/effect/non-retention contracts and Kenbi gates
+capabilities. Reviewed nonthrowing/effect/non-retention contracts and Koichiro gates
 remain mandatory.
 
 See [executed verification](verification/native-member-templates.md).

@@ -1,4 +1,4 @@
-function retain<T extends comparable>(values: [4]T, needle: T): Array<T> {
+function retain<T extends comparable>(values: T[4], needle: T): Array<T> {
   const expected = needle
   return filter(values, (value: T): boolean => value == expected)
 }

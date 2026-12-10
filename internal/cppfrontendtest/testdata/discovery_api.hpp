@@ -1,4 +1,4 @@
-// @kenbi
+// @koichiro
 #pragma once
 #include <cstdint>
 namespace discovered {
@@ -25,4 +25,4 @@ int* unsupported_pointer(int*) noexcept;
 }
 // @spatial
 // @initcheck
-// @kenbi
+// @koichiro

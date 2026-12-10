@@ -1,9 +1,10 @@
-// @kenbi
+// @koichiro
 #include "collection_access.hpp"
 #include "arrays.hpp"
 #include "dynamic_arrays.hpp"
 #include "generic_copy_values.hpp"
 #include "maps.hpp"
+#include "native_structs.hpp"
 #include "records.hpp"
 #include "scalar_types.hpp"
 #include <stdexcept>
@@ -22,6 +23,7 @@ bool lower_collection_property(Expression& value) {
   } else if (value.text == "size" && !map_shape(type).first.empty()) operation = "map-len";
   if (operation.empty()) return false;
   if (!value.type_arguments.empty()) throw std::runtime_error("collection properties do not accept type arguments");
+  if (operation == "array-len" && lower_native_struct_array_length(value)) return true;
   value.kind = std::move(operation);
   value.type = "i64";
   value.text.clear();

@@ -1,4 +1,4 @@
-// @kenbi
+// @koichiro
 #include "class_static_constants.hpp"
 #include "class_static_methods.hpp"
 #include "terminators.hpp"
@@ -43,7 +43,7 @@ void append_class_static_constant(std::vector<Token>& output,
 }
 }
 
-// @kenbi file-wide ownership checking; no declaration follows this marker.
+// @koichiro file-wide ownership checking; no declaration follows this marker.
 
 // @spatial
 // @initcheck

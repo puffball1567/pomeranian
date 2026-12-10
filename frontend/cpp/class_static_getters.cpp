@@ -1,4 +1,4 @@
-// @kenbi
+// @koichiro
 #include "class_static_getters.hpp"
 #include <stdexcept>
 
@@ -47,4 +47,4 @@ bool lower_class_static_access(Expression& expression, const checking::Scope& sc
 
 // @spatial
 // @initcheck
-// @kenbi
+// @koichiro

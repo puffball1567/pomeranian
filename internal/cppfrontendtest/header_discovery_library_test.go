@@ -30,7 +30,7 @@ func TestCPPFrontendHeaderDiscoveryLibrary(t *testing.T) {
 	if err != nil {
 		t.Fatal(err)
 	}
-	client := `// @kenbi
+	client := `// @koichiro
 #include "library.hpp"
 #include "cabi.h"
 #include <iostream>
@@ -40,12 +40,12 @@ int main(){std::uint64_t x,y;std::uint32_t a,b;while(std::cin>>x>>y>>a>>b){
  std::cout<<0<<'\n';}}
 `
 	d := t.TempDir()
-	for name, data := range map[string][]byte{"library.cpp": append([]byte("// @kenbi\n"), a.Source...), "library.hpp": a.Header, "cabi.h": cabi, "client.cpp": []byte(client)} {
+	for name, data := range map[string][]byte{"library.cpp": append([]byte("// @koichiro\n"), a.Source...), "library.hpp": a.Header, "cabi.h": cabi, "client.cpp": []byte(client)} {
 		if err = os.WriteFile(filepath.Join(d, name), data, 0600); err != nil {
 			t.Fatal(err)
 		}
 	}
-	checkNativeOwnerKenbiFlags(t, []string{"-Itestdata", "-I" + d}, filepath.Join(d, "library.cpp"), filepath.Join(d, "client.cpp"))
+	checkNativeOwnerKoichiroFlags(t, []string{"-Itestdata", "-I" + d}, filepath.Join(d, "library.cpp"), filepath.Join(d, "client.cpp"))
 	input, want := headerDiscoveryVectors()
 	checkNativeLibraryClient(t, d, input, want, "-Itestdata")
 }

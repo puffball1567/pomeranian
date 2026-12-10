@@ -8,9 +8,9 @@ import (
 )
 
 func TestCPPLockHandoffChecksActualAdapter(t *testing.T) {
-	tool := os.Getenv("KIR_KENBI")
+	tool := os.Getenv("KIR_KOICHIRO")
 	if tool == "" {
-		t.Skip("explicit Kenbi executable required")
+		t.Skip("explicit Koichiro executable required")
 	}
 	f := cppBorrowTestFunction()
 	f.ForeignCPP.Header, f.ForeignCPP.Symbol = "adapter.hpp", "sum_counter"
@@ -25,15 +25,15 @@ func TestCPPLockHandoffChecksActualAdapter(t *testing.T) {
 		f, {Name: "Entry", Symbol: "entry", ExportC: true, Result: TypeI64,
 			Body: []Statement{ownedReturn(Expression{Op: "constant", Type: TypeI64, Value: "1"})}},
 	}}
-	root, err := filepath.Abs("../examples/kenbi-checks/lock-handoff")
+	root, err := filepath.Abs("../examples/koichiro-checks/lock-handoff")
 	if err != nil {
 		t.Fatal(err)
 	}
-	checked, err := VerifyCPPImports(context.Background(), m, CPPVerificationOptions{Kenbi: tool, IncludeRoot: root})
+	checked, err := VerifyCPPImports(context.Background(), m, CPPVerificationOptions{Koichiro: tool, IncludeRoot: root})
 	if err != nil {
 		t.Fatal(err)
 	}
-	if len(checked.KenbiLockRequirements()) != 1 || !checked.UsesNativeMutexes() || !checked.NeedsSourceKenbi() {
+	if len(checked.KoichiroLockRequirements()) != 1 || !checked.UsesNativeMutexes() || !checked.NeedsSourceKoichiro() {
 		t.Fatal("missing generated-code lock obligations")
 	}
 	bound := checked.Functions[0]

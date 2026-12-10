@@ -1,0 +1,49 @@
+import * as console from "std/console";
+
+type Payload = struct {
+  tag: uint8;
+  words: uint64[3];
+  flags: boolean[3];
+  totals: uint16[4];
+  trailer: uint8;
+};
+type Frame = struct { epoch: uint8; block: Payload; retire: uint32; };
+
+function update(frame: Frame, index: int64, word: uint64): Frame {
+  frame.block.words[index] = word;
+  frame.block.flags[2] = true;
+  return frame;
+}
+
+function readWord(frame: Frame, index: int64): uint64 { return frame.block.words[index]; }
+function writeValue(): uint64 { console.log(301); return 41; }
+function writeIndex(): int64 { console.log(302); return 1; }
+function returnedFrame(frame: Frame): Frame { console.log(303); return frame; }
+function readIndex(): int64 { console.log(304); return 2; }
+
+function result(): uint64 {
+  const original: Frame = {
+    epoch: 7,
+    block: { tag: 2, words: [uint64(18446744073709551615), 11], flags: [true], totals: [], trailer: 13 },
+    retire: 21,
+  };
+  const empty: Frame = {};
+  let copy = update(original, 1, uint64(23));
+  copy.block.words[writeIndex()] = writeValue();
+  copy.block.words[0] = uint64(17);
+  copy.block.totals[3] = uint16(65535);
+  const temporary = returnedFrame(update(original, 2, uint64(19))).block.words[readIndex()];
+  if (original.block.words[0] != uint64(18446744073709551615) || original.block.words[1] != uint64(11) ||
+      original.block.words[2] != uint64(0) || original.block.flags[2] || !copy.block.flags[0] ||
+      copy.block.flags[1] || !copy.block.flags[2] || empty.block.flags[0] ||
+      empty.block.words[2] != uint64(0) || original.block.totals[3] != uint16(0)) {
+    return 0;
+  }
+  console.log(sizeOf<Frame>());
+  console.log(alignOf<Frame>());
+  console.log(offsetOf<Frame>(block.words));
+  console.log(offsetOf<Frame>(block.flags));
+  console.log(offsetOf<Frame>(block.trailer));
+  return copy.block.words[0] + readWord(copy, 1) + temporary + uint64(copy.block.totals[3]) +
+    uint64(copy.block.tag) + uint64(copy.block.trailer) + uint64(copy.retire) + uint64(copy.epoch);
+}

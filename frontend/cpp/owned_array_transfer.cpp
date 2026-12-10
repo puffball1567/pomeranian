@@ -1,4 +1,4 @@
-// @kenbi
+// @koichiro
 #include "owned_array_transfer.hpp"
 #include "owned_arrays.hpp"
 #include "scalar_types.hpp"
@@ -20,6 +20,6 @@ void check_owned_array_transfer(Expression& value) {
   value.text.clear();
 }
 }
-// @kenbi file-wide ownership checking; no declaration follows this marker.
+// @koichiro file-wide ownership checking; no declaration follows this marker.
 // @spatial
 // @initcheck

@@ -1,4 +1,4 @@
-// @kenbi
+// @koichiro
 #include "source_modules.hpp"
 #include "source_imports.hpp"
 #include "source_default_exports.hpp"
@@ -45,8 +45,11 @@ class Loader {
   unsigned pointer_bits;
   const std::string& data_model;
   const std::vector<Function>& bindings;
+  const SourcePackages& packages;
+  bool scan_native;
+  std::set<std::pair<std::string, std::string>> native_imports;
   std::vector<Module> modules;
-  std::map<fs::path, std::size_t> identities;
+  std::map<std::pair<fs::path, std::string>, std::size_t> identities;
   std::size_t bytes = 0, functions = 0;
   std::vector<std::size_t> stack;
   SourceNamespaceViews namespace_views;
@@ -55,11 +58,11 @@ class Loader {
       if (module.path == path && !module.display_name.empty()) return module.display_name;
     return path.lexically_relative(root).generic_string();
   }
-  fs::path resolve(const fs::path& path) const {
+  fs::path resolve(const fs::path& path, const fs::path& boundary) const {
     std::error_code error;
     const auto canonical = fs::canonical(path, error);
     if (error) throw std::runtime_error("cannot resolve source file");
-    if (!within(root, canonical)) throw std::runtime_error("source file escapes module root");
+    if (!within(boundary, canonical)) throw std::runtime_error("source file escapes module root");
     if (!fs::is_regular_file(canonical, error) || error) throw std::runtime_error("source path is not a regular file");
     return canonical;
   }
@@ -119,12 +122,20 @@ class Loader {
         false, resolved.used_names, resolved.namespaces);
     for (const auto& member : members) import_leaf(member, view.values, view.constants, view.types, false, false, resolved);
   }
-  void import_dependencies(std::size_t index, const fs::path& path,
+  std::size_t visit_import(const fs::path& path, const fs::path& boundary,
+      const std::string& scope, const std::string& name) {
+    if (name.rfind("std/", 0) == 0) return visit_standard(name);
+    if (name.rfind("./", 0) == 0 || name.rfind("../", 0) == 0)
+      return visit(path.parent_path() / fs::path(name), boundary, scope);
+    const auto package = packages.find({scope, name});
+    if (package == packages.end()) throw std::runtime_error("source package is not installed: " + name);
+    return visit(package->second.entry, package->second.root, package->second.scope);
+  }
+  void import_dependencies(std::size_t index, const fs::path& path, const fs::path& boundary, const std::string& scope,
       const std::vector<SourceImport>& imports, ModuleImports& resolved) {
     // Visits may reallocate modules. Only indices survive recursive loading.
     for (const auto& import : imports) {
-      const auto dependency = import.path.rfind("std/", 0) == 0 ? visit_standard(import.path) :
-          visit(path.parent_path() / fs::path(import.path));
+      const auto dependency = visit_import(path, boundary, scope, import.path);
       modules.at(index).dependencies.push_back(dependency);
       const auto& selected = modules.at(dependency);
       if (import.wildcard) {
@@ -150,9 +161,10 @@ class Loader {
         import_leaf(selection, selected.exports, selected.syntax.constant_exports, selected.syntax.type_exports, import.reexport, import.type_only, resolved);
     }
   }
-  std::size_t visit(const fs::path& requested) {
-    const auto path = resolve(requested);
-    const auto found = identities.find(path);
+  std::size_t visit(const fs::path& requested, const fs::path& boundary, const std::string& scope) {
+    const auto path = resolve(requested, boundary);
+    const auto identity = std::pair{path, scope};
+    const auto found = identities.find(identity);
     if (found != identities.end()) {
       if (modules.at(found->second).state == 1) {
         std::string message = "cyclic source import: ";
@@ -164,11 +176,19 @@ class Loader {
     if (modules.size() == 64) throw std::runtime_error("source graph exceeds 64 modules");
     if (stack.size() == 32) throw std::runtime_error("source import depth exceeds 32");
     const auto index = modules.size();
-    identities.emplace(path, index);
+    identities.emplace(identity, index);
     modules.push_back(Module{}); modules.at(index).path = path; modules.at(index).state = 1;
     stack.push_back(index);
     const auto default_export = extract_source_default_export(lex(read(path)));
-    const auto extracted = extract_source_imports(default_export.tokens, default_export.local.empty() ? 0 : 1);
+    const auto extracted = extract_source_imports(default_export.tokens, default_export.local.empty() ? 0 : 1, scan_native);
+    if (scan_native) {
+      for (const auto& request : extracted.cpp_imports)
+        for (const auto& selection : request.names) native_imports.emplace(request.path, selection.first);
+      for (const auto& dependency : extracted.imports) visit_import(path, boundary, scope, dependency.path);
+      modules.at(index).state = 2;
+      stack.pop_back();
+      return index;
+    }
     std::set<std::string> names;
     for (const auto& import : extracted.imports) if (!import.reexport) for (const auto& selection : import.names)
       if (!names.insert(selection.second).second) throw std::runtime_error("duplicate source import binding: " + selection.second);
@@ -176,14 +196,16 @@ class Loader {
       if (!names.insert(import.namespace_alias).second) throw std::runtime_error("duplicate source import binding: " + import.namespace_alias);
     ModuleImports imported;
     for (const auto& token : default_export.tokens) imported.used_names.insert(token.text);
-    import_dependencies(index, path, extracted.imports, imported);
+    import_dependencies(index, path, boundary, scope, extracted.imports, imported);
     for (const auto& entry : imported.values) names.insert(entry.first);
     for (const auto& entry : imported.types) names.insert(entry.first);
     auto local_export_names = extracted.type_exports;
     if (!default_export.local.empty()) local_export_names.insert(default_export.local);
     for (const auto& selection : extracted.local_exports) local_export_names.insert(selection.first);
     for (const auto& selection : extracted.local_type_exports) local_export_names.insert(selection.first);
-    auto parsed = parse_source(extracted.tokens, pointer_bits, data_model, bindings, false, names, imported.constants, local_export_names, imported.types, imported.namespaces);
+    const auto native_struct_scope = index == 0 ? "" : "m" + std::to_string(index) + "/";
+    auto parsed = parse_source(extracted.tokens, pointer_bits, data_model, bindings, false, names,
+        imported.constants, local_export_names, imported.types, imported.namespaces, native_struct_scope);
     const auto declaration_count = parsed.functions.size() + parsed.declared_types.size();
     if (declaration_count > 4096 - functions) throw std::runtime_error("source graph exceeds 4096 declarations");
     functions += declaration_count;
@@ -259,7 +281,8 @@ class Loader {
     return index;
   }
   std::size_t visit_standard(const std::string& name) {
-    const auto identity = fs::path("@hakuryu-stdlib") / name;
+    const auto path = fs::path("@hakuryu-stdlib") / name;
+    const auto identity = std::pair{path, std::string{}};
     const auto found = identities.find(identity);
     if (found != identities.end()) return found->second;
     if (modules.size() == 64) throw std::runtime_error("source graph exceeds 64 modules");
@@ -267,7 +290,7 @@ class Loader {
     const auto index = modules.size();
     identities.emplace(identity, index);
     modules.push_back(Module{});
-    modules.at(index).path = identity;
+    modules.at(index).path = path;
     modules.at(index).display_name = name;
     modules.at(index).state = 1;
     stack.push_back(index);
@@ -302,8 +325,8 @@ class Loader {
   }
 public:
   Loader(const fs::path& entry, const std::string& root_path, unsigned width,
-      const std::string& model, const std::vector<Function>& native)
-    : pointer_bits(width), data_model(model), bindings(native) {
+      const std::string& model, const std::vector<Function>& native, const SourcePackages& installed, bool scan = false)
+    : pointer_bits(width), data_model(model), bindings(native), packages(installed), scan_native(scan) {
     std::error_code error;
     const auto canonical_entry = fs::canonical(entry, error);
     if (error) throw std::runtime_error("cannot resolve entry source file");
@@ -311,7 +334,7 @@ public:
     if (error || !fs::is_directory(root, error) || error) throw std::runtime_error("invalid module root directory");
   }
   std::vector<Function> load(const fs::path& entry) {
-    visit(entry);
+    visit(entry, root, "");
     std::vector<Function> output;
     for (auto& module : modules) {
       bind_source_module(module.syntax.functions, module.globals);
@@ -320,7 +343,7 @@ public:
     return output;
   }
   std::string dependencies(const fs::path& entry) {
-    visit(entry);
+    visit(entry, root, "");
     std::string output;
     for (const auto& module : modules) {
       // A NUL delimiter preserves paths containing whitespace or newlines.
@@ -330,18 +353,33 @@ public:
     }
     return output;
   }
+  std::string cpp_imports(const fs::path& entry) {
+    visit(entry, root, "");
+    std::string output;
+    for (const auto& [library, name] : native_imports) {
+      output += library; output += '\0';
+      output += name; output += '\0';
+    }
+    return output;
+  }
 };
 }
 std::vector<Function> load_source_modules(const std::string& entry_path,
     const std::string& root_path, unsigned pointer_bits, const std::string& data_model,
-    const std::vector<Function>& bindings) {
-  return Loader(fs::path(entry_path), root_path, pointer_bits, data_model, bindings).load(fs::path(entry_path));
+    const std::vector<Function>& bindings, const SourcePackages& packages) {
+  return Loader(fs::path(entry_path), root_path, pointer_bits, data_model, bindings, packages).load(fs::path(entry_path));
 }
 std::string source_dependencies(const std::string& entry_path,
-    const std::string& root_path, const std::vector<Function>& bindings) {
+    const std::string& root_path, const std::vector<Function>& bindings, const SourcePackages& packages) {
   const std::string data_model;
   const fs::path entry(entry_path);
-  return Loader(entry, root_path, 0, data_model, bindings).dependencies(entry);
+  return Loader(entry, root_path, 0, data_model, bindings, packages).dependencies(entry);
+}
+std::string source_cpp_imports(const std::string& entry_path,
+    const std::string& root_path, const SourcePackages& packages) {
+  const std::string model;
+  const fs::path entry(entry_path);
+  return Loader(entry, root_path, 0, model, {}, packages, true).cpp_imports(entry);
 }
 }
 

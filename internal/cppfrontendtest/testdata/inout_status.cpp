@@ -1,4 +1,4 @@
-// @kenbi
+// @koichiro
 #include "inout_status.hpp"
 namespace inout_status {
 static std::uint64_t counter;

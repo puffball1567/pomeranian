@@ -3,7 +3,7 @@ package kir
 // Automatic value copies are separate from equality. Each symbolic leaf needs
 // its enclosing bound; container/function fields do not become comparable.
 func genericCopyValueType(function Function, typ Type) bool {
-	if isChannel(typ) || isTask(typ) || isSharedHandle(typ) || isOwnedScalar(typ) || isOwnedRecord(typ) || isScalarRef(typ) || isNativeObject(typ) || isBoundedBox(typ) {
+	if synchronizedCapability(typ) || isTask(typ) || isSharedHandle(typ) || isOwnedScalar(typ) || isOwnedRecord(typ) || isScalarRef(typ) || isNativeObject(typ) || isBoundedBox(typ) {
 		return false
 	}
 	if _, value, ok := MapInfo(typ); ok {

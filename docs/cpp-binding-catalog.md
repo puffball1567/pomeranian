@@ -7,10 +7,12 @@ named imports backed by an explicitly supplied catalog:
 [Clang declaration discovery](cpp-header-discovery.md) can generate supported
 free-function signatures for these catalogs from explicit symbol selections.
 Reviewed safety/effect/noescape promises remain explicit; generated entries do
-not automatically become Kenbi-verified imports.
+not automatically become Koichiro-verified imports.
+Projects can also register a header for
+[automatic scalar imports](cpp-header-discovery.md#automatic-scalar-imports).
 
 For the optional fresh, fail-closed leaf borrow check, see
-[Kenbi-annotated native imports](cpp-verified-imports.md). Ordinary imports below remain
+[Koichiro-annotated native imports](cpp-verified-imports.md). Ordinary imports below remain
 explicitly trusted and do not inherit that verification claim.
 
 ```ts
@@ -66,7 +68,7 @@ symbol names remain subject to KIR's relative-header and native-symbol rules.
 The catalog does not prove that a header, native binary or ABI matches the
 contract. Native compiler checking and artifact/target verification remain
 separate requirements. `trusted` remains an explicit trust boundary, not a
-Kenbi verification result.
+Koichiro verification result.
 
 ## Resolution and rejection rules
 
@@ -282,10 +284,10 @@ reference/owner-valued native results, general templates, copyable/nonmovable
 classes and external custom-deleter protocols remain unsupported.
 
 The native nonescape/behavior assertions are explicit trusted contracts, not
-Kenbi-verified native API proofs. Kenbi is run before C++ compilation, followed
+Koichiro-verified native API proofs. Koichiro is run before C++ compilation, followed
 by differential and memory checks; it does not turn this trusted boundary into
 general lifetime inference. Tests and executed results are recorded separately
-in `docs/kenbi-compiler-verification.md`.
+in `docs/koichiro-compiler-verification.md`.
 
 Tests cover valid resolution, copy isolation, 18 invalid contract cases,
 name-resolution failures, malformed/oversized input, duplicate safety keys and
@@ -299,13 +301,13 @@ For the initial catalog-only stage on 2026-09-21, race-enabled tests passed for 
 `internal/sourcecompiler` (1.030 s), `tools/kir-source` (1.012 s) and
 `tools/coverage-report` (15.123 s). The catalog boundary and resolution tests
 passed; existing source progress counts were unchanged. No new native code was
-compiled or executed in this increment, so this is not an additional Kenbi,
+compiled or executed in this increment, so this is not an additional Koichiro,
 ASan, LSan or Valgrind result. Temporary Go build caches were removed.
 
 The source integration was verified on 2026-09-21–22. Imported native calls
 matched handwritten Go for 203 inputs in five native configurations. Compiler
 and generated-code memory checks passed; details and checker provenance are
-recorded in [compiler verification](kenbi-compiler-verification.md). Final
+recorded in [compiler verification](koichiro-compiler-verification.md). Final
 race-enabled catalog, source driver, CLI and coverage-report tests passed
 (1.146 s, 1.035 s, 1.013 s and 17.110 s respectively). The independent source
 checklist now has 21 partial and 25 pending goals, with 2 complete out of 48.

@@ -71,4 +71,4 @@ Implementation is split between frontend array checking and dedicated KIR
 validation/emission in `kir/array_value_search.go`. Regression tests cover the
 three operations, empty and duplicate values, nested/record/string equality,
 type rejection and operand evaluation. Executed memory-test results are recorded
-in [compiler verification](kenbi-compiler-verification.md).
+in [compiler verification](koichiro-compiler-verification.md).

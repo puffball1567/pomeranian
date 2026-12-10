@@ -6,7 +6,7 @@ import (
 )
 
 func genericFunctionValueArgument(typ Type) bool {
-	if !validFunctionType(typ, nil) || isChannel(typ) || isTask(typ) || isSharedHandle(typ) || isOwnedScalar(typ) || isOwnedRecord(typ) || isScalarRef(typ) || isNativeObject(typ) || isBoundedBox(typ) {
+	if !validFunctionType(typ, nil) || synchronizedCapability(typ) || isTask(typ) || isSharedHandle(typ) || isOwnedScalar(typ) || isOwnedRecord(typ) || isScalarRef(typ) || isNativeObject(typ) || isBoundedBox(typ) {
 		return false
 	}
 	if _, element, ok := ArrayInfo(typ); ok {

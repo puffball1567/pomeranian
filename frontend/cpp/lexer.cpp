@@ -1,4 +1,4 @@
-// @kenbi
+// @koichiro
 #include "syntax.hpp"
 #include "operators.hpp"
 #include "integer_literals.hpp"
@@ -15,17 +15,17 @@ bool digit(char c) { return c >= '0' && c <= '9'; }
 }
 std::vector<Token> lex(const std::string& source) {
   std::vector<Token> tokens;
-  std::vector<Token> kenbi_comments;
+  std::vector<Token> koichiro_comments;
   struct TemplateFrame { bool text = true; std::size_t braces = 0; };
   std::vector<TemplateFrame> templates;
   std::size_t pos = 0;
   bool line_break = false;
   const auto emit = [&](Token token) {
-    for (auto& comment : kenbi_comments) {
-      comment.kenbi_target = token.offset;
+    for (auto& comment : koichiro_comments) {
+      comment.koichiro_target = token.offset;
       tokens.push_back(std::move(comment));
     }
-    kenbi_comments.clear();
+    koichiro_comments.clear();
     token.line_break_before = line_break;
     tokens.push_back(std::move(token));
     line_break = false;
@@ -81,7 +81,7 @@ std::vector<Token> lex(const std::string& source) {
       if (body < end && source.at(body) == '@') {
         const auto before = pos == 0 ? std::string::npos : source.find_last_not_of(" \t", pos - 1);
         if (before == std::string::npos || source.at(before) == '\r' || source.at(before) == '\n')
-          kenbi_comments.push_back(Token{source.substr(body, end - body), body, true});
+          koichiro_comments.push_back(Token{source.substr(body, end - body), body, true});
       }
       pos = end;
       continue;

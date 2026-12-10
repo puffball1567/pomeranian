@@ -1,4 +1,4 @@
-// @kenbi
+// @koichiro
 #include "source_imports.hpp"
 #include "source_stdlib.hpp"
 #include "strings.hpp"
@@ -7,7 +7,7 @@
 #include <stdexcept>
 
 namespace source_frontend {
-SourceImports extract_source_imports(const std::vector<Token>& tokens, std::size_t extra_clauses) {
+SourceImports extract_source_imports(const std::vector<Token>& tokens, std::size_t extra_clauses, bool collect_cpp) {
   SourceImports out;
   std::vector<std::string> closing;
   bool boundary = true;
@@ -32,13 +32,15 @@ SourceImports extract_source_imports(const std::vector<Token>& tokens, std::size
     }
     const bool reexport = typed_clause || (token.text == "export" && i + 1 < tokens.size() &&
         (tokens.at(i + 1).text == "{" || tokens.at(i + 1).text == "*"));
-    if (reexport || (token.text == "import" && i + 1 < tokens.size() && tokens.at(i + 1).text != "cpp")) {
+    const bool native = token.text == "import" && i + 1 < tokens.size() && tokens.at(i + 1).text == "cpp";
+    if (reexport || (token.text == "import" && i + 1 < tokens.size() && (!native || collect_cpp))) {
       if (!closing.empty()) throw std::runtime_error("source imports must be top-level declarations");
       if (!boundary && !token.line_break_before) throw std::runtime_error("source import requires a declaration boundary");
       SourceImport item;
       item.reexport = reexport;
       auto p = i + 1;
-      if (p < tokens.size() && tokens.at(p).text == "type") { item.type_only = true; ++p; }
+      if (native) ++p;
+      if (!native && p < tokens.size() && tokens.at(p).text == "type") { item.type_only = true; ++p; }
       item.wildcard = reexport && p < tokens.size() && tokens.at(p).text == "*";
       const auto expect = [&](const std::string& spelling) {
         if (p >= tokens.size() || tokens.at(p).text != spelling) throw std::runtime_error("source import expected '" + spelling + "'");
@@ -55,17 +57,17 @@ SourceImports extract_source_imports(const std::vector<Token>& tokens, std::size
       }
       else {
         bool named = true;
-        if (!reexport && p < tokens.size() && tokens.at(p).text != "{" && tokens.at(p).text != "*") {
+        if (!native && !reexport && p < tokens.size() && tokens.at(p).text != "{" && tokens.at(p).text != "*") {
           item.names.emplace_back("default", name());
           named = p < tokens.size() && tokens.at(p).text == ",";
           if (named) ++p;
         }
-        if (named && !reexport && p < tokens.size() && tokens.at(p).text == "*") {
+        if (named && !native && !reexport && p < tokens.size() && tokens.at(p).text == "*") {
           ++p; expect("as"); item.namespace_alias = name();
         } else if (named) {
           expect("{");
           do {
-            const auto original = name(true);
+            const auto original = name(!native);
             auto local = original;
             if (p < tokens.size() && tokens.at(p).text == "as") { ++p; local = name(reexport); }
             if (!reexport && local == "default") throw std::runtime_error("default import requires a local alias");
@@ -83,8 +85,10 @@ SourceImports extract_source_imports(const std::vector<Token>& tokens, std::size
         expect("from");
         if (p >= tokens.size()) throw std::runtime_error("source import requires a path string");
         item.path = string_literal_value(tokens.at(p++).text);
-        if (item.path.rfind("./", 0) != 0 && item.path.rfind("../", 0) != 0 && !standard_module_supported(item.path))
-          throw std::runtime_error("source import requires a relative file path or supported standard module");
+        const bool package_name = !item.path.empty() &&
+            item.path.find_first_not_of("abcdefghijklmnopqrstuvwxyzABCDEFGHIJKLMNOPQRSTUVWXYZ0123456789_-") == std::string::npos;
+        if (!native && item.path.rfind("./", 0) != 0 && item.path.rfind("../", 0) != 0 && !standard_module_supported(item.path) && !package_name)
+          throw std::runtime_error("source import requires a relative file path, package name or supported standard module");
         if (item.path.find('\0') != std::string::npos || item.path.find('\\') != std::string::npos || item.path.find(':') != std::string::npos)
           throw std::runtime_error("source import path contains unsupported bytes");
       }
@@ -94,7 +98,8 @@ SourceImports extract_source_imports(const std::vector<Token>& tokens, std::size
       if (local) {
         auto& exports = item.type_only ? out.local_type_exports : out.local_exports;
         exports.insert(exports.end(), item.names.begin(), item.names.end());
-      } else out.imports.push_back(std::move(item));
+      } else if (native) out.cpp_imports.push_back(std::move(item));
+      else out.imports.push_back(std::move(item));
       i = p - 1; boundary = true;
       continue;
     }

@@ -1,4 +1,4 @@
-// @kenbi
+// @koichiro
 #include "tasks.hpp"
 #include "channels.hpp"
 #include "function_types.hpp"
@@ -7,6 +7,7 @@
 #include "records.hpp"
 #include "arrays.hpp"
 #include "copied_data.hpp"
+#include "shared_atomics.hpp"
 #include <stdexcept>
 
 namespace source_frontend {
@@ -27,7 +28,8 @@ void check_task(Expression& value, const std::string& expected) {
       throw std::runtime_error("startTask requires a direct function reference");
     const auto shape = function_shape(worker.type);
     if (shape.parameters.size() != 1) throw std::runtime_error("task worker requires one scalar parameter");
-    if(channel_element(shape.parameters.at(0)).empty()) task_type(shape.parameters.at(0));
+    if (channel_element(shape.parameters.at(0)).empty() && shared_atomic_element(shape.parameters.at(0)).empty())
+      task_type(shape.parameters.at(0));
     if (value.arguments.at(1).type != shape.parameters.at(0)) throw std::runtime_error("task argument type mismatch");
     value.type = task_type(shape.result);
     if (!expected.empty() && value.type != expected) throw std::runtime_error("task result does not match contextual Task type");

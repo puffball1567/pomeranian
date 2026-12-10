@@ -40,7 +40,7 @@ func TestCPPFrontendNativeStringArraysLibrary(t *testing.T) {
 			t.Fatal(err)
 		}
 	}
-	checkNativeOwnerKenbiFlags(t, []string{"-I" + dir, "-I" + nativeStringArrayDirectory}, filepath.Join(dir, "library.cpp"), filepath.Join(dir, "client.cpp"))
+	checkNativeOwnerKoichiroFlags(t, []string{"-I" + dir, "-I" + nativeStringArrayDirectory}, filepath.Join(dir, "library.cpp"), filepath.Join(dir, "client.cpp"))
 	var input, want strings.Builder
 	for i, pair := range nativeStringInputs() {
 		x, y := "h"+hex.EncodeToString([]byte(pair[0])), "h"+hex.EncodeToString([]byte(pair[1]))

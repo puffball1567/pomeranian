@@ -121,7 +121,7 @@ func discoveryFunctionType(q string) (string, bool, error) {
 	return result, nothrow, err
 }
 
-func discoveryMemberType(q string) (string, bool, bool, string, error) {
+func discoveryMemberType(q string, verifyComputedNoexcept bool) (string, bool, bool, string, error) {
 	result, suffix, err := discoveryFunctionShape(q)
 	if err != nil {
 		return "", false, false, "", err
@@ -139,40 +139,38 @@ func discoveryMemberType(q string) (string, bool, bool, string, error) {
 		}
 	}
 	nothrow, err := discoveryExceptionSuffix(suffix)
+	if err != nil && verifyComputedNoexcept && computedNoexceptSuffix(suffix) {
+		// The generated member-pointer check preserves both receiver qualifiers.
+		nothrow, err = true, nil
+	}
 	return result, nothrow, readonly, qualifier, err
 }
 
 func discoveryFunctionShape(q string) (string, string, error) {
-	result := ""
-	if i := strings.LastIndex(q, " -> "); i >= 0 {
-		result = strings.TrimSpace(q[i+4:])
-		q = q[:i]
-	}
 	i := strings.IndexByte(q, '(')
 	if i < 0 {
 		return "", "", fmt.Errorf("unsupported native function type %q", q)
 	}
-	if result == "" {
-		result = strings.TrimSpace(q[:i])
-	}
-	depth := 0
-	end := -1
-	for j := i; j < len(q); j++ {
-		if q[j] == '(' {
-			depth++
-		}
-		if q[j] == ')' {
-			depth--
-			if depth == 0 {
-				end = j
-				break
-			}
-		}
-	}
+	end := discoveryClosingParen(q, i)
 	if end < 0 {
 		return "", "", fmt.Errorf("invalid native function type")
 	}
+	result := strings.TrimSpace(q[:i])
 	suffix := strings.TrimSpace(q[end+1:])
+	if result == "auto" {
+		// A lambda or member access inside noexcept may contain its own arrow.
+		for j := 0; j < len(suffix); j++ {
+			if strings.HasPrefix(suffix[j:], "-> ") {
+				return strings.TrimSpace(suffix[j+2:]), strings.TrimSpace(suffix[:j]), nil
+			}
+			if suffix[j] == '(' {
+				j = discoveryClosingParen(suffix, j)
+				if j < 0 {
+					return "", "", fmt.Errorf("invalid native function suffix")
+				}
+			}
+		}
+	}
 	return result, suffix, nil
 }
 

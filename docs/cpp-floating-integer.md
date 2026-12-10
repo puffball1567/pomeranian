@@ -67,9 +67,9 @@ neighboring representable values around every target's range endpoints.
 Aliases, callbacks, fixed-array algorithms, destructuring and once-only Box
 effects are included. Separate module and C++/C ABI client tests cover integration.
 
-Kenbi gates compiler and generated programs before compilation. Native checks
+Koichiro gates compiler and generated programs before compilation. Native checks
 include UBSan with `float-cast-overflow`, ASan and full Valgrind. Compiler-memory
 tests exercise accepted and rejected source shapes without intentionally
 crashing executables. Environment-dependent LSan execution is controlled
 separately. Executed results and limitations are recorded in
-[the verification log](kenbi-compiler-verification.md).
+[the verification log](koichiro-compiler-verification.md).

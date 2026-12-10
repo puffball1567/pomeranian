@@ -1,4 +1,4 @@
-// @kenbi
+// @koichiro
 #include "owned_array_callbacks.hpp"
 #include "owned_array_find.hpp"
 #include "owned_arrays.hpp"
@@ -78,6 +78,6 @@ void check_owned_array_callback(Expression& value) {
   value.text.clear();
 }
 }
-// @kenbi file-wide ownership checking; no declaration follows this marker.
+// @koichiro file-wide ownership checking; no declaration follows this marker.
 // @spatial
 // @initcheck

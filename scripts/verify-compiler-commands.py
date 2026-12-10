@@ -15,7 +15,7 @@ def verify_red(checks, driver, checker, work, program, library, env):
     proxy.write_text(
         '#!/usr/bin/env python3\n'
         'import json, os, subprocess, sys\n'
-        'result = subprocess.run([os.environ["POMEC_TEST_KENBI"], *sys.argv[1:]], capture_output=True)\n'
+        'result = subprocess.run([os.environ["POMEC_TEST_KOICHIRO"], *sys.argv[1:]], capture_output=True)\n'
         'if result.returncode == 0:\n'
         '    report = json.loads(result.stdout)\n'
         '    assert not report["findings"] and report["coverage"]["red"] == 0\n'
@@ -27,7 +27,7 @@ def verify_red(checks, driver, checker, work, program, library, env):
         'sys.exit(result.returncode)\n'
     )
     proxy.chmod(0o700)
-    env = dict(env, KIR_KENBI=str(proxy), POMEC_TEST_KENBI=str(checker))
+    env = dict(env, KIR_KOICHIRO=str(proxy), POMEC_TEST_KOICHIRO=str(checker))
     kept = work / "previous-artifact"
     kept.write_text("previous successful artifact")
     binary = work / "rejected-binary"
@@ -45,7 +45,7 @@ def verify_red(checks, driver, checker, work, program, library, env):
     ]
     for name, args in cases:
         rejected = checks.invoke([driver, *args], cwd=work, env=env)
-        if (rejected.returncode != 1 or rejected.stdout or "kenbi reported Red" not in rejected.stderr
+        if (rejected.returncode != 1 or rejected.stdout or "koichiro reported Red" not in rejected.stderr
                 or binary.exists() or kept.read_text() != "previous successful artifact"
                 or list(Path(env["TMPDIR"]).iterdir()) or list(work.glob(".pomec-*"))):
             raise RuntimeError(f"{name} did not block a Red result and preserve artifacts: {rejected.stderr}")
@@ -53,7 +53,7 @@ def verify_red(checks, driver, checker, work, program, library, env):
 
 
 def verify(args):
-    root, driver, checker = args.root.resolve(), args.driver.resolve(), args.kenbi.resolve()
+    root, driver, checker = args.root.resolve(), args.driver.resolve(), args.koichiro.resolve()
     previous = sys.dont_write_bytecode
     sys.dont_write_bytecode = True
     try:
@@ -67,7 +67,7 @@ def verify(args):
     files += [p for directory in ("examples/quickstart", "examples/native-string-arrays")
               for p in sorted((root / directory).rglob("*")) if p.is_file()]
     identities = {p.relative_to(root).as_posix(): checks.digest(p) for p in files}
-    tools = {"pomec": driver, "frontend": driver.parent / "pomeranian-frontend", "kenbi": checker,
+    tools = {"pomec": driver, "frontend": driver.parent / "pomeranian-frontend", "koichiro": checker,
              "bindings": args.bindings.resolve(), "go": Path(shutil.which("go")).absolute(),
              "cxx": Path(shutil.which("clang++")).absolute()}
     hashes = {name: checks.digest(path) for name, path in tools.items()}
@@ -82,7 +82,7 @@ def verify(args):
         header = work / "native-api.cpp"
         header.write_text((native / "api.hpp").read_text().replace("#pragma once\n", ""))
         report["nativeHeader"] = checks.gate(checker, header, [native], work)
-        reference, report["referenceKenbi"] = checks.build_reference(root, checker, tools["cxx"], [native], work)
+        reference, report["referenceKoichiro"] = checks.build_reference(root, checker, tools["cxx"], [native], work)
         catalog = native / "bindings.json"
         catalog.write_text(checks.require_success(checks.invoke(
             [tools["bindings"], "-plan", native / "selections.json", "-I", native], cwd=work), "discovery"))
@@ -100,7 +100,7 @@ def verify(args):
         for name, source in cases:
             config = {"version": 1, "entry": str(root / source), "output": str(persistent),
                       "includeDirs": [str(native)], "libraryDirs": ["missing-link-only-directory"],
-                      "libraries": ["not_installed_link_only_library"], "tools": {"kenbi": str(checker)}}
+                      "libraries": ["not_installed_link_only_library"], "tools": {"koichiro": str(checker)}}
             options = ["-cpp-bindings", catalog] if name == "native-strings" else []
             if options:
                 config["cppBindings"] = str(catalog)
@@ -112,7 +112,7 @@ def verify(args):
                 raise RuntimeError("check emitted/executed/preserved an unexpected artifact")
             entry = {"name": name, "source": source, "check": "passed-no-output", "emissions": []}
             for format, format_options in [("cpp", ["-executable"]), ("kir", ["-emit", "kir"])]:
-                legacy = checks.require_success(checks.invoke([driver, "-kenbi", checker, *options, *format_options, root / source], cwd=work), "legacy emission")
+                legacy = checks.require_success(checks.invoke([driver, "-koichiro", checker, *options, *format_options, root / source], cwd=work), "legacy emission")
                 output = work / (name + (".cpp" if format == "cpp" else ".json"))
                 emitted = checks.invoke([driver, "emit", "-project", project, *format_options, "-o", output], cwd=work)
                 checks.require_success(emitted, "file emission")
@@ -137,20 +137,20 @@ def verify(args):
         output = work / "previous.cpp"
         output.write_text("previous successful artifact")
         for command, options in [("check", []), ("emit", ["-o", output])]:
-            failed = checks.invoke([driver, command, "-kenbi", checker, *options, invalid], cwd=work, env=env)
+            failed = checks.invoke([driver, command, "-koichiro", checker, *options, invalid], cwd=work, env=env)
             if failed.returncode != 1 or failed.stdout or output.read_text() != "previous successful artifact" or list(temporary.iterdir()):
                 raise RuntimeError("invalid source published a partial artifact")
         report["rejections"] = ["source", "project", "catalog", "native-header", "invalid-check", "invalid-emit"]
         source = root / "examples/compiler-commands/library.kirsrc"
-        checked = checks.invoke([driver, "check", "-library", "command_api", "-kenbi", checker, source], cwd=work, env=env)
+        checked = checks.invoke([driver, "check", "-library", "command_api", "-koichiro", checker, source], cwd=work, env=env)
         checks.require_success(checked, "library source check")
         if checked.stdout or list(temporary.iterdir()):
             raise RuntimeError("library check retained an output")
         library = work / "api.cpp"
         for path, extra in [(library, []), (work / "api.hpp", ["-header"]), (work / "api.h", ["-cabi-header"])]:
-            checks.require_success(checks.invoke([driver, "emit", "-kenbi", checker, "-library", "command_api", *extra, "-o", path, source], cwd=work), "library emission")
+            checks.require_success(checks.invoke([driver, "emit", "-koichiro", checker, "-library", "command_api", *extra, "-o", path, source], cwd=work), "library emission")
         client = work / "client.cpp"
-        client.write_text('#include "api.hpp"\n#include "api.h"\n#include <iostream>\nint main(){const auto value=command_api::add(41,1);if(value!=::add(41,1)||command_api::twice(21)!=value)return 1;std::cout<<value<<"\\n";}\n// @kenbi\n// @spatial\n// @initcheck\n')
+        client.write_text('#include "api.hpp"\n#include "api.h"\n#include <iostream>\nint main(){const auto value=command_api::add(41,1);if(value!=::add(41,1)||command_api::twice(21)!=value)return 1;std::cout<<value<<"\\n";}\n// @koichiro\n// @spatial\n// @initcheck\n')
         report["libraryScopes"] = [checks.gate(checker, unit, [work], work) for unit in (library, client)]
         executable = work / "library-client"
         checks.require_success(checks.invoke([tools["cxx"], "-std=c++20", "-O2", library, client, "-o", executable], cwd=work), "library client compile")
@@ -162,17 +162,16 @@ def verify(args):
                               "cppHeader": "usable", "cabiHeader": "usable"}
         program = root / cases[0][1]
         report["redRejections"] = verify_red(checks, driver, checker, work, program, source, env)
-        no_checker = dict(env)
-        no_checker.pop("KIR_KENBI", None)
+        missing_checker = work / "missing-koichiro"
         for command in ([], ["emit"]):
-            missing = checks.invoke([driver, *command, program], cwd=work, env=no_checker)
-            if missing.returncode != 1 or missing.stdout or "requires -kenbi or KIR_KENBI" not in missing.stderr:
-                raise RuntimeError("unannotated source was accepted without a checker")
+            missing = checks.invoke([driver, *command, "-koichiro", missing_checker, program], cwd=work, env=env)
+            if missing.returncode != 1 or missing.stdout or str(missing_checker) not in missing.stderr:
+                raise RuntimeError("source emission did not reject an unavailable checker")
         select_target = ["-target", "x86_64-unknown-linux-gnu", "-sysroot", "/"]
-        compatible = checks.invoke([driver, "emit", "-kenbi", checker, *select_target,
+        compatible = checks.invoke([driver, "emit", "-koichiro", checker, *select_target,
                                     "-data-model", "lp64", program], cwd=work, env=env)
         checks.require_success(compatible, "explicit target verification")
-        incompatible = checks.invoke([driver, "emit", "-kenbi", checker, *select_target,
+        incompatible = checks.invoke([driver, "emit", "-koichiro", checker, *select_target,
                                       "-data-model", "llp64", program], cwd=work, env=env)
         if incompatible.returncode != 1 or incompatible.stdout:
             raise RuntimeError("incompatible target data model was published")
@@ -197,7 +196,7 @@ def main():
     parser = argparse.ArgumentParser(description=__doc__)
     parser.add_argument("--root", type=Path, default=Path(__file__).resolve().parent.parent)
     parser.add_argument("--driver", type=Path, required=True)
-    parser.add_argument("--kenbi", type=Path, required=True)
+    parser.add_argument("--koichiro", type=Path, required=True)
     parser.add_argument("--bindings", type=Path, required=True)
     parser.add_argument("--report", type=Path, required=True)
     args = parser.parse_args()

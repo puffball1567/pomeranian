@@ -24,7 +24,7 @@ function run(code: int64): int64 {
 
 The external operation in this illustration needs the ordinary native binding
 catalog and its nonthrowing safety contract. A trusted catalog entry is not
-automatically a Kenbi-verified external contract.
+automatically a Koichiro-verified external contract.
 
 ## Evaluation and lifetime
 
@@ -199,10 +199,10 @@ Return values, trace hashes and event counts are compared to handwritten Go
 logic, including labeled loop exits, short-circuit arguments, omitted defaults
 and cleanup that handles its own source error while another error unwinds.
 Compiler acceptance/rejection paths and generated native programs are checked
-with Kenbi before compilation
+with Koichiro before compilation
 and with the applicable sanitizer/Valgrind modes afterward. Executed results,
 including runtime-dependent exclusions, are recorded in
-[compiler verification](kenbi-compiler-verification.md).
+[compiler verification](koichiro-compiler-verification.md).
 
 The value-snapshot matrix compares every retained scalar, fixed-array element,
 record field and dynamic-array element across twelve scalar/string families and

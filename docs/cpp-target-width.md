@@ -17,7 +17,7 @@ Select a profile with the generation command:
 ```sh
 go run -buildvcs=false ./tools/kir-source \
   -frontend "<path-to-checked-frontend>" -pointer-bits 64 \
-  -kenbi "<path-to-kenbi>" -executable program.kirsrc
+  -koichiro "<path-to-koichiro>" -executable program.kirsrc
 ```
 
 The raw frontend accepts `--pointer-bits 32` or `--pointer-bits 64`, optionally
@@ -48,7 +48,7 @@ Tests check both 32/64-bit type resolution, metadata round trips, library guards
 driver forwarding and invalid configurations/literals. Runtime differential tests
 use the native pointer width; the incompatible-width header is required to fail
 compilation. A 64-bit-host run is not evidence of native 32-bit execution or a
-complete cross-compilation toolchain. See the [verification record](kenbi-compiler-verification.md).
+complete cross-compilation toolchain. See the [verification record](koichiro-compiler-verification.md).
 
 ## C++ integer data models
 

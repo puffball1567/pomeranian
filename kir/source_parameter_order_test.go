@@ -6,7 +6,7 @@ import (
 )
 
 func TestSourceParameterOrderKIR(t *testing.T) {
-	const input = `{"version":1,"name":"orders","entry":"result","functions":[
+	const input = `{"version":2,"name":"orders","entry":"result","functions":[
 	  {"name":"width","symbol":"width","result":"i64",
 	   "parameters":[{"name":"last","type":"i64","ownership":"value"},{"name":"first","type":"i64","ownership":"value"}],
 	   "parameterMinimums":{"first":"-2"},"parameterOrders":{"first":{"upper":"last","strict":true}},
@@ -28,8 +28,8 @@ func TestSourceParameterOrderKIR(t *testing.T) {
 			t.Fatalf("missing %q in C++", want)
 		}
 	}
-	if !module.NeedsSourceKenbi() {
-		t.Fatal("relation lost the Kenbi requirement")
+	if !module.NeedsSourceKoichiro() {
+		t.Fatal("relation lost the Koichiro requirement")
 	}
 	for _, tc := range []struct{ original, replacement, diagnostic string }{
 		{`"upper":"last"`, `"upper":"missing"`, "unknown parameter"},

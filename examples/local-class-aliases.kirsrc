@@ -1,16 +1,16 @@
 function add(a: int64, b: int64): int64 { return a + b }
 
 class FixedRow {
-  values: [2]int64
+  values: int64[2]
   static readonly width: uint8 = 2
-  static make(values: [2]int64): FixedRow { return new FixedRow(values) }
+  static make(values: int64[2]): FixedRow { return new FixedRow(values) }
   static get sum(): (a: int64, b: int64) => int64 { return add }
 }
 
 function result(): int64 {
   type Local = FixedRow
   type Again = Local
-  type Pair = [Again.width]int64
+  type Pair = int64[Again.width]
   const values: Pair = [20, 22]
   const row = Local["make"](values)
   const sum = Again.sum

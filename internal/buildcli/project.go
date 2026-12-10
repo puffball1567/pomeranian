@@ -1,15 +1,19 @@
 package buildcli
 
 import (
-	"go-to-nim/internal/kenbichecks"
+	"go-to-nim/internal/koichirochecks"
 	"go-to-nim/internal/projectconfig"
+	"go-to-nim/internal/sourcepackages"
 	"time"
 )
 
 func applyProject(o *Options, c projectconfig.Config, command string, selected map[string]bool) {
 	n := &o.Native
-	checks, _ := kenbichecks.Parse(c.KenbiChecks) // Project decoding validates the list.
-	n.Source.KenbiChecks |= checks
+	if command != "doctor" {
+		n.Source.PackageProject = c.Path
+	}
+	checks, _ := koichirochecks.Parse(c.KoichiroChecks) // Project decoding validates the list.
+	n.Source.KoichiroChecks |= checks
 	n.Source.CPPDefines = append(append([]string(nil), c.CPPDefines...), n.Source.CPPDefines...)
 	setPath := func(flag string, destination *string, value *string) {
 		if value != nil && !selected[flag] {
@@ -22,13 +26,22 @@ func applyProject(o *Options, c projectconfig.Config, command string, selected m
 	if command == "build" && !n.Object {
 		setPath("o", &n.Output, c.Output)
 	}
+	if command == "package" && c.Package != nil {
+		if !selected["library"] && c.Package.Name != nil {
+			n.Source.Library = *c.Package.Name
+		}
+		setPath("o", &n.Output, c.Package.Output)
+		setPath("vcpkg-manifest", &o.Package.Manifest, c.Package.VcpkgManifest)
+		o.Package.Dependencies = append(append([]string{}, c.Package.Dependencies...), o.Package.Dependencies...)
+	}
 	setPath("module-root", &n.Source.ModuleRoot, c.ModuleRoot)
 	setPath("cpp-bindings", &n.Source.CPPBindings, c.CPPBindings)
+	n.Source.CPPHeaders = c.CPPHeaders
 	for _, item := range []struct {
 		flag  string
 		dest  *string
 		value *string
-	}{{"frontend", &n.Source.Frontend, c.Tools.Frontend}, {"kenbi", &n.Kenbi, c.Tools.Kenbi}, {"cxx", &n.CXX, c.Tools.CXX}} {
+	}{{"frontend", &n.Source.Frontend, c.Tools.Frontend}, {"koichiro", &n.Koichiro, c.Tools.Koichiro}, {"cxx", &n.CXX, c.Tools.CXX}} {
 		if item.value != nil && !selected[item.flag] {
 			*item.dest = c.ToolPath(*item.value)
 		}
@@ -55,5 +68,5 @@ func applyProject(o *Options, c projectconfig.Config, command string, selected m
 	if (command == "run" || command == "test") && c.RunTimeout != nil && !selected["run-timeout"] {
 		o.RunTimeout, _ = time.ParseDuration(*c.RunTimeout)
 	}
-	n.ProtectedInputs = append(n.ProtectedInputs, c.Path)
+	n.ProtectedInputs = append(n.ProtectedInputs, c.Path, sourcepackages.LockPath(c.Path))
 }

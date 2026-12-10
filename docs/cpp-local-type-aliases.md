@@ -111,5 +111,5 @@ compile-time array-bound evaluator.
 
 The limits reject through ordinary compiler diagnostics. They do not execute
 an invalid native program to enforce a bound. The source progress catalog and
-[verification report](kenbi-compiler-verification.md) distinguish this usable
+[verification report](koichiro-compiler-verification.md) distinguish this usable
 scope from complete named-type support.

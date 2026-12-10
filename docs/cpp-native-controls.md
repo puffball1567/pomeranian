@@ -56,7 +56,7 @@ their own native locals. No user delete/free or lifetime annotation is added.
 Native constructors/methods retain explicit **trusted**, nonthrowing,
 nonescaping binding contracts. Native trait/signature assertions and runtime
 memory checks supplement that boundary; admitting native values into controls
-does not make arbitrary foreign contracts verified by Kenbi. The checked source
+does not make arbitrary foreign contracts verified by Koichiro. The checked source
 continues to use named constructor/method bindings rather than general native
 `new`, member lookup or automatic header import.
 
@@ -87,11 +87,11 @@ comparisons, construction/release counts and memory-tool results.
 ```sh
 (
   set -e
-  printf '// @kenbi\n'
+  printf '// @koichiro\n'
   go run -buildvcs=false ./tools/pomec -frontend <path-to-frontend> -cpp-bindings examples/native-controls.bindings.json -emit cpp -executable examples/native-controls.kirsrc
-  printf '\n// @kenbi\n'
+  printf '\n// @koichiro\n'
 ) > program.cpp &&
-kenbi --format=json program.cpp -- -std=c++20 -Iexamples &&
+koichiro --format=json program.cpp -- -std=c++20 -Iexamples &&
 clang++ -std=c++20 -O2 -Iexamples program.cpp -o program &&
 ./program
 ```

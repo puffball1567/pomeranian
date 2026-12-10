@@ -36,7 +36,7 @@ func Run(parent context.Context, args []string, output, diagnostics io.Writer) e
 		flag string
 	}{
 		{"frontend", o.Native.Source.Frontend, "-frontend"},
-		{"Kenbi", o.Native.Kenbi, "-kenbi"},
+		{"Koichiro", o.Native.Koichiro, "-koichiro"},
 		{"C++", o.Native.CXX, "-cxx"},
 	} {
 		path, version, err := probe(ctx, tool.path)

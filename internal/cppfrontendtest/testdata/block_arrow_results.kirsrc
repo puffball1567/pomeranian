@@ -30,7 +30,7 @@ function main(): void {
   }
   console.log(choose(-3), choose(-1), choose(1))
 
-  const collect = (values: [3]int64) => {
+  const collect = (values: int64[3]) => {
     let total = 0
     for (const value of values) {
       if (value >= 40) { return value }
@@ -51,7 +51,7 @@ function main(): void {
   console.log(classify(0), classify(1), classify(5))
 
   const record = ({left, right}: {left: int64, right: int64}) => left + right
-  const pair = ([left, right]: [2]int64) => { return left + right }
+  const pair = ([left, right]: int64[2]) => { return left + right }
   console.log(record({left: 19, right: 23}), pair([20, 22]), apply())
   console.log(generic(42 as uint8, 41 as uint8, true), generic(41 as uint8, 42 as uint8, false))
 

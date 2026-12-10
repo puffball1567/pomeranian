@@ -1,4 +1,4 @@
-// @kenbi
+// @koichiro
 #include "classes.hpp"
 #include <set>
 
@@ -86,6 +86,6 @@ bool extract_constructor_try_initialization(const Statement& statement,
 }
 }
 
-// @kenbi
+// @koichiro
 // @spatial
 // @initcheck
